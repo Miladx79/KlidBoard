@@ -454,12 +454,20 @@ adb push /tmp/new.xml /data/local/tmp/kp.xml >/dev/null
 adb shell "cat /data/local/tmp/kp.xml | run-as $PKG sh -c 'mkdir -p shared_prefs; cat > $PREFS'"
 adb shell am force-stop $PKG
 adb shell ime enable $PKG/.KlidBoardMain >/dev/null; adb shell ime set $PKG/.KlidBoardMain >/dev/null
-adb shell input keyevent KEYCODE_HOME; sleep 1
-open_editor
-sleep 5; adb shell input tap $FX $FY; sleep 3
+kb_up() {  # open the contact editor until the keyboard is really on screen
+  for t in 1 2 3 4; do
+    adb shell input keyevent KEYCODE_HOME; sleep 1
+    adb shell am force-stop com.google.android.contacts; adb shell am force-stop com.android.contacts
+    open_editor; sleep 5; adb shell input tap $FX $FY; sleep 4
+    adb shell dumpsys input_method | grep -q "mInputShown=true" && return 0
+    adb shell input tap $FX $FY; sleep 3
+    adb shell dumpsys input_method | grep -q "mInputShown=true" && return 0
+  done
+}
+kb_up
 tb0 kb:1 2; shot rd_keyboard
 tb0 emoji 3; shot rd_emoji; tb0 close 2
-adb shell input tap $FX $FY; sleep 2; tb0 kb:1 2
+kb_up; tb0 kb:1 2
 tb0 tools 3; shot rd_tools; tb0 close 2
 tb0 quick 3; shot rd_quick; tb0 quick:card 3; shot rd_bank_badges; tb0 close 2
 tb0 tools:emoji 3; tb0 "es:heart" 2; shot rd_emoji_search; tb0 tag:emojisearch_back 2
