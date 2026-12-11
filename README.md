@@ -17,13 +17,12 @@ Made by **Milad** ([@Miladx79](https://github.com/Miladx79))
 
 ---
 
-<div align="center">
-<img src="docs/screenshots/keyboard.png" width="240"/> <img src="docs/screenshots/emoji.png" width="240"/> <img src="docs/screenshots/themes.png" width="240"/>
-</div>
-
-<div align="center">
-<img src="docs/screenshots/bank-badges.png" width="240"/> <img src="docs/screenshots/quick-info.png" width="240"/> <img src="docs/screenshots/tools.png" width="240"/>
-</div>
+<p align="center">
+<img src="docs/screenshots/keyboard.png" width="30%"/> <img src="docs/screenshots/emoji.png" width="30%"/> <img src="docs/screenshots/themes.png" width="30%"/>
+</p>
+<p align="center">
+<img src="docs/screenshots/bank-badges.png" width="30%"/> <img src="docs/screenshots/quick-info.png" width="30%"/> <img src="docs/screenshots/tools.png" width="30%"/>
+</p>
 
 ## ✨ Features
 
@@ -50,7 +49,7 @@ Made by **Milad** ([@Miladx79](https://github.com/Miladx79))
 - Saved texts and a multi-item clipboard with a fresh design
 
 <p align="center"><img src="docs/screenshots/card-detect.png" width="30%"> <img src="docs/screenshots/translate.png" width="30%"> <img src="docs/screenshots/settings.png" width="30%"></p>
-<p align="center"><img src="docs/screenshots/look.png" width="30%"></p>
+<p align="center"><img src="docs/screenshots/look.png" width="30%"> <img src="docs/screenshots/emoji-search.png" width="30%"></p>
 
 ### Privacy & security
 - **No data leaves the phone**: the internet is used only for translation when you ask for it and for the optional update check against GitHub; no analytics, no reports
