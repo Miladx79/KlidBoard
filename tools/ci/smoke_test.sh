@@ -447,6 +447,30 @@ adb shell input tap $FX $FY; sleep 2
 adb shell input tap $(px 0.47 0.555); sleep 2; shot bar_quick_en
 adb shell input keyevent KEYCODE_BACK; sleep 1
 
+# ---- README screenshots: English UI + English layout, theme 8, Gboard keys -> shots rd_* ----
+adb exec-out run-as $PKG cat $PREFS > /tmp/cur.xml 2>/dev/null || true
+python3 tools/ci/setpref.py /tmp/cur.xml /tmp/new.xml km_app_lang=string:en theme=string:8 km_key_style=string:gboard hidenumber=boolean:false km_tools_style=string:gboard
+adb push /tmp/new.xml /data/local/tmp/kp.xml >/dev/null
+adb shell "cat /data/local/tmp/kp.xml | run-as $PKG sh -c 'mkdir -p shared_prefs; cat > $PREFS'"
+adb shell am force-stop $PKG
+adb shell ime enable $PKG/.KlidBoardMain >/dev/null; adb shell ime set $PKG/.KlidBoardMain >/dev/null
+adb shell input keyevent KEYCODE_HOME; sleep 1
+open_editor
+sleep 5; adb shell input tap $FX $FY; sleep 3
+tb0 kb:1 2; shot rd_keyboard
+tb0 emoji 3; shot rd_emoji; tb0 close 2
+adb shell input tap $FX $FY; sleep 2; tb0 kb:1 2
+tb0 tools 3; shot rd_tools; tb0 close 2
+tb0 quick 3; shot rd_quick; tb0 quick:card 3; shot rd_bank_badges; tb0 close 2
+tb0 tools:emoji 3; tb0 "es:heart" 2; shot rd_emoji_search; tb0 tag:emojisearch_back 2
+adb shell input text "hello"; sleep 1; tb0 tr:open 5; shot rd_translate; tb0 tr:close 2
+adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell am start -W -n $PKG/.modern.QuickFillActivity --es cat card --ez auto false >/dev/null; sleep 3
+tb0 qfaddv:card:6104337812345678 2; shot rd_card_detect; adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell am start -W -n $PKG/.modern.ThemePicker >/dev/null; sleep 3; shot rd_themes; adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell am start -W -n $PKG/.customize.Perf >/dev/null; sleep 3; shot rd_settings; adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell am start -W -n $PKG/.modern.PrefPage --es page look >/dev/null; sleep 3; shot rd_look; adb shell input keyevent KEYCODE_BACK; sleep 1
+
 adb exec-out run-as $PKG cat $PREFS > "$OUT/prefs_after.xml" 2>/dev/null || true
 adb exec-out run-as $PKG cat files/last_crash.txt > "$OUT/last_crash.txt" 2>/dev/null || true
 
