@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+            <PreferenceScreen android:title="فونت و اندازه‌ی حروف" android:summary="هر فونت رو روی یه کیبورد کوچیک ببین و انتخاب کن.">
+                <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.modern.FontPicker" />
+            </PreferenceScreen>
+            <PreferenceScreen android:title="تغییر رنگ پس زمینه" android:summary="رنگ پس زمینه کیبرد را شخصی سازی کنید.">
+                <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.customize.BackgroundChanger" />
+            </PreferenceScreen>
+            <PreferenceScreen android:title="اندازه و فاصله کلید ها" android:summary="سایز کلید ها در حالت عمودی و افقی و ارتفاع ردیف ها را تغییر دهید.">
+                <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.customize.SizeChanger" />
+            </PreferenceScreen>
+            <PreferenceScreen android:title="رنگ دو‌گانه‌ی کلیدها" android:summary="دو رنگ بودن کلیدهای عدد و عملیاتی (و تنظیمات قدیمی فونت).">
+                <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.customize.KeyOptim" />
+            </PreferenceScreen>
+            <ListPreference android:entries="@array/ordertype" android:title="ترتیب چیدن کلید ها" android:key="order" android:summary="ترتیب و نوع چیدن کلید ها را تعیین کنید." android:defaultValue="1" android:entryValues="@array/ordertypeval" />
+            <ListPreference android:entries="@array/downrow" android:title="حالت تعویض زبان و ردیف پایین" android:key="downrow" android:summary="نوع عملکرد برای تعویض زبان و همچنین شمایل ردیف پایین کیبرد را تعیین کنید." android:defaultValue="1" android:entryValues="@array/downrowval" />
+            <CheckBoxPreference android:title="شکلک های پیشفرض" android:key="defEmoji" android:summary="با فعال بودن این گزینه شکلک های پیشفرض گوشی شما نمایش داده می شود.## نکته:ممکن است در برخی دستگاه ها نمایش داده نشود!" android:defaultValue="false" />
+            <CheckBoxPreference android:title="نمایش ردیف اعداد" android:key="hidenumber" android:summary="با فعال بودن این گزینه هنگامی که در حال تایپ با زبان انگلیسی یا فارسی هستید ردیف اعداد نمایش داده می شوند." android:defaultValue="true" />
+            <CheckBoxPreference android:title="ردیف اعداد لاتین" android:key="latinnum" android:summary="با فعال بودن این گزینه در تایپ فارسی اعداد لاتین خواهند بود." android:defaultValue="false" />
+            <CheckBoxPreference android:title="حساسیت به ایمیل و آدرس وب" android:key="mdomain" android:summary="با فعال بودن این گزینه هنگامی که پنجره متن دارای خاصیت ایمیل یا آدرس وب باشد یک کلید برای دسترسی به دامنه و... در ردیف پایین نمایش داده خواهد شد." android:defaultValue="true" />
+            <CheckBoxPreference android:title="نمایش حرف دوم کلید ها" android:key="mshows" android:summary="با فعال بودن این گزینه کلماتی که حرف دیگری در پاپ آپ و یا تاچ طولانی خود دارند نمایش داده میشود." android:defaultValue="true" />
+            <CheckBoxPreference android:title="پیش نمایش دکمه ها" android:key="preview" android:defaultValue="false" />
+        </PreferenceScreen>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingLeft="30.0dip" android:paddingRight="30.0dip" android:paddingBottom="30.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ScrollView android:id="@id/scrollView1" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_weight="1.0">
+        <LinearLayout android:gravity="right" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <TextView android:textAppearance="?android:textAppearanceLarge" android:gravity="center" android:id="@id/text" android:padding="5.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Large Text" />
+            <TextView android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="برچسب روی کلید:" />
+            <EditText android:id="@id/edittit" android:padding="15.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:ems="50" />
+            <TextView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="متنی که قرار است تایپ شود:" />
+            <EditText android:id="@id/edittext" android:padding="15.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:ems="50" />
+        </LinearLayout>
+    </ScrollView>
+    <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="30.0dip">
+        <Button android:id="@id/cancel" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="لغو" android:layout_weight="1.0" />
+        <Button android:id="@id/save" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="ذخیره" android:layout_weight="1.0" />
+    </LinearLayout>
+</LinearLayout>

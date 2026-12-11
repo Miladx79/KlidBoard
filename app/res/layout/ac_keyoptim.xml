@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="#ffffffff" android:padding="20.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ScrollView android:id="@id/scrollView1" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="right" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <TextView android:textAppearance="?android:textAppearanceMedium" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="فونت" />
+            <Spinner android:id="@id/spinner" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+            <TextView android:textAppearance="?android:textAppearanceMedium" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="سایز حروف کلید ها" />
+            <TextView android:gravity="center" android:id="@id/fsizeview" android:layout_width="fill_parent" android:layout_height="100.0dip" android:text="ا ب ج a b c" />
+            <SeekBar android:id="@id/seeksize" android:layout_width="fill_parent" android:layout_height="wrap_content" android:max="40" />
+            <CheckBox android:id="@id/chnum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="متمایز بودن رنگ پس زمینه کلیدهای عددی" />
+            <CheckBox android:id="@id/chaction" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="متمایز بودن رنگ کلید های عملگر" />
+            <Button android:id="@id/testedittext" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="امتحان کنید!" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

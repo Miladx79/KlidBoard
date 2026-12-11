@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+            <CheckBoxPreference android:title="فعالسازی نوار هوشمند" android:key="sbarenable" android:summary="با فعالسازی این گزینه نوار هوشمند در بالای صفحه کلید فعال و یادگیری کلمات روشن خواهد شد." android:defaultValue="true" />
+            <CheckBoxPreference android:title="پس زمینه صفحه کلید" android:key="sbarkbtheme" android:summary="با فعالسازی این گزینه پس زمینه نوار هوشمند با صفحه کلید یکسان خواهد شد." android:defaultValue="true" />
+            <CheckBoxPreference android:title="تکمیل خودکار" android:key="sbarautocomp" android:summary="با فعالسازی این گزینه به طور خودکار پس از لمس کلید فاصله کلمه ای که در وسط نوار قرار دارد به طور کامل تایپ خواهد شد." android:defaultValue="false" />
+            <PreferenceScreen android:title="شخصی سازی نوار هوشمند" android:summary="می توانید با شخصی سازی کلید های نوار هوشمند بر کارایی کیبورد بیافزایید.">
+                <CheckBoxPreference android:title="کلید شکلک" android:key="sbar_ch_emoji" android:defaultValue="true" />
+                <CheckBoxPreference android:title="کلید ابزار" android:key="sbar_ch_tool" android:defaultValue="true" />
+                <CheckBoxPreference android:title="کلید سرچ گوگل" android:key="sbar_ch_google" android:defaultValue="false" />
+                <CheckBoxPreference android:title="کلید انتقال مکان نما به چپ" android:key="sbar_ch_ctl" android:defaultValue="false" />
+                <CheckBoxPreference android:title="کلید انتقال مکان نما به راست" android:key="sbar_ch_ctr" android:defaultValue="false" />
+                <CheckBoxPreference android:title="کلید انتخاب کل متن" android:key="sbar_ch_alls" android:defaultValue="true" />
+                <CheckBoxPreference android:title="متون حدس کلمه" android:key="sbar_ch_guesslay" android:summary="با غیر فعال کردن این گزینه کلمات حدس زده شده نمایش داده نمیشوند" android:defaultValue="true" />
+                <CheckBoxPreference android:title="کلید برش" android:key="sbar_ch_cut" android:defaultValue="false" />
+                <CheckBoxPreference android:title="کلید کپی" android:key="sbar_ch_copy" android:defaultValue="true" />
+                <CheckBoxPreference android:title="کلید جایگذاری" android:key="sbar_ch_paste" android:defaultValue="true" />
+                <CheckBoxPreference android:title="کلید کلیپ برد" android:key="sbar_ch_cp" android:defaultValue="true" />
+            </PreferenceScreen>
+            <PreferenceScreen android:title="حذف دیتابیس کلمات" android:summary="تمامی کلمات یادگرفته شده توسط کیبرد حذف خواهند شد.">
+                <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.smartbar.DeleteDatabase" />
+            </PreferenceScreen>
+        </PreferenceScreen>

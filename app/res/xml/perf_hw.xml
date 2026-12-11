@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+            <CheckBoxPreference android:title="صدای کلید" android:key="sound" android:summary="با فعالسازی این گزینه پخش صدا هنگام تایپ فعال می شود." android:defaultValue="false" />
+            <PreferenceScreen android:title="شدت ویبره" android:summary="شدت ویبره هنگام تایپ را کنترل نمایید.">
+                <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.customize.Vibrator" />
+            </PreferenceScreen>
+            <CheckBoxPreference android:title="جابجایی مکان نما" android:key="volumecontrol" android:summary="با فعالسازی این گزینه میتوانید با کلید های صدا مکان نما را جابجا کنید." android:defaultValue="true" />
+            <CheckBoxPreference android:title="مالتی تاچ" android:key="multitouch" android:summary="با فعالسازی این گزینه میتوانید از چند لمس در تایپ بهره مند شوید." android:defaultValue="false" />
+            <CheckBoxPreference android:title="تاخیر جابجایی" android:key="movedelay" android:summary="با فعالسازی این گزینه میتوانید از تایپ شدن حروف نزدیک به هم در هنگام تایپ جلوگیری کنید." android:defaultValue="true" />
+        </PreferenceScreen>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="center" android:orientation="vertical" android:padding="@dimen/margin" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <ir.indoria.colorpicker.SwatchView android:id="@id/swatchView" android:layout_width="fill_parent" android:layout_height="fill_parent" app:radialMargin="@dimen/margin" />
+        <ir.indoria.colorpicker.HueSatView android:id="@id/hueSatView" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    </FrameLayout>
+    <ir.indoria.colorpicker.ValueView android:id="@id/valueView" android:layout_width="fill_parent" android:layout_height="@dimen/sliderWidth" android:layout_marginTop="@dimen/margin" />
+    <ir.indoria.colorpicker.AlphaView android:id="@id/alphaView" android:layout_width="fill_parent" android:layout_height="@dimen/sliderWidth" android:layout_marginTop="@dimen/margin" />
+    <EditText android:typeface="monospace" android:gravity="center_horizontal" android:id="@id/hexEdit" android:background="@null" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/margin" android:text="00000000" android:maxLength="8" android:digits="0123456789ABCDEFabcdef" android:inputType="textNoSuggestions" />
+</LinearLayout>

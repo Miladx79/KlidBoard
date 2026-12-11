@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<inset xmlns:android="http://schemas.android.com/apk/res/android" android:insetLeft="14.0dip" android:insetRight="14.0dip" android:insetTop="4.0dip" android:insetBottom="4.0dip">
+    <ripple android:color="#262E4AA8">
+        <item><shape><solid android:color="@color/km_surface" /><corners android:radius="22.0dip" /></shape></item>
+    </ripple>
+</inset>

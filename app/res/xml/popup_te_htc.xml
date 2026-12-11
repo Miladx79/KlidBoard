@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Keyboard android:keyWidth="10.000002%p" android:keyHeight="10.000002%p" android:horizontalGap="0.0px" android:verticalGap="4.999995%p"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <Row>
+        <Key android:keyEdgeFlags="left" android:keyLabel="ٺ" />
+        <Key android:keyLabel="ټ" />
+        <Key android:keyLabel="ٿ" />
+        <Key android:keyEdgeFlags="right" android:keyLabel="ݓ" />
+        <Key android:codes="@integer/Keys_Char_PLonger_1" android:keyLabel="ـ1ـ" />
+        <Key android:codes="@integer/Keys_Char_PLonger_2" android:keyLabel="ـ5ـ" />
+        <Key android:codes="@integer/Keys_Char_PLonger_3" android:keyLabel="ـ10ـ" />
+        <Key android:codes="@integer/Keys_Char_PLonger_4" android:keyEdgeFlags="right" android:keyLabel="ـ20ـ" />
+        <Key android:codes="1579" android:keyLabel="ث" />
+    </Row>
+</Keyboard>

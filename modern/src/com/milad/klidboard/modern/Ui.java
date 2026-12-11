@@ -1,0 +1,240 @@
+package com.milad.klidboard.modern;
+
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.content.res.Configuration;
+import android.graphics.PorterDuff;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+/** Small helpers for the Material 3 look (palette from Mi Cloner: lapis / firouzeh / saffron). */
+public final class Ui {
+    private Ui() {}
+
+    public static final int LAPIS = 0xFF2E4AA8, FIROUZEH = 0xFF14A39A, SAFFRON = 0xFFF0A43A,
+            VIOLET = 0xFF6E5AD6, ROSE = 0xFFD9577A, SLATE = 0xFF5B6072;
+    public static final String[] SHAPES = {"km_shape_cookie", "km_shape_clover", "km_shape_soft", "km_shape_arch", "km_shape_wave", "km_shape_circle"};
+
+    public static int dp(Context c, float v) {
+        return (int) (v * c.getResources().getDisplayMetrics().density + 0.5f);
+    }
+
+    public static boolean night(Context c) {
+        return (c.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    public static int res(Context c, String name, String type) {
+        return c.getResources().getIdentifier(name, type, c.getPackageName());
+    }
+
+    public static int color(Context c, String name, int def) {
+        int id = res(c, name, "color");
+        try {
+            return id != 0 ? c.getResources().getColor(id) : def;
+        } catch (Throwable t) {
+            return def;
+        }
+    }
+
+    public static int alpha(int color, int a) {
+        return (color & 0x00FFFFFF) | (a << 24);
+    }
+
+    public static Drawable round(int color, float radiusPx) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(color);
+        g.setCornerRadius(radiusPx);
+        return g;
+    }
+
+    public static Drawable ripple(Drawable content, int rippleColor) {
+        return new RippleDrawable(ColorStateList.valueOf(rippleColor), content, content == null ? new android.graphics.drawable.ColorDrawable(0xFFFFFFFF) : null);
+    }
+
+    public static Drawable tinted(Context c, String name, int color) {
+        int r = res(c, name, "drawable");
+        if (r == 0) return null;
+        Drawable d = c.getResources().getDrawable(r).mutate();
+        d.setColorFilter(color, PorterDuff.Mode.SRC_IN);
+        return d;
+    }
+
+    /** An icon sitting on an expressive shape, like the Mi Cloner home grid. */
+    /** iOS/Telegram-style squircle tile with a soft vertical gradient and a white glyph. */
+    public static View shapedIcon(Context c, String shape, String icon, int color, int sizeDp, boolean darkBg) {
+        return styledIcon(c, iconStyle(c), shape, icon, color, sizeDp, darkBg);
+    }
+
+    /** 3.9.0: Quick Info icon styles (pref km_qi_icon_style). */
+    public static final String[] ICON_STYLES = {"squircle", "circle", "shape", "soft", "outline", "sunset", "mono"};
+    public static final String[] ICON_STYLE_NAMES = {"گوشه‌گرد", "دایره", "شکل‌دار", "پاستلی", "خطی", "غروب", "ساده"};
+
+    public static String iconStyle(Context c) {
+        return android.preference.PreferenceManager.getDefaultSharedPreferences(c).getString("km_qi_icon_style", "squircle");
+    }
+
+    private static String glyph(Context c, String icon) {
+        if (icon.startsWith("km_ic_") && res(c, "km_s_" + icon.substring(6), "drawable") != 0) return "km_s_" + icon.substring(6);
+        return icon;
+    }
+
+    public static View styledIcon(Context c, String style, String shape, String icon, int color, int sizeDp, boolean darkBg) {
+        if ("squircle".equals(style) || style == null) return squircleIcon(c, icon, color, sizeDp);
+        FrameLayout f = new FrameLayout(c);
+        int px = dp(c, sizeDp);
+        int fg = 0xFFFFFFFF;
+        float glyphK = 0.6f;
+        if ("circle".equals(style)) {
+            int col = glyphSafe(color);
+            GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{mix(col, 0xFFFFFFFF, 22), col});
+            g.setShape(GradientDrawable.OVAL);
+            f.setBackground(g);
+            glyphK = 0.54f;
+        } else if ("shape".equals(style)) {
+            int col = glyphSafe(color);
+            int r = shape == null ? 0 : res(c, shape, "drawable");
+            if (r != 0) {
+                Drawable d = c.getResources().getDrawable(r).mutate();
+                d.setColorFilter(col, PorterDuff.Mode.SRC_IN);
+                f.setBackground(d);
+            } else f.setBackground(squircle(col, px));
+            glyphK = 0.5f;
+        } else if ("soft".equals(style)) {
+            int bg = darkBg ? mix(color, 0xFF000000, 55) : mix(color, 0xFFFFFFFF, 80);
+            fg = darkBg ? Contrast.ensureText(mix(color, 0xFFFFFFFF, 35), bg) : Contrast.ensureText(color, bg);
+            f.setBackground(round(bg, px * 0.32f));
+        } else if ("outline".equals(style)) {
+            fg = Contrast.ensureText(darkBg ? mix(color, 0xFFFFFFFF, 30) : color, darkBg ? 0xFF2A2D35 : 0xFFFFFFFF);
+            GradientDrawable g = new GradientDrawable();
+            g.setCornerRadius(px * 0.32f);
+            g.setStroke(Math.max(2, dp(c, 2)), fg);
+            f.setBackground(g);
+            glyphK = 0.54f;
+        } else if ("sunset".equals(style)) {
+            float[] hsv = new float[3];
+            android.graphics.Color.colorToHSV(color, hsv);
+            hsv[0] = (hsv[0] + 40) % 360;
+            int b = glyphSafe(android.graphics.Color.HSVToColor(hsv));
+            GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{glyphSafe(color), b});
+            g.setCornerRadius(px * 0.5f);
+            f.setBackground(g);
+        } else { // mono
+            fg = darkBg ? 0xFFE8EAF0 : 0xFF3A3D45;
+            glyphK = 0.72f;
+        }
+        ImageView ic = new ImageView(c);
+        ic.setImageDrawable(tinted(c, glyph(c, icon), fg));
+        int s = dp(c, sizeDp * glyphK);
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(s, s);
+        lp.gravity = Gravity.CENTER;
+        f.addView(ic, lp);
+        f.setLayoutParams(new LinearLayout.LayoutParams(px, px));
+        return f;
+    }
+
+    /** A ready-made round badge (bank / card network / coin) from res/drawable-nodpi. */
+    public static View badge(Context c, int resId, int sizeDp) {
+        ImageView iv = new ImageView(c);
+        iv.setImageResource(resId);
+        iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        iv.setTag("km_badge");
+        iv.setLayoutParams(new LinearLayout.LayoutParams(dp(c, sizeDp), dp(c, sizeDp)));
+        return iv;
+    }
+
+    public static Drawable squircle(int color, float px) {
+        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{mix(color, 0xFFFFFFFF, 18), color});
+        g.setCornerRadius(px * 0.28f);
+        return g;
+    }
+
+    /** Darkens a squircle colour (keeping its hue) until the white glyph reaches 3:1 over the whole gradient. */
+    public static int glyphSafe(int color) {
+        color |= 0xFF000000;
+        for (int i = 0; i <= 20; i++) {
+            int b = Contrast.mix(color, 0xFF000000, i / 20f);
+            if (Contrast.ratio(0xFFFFFFFF, mix(b, 0xFFFFFFFF, 18)) >= Contrast.ICON) return b;
+        }
+        return 0xFF000000;
+    }
+
+    public static View squircleIcon(Context c, String icon, int color, int sizeDp) {
+        FrameLayout f = new FrameLayout(c);
+        color = glyphSafe(color);
+        f.setBackground(squircle(color, dp(c, sizeDp)));
+        ImageView ic = new ImageView(c);
+        String glyph = icon;
+        if (glyph.startsWith("km_ic_") && res(c, "km_s_" + glyph.substring(6), "drawable") != 0) glyph = "km_s_" + glyph.substring(6);
+        ic.setImageDrawable(tinted(c, glyph, 0xFFFFFFFF));
+        int s = dp(c, sizeDp * 0.6f);
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(s, s);
+        lp.gravity = Gravity.CENTER;
+        f.addView(ic, lp);
+        f.setLayoutParams(new LinearLayout.LayoutParams(dp(c, sizeDp), dp(c, sizeDp)));
+        return f;
+    }
+
+    public static int mix(int a, int b, int pctB) {
+        int r = (((a >> 16) & 0xFF) * (100 - pctB) + ((b >> 16) & 0xFF) * pctB) / 100;
+        int g = (((a >> 8) & 0xFF) * (100 - pctB) + ((b >> 8) & 0xFF) * pctB) / 100;
+        int bl = ((a & 0xFF) * (100 - pctB) + (b & 0xFF) * pctB) / 100;
+        return 0xFF000000 | (r << 16) | (g << 8) | bl;
+    }
+
+    static int lighten(int c) {
+        int r = (c >> 16) & 0xFF, g = (c >> 8) & 0xFF, b = c & 0xFF;
+        r = r + (255 - r) * 55 / 100;
+        g = g + (255 - g) * 55 / 100;
+        b = b + (255 - b) * 55 / 100;
+        return 0xFF000000 | (r << 16) | (g << 8) | b;
+    }
+
+    public static TextView text(Context c, String s, float sp, int color, boolean bold) {
+        TextView t = new TextView(c);
+        t.setText(s);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
+        t.setTextColor(color);
+        if (bold) t.setTypeface(Typeface.create(t.getTypeface(), Typeface.BOLD));
+        return t;
+    }
+
+    /** Shows a dialog with always-visible, theme-colored buttons and a rounded card background. */
+    public static android.app.AlertDialog show(android.app.AlertDialog.Builder b) {
+        android.app.AlertDialog d = b.create();
+        d.show();
+        style(d);
+        return d;
+    }
+
+    public static void style(android.app.AlertDialog d) {
+        try {
+            Context c = d.getContext();
+            int surface = color(c, "km_surface", 0xFFFFFFFF);
+            int primary = color(c, "km_primary", LAPIS);
+            int fg2 = color(c, "km_on_surface_variant", 0xFF5B6072);
+            if (d.getWindow() != null) d.getWindow().setBackgroundDrawable(round(surface, dp(c, 26)));
+            int[] which = {android.app.AlertDialog.BUTTON_POSITIVE, android.app.AlertDialog.BUTTON_NEGATIVE, android.app.AlertDialog.BUTTON_NEUTRAL};
+            for (int w : which) {
+                android.widget.Button bt = d.getButton(w);
+                if (bt == null) continue;
+                bt.setTextColor(w == android.app.AlertDialog.BUTTON_POSITIVE ? primary : fg2);
+                bt.setTextSize(15);
+                bt.setAllCaps(false);
+                if (w == android.app.AlertDialog.BUTTON_POSITIVE) bt.setTypeface(bt.getTypeface(), android.graphics.Typeface.BOLD);
+                bt.setVisibility(android.view.View.VISIBLE);
+            }
+        } catch (Throwable ignored) {
+        }
+        Lang.dialog(d);
+    }
+}

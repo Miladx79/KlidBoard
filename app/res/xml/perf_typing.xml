@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+            <PreferenceScreen android:title="میانبر های سوییپ" android:summary="می توانید با تنظیم چهار میانبر سوییپ سرعت خود را هنگام تایپ افزایش دهید.">
+                <ListPreference android:entries="@array/swips" android:title="سوییپ بالا" android:key="swipup" android:entryValues="@array/swipsval" />
+                <ListPreference android:entries="@array/swips" android:title="سوییپ پایین" android:key="swipdown" android:entryValues="@array/swipsval" />
+                <ListPreference android:entries="@array/swips" android:title="سوییپ چپ" android:key="swipleft" android:entryValues="@array/swipsval" />
+                <ListPreference android:entries="@array/swips" android:title="سوییپ راست" android:key="swipright" android:entryValues="@array/swipsval" />
+            </PreferenceScreen>
+            <PreferenceScreen android:title="کلید های قابل شخصی سازی" android:summary="کلید های قابل شخصی سازی پاپ آپ اینتر را ویرایش کنید.">
+                <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.customize.CustomKeys" />
+            </PreferenceScreen>
+            <CheckBoxPreference android:title="کلید های دو ضربه ای" android:key="twotap" android:summary="با فعالسازی این گزینه با دو ضربه بر روی کلید ها حرف دوم کلید ها تایپ خواهد شد." android:defaultValue="true" />
+            <ListPreference android:entries="@array/time" android:title="مدت عملکرد دو ضربه" android:key="time" android:summary="با تغییر سرعت عملکرد کلید های دو ضربه ای مانند ض,ظ و ... سرعت تایپ خود را افزایش دهید" android:defaultValue="300" android:entryValues="@array/timeval" />
+            <CheckBoxPreference android:title="تایپ مختلط" android:key="mcapsr" android:summary="با فعالسازی این گزینه هنگام تایپ انگلیسی حروف به صورت تصادفی کوچک و بزرگ تایپ میشوند." android:defaultValue="false" />
+            <CheckBoxPreference android:title="حرف بزرگ اول کلمه" android:key="mcapsing" android:summary="با فعال بودن این گزینه در زبان انگلیسی همیشه اول هر کلمه به صورت بزرگ تایپ میشود." android:defaultValue="true" />
+            <CheckBoxPreference android:title="برگشت خودکار به صفحه زبان" android:key="mssym" android:summary="با فعال بودن این گزینه هنگامی که در صفحه نماد ها هستید بعد از استفاده از فاصله به زبان اصلی برخواهید گشت." android:defaultValue="true" />
+            <ListPreference android:entries="@array/langset" android:title="انتخاب ورودی پیشفرض" android:key="langset" android:summary="ورودی پیشفرض هنگام باز شدن کیبورد را انتخاب کنید." android:defaultValue="3" android:entryValues="@array/langsetval" />
+        </PreferenceScreen>

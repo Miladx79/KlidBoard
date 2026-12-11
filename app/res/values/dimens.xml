@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="margin">16.0dip</dimen>
+    <dimen name="sliderWidth">36.0dip</dimen>
+    <dimen name="hexFieldWidth">88.0dip</dimen>
+    <dimen name="preference_thumbnail_size">48.0dip</dimen>
+    <dimen name="key_height">53.0dip</dimen>
+    <dimen name="key_height_num">40.0dip</dimen>
+    <dimen name="key_height_3x4">62.5dip</dimen>
+    <dimen name="Sline">14.0sp</dimen>
+</resources>

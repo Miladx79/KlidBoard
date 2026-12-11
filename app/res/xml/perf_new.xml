@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+            <CheckBoxPreference android:title="ایموجی سبک تلگرام" android:key="km_tg_emoji" android:summary="ایموجی‌ها با طرح و ترتیب تلگرام نمایش داده می‌شوند و در همه برنامه‌ها درست ارسال می‌شوند." android:defaultValue="true" />
+            <CheckBoxPreference android:title="نیم‌فاصله با Shift + فاصله" android:key="km_zwnj_shift" android:summary="روی صفحه‌کلید فارسی، شیفت و بعد فاصله رو بزن تا نیم‌فاصله تایپ بشه (مثل «می‌روم»)." android:defaultValue="true" />
+            <CheckBoxPreference android:title="حذف کلمه با کشیدن بک‌اسپیس" android:key="km_swipe_delete" android:summary="انگشتت رو روی کلید پاک‌کردن به چپ بکش تا کلمه‌به‌کلمه پاک بشه." android:defaultValue="true" />
+            <CheckBoxPreference android:title="جابجایی مکان‌نما با کشیدن فاصله" android:key="km_space_cursor" android:summary="با کشیدن انگشت روی کلید فاصله، مکان‌نما جابجا می‌شه (به‌جای تغییر زبان با کشیدن)." android:defaultValue="false" />
+            <CheckBoxPreference android:title="حالت ناشناس خودکار" android:key="km_incognito" android:summary="در فیلدهای رمز عبور و تب‌های ناشناس مرورگر، کلمات تایپ‌شده یاد گرفته و ذخیره نمی‌شوند." android:defaultValue="true" />
+            <PreferenceScreen android:title="گزارش آخرین خطا" android:summary="اگر کیبورد بسته شد، گزارش خطا اینجاست تا بفرستی و درستش کنیم.">
+                <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.modern.CrashLogActivity" />
+            </PreferenceScreen>
+            <Preference android:title="Klid Board نسخه 3.3.1" android:summary="سازگار با اندروید ۵ تا ۱۶ • ایموجی یونیکد ۱۷ • بدون تبلیغ و ردیاب" android:selectable="false" />
+        </PreferenceScreen>

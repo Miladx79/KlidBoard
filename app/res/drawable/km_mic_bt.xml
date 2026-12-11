@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:left="25.0dip" android:top="25.0dip" android:right="25.0dip" android:bottom="25.0dip">
+        <shape android:shape="oval"><solid android:color="#FF2E4AA8" /></shape>
+    </item>
+    <item android:drawable="@drawable/km_mic_glyph" android:left="55.0dip" android:top="55.0dip" android:right="55.0dip" android:bottom="55.0dip" />
+</layer-list>

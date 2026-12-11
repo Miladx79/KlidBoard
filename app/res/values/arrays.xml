@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="swips">
+        <item>کاری انجام نشود</item>
+        <item>نقطه</item>
+        <item>خط بعدی (اینتر)</item>
+        <item>فاصله</item>
+        <item>پاک کردن آخرین کاراکتر</item>
+        <item>بستن صفحه کلید</item>
+        <item>تغییر زبان</item>
+        <item>علامت سوال</item>
+        <item>رفتن به اعداد</item>
+    </string-array>
+    <string-array name="swipsval">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+    </string-array>
+    <string-array name="langset">
+        <item>فارسی</item>
+        <item>English</item>
+        <item>انتخاب بر اساس آخرین حالت کیبورد (پیشفرض)</item>
+    </string-array>
+    <string-array name="downrowval">
+        <item>1</item>
+        <item>4</item>
+        <item>2</item>
+        <item>5</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="downrow">
+        <item>نمایش کلید تعویض زبان</item>
+        <item>نمایش کلید تعویض زبان(متمرکز در راست)</item>
+        <item>نمایش کلید تعویض زبان (بزرگتر بودن کلید فاصله)</item>
+        <item>نمایش کلید تعویض زبان (بزرگتر بودن کلید فاصله-متمرکز در راست)</item>
+        <item>تعویض زبان با کشیدن کلید فاصله</item>
+    </string-array>
+    <string-array name="langsetval">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="ordertype">
+        <item>چیدن بر اساس کیبرد سامسونگ</item>
+        <item>چیدن بر اساس کیبرد گوگل</item>
+        <item>چیدن بر اساس کیبرد سونی</item>
+        <item>چیدن بر اساس کیبرد هواوی</item>
+        <item>چیدن بر اساس تلفن های قدیمی نوکیا</item>
+        <item>چیدن بر اساس کیبرد اچ تی سی</item>
+    </string-array>
+    <string-array name="ordertypeval">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+    </string-array>
+    <string-array name="theme">
+        <item>سفید (پیشفرض)</item>
+        <item>خاکستری (روشن)</item>
+        <item>مشکی (Klid Board)</item>
+        <item>شیشه ای , متن سفید</item>
+        <item>شیشه ای , متن مشکی</item>
+        <item>شیشه ای برجسته , متن سفید</item>
+        <item>شیشه ای برجسته , متن مشکی</item>
+        <item>خاکستری متریال</item>
+        <item>سفید متریال</item>
+        <item>اپل آی او اس</item>
+        <item>سامسونگ Nature UX 6</item>
+        <item>سامسونگ Nature UX 4</item>
+        <item>خط باریک متن سفید</item>
+        <item>خط باریک متن مشکی</item>
+        <item>✨ متریال یو روشن (جدید)</item>
+        <item>✨ متریال یو تیره (جدید)</item>
+        <item>✨ مشکی مطلق AMOLED (جدید)</item>
+        <item>✨ آی‌او‌اس جدید (جدید)</item>
+        <item>✨ آبی شب (جدید)</item>
+        <item>✨ صورتی ملایم (جدید)</item>
+        <item>🎨 رنگ والپیپر – تیره (Material You)</item>
+        <item>🎨 رنگ والپیپر – روشن (Material You)</item>
+        <item>✨ گوگل روشن</item>
+        <item>✨ گوگل تیره</item>
+        <item>✨ فیروزه‌ای</item>
+        <item>✨ زعفرانی</item>
+        <item>✨ لاجوردی</item>
+        <item>✨ بنفش شب</item>
+        <item>✨ نعنایی</item>
+        <item>✨ مرجانی</item>
+        <item>✨ گرافیت بدون حاشیه</item>
+        <item>✨ کاغذی بدون حاشیه</item>
+        <item>✨ شب ایرانی</item>
+        <item>✨ یاسی</item>
+        <item>💗 صورتی کیوت</item>
+        <item>🍑 هلویی</item>
+        <item>🍭 پشمک</item>
+        <item>🍓 شیر توت‌فرنگی</item>
+        <item>🩵 آبی نوزادی</item>
+        <item>🌙 صورتی شب</item>
+    </string-array>
+    <string-array name="themeval">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>11</item>
+        <item>12</item>
+        <item>13</item>
+        <item>14</item>
+        <item>15</item>
+        <item>16</item>
+        <item>17</item>
+        <item>18</item>
+        <item>19</item>
+        <item>20</item>
+        <item>21</item>
+        <item>22</item>
+        <item>23</item>
+        <item>24</item>
+        <item>25</item>
+        <item>26</item>
+        <item>27</item>
+        <item>28</item>
+        <item>29</item>
+        <item>30</item>
+        <item>31</item>
+        <item>32</item>
+        <item>33</item>
+        <item>34</item>
+        <item>35</item>
+        <item>36</item>
+        <item>37</item>
+        <item>38</item>
+        <item>39</item>
+        <item>40</item>
+    </string-array>
+    <string-array name="time">
+        <item>0.1 ثانیه</item>
+        <item>0.2 ثانیه</item>
+        <item>0.3 ثانیه</item>
+        <item>0.4 ثانیه</item>
+        <item>0.6 ثانیه</item>
+        <item>0.8 ثانیه</item>
+        <item>1.0 ثانیه</item>
+    </string-array>
+    <string-array name="timeval">
+        <item>100</item>
+        <item>200</item>
+        <item>300</item>
+        <item>400</item>
+        <item>600</item>
+        <item>800</item>
+        <item>1000</item>
+    </string-array>
+    <string-array name="km_keystyle">
+        <item>کلاسیک (طرح پوسته)</item>
+        <item>مثل Gboard</item>
+        <item>کاملاً گرد</item>
+        <item>بدون قاب</item>
+    </string-array>
+    <string-array name="km_keystyleval">
+        <item>classic</item>
+        <item>gboard</item>
+        <item>round</item>
+        <item>flat</item>
+    </string-array>
+    <string-array name="km_toolsstyle">
+        <item>کاشی‌های رنگی</item>
+        <item>دکمه‌های کپسولی مثل Gboard</item>
+    </string-array>
+    <string-array name="km_toolsstyleval">
+        <item>grid</item>
+        <item>gboard</item>
+    </string-array>
+</resources>

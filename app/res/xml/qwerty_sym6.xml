@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Keyboard android:keyWidth="10.000002%p" android:keyHeight="@dimen/key_height"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:rk="http://schemas.android.com/apk/res-auto">
+    <Row android:keyHeight="0.0px" android:horizontalGap="0.0px" android:verticalGap="5.0dip" />
+    <Row android:keyHeight="@dimen/key_height_num" android:rowEdgeFlags="top">
+        <Key android:keyEdgeFlags="left" android:keyLabel="۱" rk:bgnum="true" />
+        <Key android:keyLabel="۲" rk:bgnum="true" />
+        <Key android:keyLabel="۳" rk:bgnum="true" />
+        <Key android:keyLabel="۴" rk:bgnum="true" />
+        <Key android:keyLabel="۵" rk:bgnum="true" />
+        <Key android:keyLabel="۶" rk:bgnum="true" />
+        <Key android:keyLabel="۷" rk:bgnum="true" />
+        <Key android:keyLabel="۸" rk:bgnum="true" />
+        <Key android:keyLabel="۹" rk:bgnum="true" />
+        <Key android:keyEdgeFlags="right" android:keyLabel="۰" rk:bgnum="true" />
+    </Row>
+    <Row android:keyHeight="0.0px" android:horizontalGap="0.0px" android:verticalGap="2.0dip" />
+    <Row>
+        <Key android:keyEdgeFlags="left" android:keyLabel="ﷺ‎" />
+        <Key android:keyLabel="ﷴ" />
+        <Key android:keyLabel="ﷲ" />
+        <Key android:keyLabel="ۗ" />
+        <Key android:keyLabel="ۖ" />
+        <Key android:keyLabel="ﷻ‎" />
+        <Key android:keyLabel="ﷺ" />
+        <Key android:keyWidth="29.999996%p" android:keyEdgeFlags="right" android:keyLabel="﷽" />
+    </Row>
+    <Row>
+        <Key android:keyEdgeFlags="left" android:keyLabel="۩" />
+        <Key android:keyLabel="ؖ" />
+        <Key android:keyLabel="ؗ" />
+        <Key android:keyLabel="ؕ" />
+        <Key android:keyLabel="ۘ" />
+        <Key android:keyLabel="ۙ" />
+        <Key android:keyLabel="ۜ" />
+        <Key android:keyLabel="ۡ" />
+        <Key android:keyLabel="ۢ" />
+        <Key android:keyEdgeFlags="right" android:keyLabel="ۚ" />
+    </Row>
+    <Row>
+        <Key android:keyWidth="14.999998%p" android:codes="@integer/Keys_Func_Symbol_Switch" android:popupKeyboard="@xml/popup_sym_switch" android:keyEdgeFlags="left" android:isModifier="true" android:isSticky="true" android:keyLabel="6/6" rk:bgc="true" />
+        <Key android:keyLabel="؎" />
+        <Key android:keyLabel="؏" />
+        <Key android:keyLabel="ࢪ" />
+        <Key android:keyLabel="۝‎" />
+        <Key android:keyLabel="۞‎" />
+        <Key android:keyLabel="﴾" />
+        <Key android:keyLabel="﴿" />
+        <Key android:keyWidth="14.999998%p" android:codes="-5" android:keyEdgeFlags="right" android:isRepeatable="true" android:keyIcon="@drawable/key_delete" rk:bgc="true" />
+    </Row>
+    <Row android:rowEdgeFlags="bottom">
+        <Key android:keyWidth="20.000004%p" android:codes="-2" android:popupKeyboard="@xml/popup_fill" android:keyEdgeFlags="left" android:keyLabel="AB/اب" rk:bgc="true" />
+        <Key android:keyWidth="0.0%p" android:codes="@integer/Keys_Func_Mic" android:popupKeyboard="@xml/popup_fill" />
+        <Key android:codes="@integer/Keys_Func_Multi_fa" android:popupKeyboard="@xml/popup_multi_fa" android:keyIcon="@drawable/key_mic" rk:bgc="true" />
+        <Key android:keyWidth="39.999996%p" android:codes="32" android:keyIcon="@drawable/key_space" />
+        <Key android:codes="@integer/Keys_Char_Point" android:keyLabel="." rk:bgc="true" />
+        <Key android:keyWidth="20.000004%p" android:codes="10" android:keyEdgeFlags="right" android:keyIcon="@drawable/key_enter" rk:bgc="true" />
+    </Row>
+    <Row android:keyHeight="0.0px" android:horizontalGap="0.0px" android:verticalGap="7.0dip" />
+</Keyboard>

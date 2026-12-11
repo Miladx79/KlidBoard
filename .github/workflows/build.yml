@@ -1,0 +1,155 @@
+name: Build & Test KlidBoard
+
+on:
+  push:
+    branches: [ main, dev ]
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Publish a GitHub release with the APK"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: klidboard-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: Tools
+        run: |
+          mkdir -p ~/tools
+          curl -sL -o ~/tools/apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/v2.10.0/apktool_2.10.0.jar
+          curl -sL -o ~/tools/baksmali.jar https://bitbucket.org/JesusFreke/smali/downloads/baksmali-2.5.2.jar
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          PLAT=$(ls -d $ANDROID_HOME/platforms/android-[0-9][0-9] | sort -V | tail -1)
+          echo "BT=$BT" >> $GITHUB_ENV
+          echo "ANDROID_JAR=$PLAT/android.jar" >> $GITHUB_ENV
+      - name: Build APK
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: |
+          export D8="$BT/d8" ZIPALIGN="$BT/zipalign" APKSIGNER="$BT/apksigner"
+          export APKTOOL_JAR=~/tools/apktool.jar BAKSMALI_JAR=~/tools/baksmali.jar
+          VER=$(grep versionName app/apktool.yml | awk '{print $2}')
+          echo "VER=$VER" >> $GITHUB_ENV
+          mkdir -p dist
+          DEBUGGABLE=1 bash tools/build.sh
+          cp build/KlidBoard.apk dist/test-debuggable.apk
+          bash tools/build.sh
+          cp build/KlidBoard.apk "dist/KlidBoard-${VER}.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KlidBoard-apk
+          path: dist/KlidBoard-*.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-apk
+          path: dist/test-debuggable.apk
+      - name: Release notes
+        if: ${{ inputs.release }}
+        run: |
+          awk 'BEGIN{n=0} /^## /{n++} n==1' docs/CHANGELOG.md | tail -n +2 > dist/notes.md
+          cat dist/notes.md
+      - name: Release
+        if: ${{ inputs.release }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VER }}
+          name: Klid Board ${{ env.VER }}
+          body_path: dist/notes.md
+          make_latest: true
+          files: dist/KlidBoard-*.apk
+
+  emulator-test:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [34]
+        which: [built]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: test-apk, path: apk }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Pick APK
+        run: |
+          echo "APK=$(ls apk/*.apk | head -1)" >> $GITHUB_ENV
+      - name: Run on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash tools/ci/smoke_test.sh "$APK" test-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-${{ matrix.which }}-api${{ matrix.api }}
+          path: test-output
+
+  theme-audit:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["0", "1", "2", "3", "4", "5", "6", "7", "settings", "custom"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: test-apk, path: apk }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Pick APK
+        run: echo "APK=$(ls apk/*.apk | head -1)" >> $GITHUB_ENV
+      - name: Contrast audit on emulator
+        timeout-minutes: 120
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          profile: pixel_6
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash tools/ci/theme_audit.sh "$APK" audit-output ${{ matrix.shard }} 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audit-${{ matrix.shard }}
+          path: audit-output
+
+  audit-report:
+    needs: theme-audit
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: audit-*, path: audits }
+      - name: Contrast report (fails on any pair below WCAG AA)
+        run: python3 tools/ci/audit_report.py audit-report audits/*
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audit-report
+          path: audit-report

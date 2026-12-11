@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Keyboard android:keyWidth="26.999998%p" android:keyHeight="@dimen/key_height_3x4"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:rk="http://schemas.android.com/apk/res-auto">
+    <Row android:keyHeight="0.0px" android:horizontalGap="0.0px" android:verticalGap="5.0dip" />
+    <Row>
+        <Key android:codes="@integer/Keys_Nokia_Fa_1" android:popupKeyboard="@xml/popup" android:popupCharacters="1" android:keyEdgeFlags="left" android:keyLabel=".,?!" />
+        <Key android:codes="@integer/Keys_Nokia_Fa_2" android:popupKeyboard="@xml/popup" android:popupCharacters="2" android:keyLabel="ABC" />
+        <Key android:codes="@integer/Keys_Nokia_Fa_3" android:popupKeyboard="@xml/popup" android:popupCharacters="3" android:keyLabel="DEF" />
+        <Key android:keyWidth="18.999994%p" android:codes="-1" android:keyEdgeFlags="right" android:isModifier="true" android:isSticky="true" android:keyIcon="@drawable/key_shift_normal" rk:bgc="true" />
+    </Row>
+    <Row>
+        <Key android:codes="@integer/Keys_Nokia_Fa_4" android:popupKeyboard="@xml/popup" android:popupCharacters="4" android:keyEdgeFlags="left" android:keyLabel="GHI" />
+        <Key android:codes="@integer/Keys_Nokia_Fa_5" android:popupKeyboard="@xml/popup" android:popupCharacters="5" android:keyLabel="JKL" />
+        <Key android:codes="@integer/Keys_Nokia_Fa_6" android:popupKeyboard="@xml/popup" android:popupCharacters="6" android:keyLabel="MNO" />
+        <Key android:keyWidth="18.999994%p" android:codes="@integer/Keys_Nokia_CB" android:popupKeyboard="@xml/popup_fill" android:keyEdgeFlags="right" android:keyLabel="Clip Board" rk:bgc="true" />
+    </Row>
+    <Row>
+        <Key android:codes="@integer/Keys_Nokia_Fa_7" android:popupKeyboard="@xml/popup" android:popupCharacters="7" android:keyEdgeFlags="left" android:keyLabel="PQRS" />
+        <Key android:codes="@integer/Keys_Nokia_Fa_8" android:popupKeyboard="@xml/popup" android:popupCharacters="8" android:keyLabel="TUV" />
+        <Key android:codes="@integer/Keys_Nokia_Fa_9" android:popupKeyboard="@xml/popup" android:popupCharacters="9" android:keyLabel="WXYZ" />
+        <Key android:keyWidth="18.999994%p" android:codes="-5" android:keyEdgeFlags="right" android:isModifier="true" android:isRepeatable="true" android:keyIcon="@drawable/key_delete" rk:bgc="true" />
+    </Row>
+    <Row android:id="@id/row_voice" android:verticalGap="0.0dip" android:rowEdgeFlags="bottom">
+        <Key android:keyWidth="10.000002%p" android:codes="@integer/Keys_Func_Custom_CHMode" android:popupKeyboard="@xml/popup_fill" android:keyEdgeFlags="left" android:keyLabel="Sym" rk:bgc="true" />
+        <Key android:keyWidth="10.000002%p" android:codes="@integer/Keys_Func_Custom_CHLang" android:keyLabel="اب" rk:bgc="true" />
+        <Key android:keyWidth="0.0%p" android:codes="@integer/Keys_Func_Mic" android:popupKeyboard="@xml/popup_fill" />
+        <Key android:codes="@integer/Keys_Func_Multi" android:popupKeyboard="@xml/popup_multi" android:keyIcon="@drawable/key_mic" rk:bgc="true" rk:pos="1" />
+        <Key android:keyWidth="10.000002%p" android:codes="@integer/Keys_Func_Custom_Space" android:keyIcon="@drawable/key_space" />
+        <Key android:codes="@integer/Keys_Func_Multi" android:popupKeyboard="@xml/popup_multi" android:keyIcon="@drawable/key_mic" rk:bgc="true" rk:pos="2" />
+        <Key android:keyWidth="10.000002%p" android:codes="@integer/Keys_Char_Point" android:keyLabel="." rk:bgc="true" />
+        <Key android:keyWidth="10.000002%p" android:codes="10" android:keyEdgeFlags="right" android:keyIcon="@drawable/key_enter" rk:bgc="true" rk:pos="3" />
+    </Row>
+    <Row android:keyHeight="0.0px" android:horizontalGap="0.0px" android:verticalGap="7.0dip" />
+</Keyboard>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Keyboard android:keyWidth="10.000002%p" android:keyHeight="@dimen/key_height"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:rk="http://schemas.android.com/apk/res-auto">
+    <Row android:keyHeight="0.0px" android:horizontalGap="0.0px" android:verticalGap="5.0dip" />
+    <Row android:keyHeight="@dimen/key_height_num" android:rowEdgeFlags="top">
+        <Key android:codes="@integer/Keys_Key_1" android:keyEdgeFlags="left" android:keyLabel="1" rk:bgnum="true" rk:nhideable="true" />
+        <Key android:codes="@integer/Keys_Key_2" android:keyLabel="2" rk:bgnum="true" rk:nhideable="true" />
+        <Key android:codes="@integer/Keys_Key_3" android:keyLabel="3" rk:bgnum="true" rk:nhideable="true" />
+        <Key android:codes="@integer/Keys_Key_4" android:keyLabel="4" rk:bgnum="true" rk:nhideable="true" />
+        <Key android:codes="@integer/Keys_Key_5" android:keyLabel="5" rk:bgnum="true" rk:nhideable="true" />
+        <Key android:codes="@integer/Keys_Key_6" android:keyLabel="6" rk:bgnum="true" rk:nhideable="true" />
+        <Key android:codes="@integer/Keys_Key_7" android:keyLabel="7" rk:bgnum="true" rk:nhideable="true" />
+        <Key android:codes="@integer/Keys_Key_8" android:keyLabel="8" rk:bgnum="true" rk:nhideable="true" />
+        <Key android:codes="@integer/Keys_Key_9" android:keyLabel="9" rk:bgnum="true" rk:nhideable="true" />
+        <Key android:codes="@integer/Keys_Key_0" android:popupKeyboard="@xml/popup_fill" android:keyEdgeFlags="right" android:keyLabel="0" rk:bgnum="true" rk:nhideable="true" />
+    </Row>
+    <Row android:keyHeight="0.0px" android:horizontalGap="0.0px" android:verticalGap="2.0dip" />
+    <Row>
+        <Key android:codes="113" android:keyEdgeFlags="left" android:keyLabel="q" />
+        <Key android:codes="119" android:keyLabel="w" />
+        <Key android:codes="101" android:popupKeyboard="@xml/popup" android:popupCharacters="èéêëēėęěĕə" android:keyLabel="e" />
+        <Key android:codes="114" android:popupKeyboard="@xml/popup" android:popupCharacters="ŕř" android:keyLabel="r" />
+        <Key android:codes="116" android:popupKeyboard="@xml/popup" android:popupCharacters="þťțţ" android:keyLabel="t" />
+        <Key android:codes="121" android:popupKeyboard="@xml/popup" android:popupCharacters="ý" android:keyLabel="y" />
+        <Key android:codes="117" android:popupKeyboard="@xml/popup" android:popupCharacters="ùúûűūůüų" android:keyLabel="u" />
+        <Key android:codes="105" android:popupKeyboard="@xml/popup" android:popupCharacters="ìíîïīįı" android:keyLabel="i" />
+        <Key android:codes="111" android:popupKeyboard="@xml/popup" android:popupCharacters="òóôõöøőœ" android:keyLabel="o" />
+        <Key android:codes="112" android:keyEdgeFlags="right" android:keyLabel="p" />
+    </Row>
+    <Row>
+        <Key android:horizontalGap="5.000055%p" android:codes="97" android:popupKeyboard="@xml/popup" android:popupCharacters="àáâãäåæāăą" android:keyEdgeFlags="left" android:keyLabel="a" />
+        <Key android:codes="115" android:popupKeyboard="@xml/popup" android:popupCharacters="ß§śšş" android:keyLabel="s" />
+        <Key android:codes="100" android:popupKeyboard="@xml/popup" android:popupCharacters="ďđ" android:keyLabel="d" />
+        <Key android:codes="102" android:keyLabel="f" />
+        <Key android:codes="103" android:popupKeyboard="@xml/popup" android:popupCharacters="ģğ" android:keyLabel="g" />
+        <Key android:codes="104" android:keyLabel="h" />
+        <Key android:codes="106" android:keyLabel="j" />
+        <Key android:codes="107" android:popupKeyboard="@xml/popup" android:popupCharacters="ķ" android:keyLabel="k" />
+        <Key android:codes="108" android:popupKeyboard="@xml/popup" android:popupCharacters="ĺļľł" android:keyEdgeFlags="right" android:keyLabel="l" />
+    </Row>
+    <Row>
+        <Key android:keyWidth="14.999998%p" android:codes="-1" android:keyEdgeFlags="left" android:isModifier="true" android:isSticky="true" android:keyIcon="@drawable/key_shift_normal" rk:bgc="true" />
+        <Key android:codes="122" android:popupKeyboard="@xml/popup" android:popupCharacters="źżž" android:keyLabel="z" />
+        <Key android:codes="120" android:keyLabel="x" />
+        <Key android:codes="99" android:popupKeyboard="@xml/popup" android:popupCharacters="çćč" android:keyLabel="c" />
+        <Key android:codes="118" android:keyLabel="v" />
+        <Key android:codes="98" android:keyLabel="b" />
+        <Key android:codes="110" android:popupKeyboard="@xml/popup" android:popupCharacters="ñńņň" android:keyLabel="n" />
+        <Key android:codes="109" android:keyLabel="m" />
+        <Key android:keyWidth="14.999998%p" android:codes="-5" android:keyEdgeFlags="right" android:isModifier="true" android:isRepeatable="true" android:keyIcon="@drawable/key_delete" rk:bgc="true" />
+    </Row>
+    <Row android:id="@id/row_voice" android:verticalGap="0.0dip" android:rowEdgeFlags="bottom">
+        <Key android:keyWidth="10.000002%p" android:codes="@integer/Keys_Func_Custom_CHMode" android:popupKeyboard="@xml/popup_fill" android:keyEdgeFlags="left" android:keyLabel="Sym" rk:bgc="true" rk:pos="4" />
+        <Key android:keyWidth="10.000002%p" android:codes="@integer/Keys_Func_Custom_CHLang" android:keyLabel="اب" rk:bgc="true" />
+        <Key android:keyWidth="0.0%p" android:codes="@integer/Keys_Func_Mic" android:popupKeyboard="@xml/popup_fill" />
+        <Key android:codes="@integer/Keys_Func_Multi" android:popupKeyboard="@xml/popup_multi" android:keyIcon="@drawable/key_mic" rk:bgc="true" rk:pos="1" />
+        <Key android:keyWidth="10.000002%p" android:codes="@integer/Keys_Func_Custom_Space" android:keyIcon="@drawable/key_space" />
+        <Key android:codes="@integer/Keys_Func_Multi" android:popupKeyboard="@xml/popup_multi" android:keyIcon="@drawable/key_mic" rk:bgc="true" rk:pos="2" />
+        <Key android:codes="@integer/Keys_Char_Point" android:keyLabel="." rk:bgc="true" />
+        <Key android:keyWidth="10.000002%p" android:codes="@integer/Keys_Char_com" android:popupKeyboard="@xml/popup_com" android:keyLabel=".com" rk:bgc="true" />
+        <Key android:keyWidth="10.000002%p" android:codes="10" android:keyEdgeFlags="right" android:keyIcon="@drawable/key_enter" rk:bgc="true" />
+    </Row>
+    <Row android:keyHeight="0.0px" android:horizontalGap="0.0px" android:verticalGap="7.0dip" />
+</Keyboard>

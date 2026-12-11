@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.milad.klidboard.PopUpControl android:orientation="horizontal" android:background="#77000000" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="vertical" android:id="@id/emojilay" android:background="#ffeeeeee" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <GridView android:id="@id/emoji_grid" android:paddingLeft="4.0dip" android:paddingRight="4.0dip" android:clipToPadding="false" android:stretchMode="columnWidth" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="1.0" />
+            <LinearLayout android:orientation="horizontal" android:id="@id/emojis_tab" android:background="#ffffffff" android:layout_width="fill_parent" android:layout_height="50.0dip" android:layout_alignParentTop="true">
+                <ImageButton android:id="@id/emojis_tab_0_finish" android:background="@null" android:layout_width="0.0dip" android:layout_height="fill_parent" android:src="@drawable/ic_emoji_finish_dark" android:scaleType="center" android:layout_weight="1.0" />
+                <View android:background="#ff888888" android:layout_width="1.0px" android:layout_height="fill_parent" />
+                <ImageButton android:id="@id/emojis_tab_last" android:background="@null" android:layout_width="0.0dip" android:layout_height="fill_parent" android:src="@drawable/ic_emoji_recent" android:scaleType="center" android:layout_weight="1.0" />
+                <View android:background="#ff888888" android:layout_width="1.0px" android:layout_height="fill_parent" />
+                <ImageButton android:id="@id/emojis_tab_1_people" android:background="@null" android:layout_width="0.0dip" android:layout_height="fill_parent" android:src="@drawable/ic_emoji_people" android:scaleType="center" android:layout_weight="1.0" />
+                <View android:background="#ff888888" android:layout_width="1.0px" android:layout_height="fill_parent" />
+                <ImageButton android:id="@id/emojis_tab_2_nature" android:background="@null" android:layout_width="0.0dip" android:layout_height="fill_parent" android:src="@drawable/ic_emoji_nature" android:scaleType="center" android:layout_weight="1.0" />
+                <View android:background="#ff888888" android:layout_width="1.0px" android:layout_height="fill_parent" />
+                <ImageButton android:id="@id/emojis_tab_3_objects" android:background="@null" android:layout_width="0.0dip" android:layout_height="fill_parent" android:src="@drawable/ic_emoji_objects" android:scaleType="center" android:layout_weight="1.0" />
+                <View android:background="#ff888888" android:layout_width="1.0px" android:layout_height="fill_parent" />
+                <ImageButton android:id="@id/emojis_tab_4_cars" android:background="@null" android:layout_width="0.0dip" android:layout_height="fill_parent" android:src="@drawable/ic_emoji_places" android:scaleType="center" android:layout_weight="1.0" />
+                <View android:background="#ff888888" android:layout_width="1.0px" android:layout_height="fill_parent" />
+                <ImageButton android:id="@id/emojis_tab_5_punctuation" android:background="@null" android:layout_width="0.0dip" android:layout_height="fill_parent" android:src="@drawable/ic_emoji_symbols" android:scaleType="center" android:layout_weight="1.0" />
+                <View android:background="#ff888888" android:layout_width="1.0px" android:layout_height="fill_parent" />
+                <Button android:textColor="#ff000000" android:id="@id/emojis_tab_6_chemoji" android:background="@null" android:layout_width="0.0dip" android:layout_height="fill_parent" android:scaleType="center" android:text=":-D" android:layout_weight="1.0" />
+                <View android:background="#ff888888" android:layout_width="1.0px" android:layout_height="fill_parent" />
+                <Button android:textColor="#ff000000" android:id="@id/emojis_tab_7_chface" android:background="@null" android:layout_width="0.0dip" android:layout_height="fill_parent" android:scaleType="center" android:text="O_o" android:layout_weight="1.0" />
+                <View android:background="#ff888888" android:layout_width="1.0px" android:layout_height="fill_parent" />
+                <ImageButton android:id="@id/emojis_backspace" android:background="@null" android:layout_width="0.0dip" android:layout_height="fill_parent" android:src="@drawable/key_delete_dark" android:layout_weight="1.0" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@id/speach_lay" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <View android:layout_width="fill_parent" android:layout_height="1.0px" />
+            <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <FrameLayout android:gravity="center" android:orientation="vertical" android:layout_width="150.0dip" android:layout_height="150.0dip">
+                    <ImageView android:layout_gravity="center|left" android:id="@id/mic_bt" android:layout_width="150.0dip" android:layout_height="150.0dip" android:src="@drawable/km_mic_bt" />
+                    <ImageView android:layout_gravity="center|left" android:id="@id/mic_circle" android:layout_width="150.0dip" android:layout_height="150.0dip" />
+                </FrameLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="25.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/mic_con" android:paddingRight="20.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="روی میکروفن ضربه بزنید" />
+                    <ScrollView android:id="@id/guess_lay" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <LinearLayout android:gravity="right" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                            <Button android:textStyle="bold" android:textColor="#ff444444" android:id="@id/guess_1" android:background="@drawable/km_sv_btn" android:layout_margin="3.0dip" android:stateListAnimator="@null" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="حدس1" android:maxLines="2" />
+                            <Button android:textStyle="bold" android:textColor="#ff444444" android:id="@id/guess_2" android:background="@drawable/km_sv_btn" android:layout_margin="3.0dip" android:stateListAnimator="@null" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="حدس2" android:maxLines="2" />
+                            <Button android:textStyle="bold" android:textColor="#ff444444" android:id="@id/guess_3" android:background="@drawable/km_sv_btn" android:layout_margin="3.0dip" android:stateListAnimator="@null" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="حدس3" android:maxLines="2" />
+                            <Button android:textStyle="bold" android:textColor="#ff444444" android:id="@id/guess_4" android:background="@drawable/km_sv_btn" android:layout_margin="3.0dip" android:stateListAnimator="@null" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="حدس4" android:maxLines="2" />
+                            <Button android:textStyle="bold" android:textColor="#ff444444" android:id="@id/guess_5" android:background="@drawable/km_sv_btn" android:layout_margin="3.0dip" android:stateListAnimator="@null" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="حدس5" android:maxLines="2" />
+                            <Button android:textStyle="bold" android:textColor="#ff444444" android:id="@id/respeach" android:background="@drawable/km_sv_btn" android:layout_margin="3.0dip" android:stateListAnimator="@null" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="تلاش دوباره" />
+                        </LinearLayout>
+                    </ScrollView>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:id="@id/speach_tab" android:background="#78000000" android:layout_width="fill_parent" android:layout_height="50.0dip" android:layout_alignParentTop="true">
+                <ImageButton android:id="@id/speach_end" android:background="@null" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/ic_emoji_finish" android:scaleType="center" android:layout_weight="1.0" />
+                <Button android:textColor="#ffffffff" android:id="@id/speach_lang" android:background="@null" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="center" android:text="En" android:layout_weight="1.0" />
+                <Button android:textColor="#ffffffff" android:id="@id/speach_q" android:background="@null" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="center" android:text="؟" android:layout_weight="1.0" />
+                <ImageButton android:id="@id/speach_space" android:background="@null" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/key_space_woa" android:scaleType="center" android:layout_weight="1.0" />
+                <Button android:textColor="#ffffffff" android:id="@id/speach_p" android:background="@null" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="center" android:text="." android:layout_weight="1.0" />
+                <ImageButton android:id="@id/speach_del" android:background="@null" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/key_delete" android:scaleType="center" android:layout_weight="1.0" />
+                <ImageButton android:id="@id/speach_enter" android:background="@null" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/key_enter" android:scaleType="center" android:layout_weight="1.0" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@id/cp_lay" android:background="@drawable/km_cp_bg" android:paddingTop="6.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <View android:layout_width="fill_parent" android:layout_height="1.0px" />
+            <ListView android:id="@id/cplistView" android:divider="@null" android:dividerHeight="0.0dip" android:listSelector="@android:color/transparent" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_weight="1.0" />
+            <LinearLayout android:gravity="right" android:layout_gravity="right" android:id="@id/cb_normal_ctrl" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <Button android:textColor="#ff444444" android:id="@id/cpclose" android:background="@drawable/km_sv_btn" android:layout_margin="3.0dip" android:stateListAnimator="@null" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="بستن" android:layout_weight="1.0" />
+                <Button android:textColor="#ff444444" android:id="@id/cpclear" android:background="@drawable/km_sv_btn" android:layout_margin="3.0dip" android:stateListAnimator="@null" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="پاک کردن همه" android:layout_weight="1.0" />
+                <Button android:textColor="#ff444444" android:id="@id/cpref" android:background="@drawable/km_sv_btn" android:layout_margin="3.0dip" android:stateListAnimator="@null" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="تازه سازی" android:layout_weight="1.0" />
+            </LinearLayout>
+            <LinearLayout android:gravity="right" android:layout_gravity="right" android:id="@id/cb_sel_ctrl" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <Button android:textColor="#ff444444" android:id="@id/cb_cancel_sel" android:background="@drawable/km_sv_btn" android:layout_margin="3.0dip" android:stateListAnimator="@null" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="لغو" android:layout_weight="1.0" />
+                <Button android:textColor="#ff444444" android:id="@id/cb_all_sel" android:background="@drawable/km_sv_btn" android:layout_margin="3.0dip" android:stateListAnimator="@null" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="انتخاب همه" android:layout_weight="1.0" />
+                <Button android:textColor="#ff444444" android:id="@id/cb_delete_sel" android:background="@drawable/km_sv_btn" android:layout_margin="3.0dip" android:stateListAnimator="@null" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="حدف موارد انتخاب شده" android:layout_weight="1.0" />
+            </LinearLayout>
+        </LinearLayout>
+        <com.milad.klidboard.view.PopupKeyView android:id="@android:id/keyboardView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:keyTextSize="22.0sp" style="@style/Popup_light" />
+        <ImageButton android:layout_gravity="center" android:id="@android:id/closeButton" android:paddingLeft="5.0dip" android:paddingRight="5.0dip" android:clickable="true" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/key_close_dark" style="@style/Popup_light" />
+    </com.milad.klidboard.PopUpControl>
+</LinearLayout>

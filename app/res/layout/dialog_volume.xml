@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:padding="10.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:id="@id/textView1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="شما میتوانید در این صفحه کلید از کلید های صدای دستگاه خود برای جابجایی خط مکان نمای تایپ هنگام تایپ استفاده کنید.همچنین میتوانید تنظیم این گزینه را در تنظیمات/سخت افزاری تغییر دهید." />
+    <TextView android:textColor="#ffff0000" android:id="@id/textView2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="در صورت فعال بودن این گزینه هنگام فعال بودن صفحه کلید امکان تغییر میزان صدا وجود نخواهد داشت." />
+    <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <Button android:id="@id/bt_d_v_en" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="فعال باشد" android:layout_weight="1.0" />
+        <Button android:id="@id/bt_d_v_dis" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="غیر فعال باشد" android:layout_weight="1.0" />
+    </LinearLayout>
+</LinearLayout>

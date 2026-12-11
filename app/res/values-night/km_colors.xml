@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="km_primary">#ffb7c4ff</color>
+    <color name="km_on_primary">#ff0f2675</color>
+    <color name="km_primary_container">#ff2e3f7e</color>
+    <color name="km_on_primary_container">#ffdce1ff</color>
+    <color name="km_accent">#ff52dacb</color>
+    <color name="km_saffron">#fff0a43a</color>
+    <color name="km_background">#ff0e1222</color>
+    <color name="km_surface">#ff1a1f33</color>
+    <color name="km_on_surface">#ffe4e6f2</color>
+    <color name="km_on_surface_variant">#ffa9aec2</color>
+    <color name="km_outline">#ff3b4058</color>
+</resources>

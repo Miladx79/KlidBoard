@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?><manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.milad.klidboard" platformBuildVersionCode="28" platformBuildVersionName="9">
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <application android:theme="@style/KlidTheme" android:allowBackup="true" android:hardwareAccelerated="true" android:icon="@drawable/icon" android:label="@string/app_name" android:largeHeap="true" android:manageSpaceActivity="com.milad.klidboard.MSActivity" android:name="com.milad.klidboard.ApplicationLoader">
+        <service android:exported="true" android:name="com.milad.klidboard.KlidBoardMain" android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod"/>
+            </intent-filter>
+            <meta-data android:name="android.view.im" android:resource="@xml/method"/>
+        </service>
+        <activity android:exported="true" android:name="com.milad.klidboard.activities.LMain" android:theme="@style/KlidTheme.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="@string/perf" android:name="com.milad.klidboard.customize.Perf"/>
+        <activity android:label="@string/about" android:name="com.milad.klidboard.activities.About"/>
+        <activity android:label=" راهنما " android:name="com.milad.klidboard.activities.Quick"/>
+        <activity android:label="اندازه و فاصله کلید ها" android:name="com.milad.klidboard.customize.SizeChanger"/>
+        <activity android:label="رنگ پس زمینه" android:name="com.milad.klidboard.customize.BackgroundChanger"/>
+        <activity android:label="کلید های قابل شخصی سازی" android:name="com.milad.klidboard.customize.CustomKeys"/>
+        <activity android:label="تنظیمات کلید ها فونت و متن" android:name="com.milad.klidboard.customize.KeyOptim"/>
+        <activity android:name="com.milad.klidboard.customize.ThemeRe"/>
+        <activity android:name="com.milad.klidboard.voice.VoiceApiDownload"/>
+        <activity android:name="com.milad.klidboard.MSActivity"/>
+        <activity android:name="com.milad.klidboard.AppDialog"/>
+        <activity android:name="com.milad.klidboard.DialogAc"/>
+        <activity android:name="com.milad.klidboard.voice.RequestPerm"/>
+        <service android:label="سرویس کلیپ برد" android:name="com.milad.klidboard.cb.CPActionListener"/>
+        <activity android:label="شدت ویبره" android:name="com.milad.klidboard.customize.Vibrator"/>
+        <activity android:label=" ویرایشگر کلیپ بورد " android:name="com.milad.klidboard.cb.EditDialog" android:theme="@android:style/Theme.DeviceDefault.Dialog"/>
+        <activity android:label="جابجایی مکان نما" android:name="com.milad.klidboard.dialog.VolumeMove" android:theme="@android:style/Theme.DeviceDefault.Dialog"/>
+        <activity android:label="حذف دیتابیس کلمات" android:name="com.milad.klidboard.database.WordDBDelete"/>
+        <activity android:name="com.milad.klidboard.backup.BackST" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <activity android:name="com.milad.klidboard.backup.ResST" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <activity android:name="com.milad.klidboard.backup.BackSet" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <activity android:name="com.milad.klidboard.backup.ResSet" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <activity android:name="com.milad.klidboard.backup.ResetAllSet"/>
+        <activity android:label="تنظیمات" android:name="com.milad.klidboard.modern.PrefPage"/>
+        <activity android:label="پوسته‌ها" android:name="com.milad.klidboard.modern.ThemePicker"/>
+        <activity android:label="پک آیکون" android:name="com.milad.klidboard.modern.IconPackPicker"/>
+        <activity android:label="فونت کلیدها" android:name="com.milad.klidboard.modern.FontPicker"/>
+        <activity android:label="چیدمان نوار هوشمند" android:name="com.milad.klidboard.modern.BarOrderActivity"/>
+        <activity android:label="پس‌زمینه" android:name="com.milad.klidboard.modern.BgStudio"/>
+        <activity android:label="چیدمان منو" android:name="com.milad.klidboard.modern.QfOrderActivity"/>
+        <activity android:label="درباره" android:name="com.milad.klidboard.modern.AboutActivity"/>
+        <receiver android:exported="false" android:name="com.milad.klidboard.modern.Updater$Done"/>
+        <activity android:label="اطلاعات من" android:name="com.milad.klidboard.modern.QuickFillActivity"/>
+        <activity android:label="گزارش آخرین خطا" android:name="com.milad.klidboard.modern.CrashLogActivity"/>
+    </application>
+</manifest>

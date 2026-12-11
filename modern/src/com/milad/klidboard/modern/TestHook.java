@@ -1,0 +1,576 @@
+package com.milad.klidboard.modern;
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.pm.ApplicationInfo;
+import android.graphics.Bitmap;
+import android.inputmethodservice.InputMethodService;
+import android.inputmethodservice.Keyboard;
+import android.os.Handler;
+import android.os.Looper;
+import android.preference.PreferenceManager;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import android.widget.PopupWindow;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.lang.ref.WeakReference;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * CI-only hook (debuggable builds only): lets the emulator test open every in-keyboard surface
+ * deterministically and run the contrast audit (see {@link ContrastProbe}) on every window of the app.
+ * adb shell am broadcast -a com.milad.klidboard.TEST -p com.milad.klidboard --es do "tools:translate"
+ */
+final class TestHook {
+    static final String ACTION = "com.milad.klidboard.TEST";
+    private static boolean sReg;
+    private static WeakReference<View> sKb = new WeakReference<View>(null);
+    private static final Handler H = new Handler(Looper.getMainLooper());
+    private static WeakReference<android.app.Activity> sAct = new WeakReference<android.app.Activity>(null);
+
+    static boolean debuggable(Context c) {
+        return (c.getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+    }
+
+    static void attach(InputMethodService ims, View kb) {
+        try {
+            if (!debuggable(ims)) return;
+            if (kb != null) sKb = new WeakReference<View>(kb);
+            register(ims.getApplicationContext());
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** Also registered from Application.onCreate so settings screens can be audited without the keyboard. */
+    static synchronized void register(Context app) {
+        try {
+            if (sReg || !debuggable(app)) return;
+            sReg = true;
+            if (app instanceof android.app.Application) {
+                ((android.app.Application) app).registerActivityLifecycleCallbacks(new android.app.Application.ActivityLifecycleCallbacks() {
+                    @Override public void onActivityCreated(android.app.Activity a, android.os.Bundle b) {}
+                    @Override public void onActivityStarted(android.app.Activity a) {}
+                    @Override public void onActivityResumed(android.app.Activity a) { sAct = new WeakReference<android.app.Activity>(a); }
+                    @Override public void onActivityPaused(android.app.Activity a) {}
+                    @Override public void onActivityStopped(android.app.Activity a) {}
+                    @Override public void onActivitySaveInstanceState(android.app.Activity a, android.os.Bundle b) {}
+                    @Override public void onActivityDestroyed(android.app.Activity a) {}
+                });
+            }
+            BroadcastReceiver r = new BroadcastReceiver() {
+                @Override public void onReceive(Context c, Intent i) {
+                    String w = i.getStringExtra("do");
+                    if (w == null) return;
+                    try {
+                        run(c, w);
+                    } catch (Throwable t) {
+                        android.util.Log.e("KBTEST", "command " + w, t);
+                    }
+                }
+            };
+            if (android.os.Build.VERSION.SDK_INT >= 33) app.registerReceiver(r, new IntentFilter(ACTION), Context.RECEIVER_EXPORTED);
+            else app.registerReceiver(r, new IntentFilter(ACTION));
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static View kb() {
+        View k = sKb.get();
+        if (k == null) {
+            FrameLayout f = Modern.sKbFrame == null ? null : Modern.sKbFrame.get();
+            if (f != null && f.getChildCount() > 0) k = f.getChildAt(0);
+        }
+        return k;
+    }
+
+    private static View bar() {
+        View k = kb();
+        if (k == null) return null;
+        View root = k.getRootView();
+        int id = Ui.res(k.getContext(), "smartbar_bt_emoji", "id");
+        View e = id == 0 ? null : root.findViewById(id);
+        return e;
+    }
+
+    static void run(Context c, String w) throws Exception {
+        android.util.Log.i("KBTEST", "do " + w);
+        InputMethodService ims = Modern.ims();
+        View kb = kb();
+        if ("tools".equals(w) || w.startsWith("tools:") || "close".equals(w)) {
+            ToolsPanel.test(w);
+        } else if (w.startsWith("tr:")) {
+            translateCmd(ims, w.substring(3));
+        } else if (w.startsWith("clipchip:")) {
+            if (ims != null) ClipChip.show(ims, w.substring(9));
+            android.util.Log.i("KBTEST", "clipchip parts " + ClipChip.parts(w.substring(9)));
+        } else if ("esbtn".equals(w)) {
+            android.util.Log.i("KBTEST", "esbtn " + ModernEmojiPanel.testSearchButton());
+        } else if (w.startsWith("es:")) {
+            if (!EmojiSearch.active() && ims != null) EmojiSearch.open(ims);
+            EmojiSearch.test(w.substring(3));
+        } else if (w.startsWith("tag:")) {
+            View t = kb == null ? null : kb.getRootView().findViewWithTag(w.substring(4));
+            android.util.Log.i("KBTEST", "tag " + w.substring(4) + " " + (t != null));
+            if (t != null) t.performClick();
+        } else if ("keystyle".equals(w)) {
+            android.util.Log.i("KBTEST", "keystyle " + KeyStyle.debug());
+        } else if ("keys".equals(w)) {
+            keys(kb);
+        } else if ("quick".equals(w) || w.startsWith("quick:")) {
+            if (ims != null) InfoPanel.test(ims, w.startsWith("quick:") ? w.substring(6) : null);
+        } else if ("emoji".equals(w)) {
+            click(kb, "smartbar_bt_emoji");
+        } else if (w.startsWith("emojitab:")) {
+            ModernEmojiPanel.testTab(kb, Integer.parseInt(w.substring(9)));
+        } else if ("clip".equals(w)) {
+            click(kb, "smartbar_bt_cp");
+        } else if ("saved".equals(w)) {
+            if (kb != null) kb.getClass().getMethod("g").invoke(kb);
+        } else if ("longpress".equals(w)) {
+            longPress(kb);
+        } else if ("preview".equals(w)) {
+            preview(kb);
+        } else if (w.startsWith("kb:")) {
+            keyboardPage(ims, kb, w.substring(3));
+        } else if (w.startsWith("onehand:")) {
+            OneHand.set(c, Integer.parseInt(w.substring(8)));
+            OneHand.apply(Modern.sKbFrame == null ? null : Modern.sKbFrame.get());
+        } else if (w.startsWith("qfadd:")) {
+            android.app.Activity a = sAct.get();
+            if (a instanceof QuickFillActivity) {
+                String cat = w.substring(6);
+                ((QuickFillActivity) a).edit(QuickFill.cat(cat), QuickFill.items(a, cat), -1);
+            }
+        } else if ("sheet".equals(w)) {
+            android.app.Activity a = sAct.get();
+            if (a != null) {
+                String[] e = a.getResources().getStringArray(Ui.res(a, "theme", "array"));
+                String[] v = a.getResources().getStringArray(Ui.res(a, "themeval", "array"));
+                PrefPage.ListSheet.show(a, Lang.t("پوسته"), "km_audit_dummy", e, v, "8", null, null);
+            }
+        } else if ("qfseed".equals(w)) {
+            Context a = c.getApplicationContext();
+            java.util.List<QuickFill.Item> cards = new java.util.ArrayList<QuickFill.Item>();
+            cards.add(new QuickFill.Item("کارت حقوق", "6104337812345678"));
+            cards.add(new QuickFill.Item("ملی", "6037991234567890"));
+            cards.add(new QuickFill.Item("پاسارگاد", "5022291234567890"));
+            cards.add(new QuickFill.Item("Visa", "4111111111111111"));
+            cards.add(new QuickFill.Item("Mastercard", "5500000000000004"));
+            QuickFill.save(a, "card", cards);
+            java.util.List<QuickFill.Item> sh = new java.util.ArrayList<QuickFill.Item>();
+            sh.add(new QuickFill.Item("شبا ملت", "IR120120000000001234567890"));
+            sh.add(new QuickFill.Item("شبا سامان", "IR480560000000001234567890"));
+            QuickFill.save(a, "sheba", sh);
+            java.util.List<QuickFill.Item> cr = new java.util.ArrayList<QuickFill.Item>();
+            cr.add(new QuickFill.Item("تتر ترون", "TXYZabcdefghijkmnopqrstuvwxyz1234"));
+            cr.add(new QuickFill.Item("Bitcoin", "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh"));
+            cr.add(new QuickFill.Item("", "0x52908400098527886E0F7030069857D2E4169EE7"));
+            cr.add(new QuickFill.Item("TON", "EQD4FPq-PRDieyQKkizFTRtSDyucUIqrj0v_zXJmqaDp6_0t"));
+            QuickFill.save(a, "crypto", cr);
+            android.util.Log.i("KBTEST", "qfseed ok");
+        } else if (w.startsWith("qfaddv:")) {
+            android.app.Activity a = sAct.get();
+            String[] q = w.substring(7).split(":", 2);
+            if (a instanceof QuickFillActivity && q.length == 2) {
+                java.util.List<QuickFill.Item> tmp = new java.util.ArrayList<QuickFill.Item>();
+                tmp.add(new QuickFill.Item("", q[1]));
+                ((QuickFillActivity) a).edit(QuickFill.cat(q[0]), tmp, 0);
+            }
+        } else if (w.startsWith("tstyle:")) {
+            android.preference.PreferenceManager.getDefaultSharedPreferences(c).edit().putString("km_tools_style", w.substring(7)).apply();
+        } else if (w.startsWith("qfpick:")) {
+            android.app.Activity a = sAct.get();
+            if (a instanceof QuickFillActivity) {
+                ((QuickFillActivity) a).pickIcon(QuickFill.cat(w.substring(7)), "", new Brands.Pick() {
+                    @Override public void picked(String id) {}
+                });
+            }
+        } else if (w.startsWith("qfstyle:")) {
+            android.preference.PreferenceManager.getDefaultSharedPreferences(c).edit().putString("km_qi_icon_style", w.substring(8)).apply();
+        } else if ("ovl".equals(w)) {
+            android.widget.FrameLayout f = Modern.sKbFrame == null ? null : Modern.sKbFrame.get();
+            int vis = 0;
+            StringBuilder names = new StringBuilder();
+            if (f != null) for (int i = 1; i < f.getChildCount(); i++) {
+                View ch = f.getChildAt(i);
+                if (ch.getVisibility() == View.VISIBLE && ch.getWidth() > 0 && ch.getHeight() > 0) {
+                    vis++;
+                    names.append(ch.getClass().getSimpleName()).append(',');
+                }
+            }
+            boolean kbVis = f != null && f.getChildCount() > 0 && f.getChildAt(0).getVisibility() == View.VISIBLE;
+            android.util.Log.i("KBTEST", "KBOVL overlays=" + vis + " kb=" + kbVis + " [" + names + "] keysBottom=" + KbFrame.keysBottomInWindow());
+        } else if ("seed".equals(w)) {
+            seed(c.getApplicationContext());
+        } else if ("dismiss".equals(w)) {
+            dismissAll(kb);
+        } else if ("auditpages".equals(w)) {
+            auditPages(c.getApplicationContext(), ims, kb, 0, new ArrayList<Object>());
+        } else if (w.startsWith("audit:")) {
+            final String name = w.substring(6);
+            final Context app = c.getApplicationContext();
+            H.postDelayed(new Runnable() {
+                @Override public void run() {
+                    audit(app, name);
+                }
+            }, 700);
+        }
+    }
+
+    /** Translate bar (3.6.2): open / close / go / paste / pick:from|to / state / pos. Results go to logcat (KBTEST). */
+    private static void translateCmd(InputMethodService ims, String cmd) {
+        TranslateBar b = TranslateBar.current();
+        if ("open".equals(cmd)) {
+            ToolsPanel.closeIfOpen();
+            TranslateBar.open(ims);
+        } else if ("close".equals(cmd)) {
+            TranslateBar.close();
+        } else if ("go".equals(cmd)) {
+            if (b != null) b.go.performClick();
+        } else if ("paste".equals(cmd)) {
+            if (b != null) b.paste.performClick();
+        } else if (cmd.startsWith("pick:")) {
+            if (b != null) b.picker("from".equals(cmd.substring(5)));
+        } else if ("unpick".equals(cmd)) {
+            TranslateBar.closePicker();
+        } else if (cmd.startsWith("langs:")) {
+            // tr:langs:fa:en
+            String[] p = cmd.substring(6).split(":");
+            if (b != null && p.length == 2) {
+                b.from = p[0];
+                b.to = p[1];
+            }
+        } else if ("state".equals(cmd)) {
+            android.util.Log.i("KBTEST", "trstate " + (b == null ? "closed" : b.state().replace('\n', ' ')));
+        } else if ("pos".equals(cmd)) {
+            if (b != null) android.util.Log.i("KBTEST", "trpos go " + TranslateBar.posOf(b.go) + " paste " + TranslateBar.posOf(b.paste)
+                    + " box " + TranslateBar.posOf(b.box) + " from " + TranslateBar.posOf(b.fromChip) + " close " + TranslateBar.posOf(b.closeBtn));
+        }
+    }
+
+    /**
+     * Screen centre of every key of the keyboard on screen: "key|code|label|x|y".
+     * The Keyboard comes from view/d.getKeyboard(): KlidBoardView declares its own boolean field «c» that hides
+     * d's Keyboard field «c», so a field lookup by name (ContrastProbe.keyboard) returns null for it.
+     */
+    private static void keys(View kb) {
+        View v = kb;
+        FrameLayout f = Modern.sKbFrame == null ? null : Modern.sKbFrame.get();
+        // the keyboard really shown: the KbFrame's child when the remembered view is stale/detached
+        if ((v == null || !v.isAttachedToWindow()) && f != null && f.getChildCount() > 0) v = f.getChildAt(0);
+        Keyboard k = v == null ? null : keyboardOf(v);
+        if (k == null) {
+            android.util.Log.i("KBTEST", "keys none (view " + (v == null ? "null" : v.getClass().getName() + " attached=" + v.isAttachedToWindow()) + ")");
+            return;
+        }
+        int[] l = new int[2];
+        v.getLocationOnScreen(l);
+        int px = v.getPaddingLeft(), py = v.getPaddingTop();
+        StringBuilder sb = new StringBuilder();
+        for (Keyboard.Key key : k.getKeys()) {
+            int code = key.codes == null || key.codes.length == 0 ? 0 : key.codes[0];
+            String label = key.label == null ? "" : key.label.toString().replace('|', ' ').replace('\n', ' ');
+            sb.append("key|").append(code).append('|').append(label).append('|').append(l[0] + px + key.x + key.width / 2)
+                    .append('|').append(l[1] + py + key.y + key.height / 2).append('\n');
+        }
+        android.util.Log.i("KBTEST", "keys " + k.getKeys().size() + " view " + l[0] + "," + l[1] + " " + v.getWidth() + "x" + v.getHeight()
+                + " shown=" + v.isShown());
+        for (String line : sb.toString().split("\n")) android.util.Log.i("KBTEST", line);
+    }
+
+    static Keyboard keyboardOf(View kb) {
+        Keyboard k = Gestures.keyboard(kb);
+        return k != null ? k : ContrastProbe.keyboard(kb);
+    }
+
+    /** Many entries, so the height rule is tested with lists longer than the keyboard (quick info cards, saved texts). */
+    private static void seed(Context c) {
+        String[] banks = {"پاسارگاد", "بانک مهر ایران", "دیجی کارت", "پاسارگاد فاطمه", "پاسارگاد مامان", "بانک ملی", "بلوبانک",
+                "ملت", "سامان", "تجارت", "صادرات", "رسالت", "آینده", "کشاورزی"};
+        List<QuickFill.Item> items = new ArrayList<QuickFill.Item>();
+        for (int i = 0; i < banks.length; i++) items.add(new QuickFill.Item(banks[i], "6037" + String.format(java.util.Locale.US, "%012d", 991234560000L + i * 1111)));
+        QuickFill.save(c, "card", items);
+        try {
+            Class<?> db = Class.forName("com.milad.klidboard.database.a");
+            Object o = db.getConstructor(Context.class).newInstance(c);
+            Method put = db.getMethod("a", int.class, String.class, String.class);
+            String[] names = {"Gmail", "Password", "Gmail.2", "بلوبانک", "بانک مهر ایران", "آدرس خونه", "شماره‌ی شبا", "امضا", "سلام کاری", "لینک سایت", "کد ملی", "تست"};
+            // a(id, title, text): the list shows the title, a tap types the text
+            for (int i = 0; i < names.length; i++) put.invoke(o, i + 1, names[i], "saved text number " + (i + 1) + " – متن ذخیره‌شده‌ی شماره‌ی " + (i + 1));
+        } catch (Throwable t) {
+            android.util.Log.e("KBTEST", "seed saved", t);
+        }
+ android.content.SharedPreferences cp = c.getSharedPreferences("ClipBoard", 0);
+        if (cp.getString("cp_1", "").length() == 0) {
+            cp.edit().putString("cp_1", "https://github.com/Miladx79/KlidBoard").putString("cp_2", "سلام! این یه متن کپی‌شده‌ی آزمایشیه.")
+                    .putString("cp_3", "6037 9912 3456 0000").apply();
+        }
+        android.util.Log.i("KBTEST", "seeded " + SavedPanel.load(c).size() + " saved rows, " + QuickFill.items(c, "card").size() + " cards");
+    }
+
+    private static void click(View kb, String idName) {
+        if (kb == null) return;
+        int id = Ui.res(kb.getContext(), idName, "id");
+        View v = id == 0 ? null : kb.getRootView().findViewById(id);
+        if (v != null) v.performClick();
+    }
+
+    private static void longPress(View kb) throws Exception {
+        Keyboard k = keyboardOf(kb);
+        if (k == null) return;
+        Keyboard.Key pick = null;
+        for (Keyboard.Key key : k.getKeys()) {
+            if (key.popupResId != 0 && key.label != null) {
+                pick = key;
+                break;
+            }
+        }
+        if (pick == null) return;
+        Method m = find(kb.getClass(), "a", Keyboard.Key.class);
+        if (m != null) m.invoke(kb, pick);
+    }
+
+    private static void preview(View kb) throws Exception {
+        Keyboard k = keyboardOf(kb);
+        if (k == null) return;
+        List<Keyboard.Key> keys = k.getKeys();
+        for (int i = 0; i < keys.size(); i++) {
+            if (keys.get(i).label != null && keys.get(i).icon == null) {
+                Method m = find(kb.getClass(), "c", int.class);
+                if (m != null) m.invoke(kb, i);
+                return;
+            }
+        }
+    }
+
+    /** Switches the keyboard to one of KlidBoardMain's keyboards (fields of type Keyboard, in declaration order). */
+    private static void keyboardPage(InputMethodService ims, View kb, String which) throws Exception {
+        if (ims == null || kb == null) return;
+        List<Field> fs = new ArrayList<Field>();
+        for (Field f : ims.getClass().getDeclaredFields()) if (Keyboard.class.isAssignableFrom(f.getType())) fs.add(f);
+        int idx = Integer.parseInt(which);
+        if (idx < 0 || idx >= fs.size()) return;
+        Field f = fs.get(idx);
+        f.setAccessible(true);
+        Object board = f.get(ims);
+        if (board == null) return;
+        Method m = find(kb.getClass(), "a", Keyboard.class, boolean.class);
+        if (m != null) m.invoke(kb, board, Boolean.FALSE);
+        ThemeGuard.onKeyboard(kb);
+    }
+
+    /** Audits every keyboard page KlidBoardMain holds (letters fa/en, symbols, numbers, fancy fonts), one after another. */
+    private static void auditPages(final Context app, final InputMethodService ims, final View kb, final int i, final List<Object> seen) {
+        try {
+            List<Field> fs = new ArrayList<Field>();
+            for (Field f : ims.getClass().getDeclaredFields()) if (Keyboard.class.isAssignableFrom(f.getType())) fs.add(f);
+            if (i >= fs.size()) {
+                audit(app, "kbpages_end");
+                return;
+            }
+            Field f = fs.get(i);
+            f.setAccessible(true);
+            Object board = f.get(ims);
+            if (board == null || seen.contains(board)) {
+                auditPages(app, ims, kb, i + 1, seen);
+                return;
+            }
+            seen.add(board);
+            keyboardPage(ims, kb, String.valueOf(i));
+            final String name = "kb_" + f.getName();
+            H.postDelayed(new Runnable() {
+                @Override public void run() {
+                    audit(app, name);
+                    auditPages(app, ims, kb, i + 1, seen);
+                }
+            }, 500);
+        } catch (Throwable t) {
+            audit(app, "kbpages_end");
+        }
+    }
+
+    private static Method find(Class<?> c, String name, Class<?>... params) {
+        while (c != null) {
+            for (Method m : c.getDeclaredMethods()) {
+                if (!m.getName().equals(name) || m.getParameterTypes().length != params.length) continue;
+                boolean ok = true;
+                for (int i = 0; i < params.length; i++) if (!m.getParameterTypes()[i].isAssignableFrom(params[i]) && m.getParameterTypes()[i] != params[i]) ok = false;
+                if (ok) {
+                    m.setAccessible(true);
+                    return m;
+                }
+            }
+            c = c.getSuperclass();
+        }
+        return null;
+    }
+
+    private static void dismissAll(View kb) {
+        ToolsPanel.closeIfOpen();
+        TranslateBar.close();
+        InfoPanel.closeIfOpen();
+        SavedPanel.closeIfOpen();
+        if (kb == null) return;
+        Class<?> c = kb.getClass();
+        while (c != null) {
+            for (Field f : c.getDeclaredFields()) {
+                if (!PopupWindow.class.isAssignableFrom(f.getType())) continue;
+                try {
+                    f.setAccessible(true);
+                    PopupWindow p = (PopupWindow) f.get(kb);
+                    if (p != null && p.isShowing()) p.dismiss();
+                } catch (Throwable ignored) {
+                }
+            }
+            c = c.getSuperclass();
+        }
+        View e = kb.getRootView().findViewWithTag("km_emoji_panel");
+        if (e != null) {
+            try {
+                Method m = find(e.getClass(), "closePanel");
+                if (m != null) m.invoke(e);
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ audit
+    @SuppressWarnings("unchecked")
+    static void audit(Context app, String name) {
+        String theme = PreferenceManager.getDefaultSharedPreferences(app).getString("theme", "8");
+        theme = PreferenceManager.getDefaultSharedPreferences(app).getString("km_audit_tag", theme);
+        File dir = new File(app.getFilesDir(), "audit/" + theme);
+        dir.mkdirs();
+        int wi = 0;
+        StringBuilder sum = new StringBuilder();
+        try {
+            Class<?> wmg = Class.forName("android.view.WindowManagerGlobal");
+            Object inst = wmg.getMethod("getInstance").invoke(null);
+            Field fv = wmg.getDeclaredField("mViews");
+            fv.setAccessible(true);
+            Field fp = wmg.getDeclaredField("mParams");
+            fp.setAccessible(true);
+            ArrayList<View> views = new ArrayList<View>((ArrayList<View>) fv.get(inst));
+            // height rule (3.6.1): no panel may be taller than the keyboard (KbFrame)
+            FrameLayout kf = Modern.sKbFrame == null ? null : Modern.sKbFrame.get();
+            int kbH = KbFrame.keyboardHeight(), barH = Modern.barHeight(), frameH = kf == null ? 0 : kf.getHeight();
+            int childH = 0;
+            if (kf != null) for (int k = 1; k < kf.getChildCount(); k++) if (kf.getChildAt(k).isShown()) childH = Math.max(childH, kf.getChildAt(k).getHeight());
+            int tol = Ui.dp(app, 4);
+            ArrayList<WindowManager.LayoutParams> params = new ArrayList<WindowManager.LayoutParams>((ArrayList<WindowManager.LayoutParams>) fp.get(inst));
+            for (int i = 0; i < views.size(); i++) {
+                View root = views.get(i);
+                if (root == null || !root.isShown() || root.getWidth() <= 0 || root.getHeight() <= 0) continue;
+                String title = i < params.size() && params.get(i).getTitle() != null ? params.get(i).getTitle().toString() : "win";
+                String win = title.replaceAll("[^A-Za-z0-9._]", "_");
+                if (win.length() > 40) win = win.substring(win.length() - 40);
+                Bitmap[] shot = new Bitmap[1];
+                List<ContrastProbe.Item> items = ContrastProbe.measure(root, shot);
+                String base = name + "__" + (wi++) + "_" + win;
+                int panelH;
+                boolean hOk;
+                boolean kbSurface = !name.startsWith("act_");
+                if (kbSurface && title.contains("InputMethod")) {
+                    panelH = Math.max(frameH, childH);
+                    hOk = kbH <= 0 || panelH <= kbH + tol;
+                } else if (kbSurface && title.contains("PopupWindow") && kbH > 0 && root.getHeight() > kbH * 3 / 4) {
+                    panelH = root.getHeight();
+                    hOk = panelH <= kbH + barH + tol;
+                } else {
+                    panelH = 0;
+                    hOk = true;
+                }
+                String hj = ",\"kb_h\":" + kbH + ",\"bar_h\":" + barH + ",\"panel_h\":" + panelH + ",\"height_ok\":" + hOk;
+                writeJson(new File(dir, base + ".json"), name, theme, title, items, root, hj);
+                if (!hOk) android.util.Log.w("KBTEST", "HEIGHT " + name + " " + title + " panel=" + panelH + " kb=" + kbH + " bar=" + barH);
+                if (shot[0] != null) {
+                    writeShot(new File(dir, base + ".jpg"), shot[0]);
+                    shot[0].recycle();
+                }
+                int fails = 0;
+                for (ContrastProbe.Item it : items) if (!it.pass) fails++;
+                sum.append(base).append(' ').append(items.size()).append(' ').append(fails).append('\n');
+            }
+        } catch (Throwable t) {
+            sum.append("ERROR ").append(android.util.Log.getStackTraceString(t));
+        }
+        try {
+            Palette p = Palette.get(app);
+            String pj = "{\"theme\":\"" + theme + "\",\"surface\":\"" + Contrast.hex(p.surface) + "\",\"surfaceVariant\":\"" + Contrast.hex(p.surfaceVariant)
+                    + "\",\"onSurface\":\"" + Contrast.hex(p.onSurface) + "\",\"onSurfaceVariant\":\"" + Contrast.hex(p.onSurfaceVariant)
+                    + "\",\"primary\":\"" + Contrast.hex(p.primary) + "\",\"onPrimary\":\"" + Contrast.hex(p.onPrimary) + "\",\"dark\":" + p.dark + ",\"image\":" + p.image + "}";
+            write(new File(dir, "palette.json"), pj);
+        } catch (Throwable ignored) {
+        }
+        write(new File(dir, name + ".done"), sum.toString());
+        android.util.Log.i("KBTEST", "audit " + name + " done\n" + sum);
+    }
+
+    private static String esc(String s) {
+        if (s == null) return "";
+        StringBuilder b = new StringBuilder();
+        for (char ch : s.toCharArray()) {
+            if (ch == '"' || ch == '\\') b.append('\\').append(ch);
+            else if (ch < 0x20) b.append(' ');
+            else b.append(ch);
+        }
+        return b.toString();
+    }
+
+    private static void writeJson(File f, String surface, String theme, String title, List<ContrastProbe.Item> items, View root, String extra) {
+        StringBuilder b = new StringBuilder();
+        b.append("{\"surface\":\"").append(esc(surface)).append("\",\"theme\":\"").append(theme).append("\",\"window\":\"").append(esc(title))
+                .append("\",\"w\":").append(root.getWidth()).append(",\"h\":").append(root.getHeight()).append(extra).append(",\"items\":[");
+        for (int i = 0; i < items.size(); i++) {
+            ContrastProbe.Item it = items.get(i);
+            if (i > 0) b.append(',');
+            b.append("{\"kind\":\"").append(it.kind).append("\",\"label\":\"").append(esc(it.label))
+                    .append("\",\"view\":\"").append(esc(it.view == null ? "" : ContrastProbe.name(it.view)))
+                    .append("\",\"ratio\":").append(String.format(java.util.Locale.US, "%.2f", it.ratio))
+                    .append(",\"min\":").append(it.min)
+                    .append(",\"fg\":\"").append(Contrast.hex(it.fg)).append("\",\"bg\":\"").append(Contrast.hex(it.bg))
+                    .append("\",\"x\":").append(it.x).append(",\"y\":").append(it.y).append(",\"w\":").append(it.w).append(",\"h\":").append(it.h)
+                    .append(",\"pass\":").append(it.pass).append(",\"note\":\"").append(esc(it.note)).append("\"}");
+        }
+        b.append("]}");
+        write(f, b.toString());
+    }
+
+    private static void writeShot(File f, Bitmap b) {
+        try {
+            int top = 0, w = b.getWidth(), h = b.getHeight();
+            int[] row = new int[w];
+            outer:
+            for (; top < h - 1; top++) {
+                b.getPixels(row, 0, w, 0, top, w, 1);
+                for (int x = 0; x < w; x += 4) if ((row[x] & 0xFFFFFF) != 0) break outer;
+            }
+            Bitmap crop = Bitmap.createBitmap(b, 0, top, w, h - top);
+            Bitmap small = Bitmap.createScaledBitmap(crop, Math.max(1, w / 2), Math.max(1, (h - top) / 2), true);
+            FileOutputStream o = new FileOutputStream(f);
+            small.compress(Bitmap.CompressFormat.JPEG, 78, o);
+            o.close();
+            if (crop != b) crop.recycle();
+            small.recycle();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void write(File f, String s) {
+        try {
+            FileOutputStream o = new FileOutputStream(f);
+            o.write(s.getBytes("UTF-8"));
+            o.close();
+        } catch (Throwable ignored) {
+        }
+    }
+}

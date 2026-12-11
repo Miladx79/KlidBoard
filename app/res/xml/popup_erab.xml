@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Keyboard android:keyWidth="10.000002%p" android:keyHeight="10.000002%p"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <Row android:rowEdgeFlags="top">
+        <Key android:codes="@integer/Keys_Char_Erab_bma" android:keyEdgeFlags="left" />
+        <Key android:codes="@integer/Keys_Char_Erab_tma" />
+        <Key android:codes="@integer/Keys_Char_Erab_hamze" />
+        <Key android:codes="@integer/Keys_Char_Erab_on" />
+        <Key android:codes="@integer/Keys_Char_Erab_en" />
+        <Key android:codes="@integer/Keys_Char_Erab_an" android:keyEdgeFlags="right" />
+    </Row>
+    <Row android:rowEdgeFlags="bottom">
+        <Key android:codes="@integer/Keys_Char_Erab_mad" android:keyEdgeFlags="left" />
+        <Key android:codes="@integer/Keys_Char_Erab_saken" />
+        <Key android:codes="@integer/Keys_Char_Erab_tashdid" />
+        <Key android:codes="@integer/Keys_Char_Erab_oo" />
+        <Key android:codes="@integer/Keys_Char_Erab_ee" />
+        <Key android:codes="@integer/Keys_Char_Erab_aa" android:keyEdgeFlags="right" />
+    </Row>
+</Keyboard>

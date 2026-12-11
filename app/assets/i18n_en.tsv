@@ -1,0 +1,887 @@
+# Klid Board UI strings: Persian<TAB>English. \n = new line, %s = dynamic part, digits are matched as numbers.
+Klid Board © ۲۰۲۶ میلاد. آیکون‌ها از Material Symbols (Apache-2.0)، فونت وزیرمتن (SIL OFL 1.1) و ایموجی‌ها از Noto/Telegram با مجوز خودشون.	Klid Board © 2026 Milad. Icons from Material Symbols (Apache-2.0), Vazirmatn font (SIL OFL 1.1) and emoji from Noto/Telegram under their own licenses.
+آخرین نسخه رو داری	You have the latest version
+آماده‌ست	is ready
+بررسی خودکار	Check automatically
+به‌روزرسانی	Updates
+حداکثر دو بار در روز از گیت‌هاب نسخه‌ی تازه رو می‌پرسه. هیچ اطلاعاتی از تو یا چیزی که تایپ می‌کنی فرستاده نمی‌شه. فایل دانلودی فقط وقتی نصب می‌شه که امضاش با نسخه‌ی رسمی یکی باشه.	Asks GitHub for a new version at most twice a day. Nothing about you or what you type is sent. A download is installed only if its signature matches the official release.
+حریم خصوصی	Privacy
+در حال بررسی…	Checking…
+درباره	About
+سازنده	Developer
+سازنده‌ی Klid Board	Developer of Klid Board
+مجوز	License
+هر چی تایپ می‌کنی روی گوشی خودت می‌مونه. «اطلاعات سریع» با کلید امن اندروید رمزنگاری می‌شه و توی پشتیبان نمی‌ره. فقط دو کار به اینترنت وصل می‌شن: ترجمه وقتی خودت دکمه‌اش رو بزنی، و بررسی نسخه‌ی تازه که می‌تونی خاموشش کنی.	Everything you type stays on your phone. Quick info is encrypted with the Android secure key and is never included in backups. Only two things go online: translation, when you tap it yourself, and the update check, which you can turn off.
+همه‌ی نسخه‌ها	All releases
+همین حالا بررسی کن	Check now
+کد و نسخه‌ها	Source code & releases
+کیبورد فارسی با کلی شخصی‌سازی: پوسته، پس‌زمینه، پک آیکون، نوار هوشمند و اطلاعات سریع. بدون تبلیغ و بدون ردیاب. اینترنت فقط برای ترجمه (وقتی خودت بزنی) و بررسی نسخه‌ی تازه از گیت‌هاب استفاده می‌شه.	A Persian keyboard with lots of customization: themes, backgrounds, icon packs, smart bar and quick info. No ads and no trackers. The internet is used only for translation (when you tap it) and for checking GitHub for new versions.
+انتخابگر فایل در این گوشی پیدا نشد	No file picker found on this phone
+این فایل، پشتیبان کلید برد نیست	This file is not a Klid Board backup
+با موفقیت بازگردانی شد ✅	Restored successfully ✅
+خطا:	Error:
+فایل پشتیبان تنظیمات را انتخاب کنید (KlidBoard-settings.xml یا setting.xml قدیمی)	Choose the settings backup file (KlidBoard-settings.xml or the old setting.xml)
+فایل پشتیبان متن‌ها را انتخاب کنید (KlidBoard-savedtext.db یا savedtext.db قدیمی)	Choose the saved texts backup file (KlidBoard-savedtext.db or the old savedtext.db)
+هنوز تنظیماتی برای پشتیبان‌گیری ذخیره نشده	No settings saved yet to back up
+هنوز متنی ذخیره نشده	No saved texts yet
+پشتیبان با موفقیت ذخیره شد ✅	Backup saved successfully ✅
+اطلاعات سریع	Quick info
+انتخاب همه	Select all
+برش	Cut
+جستجوی گوگل	Google search
+جعبه‌ابزار	Toolbox
+شکلک	Emoji
+مکان‌نما به راست	Cursor right
+مکان‌نما به چپ	Cursor left
+چسباندن	Paste
+کلمات پیشنهادی	Suggestions
+کلیپ‌بورد	Clipboard
+کپی	Copy
+اندازه‌ی آیکون‌ها	Icon size
+برگشت به چیدمان پیش‌فرض	Reset to default order
+بکش تا آیکون‌های نوار بزرگ‌تر یا کوچیک‌تر بشن؛ همین بالا زنده می‌بینی.	Drag to make the bar icons bigger or smaller; the preview above updates live.
+دکمه‌ها	Buttons
+دکمه‌ی ≡ رو نگه دار و بکش تا جاش عوض بشه. با کلید روشن/خاموش هر دکمه رو نشون بده یا پنهان کن.	Hold ≡ and drag to move a button. Use the switch to show or hide each button.
+پک آیکون	Icon pack
+چیدمان و دکمه‌ها	Layout & buttons
+افقی	Horizontal
+انتخاب عکس	Choose photo
+انتخاب عکس دیگه	Choose another photo
+جهت گرادیان	Gradient direction
+دایره‌ای	Radial
+رنگ	Color
+رنگ‌های آماده	Preset colors
+رنگ‌های من	My colors
+روی هر رنگ بزن تا با چرخ رنگ عوضش کنی. با + تا ۳ رنگ برای گرادیان اضافه کن؛ نگه داشتن یه رنگ حذفش می‌کنه.	Tap a color to change it with the color wheel. Use + to add up to 3 colors for a gradient; long-press a color to remove it.
+عمودی	Vertical
+عکس	Photo
+عکس داخل خود برنامه کپی می‌شه، پس اگه از گالری پاکش کنی هم می‌مونه.	The photo is copied into the app, so it stays even if you delete it from your gallery.
+مورب	Diagonal
+نوع پس‌زمینه	Background type
+والپیپر	Wallpaper
+پس‌زمینه کیبورد	Keyboard background
+پوسته	Theme
+کیبورد پس‌زمینه‌ی صفحه‌ی اصلی گوشیت رو پشت کلیدها نشون می‌ده. اگه گوشیت اجازه‌ی خوندن والپیپر رو نداد، از «عکس» استفاده کن.	The keyboard shows your home-screen wallpaper behind the keys. If your phone doesn't allow reading the wallpaper, use “Photo”.
+گرادیان‌های آماده	Preset gradients
+انتخاب	Select
+انصراف	Cancel
+روشنایی	Brightness
+ارسال	Send
+ارسال گزارش خطا	Send crash report
+هیچ خطایی ثبت نشده 👌	No errors logged 👌
+پاک کردن	Clear
+کپی شد	Copied
+گزارش آخرین خطا	Last crash report
+پنهان	Hidden
+ابتدا	Start
+ازنو	Redo
+انتخاب ✓	Select ✓
+انتها	End
+بستن	Close
+همه	All
+واگرد	Undo
+ویرایش متن	Edit text
+خاموش	Off
+خط‌خورده	Strikethrough
+زیرخط	Underline
+کشیده	Stretched
+اندازه:	Size:
+اندازه‌ی حروف	Letter size
+روی هر فونت بزن تا روی کلیدها بشینه؛ همون بالا زنده می‌بینی.	Tap a font to use it on the keys; the preview above updates live.
+فونت	Font
+فونت کلیدها	Key font
+فونت‌ها	Fonts
+توپر	Filled
+تیز	Sharp
+خطی	Outline
+دایره‌ی رنگی	Color circle
+مربع رنگی (iOS)	Color square (iOS)
+ملایم	Soft
+پاستلی	Pastel
+کلاسیک	Classic
+گرادیان	Gradient
+گرد	Rounded
+آیکون‌های اصلی خود پوسته	Theme's own icons
+پک آیکون نوار هوشمند	Smart bar icon pack
+یه سبک انتخاب کن؛ آیکون‌های نوار هوشمند همون لحظه عوض می‌شن.	Pick a style; the smart bar icons change right away.
++  افزودن	+  Add
+حباب	Bubble
+صدای گوشی	Phone sound
+ماشین‌تحریر	Typewriter
+مکانیکی	Mechanical
+نرم	Soft
+چوبی	Wooden
+کلیک	Click
+خواندن عکس ممکن نشد، عکس دیگری انتخاب کنید	Couldn't read the photo, please choose another one
+مرورگری برای جستجو پیدا نشد	No browser found for searching
+اخیر	Recent
+اشیا	Objects
+حیوانات و طبیعت	Animals & nature
+خوراکی‌ها	Food & drink
+سفر و مکان‌ها	Travel & places
+شکلک‌ها و آدم‌ها	Smileys & people
+فاصله	Space
+فعالیت‌ها	Activities
+نمادها	Symbols
+هنوز ایموجی‌ای نفرستادی؛ بعد از اولین ایموجی اینجا نشون داده می‌شه	You haven't sent any emoji yet; they'll show up here after your first one
+پرچم‌ها	Flags
+✨ فونت استعداد	✨ Estedad font
+✨ فونت ساحل	✨ Sahel font
+✨ فونت شبنم	✨ Shabnam font
+✨ فونت صمیم	✨ Samim font
+✨ فونت میترا	✨ Mitra font
+✨ فونت وزیرمتن	✨ Vazirmatn font
+امکانات تازه	New features
+تایپ و سوییپ	Typing & swipe
+تست کیبورد	Test keyboard
+تنظیمات	Settings
+درباره و به‌روزرسانی	About & updates
+راهنما	Help
+سلام داداش…	Type something…
+صدا و لرزش	Sound & vibration
+ظاهر کیبورد	Keyboard look
+فعاله، ولی کیبورد پیش‌فرض نیست — بزن تا انتخابش کنی	Enabled, but not the default keyboard — tap to choose it
+نوار هوشمند	Smart bar
+هر چی دوست داری بنویس؛ پوسته، صدا و نوار هوشمند همین‌جا دیده می‌شن.	Type anything you like; themes, sounds and the smart bar all show up right here.
+هنوز فعال نشده — بزن تا فعالش کنی	Not enabled yet — tap to enable it
+پس‌زمینه	Background
+پشتیبان‌گیری	Backup
+پوسته‌ها	Themes
+⌨  تست کیبورد	⌨  Test keyboard
+✓  فعال و آماده	✓  Active
+اعداد لاتین در فارسی	Latin digits in Persian
+اندازه و فاصله	Size & spacing
+ایموجی سبک تلگرام	Telegram-style emoji
+با کشیدن انگشت روی کیبورد به هر سمت، کاری که انتخاب کردی انجام می‌شه.	Swipe on the keyboard in any direction to run the action you picked.
+بازیابی تنظیمات	Restore settings
+بازیابی متن‌ها	Restore texts
+برگرداندن همه‌ی تنظیمات به حالت اول	Reset all settings to default
+برگشت خودکار از صفحه‌ی نمادها	Auto-return from symbols
+بلندی صدا	Volume
+تایپ	Typing
+تایپ مختلط انگلیسی	Mixed-case English typing
+ترتیب، پک آیکون و اندازه‌ی آیکون‌ها	Order, icon pack and icon size
+تو فیلدهای رمز و تب ناشناس چیزی یاد گرفته نمی‌شه	Nothing is learned in password fields and incognito tabs
+تکمیل خودکار با فاصله	Autocomplete on space
+جابه‌جایی مکان‌نما با دکمه‌ی صدا	Move cursor with volume keys
+جابه‌جایی مکان‌نما با کشیدن فاصله	Move cursor by swiping space
+جلوگیری از تایپ حروف نزدیک	Prevent typing nearby letters
+حالت ناشناس خودکار	Automatic incognito mode
+حذف کلمه‌ای با کشیدن پاک‌کن	Delete by word when swiping backspace
+حرف بزرگ اول کلمه	Capitalize first letter
+حرکت و لمس	Gestures & touch
+دو ضربه = حرف دوم کلید	Double tap = second letter
+ردیف اعداد	Number row
+ردیف پایین و تعویض زبان	Bottom row & language switch
+روی بعضی گوشی‌ها ممکنه نمایش داده نشن	May not show on some phones
+روی هر مدل بزن تا بشنوی‌ش. صدای کلید باید روشن باشه.	Tap a sound to hear it. Key sound must be on.
+زبان پیش‌فرض	Default language
+سرعت دو ضربه	Double-tap speed
+سوییپ روی کیبورد	Swipe on keyboard
+شخصی‌سازی	Customization
+شدت لرزش	Vibration strength
+شکلک‌های پیش‌فرض گوشی	Phone's default emoji
+صدای کلید	Key sound
+فونت و متن کلیدها	Key font & labels
+مالتی‌تاچ	Multi-touch
+متن‌های ذخیره‌شده	Saved texts
+مدل صدا	Sound style
+نمایش	Display
+نمایش حرف دوم کلیدها	Show second letter on keys
+نمایش کلید تعویض زبان	Show language switch key
+نوار هوشمند بالای کیبورد، کلمات پیشنهادی و دکمه‌های سریع رو نشون می‌ده.	The smart bar above the keyboard shows suggestions and quick buttons.
+نیم‌فاصله با شیفت + فاصله	Half-space with Shift + Space
+هم‌رنگ با کیبورد	Match keyboard color
+پاک کردن کلمات یادگرفته	Clear learned words
+پشتیبان از تنظیمات	Back up settings
+پشتیبان از متن‌ها	Back up texts
+پیش‌نمایش کلید هنگام تایپ	Key preview while typing
+چیدمان حروف	Letter layout
+چیدن بر اساس	Arrange by
+کشیدن به بالا	Swipe up
+کشیدن به راست	Swipe right
+کشیدن به پایین	Swipe down
+کشیدن به چپ	Swipe left
+کلید @ و .com در ایمیل و آدرس وب	@ and .com key in email & web fields
+کلید زبان	Language key
+کلیدها	Keys
+کلیدهای دلخواه	Custom keys
+کلیدهای دو ضربه‌ای	Double-tap keys
+دسته‌ها	Categories
+دکمه‌ی ≡ رو نگه دار و بکش تا ترتیب منو روی کیبورد عوض بشه. دسته‌های خاموش توی منو نشون داده نمی‌شن.	Hold ≡ and drag to change the menu order on the keyboard. Turned-off categories are hidden from the menu.
+چیدمان منوی اطلاعات سریع	Quick info menu order
+آدرس	Address
+آدرس کامل	Full address
+آدرس کیف پول	Wallet address
+ایمیل	Email
+رمز	Password
+رمز عبور	Password
+رمز ۱	Password 1
+رمز ۲	Password 2
+سایر	Other
+شبا	IBAN
+موبایل	Mobile
+نام	Name
+نام و نام خانوادگی	Full name
+هر متنی	Any text
+کارت بانکی	Bank card
+کد پستی	Postcode
+کریپتو	Crypto
+۱۰ رقم	10 digits
+۱۶ رقم کارت	16-digit card number
+اسم (مثلاً «جیمیل کاری»، «تتر ترون»)	Name (e.g. “Work Gmail”, “USDT TRON”)
+افزودن	Add
+این مورد پاک بشه؟	Delete this item?
+این همون منوییه که با زدن 👤 روی نوار هوشمند باز می‌شه. هر چی اینجا ذخیره کنی اونجا با یه لمس تایپ می‌شه؛ همه‌چیز رمزنگاری‌شده فقط روی گوشی خودت می‌مونه.	This is the menu that opens when you tap 👤 on the smart bar. Anything you save here can be typed there with one tap; everything stays encrypted on your phone only.
+جابه‌جا کن، پنهان کن	Reorder, hide
+ذخیره	Save
+مورد	items
+ویرایش	Edit
+پاک کن	Delete
+پیش‌نمایش زنده روی کیبورد	Live preview on the keyboard
+چیدمان منو روی کیبورد	Menu layout on the keyboard
+(جدید)	(new)
+روی هر پوسته بزن تا روی کیبورد اعمال بشه.	Tap a theme to apply it to the keyboard.
+نیاز به اندروید ۱۲ به بالا	Needs Android 12 or later
+انجام نشد	Failed
+ترجمه با…	Translate with…
+اعراب‌گذار	Diacritics
+امکانات بیشتر	More tools
+تاریخ امروز	Today's date
+ترجمه	Translate
+جداکننده	Separator
+زیباساز متن	Text beautifier
+سبک نوشتن	Writing style
+سبک نوشتن خاموش شد	Writing style turned off
+معمولی	Normal
+هر چی تایپ کنی با این سبک نوشته می‌شه. انگلیسی و عدد همه‌ی سبک‌ها رو دارن؛ فارسی فقط سبک‌های علامت‌دار ✦	Everything you type is written in this style. English and numbers support all styles; Persian only the ones marked ✦
+یک‌دستی	One-handed
+اجازه‌ی نصب از این برنامه رو روشن کن و برگرد	Allow installs from this app, then come back
+امضای فایل با نسخه‌ی رسمی کلید برد یکی نیست	The file's signature doesn't match the official Klid Board release
+این فایل کلید برد نیست	This file is not Klid Board
+این نسخه جدیدتر نیست	This version is not newer
+اینترنت در دسترس نیست	No internet connection
+بررسی امضا انجام نشد	Couldn't verify the signature
+بعداً	Later
+به‌روزرسانی انجام نشد:	Update failed:
+دانلود	Download
+دانلود انجام نشد	Download failed
+در حال دانلود…	Downloading…
+در حال دانلود… ۰٪	Downloading… 0%
+در حال نصب…	Installing…
+رد کردن این نسخه	Skip this version
+صفحه‌ی نسخه	Release page
+فایل دانلودی سالم نیست	The downloaded file is corrupted
+محدودیت گیت‌هاب؛ کمی بعد دوباره امتحان کن	GitHub rate limit; try again a bit later
+نسخه‌ی فعلی تو:	Your current version:
+نصب انجام نشد	Install failed
+کلید برد آماده‌ست	Klid Board is ready
+یادداشتی برای این نسخه نیست.	No notes for this version.
+به نظر میرسد برنامه از منبعی به جز کافه بازار دریافت و نصب شده است.\nبا تنها یک بار تهیه از بازار میتوانید تمامی اپدیت ها را به رایگان و برای همیشه دریافت کنید.\n\n\nبرای حل مشکل لطفا مراحل زیر را دنبال کنید:\n1-کلید دانلود نسخه اصلی را لمس کنید.\n2-پنجره ای با عنوان لغو نصب نمایش داده میشود.Klid Board را حذف کنید.\n3-در صفحه بازشده از کافه بازار کلید نصب را لمس کنید و مراحل نصب را طی کنید.	It looks like this app was installed from a source other than Cafe Bazaar.\nBuy it once on Bazaar to get all updates free, forever.\n\n\nTo fix this, please follow these steps:\n1- Tap “Download original version”.\n2- An uninstall window appears. Uninstall Klid Board.\n3- On the Cafe Bazaar page that opens, tap Install and follow the steps.
+تعویض کیبورد	Switch keyboard
+خطای راه اندازی (کد	Startup error (code
+دانلود نسخه اصلی	Download original version
+لطفا مارکت بازار را نصب کنید.	Please install the Bazaar market.
+سرویس آماده باش کلیپ برد فعال نشد!	Clipboard standby service couldn't start!
+از بخش ظاهری تنظیمات Klid Board گزینه شKlid Board های پیشفرض را غیر فعال کنید	Turn off “Default emoji” in Klid Board settings > Look
+اگر شKlid Board ها سیاه سفید هستند و یا نمایش داده نمی شوند	If emoji are black and white or don't show up
+سپس چند لحظه صبر کنید تا کلید نصب در اپلیکیشن بازار ظاهر گردد.	Then wait a moment for the Install button to appear in the Bazaar app.
+لطفا برنامه را لغو نصب کنید.	Please uninstall the app.
+12 کلید در پاپ آپ کلید اینتر وجود دارد که شما میتوانید به عنوان مثال شماره کارت بانک و یا هر چیز دیگر را به صورت کاملا دلخواه تنظیم کنید.\n4 کلیدی که در ستون سمت راست قرار دارند نیز به منظور تغییر مکان مکان نما قرار داده شده است.	The Enter key popup has 12 keys you can set to anything you like, e.g. your bank card number.\nThe 4 keys in the right column move the cursor.
+اندازه و فاصله کلید ها	Key size & spacing
+این قابلیت در تنظیمات/ظاهری/اندازه و فاصله کلید ها در دسترس است.	This is available in Settings > Look > Key size & spacing.
+این قابلیت در تنظیمات/ظاهری/ترتیب چیدن کلید ها در دسترس است.با استفاده از این قابلیت میتوانید نحوه چیدن کلید ها را برا اساس عادت قبلی خود از بین حالات قرار گرفته انتخاب نمایید.	This is available in Settings > Look > Key layout. Use it to pick a key arrangement that matches the keyboard you're used to.
+این نوع تایپ برای زبان انگلیسی به کار میرود.هنگامی که شما بخواهید به طور کاملا خودکار حروف انگلیسی را بزرگ و کوچک تایپ کنید این گزینه به کار می آید.\nمانند : kLiD BoArd\nاین کار به صورت کاملا خودکار انجام میشود و هیچ نیازی به بزرگ و کوچک کردن دستی نمیباشد.\n\nبرای فعال سازی این قابلیت گزینه تایپ مختلط در تنظیمات/کارایی وجود دارد.\nهمچنین با نگه داشتن کلید 2 میتوانید این قابلیت را فعال یا غیر فعال کنید.	This typing mode is for English. Use it when you want English letters typed in random upper and lower case automatically.\nExample: kLiD BoArd\nIt is fully automatic, with no need to switch case by hand.\n\nTo turn it on, use “Mixed typing” in Settings > Performance.\nYou can also hold the 2 key to turn it on or off.
+این کلید میان کلید های نماد و فاصله قرار دارد.شما میتوانید 18 کارایی مختلف به این کلید نسبت دهید و ذخیره کنید.\nبرای تغییر کارایی این کلید روی آن تپ کنید و نگه دارید.	This key sits between the symbols key and space. You can assign it one of 18 different actions.\nTo change its action, tap and hold it.
+با سپاس از حمایت شما از ایران و ایرانی.\n\nبرای اتمام این راهنما کلید پایان را فشار دهید.	Thank you for your support.\n\nPress Finish to close this guide.
+برای شروع کلید بعدی را بزنید.	Press Next to start.
+برای ورود به بخش تنظیمات کلید تغییر زبان را فشار دهید و نگه دارید.\nهمچنین از طریق تنظیمات زبان گوشی خود نیز می توانید وارد بخش تنظیمات کیبرد شوید.	To open settings, press and hold the language switch key.\nYou can also open the keyboard settings from your phone's language settings.
+برای ورود به صفحه کلید عددی ماشین حسابی از طریق پاپ آپ کلید عدد 3 اقدام کنید.	To open the calculator-style number pad, use the popup of the 3 key.
+بعدی	Next
+به راهنمای Klid Board خوش آمدید!	Welcome to the Klid Board guide!
+بیش از 1300 شKlid Board یا ایموجی در کیبورد گنجانده شده است.برای استفاده از آنها دکمه نماد یا Sym را زده و نگهدارید.شKlid Boardها در 5 بخش اصلی تقسیم شده اند و کلید های برگشت به کیبورد و حدف در چپ و راست بخشها قرار دارد.	More than 1300 emoji are included. To use them, press and hold the symbols (Sym) key. Emoji are grouped into 5 sections, with keys to go back to the keyboard and to delete on the left and right.
+تایپ صوتی	Voice typing
+تایپ صوتی به شما این امکان را میدهد تا بتوانید با صحبت کردن متن مورد نظر خودتان رو تایپ کنید.برای دسترسی به این قابلیت کلید چند کاره رو در حال میکروفن قرار دهید و از آن به آسانی استفاده کنید.\nهمچنین برای تغییر زبان از کلید های En یا اب میتوانید استفاده کنید.	Voice typing lets you type by speaking. To use it, set the multi-function key to the microphone and use it any time.\nTo change the language, use the En or اب keys.
+تایپ مختلط	Mixed typing
+ترتیب چیدن کلید ها	Key layout
+تمام اعراب ها و نشانه های آوایی در پاپ آپ نقطه قرار دارند.	All diacritics and phonetic marks are in the popup of the dot key.
+تموم شد!	All done!
+تنظیمات ردیف پایین کیبرد	Bottom row settings
+تنظیمات ظاهر این کیبورد بی نهایت است!\nمیتوانید پوسته کیبورد خود را با رنگ های زیبا در حالت های لایه ای , دورانی , تک رنگ , والپیپر یا عکس دلخواه از گالری انتخاب کنید.همچنین 3 پوسته از پیش تعیین شده نیز وجود دارد.\n\n\nراهنمای تنظیمات پوسته\nاز تنظیمات/ظاهری/پوسته کیبورد یک پوسته انتخاب کنید.3 پوسته اول به صورت انفرادی و 4 پوسته بعدی مناسب برای شخصی سازی پس زمینه هستند.\nبرای تغییر پس زمینه از تنظیمات/ظاهری/پس زمینه اقدام کنید.\n4 حالت برا انتخاب وجود دارد.در بخش رنگ شما مجاز به انتخاب 10 رنگ هستید و حالت های مختلف را در بخش نمایشی مشاهده خواهید کرد.	The look of this keyboard is endlessly customizable!\nChoose a keyboard theme with beautiful colors in layered, radial or single-color modes, your wallpaper, or any photo from your gallery. There are also 3 preset themes.\n\n\nTheme settings guide\nPick a theme in Settings > Look > Keyboard theme. The first 3 themes stand alone and the next 4 are made for custom backgrounds.\nTo change the background, go to Settings > Look > Background.\nThere are 4 modes to choose from. In Color mode you can pick up to 10 colors and see the different styles in the preview.
+تنظیمات ظاهری	Look settings
+حروف عجیب	Fancy letters
+حروف عجیب حروفی هستند که میتوانید از آنها برای زیبا تر کردن نوشته ها استفاده کنید.	Fancy letters are characters you can use to make your writing look nicer.
+در این کیبرد کلیپ بردی پیشرفته قرار داده شده است.سه کلید برای استفاده از این قابلیت در این کیبرد وجود دارد.\n1 - پاپ آپ عدد 7 که به منظور انتخاب کل متن استفاده میشود.\n2 - پاپ آپ عدد 8 که به منظور کپی کردن متن انتخاب شده استفاده میشود.\n3 - پاپ آپ عدد 9 که به منظور جایگذاری آخرین متن کپی شده استفاده میشود.\n4 - پاپ آپ عدد 0 که به منظور ورود به بخش کلیپ برد استفاده میشود.در این بخش تمامی متن هایی که توسط کیبرد یا از درون سیستم کپی شده در این بخش ذخیره شده و با تپ کردن روی گزینه های نمایش داده شده میتوانید آنها را وارد کنید.در صورت اینکه متن ها وارد نشده بودند از کلید تازه سازی استفاده کنید.\nهمچنین میتوانید با نگه روی هر گزینه ، گزینه مورد نظر خودتون رو پاک کنید.	This keyboard has an advanced clipboard, used through these keys:\n1 - The 7 key popup selects all text.\n2 - The 8 key popup copies the selected text.\n3 - The 9 key popup pastes the last copied text.\n4 - The 0 key popup opens the clipboard. Everything copied with the keyboard or the system is saved there, and you can tap an item to insert it. If items don't show up, use Refresh.\nYou can also long-press an item to delete it.
+در زیر چند کاراکتر برای تایپ فانتزی تر می بینید.\n\n\nے شکسته مانند : پارسے  -> پاپ آپ (ی)\n\nه مانند : تہران  -> پاپ آپ (ه)\n\nڪ مانند : ڪلید برد  -> پاپ آپ (ک)\n\nکشش انتهای حروف مانند : زبانـ پارسیـ  -> پاپ آپ (نیم فاصله)\n\nبلند کننده حروف پارسی مانند : پارســــــــی  -> پاپ آپ (ت)\n\n\n\n\n\n\nدیگر کاراکتر های فانتزی در بخش (نماد/Sym) وجود دارد.	Here are a few characters for fancier Persian typing.\n\n\nBroken ye, as in: پارسے  -> popup of (ی)\n\nHe, as in: تہران  -> popup of (ه)\n\nKaf, as in: ڪلید برد  -> popup of (ک)\n\nLetter tail, as in: زبانـ پارسیـ  -> popup of (half-space)\n\nPersian letter stretcher, as in: پارســــــــی  -> popup of (ت)\n\n\n\n\n\n\nMore fancy characters are in the symbols (Sym) section.
+ردیف پایین در کیبرد را میتوانید از طریق گزینه های حالت تعویض زبان و حساسیت به ایمیل و... از بخش ظاهری در تنظیمات کیبرد بسته به علاقه خودتون تنظیم و ویرایش کنید.	You can set up the keyboard's bottom row the way you like with the language switch and email-awareness options in Settings > Look.
+شKlid Boardها (Emoji)	Emoji
+صفحات این راهنما دارای اسکرول اند.	Guide pages can be scrolled.
+صفحه کلید عددی	Number pad
+صفحه کلید فانتزی	Fancy keyboard
+صفحه کلید فانتزی به منظور نوشتن متن های انگلیسی به صورت فانتزی نیز گنجانده شده است.\nبرای استفاده از 4 صفحه موجود که به صورت فانتزی تایپ میکنند از پاپ آپ کلید 1 در زبان انگلیسی استفاده کنید.	A fancy keyboard is also included for writing English in fancy styles.\nTo use its 4 pages, open the popup of the 1 key on the English keyboard.
+قبلی	Previous
+لطفا به طور کامل راهنما را مطالعه کنید.	Please read the whole guide.
+لطفا به عقب بازگردید	Please go back
+نشانه های آوایی	Phonetic marks
+نیم فاصله	Half-space
+نیم فاصله کاراکتریست برای جدا کرد کلماتی که به هم می چسبند.فرق این کاراکتر با فاصله این است که میان دو حرف فاصله ایجاد نمی کند و همچنان دو حرف به هم نمی چسبند.\n\n\nمورد دیگر استفاده از نیم فاصله در پیام رسانیست.هنگامی که می خواید پیامی خالی به جایی بفرستید و اگر از فاصله استفاده کنید پیام توسط مقصد شناسایی نمی شود و یا پیام ارسال نمی شود.\n\nبه مثال های زیر توجه کنید.\n\nبرنامه  های     (استفاده از فاصله)\nبرنامه‌های     (استفاده از نیم فاصله)	The half-space (ZWNJ) separates letters that would otherwise join, without adding a visible space.\n\n\nIt is also handy in messengers: when you want to send an empty message, a normal space may be ignored or the message won't be sent.\n\nCompare these examples:\n\nبرنامه  های     (with a space)\nبرنامه‌های     (with a half-space)
+پاپ آپ	Popup
+پایان	Finish
+پنجره پاپ آپ برای انتخاب گزینه های بیشتر از یک دکمه وجود دارد.برای استفاده از این گزینه ها روی کلید مورد نظر تپ کنید و نگه دارید.	Many keys have a popup with more options. To use them, tap and hold the key.
+چند کاراکتر فانتزی	Fancy characters
+کلید های قابل شخصی سازی و کلید های مکان نما	Custom keys and cursor keys
+کلید چند کاره	Multi-function key
+کلیپ برد	Clipboard
+تمامی تنظیمات به حالت اصلی بازگردانده شدند	All settings were reset to default
+حذف	Delete
+مورد انتخاب شده	selected items
+برای پاک شدن کلید را نگه دارید	Hold to delete
+حذف شدند!	Deleted!
+حذف شد!	Deleted!
+انتخاب شده	Selected
+خطا:لطفا مجددا عکس پس زمینه را انتخاب کنید!	Error: please choose the background photo again!
+پنجره تست	Test window
+غیر فعال	Off
+تغییری انجام نگرفت!	Nothing changed!
+لطفا از عکس های سبک و زیر 2 مگابایت استفاده کنید تا مشکلی ایجاد نشود.	Please use light photos under 2 MB to avoid problems.
+شخصی سازی کلید	Customize key
+فونت استاندارد دستگاه شما	Your device's standard font
+فونت تبسم	Tabassom font
+فونت تیتر	Titr font
+فونت دست نویس	Handwriting font
+فونت رویا	Roya font
+فونت مهر	Mehr font
+فونت نازنین	Nazanin font
+فونت نسخ (پیشفرض اندروید)	Naskh font (Android default)
+فونت کودک	Koodak font
+فونت یکان	Yekan font
+متن	Text
+حذف شد	Deleted
+به کلیپ برد اضافه شد	Added to clipboard
+تایپ مختلط غیر فعال گردید.	Mixed typing turned off.
+تایپ مختلط فعال گردید.	Mixed typing turned on.
+جایگذاری شد	Pasted
+متنی برای کپی وجود ندارد!	No text to copy!
+هنگامی که تایپ مختلط فعال است,کلید شیفت بی اثر است.\nتایپ مختلط را خاموش کنید.	While mixed typing is on, the Shift key has no effect.\nTurn off mixed typing.
+خالی!	Empty!
+آذرباﻳﺠﺎﻧﻰ	Azerbaijani
+آلبانیایی	Albanian
+آلمانی	German
+اردو	Urdu
+ارمنی	Armenian
+ازبکی	Uzbek
+استونيايی	Estonian
+اسلواکی	Slovak
+اسلونیایی	Slovenian
+اسپانیایی	Spanish
+اسپرانتو	Esperanto
+افریکانس	Afrikaans
+امهری	Amharic
+اندونزيايی	Indonesian
+انگلیسی	English
+ايسلندی	Icelandic
+اکراينی	Ukrainian
+ایتالیایی	Italian
+ایرلندی	Irish
+ایگبو	Igbo
+باسکی	Basque
+برمه ای	Burmese
+بلاروسی	Belarusian
+بلغاری	Bulgarian
+بنگالی	Bengali
+بوسنیایی	Bosnian
+تاجیک	Tajik
+تاميلی	Tamil
+تايلندی	Thai
+ترکی استانبولی	Turkish
+تلوگو	Telugu
+جاوه ای	Javanese
+خمری	Khmer
+خوسایی	Xhosa
+دانمارکی	Danish
+روسی	Russian
+رومانيايی	Romanian
+زولو	Zulu
+ساموایی	Samoan
+سبوانو	Cebuano
+سندی	Sindhi
+سوئدی	Swedish
+سواهيلی	Swahili
+سوتو	Sesotho
+سودانی	Sundanese
+سومالیایی	Somali
+سینهالی	Sinhala
+شناسایی زبان	Detect language
+شونا	Shona
+صربی	Serbian
+عبری	Hebrew
+عربی	Arabic
+فارسی	Persian
+فرانسوی	French
+فريسی	Frisian
+فنلاندی	Finnish
+فیلیپینی	Filipino
+قرقیزی	Kyrgyz
+قزاقی	Kazakh
+كرسی	Corsican
+لائوسی	Lao
+لاتين	Latin
+لتونيايی	Latvian
+لهستانی	Polish
+لوگزامبورگی	Luxembourgish
+ليتوانيايی	Lithuanian
+مائوری	Maori
+مالايی	Malay
+مالاگاسی	Malagasy
+مالایالمی	Malayalam
+مالتی	Maltese
+مجاری	Hungarian
+مراتی	Marathi
+مغولی	Mongolian
+مقدونيه ای	Macedonian
+نروژی	Norwegian
+نپالی	Nepali
+هاوایی	Hawaiian
+هلندی	Dutch
+همونگ	Hmong
+هندی	Hindi
+هوسا	Hausa
+ولزی	Welsh
+ويتنامی	Vietnamese
+يونانی	Greek
+پرتغالی	Portuguese
+پشتو	Pashto
+پنجابی	Punjabi
+چوایی	Chichewa
+چینی	Chinese
+ژاپنی	Japanese
+کاتالان	Catalan
+کانارا	Kannada
+کرئول هائیتی	Haitian Creole
+کردی	Kurdish
+کره ای	Korean
+کرواتی	Croatian
+گاليک اسکاتلندی	Scottish Gaelic
+گالیسی	Galician
+گجراتی	Gujarati
+گرجی	Georgian
+یدیشی	Yiddish
+یوروبایی	Yoruba
+متنی وجود ندارد	No text
+متنی برای وجود ندارد	No text found
+ترجمه از	Translate from
+خطا:این متن قابل ترجمه نیست	Error: this text can't be translated
+خطا:متن قابل ترجمه نیست	Error: text can't be translated
+خطا:نامعتبر	Error: invalid
+خطای اینترنت	Internet error
+خطای تفسیر ترجمه	Error reading the translation
+متنی برای ترجمه وجود ندارد	No text to translate
+معنی:	Meaning:
+خطا:عکس زمینه سبکتری تنظیم کنید!	Error: set a lighter background photo!
+دستگاه شما از حالت استفاده از والپیپر پیشتیبانی نمیکند.از حالت دیگری استفاده کنید	Your device doesn't support the wallpaper mode. Please use another mode
+این قابلیت نیاز به نرم افزار جانبی گوگل دارد و این نرم افزار بر روی دستگاه شما نصب نیست.\nاگر اندروید 4.1 به بالا دارید برای دانلود از گزینه نسخه 4.1 استفاده کنید.\nاگر بعد از نصب نسخه 4.1 باز هم این پیام رو دریافت کردید بایستی از برنامه قدیمی تشخیص صدای گوگل استفاده کنید.برای این منظور شما باید اپ Voice Search را نصب کنید.\nبه دلیل قدیمی تر بودن Voice Search ممکن است در مارکت ها پیدا نکنید.در اینترنت جستجو کنید.\n\nاگر باز هم موفق نشدید به ما ایمیل بزنید.	This feature needs a Google companion app that isn't installed on your device.\nIf you have Android 4.1 or later, use the “Download version 4.1” option.\nIf you still get this message after installing version 4.1, you need Google's older voice recognition app, Voice Search.\nBecause Voice Search is older you may not find it in app stores; search for it online.\n\nIf it still doesn't work, email us.
+خطا در راه اندازی	Startup error
+دانلود Voice Search	Download Voice Search
+دانلود نسخه 4.1	Download version 4.1
+روی میکروفن تپ کنید	Tap the microphone
+تشخیص صدای گوگل فقط در اندروید 2.2 به بالا میسر است	Google voice recognition needs Android 2.2 or later
+صحبت کنید	Speak now
+صبر کنید...	Please wait...
+انتخاب کنید	Choose
+روی میکروفن ضربه بزنید	Tap the microphone
+حدس	Guess
+درسته.برو برای متن بعد	Correct. On to the next text
+دستگاه شما با این قابلیت سازگاری ندارد.	Your device doesn't support this feature.
+خطا:اتصال اینترنتی برقرار نشد	Error: no internet connection
+خطا:دسترسی میکروفون فعال نیست	Error: microphone permission is off
+خطا:سرور دچار خطا شد	Error: server error
+خطا:سرویس در حال استفاده است	Error: the service is busy
+خطا:ضبظ صدا با مشکل مواجه شد	Error: recording failed
+خطا:طولانی شدن اتصال به سرور (تایم اوت)	Error: server connection timed out
+خطا:مجددا سعی کنید	Error: please try again
+خطا:کلاینت با مشکل مواجه شد	Error: client error
+صحبتی شنیده نشد!	No speech heard!
+لطفا شمرده تر صحبت کنید	Please speak more clearly
+نسخه 3.0.0	Version 3.0.0
+کیبورد فارسی مدرن، سبک و بی‌تبلیغ	A modern, light, ad-free Persian keyboard
+✓ سازگار با اندروید ۵ تا ۱۶ و گوشی‌های ۶۴ بیتی\n✓ ایموجی سبک تلگرام با همان ترتیب\n✓ پوسته‌ها و فونت‌های تازه\n✓ کلیپ‌بورد امن و حالت ناشناس\n✓ بدون تبلیغ، بدون ردیاب، بدون ارسال داده	✓ Works on Android 5 to 16 and 64-bit phones\n✓ Telegram-style emoji in the same order\n✓ New themes and fonts\n✓ Secure clipboard and incognito mode\n✓ No ads, no trackers, no data sent
+45 درجه	45 degrees
+امتحان کنید!	Try it!
+انتخاب رنگ	Choose color
+بالا	Top
+تک رنگ	Single color
+جهت چیدن رنگ ها	Color direction
+رنگ 1	Color 1
+رنگ 10	Color 10
+رنگ 2	Color 2
+رنگ 3	Color 3
+رنگ 4	Color 4
+رنگ 5	Color 5
+رنگ 6	Color 6
+رنگ 7	Color 7
+رنگ 8	Color 8
+رنگ 9	Color 9
+طرز لایه بندی رنگ ها	Color layering
+عکس گالری	Gallery photo
+لطفا نوع پس زمینه را انتخاب کنید	Please choose a background type
+محل محور گردش	Pivot position
+وسط	Center
+پایین	Bottom
+پیشفرض	Default
+چند رنگ دورانی	Multi-color radial
+چند رنگ موازی	Multi-color parallel
+سایز حروف کلید ها	Key letter size
+متمایز بودن رنگ پس زمینه کلیدهای عددی	Distinct number key background
+متمایز بودن رنگ کلید های عملگر	Distinct function key color
+Klid Board رو توی لیست کیبوردها روشن کن، بعد برگرد همین‌جا.	Turn on Klid Board in the keyboard list, then come back here.
+انتخاب به‌عنوان پیش‌فرض	Set as default
+عالیه! حالا Klid Board رو کیبورد پیش‌فرض کن.	Great! Now make Klid Board your default keyboard.
+فعال‌سازی	Enable
+مرحله ۱ از ۲	Step 1 of 2
+مرحله ۲ از ۲	Step 2 of 2
+همه‌چی آماده‌ست ✨ Klid Board فعاله و می‌تونی تایپ کنی.	All set ✨ Klid Board is active and you can start typing.
+کیبورد فارسی مدرن	Modern Persian keyboard
+تنظیم دستی اندازه کلید ها	Set key size manually
+تنظیم دستی حاشیه و فاصله کلید ها	Set key margins & spacing manually
+فاصله افقی کلید ها (پیکسل)	Horizontal key spacing (px)
+فاصله ردیف های کلید ها (پیکسل)	Key row spacing (px)
+نسبت ارتفاع کیبورد به کل صفحه در حالت افقی	Keyboard height ratio in landscape
+نسبت ارتفاع کیبورد به کل صفحه در حالت عمودی	Keyboard height ratio in portrait
+شدت ویبره را تعیین کنید.هنگامی که متغیر را رها کنید تغییرات ذخیره خواهند شد.	Set the vibration strength. Changes are saved when you release the slider.
+برچسب روی کلید:	Key label:
+لغو	Cancel
+متنی که قرار است تایپ شود:	Text to type:
+تایید	OK
+آیا از حذف کامل لغات یادگرفته شده توسط کیبورد اطمینان دارید؟	Delete all words the keyboard has learned?
+بله	Yes
+خیر	No
+برای تست اینجا تاچ کنید	Tap here to test
+در صورت فعال بودن این گزینه هنگام فعال بودن صفحه کلید امکان تغییر میزان صدا وجود نخواهد داشت.	When this is on, the volume can't be changed while the keyboard is open.
+شما میتوانید در این صفحه کلید از کلید های صدای دستگاه خود برای جابجایی خط مکان نمای تایپ هنگام تایپ استفاده کنید.همچنین میتوانید تنظیم این گزینه را در تنظیمات/سخت افزاری تغییر دهید.	You can use your device's volume keys to move the cursor while typing. You can change this option in Settings > Hardware.
+غیر فعال باشد	Off
+فعال باشد	On
+تازه سازی	Refresh
+تلاش دوباره	Try again
+حدس1	Guess 1
+حدس2	Guess 2
+حدس3	Guess 3
+حدس4	Guess 4
+حدس5	Guess 5
+حدف موارد انتخاب شده	Delete selected items
+پاک کردن همه	Clear all
+ارقام انگلیسی	English digits
+ارقام فارسی	Persian digits
+اسکرول کنید تا تمامی گزینه ها را ببینید	Scroll to see all options
+اطلاعات من	My info
+اعداد یا کلمات خود را سلکت کنید	Select your numbers or words
+اعراب گذار متن	Text diacritics
+ترجمه از:	Translate from:
+ترجمه به	Translate to
+ترجمه متن	Translate text
+ترجمه‌ی متن	Translate text
+ترکیبی رندوم	Random mix
+تشدید	Tashdid
+جایگذاری	Paste
+جدا کردن ۲ تایی	Split by 2
+جدا کننده متون	Text separator
+جداکردن ۳ تایی	Split by 3
+حالت یک‌دستی	One-handed mode
+زیبا ساز متن	Text beautifier
+ساکن	Sukun
+شماره شبا	IBAN number
+شماره کارت	Card number
+ضمه	Damma
+فتحه	Fatha
+معنی :	Meaning:
+کسره	Kasra
+یکی از حالتهای زیر را انتخاب کنید تا اعراب مورد نظر بر روی حروف بنشیند	Pick a mode below to put that diacritic on the letters
+یکی از حالتهای زیر را انتخاب کنید تا حروف مشابه در متن شما به حالت انتخاب شده تغییر یابند.	Pick a mode below to change similar letters in your text to the selected style.
+0.1 ثانیه	0.1 s
+0.2 ثانیه	0.2 s
+0.3 ثانیه	0.3 s
+0.4 ثانیه	0.4 s
+0.6 ثانیه	0.6 s
+0.8 ثانیه	0.8 s
+1.0 ثانیه	1.0 s
+انتخاب بر اساس آخرین حالت کیبورد (پیشفرض)	Based on the keyboard's last state (default)
+اپل آی او اس	Apple iOS
+بستن صفحه کلید	Close keyboard
+تعویض زبان با کشیدن کلید فاصله	Switch language by swiping space
+تغییر زبان	Switch language
+خاکستری (روشن)	Gray (light)
+خاکستری متریال	Material gray
+خط باریک متن سفید	Thin line, white text
+خط باریک متن مشکی	Thin line, black text
+خط بعدی (اینتر)	New line (Enter)
+رفتن به اعداد	Go to numbers
+سامسونگ Nature UX 4	Samsung Nature UX 4
+سامسونگ Nature UX 6	Samsung Nature UX 6
+سفید (پیشفرض)	White (default)
+سفید متریال	Material white
+شیشه ای , متن سفید	Glass, white text
+شیشه ای , متن مشکی	Glass, black text
+شیشه ای برجسته , متن سفید	Raised glass, white text
+شیشه ای برجسته , متن مشکی	Raised glass, black text
+علامت سوال	Question mark
+مشکی (Klid Board)	Black (Klid Board)
+نقطه	Period
+نمایش کلید تعویض زبان (بزرگتر بودن کلید فاصله)	Show language key (wider space bar)
+نمایش کلید تعویض زبان (بزرگتر بودن کلید فاصله-متمرکز در راست)	Show language key (wider space bar, right-aligned)
+نمایش کلید تعویض زبان(متمرکز در راست)	Show language key (right-aligned)
+پاک کردن آخرین کاراکتر	Delete last character
+چیدن بر اساس تلفن های قدیمی نوکیا	Old Nokia phones layout
+چیدن بر اساس کیبرد اچ تی سی	HTC keyboard layout
+چیدن بر اساس کیبرد سامسونگ	Samsung keyboard layout
+چیدن بر اساس کیبرد سونی	Sony keyboard layout
+چیدن بر اساس کیبرد هواوی	Huawei keyboard layout
+چیدن بر اساس کیبرد گوگل	Google keyboard layout
+کاری انجام نشود	Do nothing
+✨ آبی شب (جدید)	✨ Night blue (new)
+✨ آی‌او‌اس جدید (جدید)	✨ New iOS (new)
+✨ بنفش شب	✨ Night purple
+✨ زعفرانی	✨ Saffron
+✨ شب ایرانی	✨ Persian night
+✨ صورتی ملایم (جدید)	✨ Soft pink (new)
+✨ فیروزه‌ای	✨ Turquoise
+✨ لاجوردی	✨ Lapis
+✨ متریال یو تیره (جدید)	✨ Material You dark (new)
+✨ متریال یو روشن (جدید)	✨ Material You light (new)
+✨ مرجانی	✨ Coral
+✨ مشکی مطلق AMOLED (جدید)	✨ Pure black AMOLED (new)
+✨ نعنایی	✨ Mint
+✨ کاغذی بدون حاشیه	✨ Borderless paper
+✨ گرافیت بدون حاشیه	✨ Borderless graphite
+✨ گوگل تیره	✨ Google dark
+✨ گوگل روشن	✨ Google light
+✨ یاسی	✨ Lilac
+🌙 صورتی شب	🌙 Night pink
+🍑 هلویی	🍑 Peach
+🍓 شیر توت‌فرنگی	🍓 Strawberry milk
+🍭 پشمک	🍭 Cotton candy
+🎨 رنگ والپیپر – تیره (Material You)	🎨 Wallpaper colors – dark (Material You)
+🎨 رنگ والپیپر – روشن (Material You)	🎨 Wallpaper colors – light (Material You)
+💗 صورتی کیوت	💗 Cute pink
+🩵 آبی نوزادی	🩵 Baby blue
+Klid Board دچار خطای ناگهانی شد!	Klid Board crashed unexpectedly!
+ارتقا	Upgrade
+از کمک شما صمیمانه سپاسگزاریم	Thank you so much for your help
+اوه,مثل اینکه یه مشکلی پیش اومده!	Oops, looks like something went wrong!
+اگر توضیح یا نظری در مورد این مشکل دارید در کادر زیر بنویسید	If you have any notes about this problem, write them below
+این برنامه با یک خطا روبرو شده است.جای هیچ نگرانی نیست!.فقط کافیه این پنجره رو تایید کنید و به وسیله برنامه ایمیل خودتون توضیحات پیرامون این خطا رو برای ما بفرستید تا در اولین فرصت مشکل برطرف بشه:)	The app ran into an error. Nothing to worry about! Just confirm this window and send us the details with your email app so we can fix it as soon as possible :)
+بله، می پذیرم	Yes, I agree
+جستجو	Search
+دانلود apk ...	Downloading apk ...
+رفتن	Go
+ساخته‌شده با ❤️ توسط میلاد	Made with ❤️ by Milad
+لطفا برای استفاده کامل از برنامه "گوگل پلی سرویس" را نصب کنید.	Please install “Google Play services” to use all features of the app.
+نصب و ارتقا	Install & upgrade
+نه، نمی پذیرم	No, I don't agree
+پوشه	Folder
+پوشه جدید	New folder
+گیت‌هاب	GitHub
+Klid Board نسخه 3.3.0	Klid Board version 3.3.0
+امکانات مرتبط با سخت افزار را کنترل کنید.	Control hardware-related features.
+انتخاب ورودی پیشفرض	Default input
+انگشتت رو روی کلید پاک‌کردن به چپ بکش تا کلمه‌به‌کلمه پاک بشه.	Swipe left on the backspace key to delete word by word.
+اگر کیبورد بسته شد، گزارش خطا اینجاست تا بفرستی و درستش کنیم.	If the keyboard crashed, the error report is here so you can send it and we can fix it.
+ایموجی‌ها با طرح و ترتیب تلگرام نمایش داده می‌شوند و در همه برنامه‌ها درست ارسال می‌شوند.	Emoji are shown in Telegram's design and order and send correctly in every app.
+ایمیل، رمز، آدرس کریپتو، کارت و… با یک لمس از نوار هوشمند	Email, password, crypto address, card and more with one tap from the smart bar
+با تغییر سرعت عملکرد کلید های دو ضربه ای مانند ض,ظ و ... سرعت تایپ خود را افزایش دهید	Type faster by changing the speed of double-tap keys like ض, ظ, …
+با غیر فعال کردن این گزینه کلمات حدس زده شده نمایش داده نمیشوند	When off, word suggestions are not shown
+با فعال بودن این گزینه در تایپ فارسی اعداد لاتین خواهند بود.	When on, numbers are typed as Latin digits on the Persian keyboard.
+با فعال بودن این گزینه در زبان انگلیسی همیشه اول هر کلمه به صورت بزرگ تایپ میشود.	When on, the first letter of each English word is always capitalized.
+با فعال بودن این گزینه شکلک های پیشفرض گوشی شما نمایش داده می شود.## نکته:ممکن است در برخی دستگاه ها نمایش داده نشود!	When on, your phone's default emoji are shown.## Note: may not show on some devices!
+با فعال بودن این گزینه هنگامی که در حال تایپ با زبان انگلیسی یا فارسی هستید ردیف اعداد نمایش داده می شوند.	When on, the number row is shown while typing in English or Persian.
+با فعال بودن این گزینه هنگامی که در صفحه نماد ها هستید بعد از استفاده از فاصله به زبان اصلی برخواهید گشت.	When on, you return to the main language after typing a space on the symbols page.
+با فعال بودن این گزینه هنگامی که پنجره متن دارای خاصیت ایمیل یا آدرس وب باشد یک کلید برای دسترسی به دامنه و... در ردیف پایین نمایش داده خواهد شد.	When on, a key for domains and more is shown in the bottom row when the field is an email or web address.
+با فعال بودن این گزینه کلماتی که حرف دیگری در پاپ آپ و یا تاچ طولانی خود دارند نمایش داده میشود.	When on, keys with another letter in their popup or long press show it.
+با فعالسازی این گزینه با دو ضربه بر روی کلید ها حرف دوم کلید ها تایپ خواهد شد.	When on, double-tapping a key types its second letter.
+با فعالسازی این گزینه به طور خودکار پس از لمس کلید فاصله کلمه ای که در وسط نوار قرار دارد به طور کامل تایپ خواهد شد.	When on, tapping space automatically completes the word in the middle of the bar.
+با فعالسازی این گزینه میتوانید از تایپ شدن حروف نزدیک به هم در هنگام تایپ جلوگیری کنید.	When on, nearby letters aren't typed together by accident.
+با فعالسازی این گزینه میتوانید از چند لمس در تایپ بهره مند شوید.	When on, you can use multi-touch while typing.
+با فعالسازی این گزینه میتوانید با کلید های صدا مکان نما را جابجا کنید.	When on, you can move the cursor with the volume keys.
+با فعالسازی این گزینه نوار هوشمند در بالای صفحه کلید فعال و یادگیری کلمات روشن خواهد شد.	When on, the smart bar is shown above the keyboard and word learning is enabled.
+با فعالسازی این گزینه هنگام تایپ انگلیسی حروف به صورت تصادفی کوچک و بزرگ تایپ میشوند.	When on, English letters are typed in random upper and lower case.
+با فعالسازی این گزینه پخش صدا هنگام تایپ فعال می شود.	When on, a sound plays while typing.
+با فعالسازی این گزینه پس زمینه نوار هوشمند با صفحه کلید یکسان خواهد شد.	When on, the smart bar background matches the keyboard.
+با کشیدن انگشت روی کلید فاصله، مکان‌نما جابجا می‌شه (به‌جای تغییر زبان با کشیدن).	Swipe on the space bar to move the cursor (instead of switching language).
+برگشت خودکار به صفحه زبان	Auto-return to language page
+بک اپ از تنظیمات	Back up settings
+بک اپ از متون ذخیره شده	Back up saved texts
+تاخیر جابجایی	Move delay
+ترتیب و نوع چیدن کلید ها را تعیین کنید.	Choose the order and type of key layout.
+تغییر رنگ پس زمینه	Change background color
+تمامی کلمات یادگرفته شده توسط کیبرد حذف خواهند شد.	All words learned by the keyboard will be deleted.
+تنظیمات کلید ها فونت و متن	Key font & label settings
+تکمیل خودکار	Autocomplete
+جابجایی مکان نما	Move cursor
+جابجایی مکان‌نما با کشیدن فاصله	Move cursor by swiping space
+حالت تعویض زبان و ردیف پایین	Language switch & bottom row
+حالت ناشناس، گزارش خطا و اطلاعات نسخه مدرن	Incognito mode, crash report and version info
+حذف دیتابیس کلمات	Delete word database
+حذف کلمه با کشیدن بک‌اسپیس	Delete words by swiping backspace
+حساسیت به ایمیل و آدرس وب	Email & web address awareness
+در فیلدهای رمز عبور و تب‌های ناشناس مرورگر، کلمات تایپ‌شده یاد گرفته و ذخیره نمی‌شوند.	In password fields and private browser tabs, typed words are not learned or saved.
+درباره Klid Board	About Klid Board
+راهنمای استفاده از کیبورد و نکات ضروری آن را ببینید.	See how to use the keyboard and its essential tips.
+ردیف اعداد لاتین	Latin number row
+رنگ پس زمینه کیبرد را شخصی سازی کنید.	Customize the keyboard background color.
+روی صفحه‌کلید فارسی، شیفت و بعد فاصله رو بزن تا نیم‌فاصله تایپ بشه (مثل «می‌روم»).	On the Persian keyboard, tap Shift then Space to type a half-space (as in «می‌روم»).
+ریست کردن کل تنظیمات	Reset all settings
+ریستور تنظیمات	Restore settings
+ریستور متون ذخیره شده	Restore saved texts
+سازگار با اندروید ۵ تا ۱۶ • ایموجی یونیکد ۱۷ • بدون تبلیغ و ردیاب	Works on Android 5 to 16 • Unicode 17 emoji • No ads or trackers
+سایز کلید ها در حالت عمودی و افقی و ارتفاع ردیف ها را تغییر دهید.	Change key size in portrait and landscape and the row height.
+سوییپ بالا	Swipe up
+سوییپ راست	Swipe right
+سوییپ پایین	Swipe down
+سوییپ چپ	Swipe left
+شخصی سازی بیشتر ظاهر کیبورد	More keyboard look options
+شخصی سازی نوار هوشمند	Customize smart bar
+شدت ویبره	Vibration strength
+شدت ویبره هنگام تایپ را کنترل نمایید.	Control vibration strength while typing.
+شکلک های پیشفرض	Default emoji
+ظاهر و پوسته	Look & theme
+ظاهر کیبورد را از بین گزینه های مختلف انتخاب کنید.	Choose the keyboard look from different options.
+فعالسازی نوار هوشمند	Enable smart bar
+لرزش، صدا و سخت‌افزار	Vibration, sound & hardware
+مالتی تاچ	Multi-touch
+متون حدس کلمه	Word suggestions
+مدت عملکرد دو ضربه	Double-tap duration
+می توانید با تنظیم چهار میانبر سوییپ سرعت خود را هنگام تایپ افزایش دهید.	Type faster by setting four swipe shortcuts.
+می توانید با شخصی سازی کلید های نوار هوشمند بر کارایی کیبورد بیافزایید.	Make the keyboard more useful by customizing the smart bar keys.
+می توانید دو رنگ بودن کلید ها سایز متن کلید ها و فونت کلید ها را تعیین کنید.	Set two-tone keys, key text size and key font.
+میانبر های سوییپ	Swipe shortcuts
+نمایش حرف دوم کلید ها	Show second letter on keys
+نمایش ردیف اعداد	Show number row
+نوار هوشمند حدس کلمه را کنترل کنید.	Control the word suggestion bar.
+نوع عملکرد برای تعویض زبان و همچنین شمایل ردیف پایین کیبرد را تعیین کنید.	Choose how language switching works and how the bottom row looks.
+نیم‌فاصله با Shift + فاصله	Half-space with Shift + Space
+ورودی پیشفرض هنگام باز شدن کیبورد را انتخاب کنید.	Choose the default input when the keyboard opens.
+پس زمینه صفحه کلید	Keyboard background
+پشتیبان را هرجا خواستی ذخیره کن (مثلاً Download یا گوگل درایو) و بعداً برگردان.	Save the backup anywhere you like (e.g. Download or Google Drive) and restore it later.
+پشتیبان‌گیری و بازیابی	Backup & restore
+پوسته کیبورد	Keyboard theme
+پیش نمایش دکمه ها	Key preview
+کارایی	Performance
+کارایی و امکانات کیبورد را کنترل کنید.	Control keyboard features and performance.
+کلید ابزار	Tools key
+کلید انتخاب کل متن	Select all key
+کلید انتقال مکان نما به راست	Cursor right key
+کلید انتقال مکان نما به چپ	Cursor left key
+کلید برش	Cut key
+کلید جایگذاری	Paste key
+کلید سرچ گوگل	Google search key
+کلید شکلک	Emoji key
+کلید های دو ضربه ای	Double-tap keys
+کلید های قابل شخصی سازی	Custom keys
+کلید های قابل شخصی سازی پاپ آپ اینتر را ویرایش کنید.	Edit the custom keys in the Enter key popup.
+کلید کلیپ برد	Clipboard key
+کلید کپی	Copy key
+دو رنگ بودن کلیدهای عدد و عملیاتی (و تنظیمات قدیمی فونت).	Two-tone number and function keys (and the old font settings).
+رنگ دو‌گانه‌ی کلیدها	Two-tone keys
+فونت و اندازه‌ی حروف	Font & letter size
+هر فونت رو روی یه کیبورد کوچیک ببین و انتخاب کن.	See each font on a mini keyboard and pick one.
+Klid Board نسخه 3.3.1	Klid Board version 3.3.1
+زبان برنامه	App language
+زبان برنامه / App language	App language
+فارسی (پیش‌فرض)	Persian (default)
+نسخه‌ی %s · %s	Version %s · %s
+نصب نسخه‌ی %s	Install version %s
+دیگه %s رو رد نکن	Stop skipping %s
+اندازه: %s	Size: %s
+هنوز چیزی برای «%s» ذخیره نکردی	You haven't saved any %s yet
+%s مورد	%s items
+هر چندتا %s که بخوای اضافه کن و براش یه اسم بذار.	Add as many %s entries as you like and give each one a name.
++  افزودن %s	+  Add %s
+افزودن %s	Add %s
+«%s» روی کیبورد اینجاست	“%s” sits here on the keyboard
+سبک «%s» روشن شد	“%s” style turned on
+نسخه‌ی فعلی تو: %s	Your current version: %s
+نسخه‌ی %s کلید برد آماده‌ست	Klid Board %s is ready
+در حال دانلود… %s٪	Downloading… %s%
+به‌روزرسانی انجام نشد: %s	Update failed: %s
+نصب انجام نشد: %s	Install failed: %s
+خطا: %s	Error: %s
+کیبرد سامسونگ	Samsung keyboard
+کیبرد گوگل	Google keyboard
+کیبرد سونی	Sony keyboard
+کیبرد هواوی	Huawei keyboard
+کیبرد اچ تی سی	HTC keyboard
+تلفن های قدیمی نوکیا	Old Nokia phones
+کلید زبان (بزرگتر بودن کلید فاصله)	Language key (wider space bar)
+کلید زبان (بزرگتر بودن کلید فاصله-متمرکز در راست)	Language key (wider space, right-aligned)
+کلید زبان(متمرکز در راست)	Language key (right-aligned)
+استاندارد دستگاه شما	Device standard
+نسخ (پیشفرض اندروید)	Naskh (Android default)
+یکان	Yekan
+تبسم	Tabassom
+تیتر	Titr
+دست نویس	Handwriting
+رویا	Roya
+نازنین	Nazanin
+کودک	Koodak
+وزیرمتن	Vazirmatn
+استعداد	Estedad
+ساحل	Sahel
+شبنم	Shabnam
+صمیم	Samim
+میترا	Mitra
+مهر	Mehr
+متن رو انتخاب کن یا بنویس، بعد «ترجمه» رو بزن	Select or type some text, then tap “Translate”
+در حال ترجمه…	Translating…
+خالی	Empty
+بستن ترجمه	Close translate
+جابه‌جا کردن زبان‌ها	Swap languages
+متن رو اینجا بنویس…	Type here…
+ترجمه اینجا نشون داده می‌شه	The translation shows here
+تشخیص خودکار	Detect language
+اول متن رو بنویس یا انتخاب کن	Type or select some text first
+صبر کن…	Wait…
+ترجمه‌ای پیدا نشد	No translation found
+جایی برای نوشتن پیدا نشد	No text field to write into
+اول «ترجمه» رو بزن	Tap “Translate” first
+اول زبان مبدأ رو انتخاب کن	Pick the source language first
+اینترنت وصل نیست یا خیلی کنده، دوباره امتحان کن	No internet or it is too slow, try again
+سرویس ترجمه الان جواب نمی‌ده، کمی بعد دوباره امتحان کن	The translation service is not answering, try again in a bit
+کلاسیک (طرح پوسته)	Classic (theme's own)
+مثل Gboard	Like Gboard
+کاملاً گرد	Fully round
+بدون قاب	Borderless
+شکل کلیدها	Key shape
+اعداد روی ردیف بالای حروف	Numbers on the top letter row
+وقتی ردیف اعداد خاموشه؛ نگه داشتن کلید عددش رو می‌نویسه	When the number row is off; long-press a key to type its number
+کاشی‌های رنگی	Colourful tiles
+دکمه‌های کپسولی مثل Gboard	Pill buttons like Gboard
+ظاهر منوی امکانات	Tools menu look
+جستجوی ایموجی	Emoji search
+حالت ناشناس	Incognito
+حالت ناشناس روشن شد: کلمه‌ها، ایموجی‌های اخیر و کلیپ‌بورد ذخیره نمی‌شن	Incognito is on: words, recent emoji and clipboard are not saved
+حالت ناشناس خاموش شد	Incognito is off
+جستجوی ایموجی… (فارسی یا English)	Search emoji… (Persian or English)
+یه کلمه بنویس، مثلاً «خنده» یا «قلب»	Type a word, e.g. "laugh" or "heart"
+ایموجی‌ای پیدا نشد	No emoji found
+پیشنهاد چسباندن متن کپی‌شده	Suggest recently copied text
+تا یه دقیقه بعد از کپی، متن (و لینک، شماره یا کد داخلش) بالای کیبورد میاد	For a minute after copying, the text (and any link, number or code in it) shows above the keyboard
+شمسی، میلادی یا قمری؛ هر کدوم رو بزنی همون نوشته می‌شه	Solar Hijri, Gregorian or lunar Hijri: tap one and it is typed as shown
+اسلش‌خورده	Slashed
+دو خط زیر	Double underline
+ف ا ص ل ه	S p a c e d
+گوشه‌گرد	Rounded
+دایره	Circle
+شکل‌دار	Shapes
+پاستلی	Pastel
+خطی	Outline
+غروب	Sunset
+ساده	Plain
+سبک آیکون‌ها	Icon style
+روی کیبورد، منوی 👤 با این سبک نشون داده می‌شه	The 👤 menu on the keyboard uses this style
+آیکون: پیش‌فرض	Icon: default
+تشخیص خودکار: %s	Detected: %s
+تغییر	Change
+خودکار	Automatic
+آیکون دسته	Category icon
+بانک‌ها	Banks
+کارت‌ها و کیف‌پول‌ها	Cards & wallets
+ارزهای دیجیتال	Crypto
+انتخاب آیکون	Choose icon

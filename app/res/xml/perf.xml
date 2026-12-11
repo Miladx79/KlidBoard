@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceScreen android:icon="@drawable/km_pi_info" android:title="درباره Klid Board">
+        <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.activities.About" />
+    </PreferenceScreen>
+    <PreferenceScreen android:icon="@drawable/km_pi_help" android:title="راهنما" android:summary="راهنمای استفاده از کیبورد و نکات ضروری آن را ببینید.">
+        <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.activities.Quick" />
+    </PreferenceScreen>
+    <PreferenceCategory android:title="تنظیمات">
+        <PreferenceScreen android:icon="@drawable/km_pi_palette" android:title="ظاهر و پوسته" android:summary="شخصی سازی بیشتر ظاهر کیبورد">
+            <ListPreference android:entries="@array/theme" android:title="پوسته کیبورد" android:key="theme" android:summary="ظاهر کیبورد را از بین گزینه های مختلف انتخاب کنید." android:defaultValue="8" android:entryValues="@array/themeval" />
+            <PreferenceScreen android:title="تغییر رنگ پس زمینه" android:summary="رنگ پس زمینه کیبرد را شخصی سازی کنید.">
+                <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.customize.BackgroundChanger" />
+            </PreferenceScreen>
+            <PreferenceScreen android:title="اندازه و فاصله کلید ها" android:summary="سایز کلید ها در حالت عمودی و افقی و ارتفاع ردیف ها را تغییر دهید.">
+                <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.customize.SizeChanger" />
+            </PreferenceScreen>
+            <PreferenceScreen android:title="تنظیمات کلید ها فونت و متن" android:summary="می توانید دو رنگ بودن کلید ها سایز متن کلید ها و فونت کلید ها را تعیین کنید.">
+                <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.customize.KeyOptim" />
+            </PreferenceScreen>
+            <ListPreference android:entries="@array/ordertype" android:title="ترتیب چیدن کلید ها" android:key="order" android:summary="ترتیب و نوع چیدن کلید ها را تعیین کنید." android:defaultValue="1" android:entryValues="@array/ordertypeval" />
+            <ListPreference android:entries="@array/downrow" android:title="حالت تعویض زبان و ردیف پایین" android:key="downrow" android:summary="نوع عملکرد برای تعویض زبان و همچنین شمایل ردیف پایین کیبرد را تعیین کنید." android:defaultValue="1" android:entryValues="@array/downrowval" />
+            <CheckBoxPreference android:title="شکلک های پیشفرض" android:key="defEmoji" android:summary="با فعال بودن این گزینه شکلک های پیشفرض گوشی شما نمایش داده می شود.## نکته:ممکن است در برخی دستگاه ها نمایش داده نشود!" android:defaultValue="false" />
+            <CheckBoxPreference android:title="نمایش ردیف اعداد" android:key="hidenumber" android:summary="با فعال بودن این گزینه هنگامی که در حال تایپ با زبان انگلیسی یا فارسی هستید ردیف اعداد نمایش داده می شوند." android:defaultValue="true" />
+            <CheckBoxPreference android:title="ردیف اعداد لاتین" android:key="latinnum" android:summary="با فعال بودن این گزینه در تایپ فارسی اعداد لاتین خواهند بود." android:defaultValue="false" />
+            <CheckBoxPreference android:title="حساسیت به ایمیل و آدرس وب" android:key="mdomain" android:summary="با فعال بودن این گزینه هنگامی که پنجره متن دارای خاصیت ایمیل یا آدرس وب باشد یک کلید برای دسترسی به دامنه و... در ردیف پایین نمایش داده خواهد شد." android:defaultValue="true" />
+            <CheckBoxPreference android:title="نمایش حرف دوم کلید ها" android:key="mshows" android:summary="با فعال بودن این گزینه کلماتی که حرف دیگری در پاپ آپ و یا تاچ طولانی خود دارند نمایش داده میشود." android:defaultValue="true" />
+            <CheckBoxPreference android:title="پیش نمایش دکمه ها" android:key="preview" android:defaultValue="false" />
+        </PreferenceScreen>
+        <PreferenceScreen android:icon="@drawable/km_pi_bolt" android:title="کارایی" android:summary="کارایی و امکانات کیبورد را کنترل کنید.">
+            <PreferenceScreen android:title="میانبر های سوییپ" android:summary="می توانید با تنظیم چهار میانبر سوییپ سرعت خود را هنگام تایپ افزایش دهید.">
+                <ListPreference android:entries="@array/swips" android:title="سوییپ بالا" android:key="swipup" android:entryValues="@array/swipsval" />
+                <ListPreference android:entries="@array/swips" android:title="سوییپ پایین" android:key="swipdown" android:entryValues="@array/swipsval" />
+                <ListPreference android:entries="@array/swips" android:title="سوییپ چپ" android:key="swipleft" android:entryValues="@array/swipsval" />
+                <ListPreference android:entries="@array/swips" android:title="سوییپ راست" android:key="swipright" android:entryValues="@array/swipsval" />
+            </PreferenceScreen>
+            <PreferenceScreen android:title="کلید های قابل شخصی سازی" android:summary="کلید های قابل شخصی سازی پاپ آپ اینتر را ویرایش کنید.">
+                <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.customize.CustomKeys" />
+            </PreferenceScreen>
+            <CheckBoxPreference android:title="کلید های دو ضربه ای" android:key="twotap" android:summary="با فعالسازی این گزینه با دو ضربه بر روی کلید ها حرف دوم کلید ها تایپ خواهد شد." android:defaultValue="true" />
+            <ListPreference android:entries="@array/time" android:title="مدت عملکرد دو ضربه" android:key="time" android:summary="با تغییر سرعت عملکرد کلید های دو ضربه ای مانند ض,ظ و ... سرعت تایپ خود را افزایش دهید" android:defaultValue="300" android:entryValues="@array/timeval" />
+            <CheckBoxPreference android:title="تایپ مختلط" android:key="mcapsr" android:summary="با فعالسازی این گزینه هنگام تایپ انگلیسی حروف به صورت تصادفی کوچک و بزرگ تایپ میشوند." android:defaultValue="false" />
+            <CheckBoxPreference android:title="حرف بزرگ اول کلمه" android:key="mcapsing" android:summary="با فعال بودن این گزینه در زبان انگلیسی همیشه اول هر کلمه به صورت بزرگ تایپ میشود." android:defaultValue="true" />
+            <CheckBoxPreference android:title="برگشت خودکار به صفحه زبان" android:key="mssym" android:summary="با فعال بودن این گزینه هنگامی که در صفحه نماد ها هستید بعد از استفاده از فاصله به زبان اصلی برخواهید گشت." android:defaultValue="true" />
+            <ListPreference android:entries="@array/langset" android:title="انتخاب ورودی پیشفرض" android:key="langset" android:summary="ورودی پیشفرض هنگام باز شدن کیبورد را انتخاب کنید." android:defaultValue="3" android:entryValues="@array/langsetval" />
+        </PreferenceScreen>
+        <PreferenceScreen android:icon="@drawable/km_pi_bar" android:title="نوار هوشمند" android:summary="نوار هوشمند حدس کلمه را کنترل کنید.">
+            <CheckBoxPreference android:title="فعالسازی نوار هوشمند" android:key="sbarenable" android:summary="با فعالسازی این گزینه نوار هوشمند در بالای صفحه کلید فعال و یادگیری کلمات روشن خواهد شد." android:defaultValue="true" />
+            <CheckBoxPreference android:title="پس زمینه صفحه کلید" android:key="sbarkbtheme" android:summary="با فعالسازی این گزینه پس زمینه نوار هوشمند با صفحه کلید یکسان خواهد شد." android:defaultValue="true" />
+            <CheckBoxPreference android:title="تکمیل خودکار" android:key="sbarautocomp" android:summary="با فعالسازی این گزینه به طور خودکار پس از لمس کلید فاصله کلمه ای که در وسط نوار قرار دارد به طور کامل تایپ خواهد شد." android:defaultValue="false" />
+            <PreferenceScreen android:title="شخصی سازی نوار هوشمند" android:summary="می توانید با شخصی سازی کلید های نوار هوشمند بر کارایی کیبورد بیافزایید.">
+                <CheckBoxPreference android:title="کلید شکلک" android:key="sbar_ch_emoji" android:defaultValue="true" />
+                <CheckBoxPreference android:title="کلید ابزار" android:key="sbar_ch_tool" android:defaultValue="true" />
+                <CheckBoxPreference android:title="کلید سرچ گوگل" android:key="sbar_ch_google" android:defaultValue="false" />
+                <CheckBoxPreference android:title="کلید انتقال مکان نما به چپ" android:key="sbar_ch_ctl" android:defaultValue="false" />
+                <CheckBoxPreference android:title="کلید انتقال مکان نما به راست" android:key="sbar_ch_ctr" android:defaultValue="false" />
+                <CheckBoxPreference android:title="کلید انتخاب کل متن" android:key="sbar_ch_alls" android:defaultValue="true" />
+                <CheckBoxPreference android:title="متون حدس کلمه" android:key="sbar_ch_guesslay" android:summary="با غیر فعال کردن این گزینه کلمات حدس زده شده نمایش داده نمیشوند" android:defaultValue="true" />
+                <CheckBoxPreference android:title="کلید برش" android:key="sbar_ch_cut" android:defaultValue="false" />
+                <CheckBoxPreference android:title="کلید کپی" android:key="sbar_ch_copy" android:defaultValue="true" />
+                <CheckBoxPreference android:title="کلید جایگذاری" android:key="sbar_ch_paste" android:defaultValue="true" />
+                <CheckBoxPreference android:title="کلید کلیپ برد" android:key="sbar_ch_cp" android:defaultValue="true" />
+            </PreferenceScreen>
+            <PreferenceScreen android:title="حذف دیتابیس کلمات" android:summary="تمامی کلمات یادگرفته شده توسط کیبرد حذف خواهند شد.">
+                <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.smartbar.DeleteDatabase" />
+            </PreferenceScreen>
+        </PreferenceScreen>
+        <PreferenceScreen android:icon="@drawable/km_pi_phone" android:title="لرزش، صدا و سخت‌افزار" android:summary="امکانات مرتبط با سخت افزار را کنترل کنید.">
+            <CheckBoxPreference android:title="صدای کلید" android:key="sound" android:summary="با فعالسازی این گزینه پخش صدا هنگام تایپ فعال می شود." android:defaultValue="false" />
+            <PreferenceScreen android:title="شدت ویبره" android:summary="شدت ویبره هنگام تایپ را کنترل نمایید.">
+                <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.customize.Vibrator" />
+            </PreferenceScreen>
+            <CheckBoxPreference android:title="جابجایی مکان نما" android:key="volumecontrol" android:summary="با فعالسازی این گزینه میتوانید با کلید های صدا مکان نما را جابجا کنید." android:defaultValue="true" />
+            <CheckBoxPreference android:title="مالتی تاچ" android:key="multitouch" android:summary="با فعالسازی این گزینه میتوانید از چند لمس در تایپ بهره مند شوید." android:defaultValue="false" />
+            <CheckBoxPreference android:title="تاخیر جابجایی" android:key="movedelay" android:summary="با فعالسازی این گزینه میتوانید از تایپ شدن حروف نزدیک به هم در هنگام تایپ جلوگیری کنید." android:defaultValue="true" />
+        </PreferenceScreen>
+        <PreferenceScreen android:icon="@drawable/km_pi_quickfill" android:title="اطلاعات سریع" android:summary="ایمیل، رمز، آدرس کریپتو، کارت و… با یک لمس از نوار هوشمند">
+            <intent android:targetPackage="com.milad.klidboard" android:targetClass="com.milad.klidboard.modern.QuickFillActivity" />
+        </PreferenceScreen>
+        <PreferenceScreen android:icon="@drawable/km_pi_new" android:title="امکانات تازه" android:summary="حالت ناشناس، گزارش خطا و اطلاعات نسخه مدرن">
+            <CheckBoxPreference android:title="ایموجی سبک تلگرام" android:key="km_tg_emoji" android:summary="ایموجی‌ها با طرح و ترتیب تلگرام نمایش داده می‌شوند و در همه برنامه‌ها درست ارسال می‌شوند." android:defaultValue="true" />
+            <CheckBoxPreference android:title="نیم‌فاصله با Shift + فاصله" android:key="km_zwnj_shift" android:summary="روی صفحه‌کلید فارسی، شیفت و بعد فاصله رو بزن تا نیم‌فاصله تایپ بشه (مثل «می‌روم»)." android:defaultValue="true" />
+            <CheckBoxPreference android:title="حذف کلمه با کشیدن بک‌اسپیس" android:key="km_swipe_delete" android:summary="انگشتت رو روی کلید پاک‌کردن به چپ بکش تا کلمه‌به‌کلمه پاک بشه." android:defaultValue="true" />
+            <CheckBoxPreference android:title="جابجایی مکان‌نما با کشیدن فاصله" android:key="km_space_cursor" android:summary="با کشیدن انگشت روی کلید فاصله، مکان‌نما جابجا می‌شه (به‌جای تغییر زبان با کشیدن)." android:defaultValue="false" />
+            <CheckBoxPreference android:title="حالت ناشناس خودکار" android:key="km_incognito" android:summary="در فیلدهای رمز عبور و تب‌های ناشناس مرورگر، کلمات تایپ‌شده یاد گرفته و ذخیره نمی‌شوند." android:defaultValue="true" />
+            <PreferenceScreen android:title="گزارش آخرین خطا" android:summary="اگر کیبورد بسته شد، گزارش خطا اینجاست تا بفرستی و درستش کنیم.">
+                <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.modern.CrashLogActivity" />
+            </PreferenceScreen>
+            <Preference android:title="Klid Board نسخه 3.3.0" android:summary="سازگار با اندروید ۵ تا ۱۶ • ایموجی یونیکد ۱۷ • بدون تبلیغ و ردیاب" android:selectable="false" />
+        </PreferenceScreen>
+        <PreferenceScreen android:icon="@drawable/km_pi_backup" android:title="پشتیبان‌گیری و بازیابی" android:summary="پشتیبان را هرجا خواستی ذخیره کن (مثلاً Download یا گوگل درایو) و بعداً برگردان.">
+            <PreferenceScreen android:title="بک اپ از متون ذخیره شده">
+                <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.backup.BackST" />
+            </PreferenceScreen>
+            <PreferenceScreen android:title="ریستور متون ذخیره شده">
+                <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.backup.ResST" />
+            </PreferenceScreen>
+            <PreferenceScreen android:title="بک اپ از تنظیمات">
+                <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.backup.BackSet" />
+            </PreferenceScreen>
+            <PreferenceScreen android:title="ریستور تنظیمات">
+                <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.backup.ResSet" />
+            </PreferenceScreen>
+            <PreferenceScreen android:title="ریست کردن کل تنظیمات">
+                <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.backup.ResetAllSet" />
+            </PreferenceScreen>
+        </PreferenceScreen>
+    </PreferenceCategory>
+</PreferenceScreen>

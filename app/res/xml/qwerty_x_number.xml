@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Keyboard android:keyWidth="27.999996%p" android:keyHeight="@dimen/key_height_3x4"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:rk="http://schemas.android.com/apk/res-auto">
+    <Row android:keyHeight="0.0px" android:horizontalGap="0.0px" android:verticalGap="5.0dip" />
+    <Row>
+        <Key android:keyEdgeFlags="left" android:keyLabel="1" />
+        <Key android:keyLabel="2" />
+        <Key android:keyLabel="3" />
+        <Key android:keyWidth="15.999996%p" android:codes="@integer/Keys_Func_NumberPad_GoTo_MainKeyboard" android:keyEdgeFlags="right" android:keyLabel="ABC/اب" rk:bgc="true" />
+    </Row>
+    <Row>
+        <Key android:keyEdgeFlags="left" android:keyLabel="4" />
+        <Key android:keyLabel="5" />
+        <Key android:keyLabel="6" />
+        <Key android:keyWidth="15.999996%p" android:codes="@integer/Keys_Func_NumberPad_GoTo_Symbol" android:keyEdgeFlags="right" android:keyLabel="Sym" rk:bgc="true" />
+    </Row>
+    <Row>
+        <Key android:keyEdgeFlags="left" android:keyLabel="7" />
+        <Key android:keyLabel="8" />
+        <Key android:keyLabel="9" />
+        <Key android:keyWidth="15.999996%p" android:codes="-5" android:keyEdgeFlags="right" android:isModifier="true" android:isRepeatable="true" android:keyIcon="@drawable/key_delete" rk:bgc="true" />
+    </Row>
+    <Row>
+        <Key android:codes="@integer/Keys_Char_Point" android:keyEdgeFlags="left" android:keyLabel="." rk:bgc="true" />
+        <Key android:popupKeyboard="@xml/popup" android:popupCharacters="+" android:keyLabel="0" />
+        <Key android:popupKeyboard="@xml/popup" android:popupCharacters="+" android:keyLabel="-" rk:bgc="true" />
+        <Key android:keyWidth="15.999996%p" android:codes="10" android:keyEdgeFlags="right" android:keyIcon="@drawable/key_enter" rk:bgc="true" />
+    </Row>
+    <Row android:keyHeight="0.0px" android:horizontalGap="0.0px" android:verticalGap="7.0dip" />
+</Keyboard>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Keyboard android:keyWidth="10.000002%p" android:keyHeight="@dimen/key_height"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:rk="http://schemas.android.com/apk/res-auto">
+    <Row android:keyHeight="0.0px" android:horizontalGap="0.0px" android:verticalGap="5.0dip" />
+    <Row android:keyHeight="@dimen/key_height_num" android:rowEdgeFlags="top">
+        <Key android:keyEdgeFlags="left" android:keyLabel="¹" rk:bgnum="true" />
+        <Key android:keyLabel="²" rk:bgnum="true" />
+        <Key android:keyLabel="³" rk:bgnum="true" />
+        <Key android:keyLabel="⁴" rk:bgnum="true" />
+        <Key android:keyLabel="⁵" rk:bgnum="true" />
+        <Key android:keyLabel="⁶" rk:bgnum="true" />
+        <Key android:keyLabel="⁷" rk:bgnum="true" />
+        <Key android:keyLabel="⁸" rk:bgnum="true" />
+        <Key android:keyLabel="⁹" rk:bgnum="true" />
+        <Key android:keyEdgeFlags="right" android:keyLabel="⁰" rk:bgnum="true" />
+    </Row>
+    <Row android:keyHeight="0.0px" android:horizontalGap="0.0px" android:verticalGap="2.0dip" />
+    <Row>
+        <Key android:keyEdgeFlags="left" android:keyLabel="ⁿ" />
+        <Key android:keyLabel="½" />
+        <Key android:keyLabel="⅓" />
+        <Key android:keyLabel="¼" />
+        <Key android:keyLabel="⅛" />
+        <Key android:keyLabel="⅔" />
+        <Key android:keyLabel="¾" />
+        <Key android:keyLabel="⅜" />
+        <Key android:keyLabel="⅝" />
+        <Key android:keyEdgeFlags="right" android:keyLabel="⅞" />
+    </Row>
+    <Row>
+        <Key android:keyEdgeFlags="left" android:keyLabel="‾" />
+        <Key android:keyLabel="≤" />
+        <Key android:keyLabel="≥" />
+        <Key android:keyLabel="≈" />
+        <Key android:keyLabel="≠" />
+        <Key android:keyLabel="Ω" />
+        <Key android:keyLabel="∆" />
+        <Key android:keyLabel="∑" />
+        <Key android:keyLabel="¶" />
+        <Key android:keyEdgeFlags="right" android:keyLabel="‴" />
+    </Row>
+    <Row>
+        <Key android:keyWidth="14.999998%p" android:codes="@integer/Keys_Func_Symbol_Switch" android:popupKeyboard="@xml/popup_sym_switch" android:keyEdgeFlags="left" android:isModifier="true" android:isSticky="true" android:keyLabel="5/6" rk:bgc="true" />
+        <Key android:keyLabel="α" />
+        <Key android:keyLabel="β" />
+        <Key android:keyLabel="η" />
+        <Key android:keyLabel="ρ" />
+        <Key android:keyLabel="π" />
+        <Key android:keyLabel="θ" />
+        <Key android:keyLabel="µ" />
+        <Key android:keyWidth="14.999998%p" android:codes="-5" android:keyEdgeFlags="right" android:isRepeatable="true" android:keyIcon="@drawable/key_delete" rk:bgc="true" />
+    </Row>
+    <Row android:rowEdgeFlags="bottom">
+        <Key android:keyWidth="20.000004%p" android:codes="-2" android:popupKeyboard="@xml/popup_fill" android:keyEdgeFlags="left" android:keyLabel="AB/اب" rk:bgc="true" />
+        <Key android:keyWidth="0.0%p" android:codes="@integer/Keys_Func_Mic" android:popupKeyboard="@xml/popup_fill" />
+        <Key android:codes="@integer/Keys_Func_Multi_fa" android:popupKeyboard="@xml/popup_multi_fa" android:keyIcon="@drawable/key_mic" rk:bgc="true" />
+        <Key android:keyWidth="39.999996%p" android:codes="32" android:keyIcon="@drawable/key_space" />
+        <Key android:codes="@integer/Keys_Char_Point" android:keyLabel="." rk:bgc="true" />
+        <Key android:keyWidth="20.000004%p" android:codes="10" android:keyEdgeFlags="right" android:keyIcon="@drawable/key_enter" rk:bgc="true" />
+    </Row>
+    <Row android:keyHeight="0.0px" android:horizontalGap="0.0px" android:verticalGap="7.0dip" />
+</Keyboard>

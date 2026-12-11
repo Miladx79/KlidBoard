@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:background="@color/km_background" android:fillViewport="true" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:gravity="center_horizontal" android:padding="24.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@id/img_dialog" android:layout_width="120.0dip" android:layout_height="120.0dip" android:layout_marginTop="24.0dip" android:src="@drawable/kelk_logo" />
+        <TextView android:textSize="34.0sp" android:textStyle="bold" android:textColor="@color/km_primary" android:id="@id/header_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="Klid Board" />
+        <TextView android:textSize="16.0sp" android:textColor="@color/km_on_surface_variant" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="کیبورد فارسی مدرن، سبک و بی‌تبلیغ" />
+        <TextView android:textSize="13.0sp" android:textColor="@color/km_on_primary_container" android:background="@drawable/km_chip" android:id="@id/txv" android:paddingLeft="14.0dip" android:paddingTop="5.0dip" android:paddingRight="14.0dip" android:paddingBottom="5.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14.0dip" android:text="نسخه 3.0.0" />
+        <LinearLayout android:orientation="vertical" android:background="@drawable/km_card_bg" android:padding="20.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dip">
+            <TextView android:textSize="15.0sp" android:textColor="@color/km_on_surface" android:layout_width="fill_parent" android:layout_height="wrap_content" android:lineSpacingExtra="4.0dip" android:text="✓ سازگار با اندروید ۵ تا ۱۶ و گوشی‌های ۶۴ بیتی\n✓ ایموجی سبک تلگرام با همان ترتیب\n✓ پوسته‌ها و فونت‌های تازه\n✓ کلیپ‌بورد امن و حالت ناشناس\n✓ بدون تبلیغ، بدون ردیاب، بدون ارسال داده" />
+            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="@color/km_on_surface" android:id="@id/tx6" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" android:text="@string/mjv" />
+            <TextView android:textSize="13.0sp" android:textColor="@color/km_on_surface_variant" android:id="@id/tx7" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/er" />
+            <TextView android:id="@id/textView4" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/dev" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@id/linearLayout1" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dip">
+            <Button android:textColor="@color/km_on_primary" android:background="@drawable/km_pill_primary" android:id="@id/sitebt" android:layout_width="fill_parent" android:layout_height="52.0dip" android:text="@string/site" android:stateListAnimator="@null" />
+            <Button android:id="@id/emailbt" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/email" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

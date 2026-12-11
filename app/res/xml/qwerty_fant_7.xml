@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Keyboard android:keyWidth="10.000002%p" android:keyHeight="@dimen/key_height"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:rk="http://schemas.android.com/apk/res-auto">
+    <Row android:keyHeight="0.0px" android:horizontalGap="0.0px" android:verticalGap="5.0dip" />
+    <Row android:keyHeight="@dimen/key_height_num" android:rowEdgeFlags="top">
+        <Key android:codes="@integer/Keys_Key_1" android:keyEdgeFlags="left" android:keyLabel="1" rk:bgnum="true" />
+        <Key android:codes="@integer/Keys_Key_2" android:keyLabel="2" rk:bgnum="true" />
+        <Key android:codes="@integer/Keys_Key_3" android:keyLabel="3" rk:bgnum="true" />
+        <Key android:codes="@integer/Keys_Key_4" android:keyLabel="4" rk:bgnum="true" />
+        <Key android:codes="@integer/Keys_Key_5" android:keyLabel="5" rk:bgnum="true" />
+        <Key android:codes="@integer/Keys_Key_6" android:keyLabel="6" rk:bgnum="true" />
+        <Key android:codes="@integer/Keys_Key_7" android:keyLabel="7" rk:bgnum="true" />
+        <Key android:codes="@integer/Keys_Key_8" android:keyLabel="8" rk:bgnum="true" />
+        <Key android:codes="@integer/Keys_Key_9" android:keyLabel="9" rk:bgnum="true" />
+        <Key android:codes="@integer/Keys_Key_0" android:popupKeyboard="@xml/popup_fill" android:keyEdgeFlags="right" android:keyLabel="0" rk:bgnum="true" />
+    </Row>
+    <Row android:keyHeight="0.0px" android:horizontalGap="0.0px" android:verticalGap="2.0dip" />
+    <Row>
+        <Key android:keyEdgeFlags="left" android:keyLabel="ᑫ" />
+        <Key android:keyLabel="ʷ" />
+        <Key android:keyLabel="ᵉ" />
+        <Key android:keyLabel="ʳ" />
+        <Key android:keyLabel="ᵗ" />
+        <Key android:keyLabel="ʸ" />
+        <Key android:keyLabel="ᵘ" />
+        <Key android:keyLabel="ᶦ" />
+        <Key android:keyLabel="ᵒ" />
+        <Key android:keyEdgeFlags="right" android:keyLabel="ᵖ" />
+    </Row>
+    <Row>
+        <Key android:horizontalGap="5.000055%p" android:keyEdgeFlags="left" android:keyLabel="ᵃ" />
+        <Key android:keyLabel="ˢ" />
+        <Key android:keyLabel="ᵈ" />
+        <Key android:keyLabel="ᶠ" />
+        <Key android:keyLabel="ᵍ" />
+        <Key android:keyLabel="ʰ" />
+        <Key android:keyLabel="ʲ" />
+        <Key android:keyLabel="ᵏ" />
+        <Key android:keyEdgeFlags="right" android:keyLabel="ˡ" />
+    </Row>
+    <Row>
+        <Key android:keyWidth="14.999998%p" android:codes="@integer/Keys_Func_Fant_Switch" android:keyEdgeFlags="left" android:keyLabel="7/7" rk:bgc="true" />
+        <Key android:keyLabel="ᶻ" />
+        <Key android:keyLabel="ˣ" />
+        <Key android:keyLabel="ᶜ" />
+        <Key android:keyLabel="ᵛ" />
+        <Key android:keyLabel="ᵇ" />
+        <Key android:keyLabel="ⁿ" />
+        <Key android:keyLabel="ᵐ" />
+        <Key android:keyWidth="14.999998%p" android:codes="-5" android:keyEdgeFlags="right" android:isModifier="true" android:isRepeatable="true" android:keyIcon="@drawable/key_delete" rk:bgc="true" />
+    </Row>
+    <Row android:id="@id/row_voice" android:verticalGap="0.0dip" android:rowEdgeFlags="bottom">
+        <Key android:keyWidth="20.000004%p" android:codes="@integer/Keys_Func_NumberPad_GoTo_MainKeyboard" android:keyEdgeFlags="left" android:keyLabel="Back" rk:bgc="true" />
+        <Key android:keyWidth="0.0%p" android:codes="@integer/Keys_Func_Mic" android:popupKeyboard="@xml/popup_fill" />
+        <Key android:codes="@integer/Keys_Func_Multi" android:popupKeyboard="@xml/popup_multi" android:keyIcon="@drawable/key_mic" rk:bgc="true" />
+        <Key android:keyWidth="39.999996%p" android:codes="32" android:keyIcon="@drawable/key_space" />
+        <Key android:codes="@integer/Keys_Char_Point" android:popupKeyboard="@xml/popup" android:keyLabel="." rk:bgc="true" />
+        <Key android:keyWidth="20.000004%p" android:codes="10" android:keyEdgeFlags="right" android:keyIcon="@drawable/key_enter" rk:bgc="true" />
+    </Row>
+    <Row android:keyHeight="0.0px" android:horizontalGap="0.0px" android:verticalGap="7.0dip" />
+</Keyboard>

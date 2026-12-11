@@ -1,0 +1,584 @@
+package com.milad.klidboard.modern;
+
+import android.content.Intent;
+import android.inputmethodservice.InputMethodService;
+import android.text.TextUtils;
+import android.view.Gravity;
+import android.view.HapticFeedbackConstants;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.inputmethod.InputConnection;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+/**
+ * «امکانات بیشتر» – the only tools menu. It is drawn inside the keyboard frame and hosts every tool
+ * itself (writing styles, fancy text, diacritics, translate, separators, edit panel). The original
+ * toolbox popup (3x3 grid with «اطلاعات من») was removed in 3.6.0, so no path can bring it back.
+ * All colours come from {@link Palette}.
+ */
+public final class ToolsPanel extends LinearLayout {
+    static final String TAG = "km_tools_panel";
+
+    /** Smart bar tools button, KlidBoardView.e() and the old kmTool entry all land here. Toggles the menu. */
+    public static void open(View kbView) {
+        FrameLayout frame = Modern.sKbFrame == null ? null : Modern.sKbFrame.get();
+        InputMethodService ims = Modern.ims();
+        if (ims == null || frame == null || frame.getChildCount() == 0) return;
+        InfoPanel.closeIfOpen();
+        SavedPanel.closeIfOpen();
+        TranslateBar.close();
+        View old = frame.findViewWithTag(TAG);
+        if (old != null) {
+            frame.removeView(old);
+            return;
+        }
+        show(ims, frame, null);
+    }
+
+    /** Opens the menu (never toggles) on a given page: null = grid, or style/fantezi/erab/translate/sep/edit. */
+    static ToolsPanel openPage(String page) {
+        FrameLayout frame = Modern.sKbFrame == null ? null : Modern.sKbFrame.get();
+        InputMethodService ims = Modern.ims();
+        if (ims == null || frame == null || frame.getChildCount() == 0) return null;
+        InfoPanel.closeIfOpen();
+        SavedPanel.closeIfOpen();
+        TranslateBar.close();
+        View old = frame.findViewWithTag(TAG);
+        if (old != null) frame.removeView(old);
+        if ("translate".equals(page)) {
+            TranslateBar.open(ims);
+            return null;
+        }
+        return show(ims, frame, page);
+    }
+
+    private static ToolsPanel show(InputMethodService ims, FrameLayout frame, String page) {
+        ToolsPanel p = new ToolsPanel(ims, frame, Palette.get(ims));
+        p.setTag(TAG);
+        frame.addView(p, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        if (page != null) p.run(page);
+        return p;
+    }
+
+    static void closeIfOpen() {
+        FrameLayout frame = Modern.sKbFrame == null ? null : Modern.sKbFrame.get();
+        if (frame == null) return;
+        View old = frame.findViewWithTag(TAG);
+        if (old != null) frame.removeView(old);
+    }
+
+    static ToolsPanel current() {
+        FrameLayout frame = Modern.sKbFrame == null ? null : Modern.sKbFrame.get();
+        View v = frame == null ? null : frame.findViewWithTag(TAG);
+        return v instanceof ToolsPanel ? (ToolsPanel) v : null;
+    }
+
+    private final InputMethodService ims;
+    private final FrameLayout frame;
+    final Palette pal;
+    private final LinearLayout body;
+    private final TextView title;
+    private final ImageView left, right;
+    String page = "grid";
+
+    private int dp(float v) {
+        return Ui.dp(getContext(), v);
+    }
+
+    private ToolsPanel(InputMethodService ims, FrameLayout frame, Palette pal) {
+        super(ims);
+        this.ims = ims;
+        this.frame = frame;
+        this.pal = pal;
+        setOrientation(VERTICAL);
+        setBackgroundColor(pal.surface);
+        setClickable(true);
+        setPadding(dp(8), dp(4), dp(8), dp(8));
+
+        LinearLayout header = new LinearLayout(ims);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        right = iconButton();
+        left = iconButton();
+        title = Ui.text(ims, "", 16, pal.onSurface, true);
+        title.setGravity(Gravity.CENTER);
+        title.setSingleLine(true);
+        title.setEllipsize(TextUtils.TruncateAt.END);
+        header.addView(right, new LayoutParams(dp(44), dp(44)));
+        header.addView(title, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        header.addView(left, new LayoutParams(dp(44), dp(44)));
+        addView(header, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(46)));
+
+        body = new LinearLayout(ims);
+        body.setOrientation(VERTICAL);
+        addView(body, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        showGrid();
+    }
+
+    private ImageView iconButton() {
+        ImageView iv = new ImageView(getContext());
+        iv.setScaleType(ImageView.ScaleType.CENTER);
+        iv.setBackground(pal.clear(getContext(), 22));
+        return iv;
+    }
+
+    private void header(String t, String rightIcon, OnClickListener r, String leftIcon, OnClickListener l) {
+        title.setText(Lang.t(t));
+        right.setImageDrawable(Ui.tinted(getContext(), rightIcon, pal.onSurface));
+        right.setOnClickListener(r);
+        if (Lang.en() && "km_ic_back".equals(rightIcon)) right.setRotation(180);
+        else right.setRotation(0);
+        left.setImageDrawable(Ui.tinted(getContext(), leftIcon, pal.onSurface));
+        left.setOnClickListener(l);
+    }
+
+    private final OnClickListener closeL = new OnClickListener() {
+        @Override public void onClick(View v) { close(); }
+    };
+    private final OnClickListener gridL = new OnClickListener() {
+        @Override public void onClick(View v) { showGrid(); }
+    };
+
+    void close() {
+        frame.removeView(this);
+    }
+
+    private static final class Tool {
+        final String key, label, icon;
+        final int color;
+        Tool(String key, String label, String icon, int color) {
+            this.key = key; this.label = label; this.icon = icon; this.color = color;
+        }
+    }
+
+    private static final Tool[] TOOLS = {
+            new Tool("style", "سبک نوشتن", "km_s_text_fields", 0xFF7C4DFF),
+            new Tool("fantezi", "زیباساز متن", "km_s_auto_awesome", 0xFFF0A43A),
+            new Tool("erab", "اعراب‌گذار", "km_s_superscript", 0xFF14A39A),
+            new Tool("translate", "ترجمه", "km_s_translate", 0xFF2E7DF6),
+            new Tool("sep", "جداکننده", "km_s_arrow_range", 0xFFE5487D),
+            new Tool("date", "تاریخ امروز", "km_s_history", 0xFF2E4AA8),
+            new Tool("onehand", "یک‌دستی", "km_s_swipe_left", 0xFF5C6BC0),
+            new Tool("quick", "اطلاعات سریع", "km_s_badge", 0xFF34A853),
+            new Tool("emoji", "جستجوی ایموجی", "km_ic_search", 0xFFF4B400),
+            new Tool("incognito", "حالت ناشناس", "km_s_visibility_off", 0xFF455A64),
+    };
+
+    private int gPage;
+
+    static boolean gboardMenu(android.content.Context c) {
+        try {
+            return "gboard".equals(android.preference.PreferenceManager.getDefaultSharedPreferences(c).getString("km_tools_style", "grid"));
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /** Tools that open a page of their own get Gboard's chevron. */
+    private static boolean hasPage(String key) {
+        return "style".equals(key) || "fantezi".equals(key) || "erab".equals(key) || "translate".equals(key) || "sep".equals(key) || "date".equals(key) || "quick".equals(key);
+    }
+
+    /** Gboard-like menu: two columns of pill buttons (icon + name + chevron), six per page, dots below. */
+    private void showPills() {
+        page = "grid";
+        body.removeAllViews();
+        header("امکانات بیشتر", "km_ic_close", closeL, "km_ic_settings", new OnClickListener() {
+            @Override public void onClick(View v) { run("settings"); }
+        });
+        final int per = 6;
+        final int pages = (TOOLS.length + per - 1) / per;
+        if (gPage >= pages) gPage = 0;
+        int style = FancyText.style(getContext());
+        LinearLayout grid = new LinearLayout(getContext());
+        grid.setOrientation(VERTICAL);
+        LinearLayout row = null;
+        for (int j = 0; j < per; j++) {
+            int i = gPage * per + j;
+            if (j % 2 == 0) {
+                row = new LinearLayout(getContext());
+                grid.addView(row, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+            }
+            if (i >= TOOLS.length) {
+                row.addView(new View(getContext()), new LayoutParams(0, 1, 1f));
+                continue;
+            }
+            final Tool t = TOOLS[i];
+            boolean on = "style".equals(t.key) && style > 0 || "onehand".equals(t.key) && OneHand.mode(getContext()) != 0 || "incognito".equals(t.key) && Modern.manualIncognito(getContext());
+            LinearLayout pill = new LinearLayout(getContext());
+            pill.setGravity(Gravity.CENTER_VERTICAL);
+            pill.setPadding(dp(14), 0, dp(10), 0);
+            android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+            g.setColor(on ? pal.primaryContainer : pal.surfaceVariant);
+            g.setCornerRadius(dp(26));
+            pill.setBackground(Ui.ripple(g, pal.ripple));
+            int fg = on ? pal.onPrimaryContainer : pal.onSurface;
+            ImageView ic = new ImageView(getContext());
+            ic.setImageDrawable(Ui.tinted(getContext(), t.icon, fg));
+            ic.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            pill.addView(ic, new LayoutParams(dp(22), dp(22)));
+            String label = "style".equals(t.key) && style > 0 ? FancyText.NAMES[style] : t.label;
+            if (Lang.en() && !("style".equals(t.key) && style > 0)) label = shortEn(t.key, label);
+            TextView l = Ui.text(getContext(), label, 14, fg, on);
+            l.setSingleLine(true);
+            l.setEllipsize(TextUtils.TruncateAt.END);
+            l.setPadding(dp(10), 0, dp(4), 0);
+            pill.addView(l, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            if (hasPage(t.key)) {
+                ImageView ch = new ImageView(getContext());
+                ch.setImageDrawable(Ui.tinted(getContext(), "km_s_chevron_left", fg));
+                ch.setRotation(180); // points to the end of the pill in both directions (the icon is auto-mirrored)
+                pill.addView(ch, new LayoutParams(dp(18), dp(18)));
+            }
+            pill.setTag("tool:" + t.key);
+            pill.setOnClickListener(new OnClickListener() {
+                @Override public void onClick(View v) {
+                    v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                    run(t.key);
+                }
+            });
+            LayoutParams lp = new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+            lp.setMargins(dp(5), dp(5), dp(5), dp(5));
+            row.addView(pill, lp);
+        }
+        body.addView(grid, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        if (pages > 1) {
+            LinearLayout dots = new LinearLayout(getContext());
+            dots.setGravity(Gravity.CENTER);
+            for (int p = 0; p < pages; p++) {
+                final int fp = p;
+                View d = new View(getContext());
+                d.setBackground(Ui.round(p == gPage ? pal.onSurface : Contrast.alpha(pal.onSurface, 0x60), dp(4)));
+                LayoutParams dl = new LayoutParams(dp(p == gPage ? 8 : 7), dp(p == gPage ? 8 : 7));
+                dl.setMargins(dp(4), 0, dp(4), 0);
+                FrameLayout hit = new FrameLayout(getContext());
+                hit.addView(d, new FrameLayout.LayoutParams(dl.width, dl.height, Gravity.CENTER));
+                hit.setTag("tools_page:" + p);
+                hit.setOnClickListener(new OnClickListener() {
+                    @Override public void onClick(View v) { gPage = fp; showPills(); }
+                });
+                dots.addView(hit, new LayoutParams(dp(26), dp(22)));
+            }
+            body.addView(dots, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(22)));
+            // swipe between pages like Gboard
+            final android.view.GestureDetector gd = new android.view.GestureDetector(getContext(), new android.view.GestureDetector.SimpleOnGestureListener() {
+                @Override public boolean onFling(android.view.MotionEvent a, android.view.MotionEvent b, float vx, float vy) {
+                    if (a == null || b == null || Math.abs(vx) < Math.abs(vy) * 1.5f || Math.abs(b.getX() - a.getX()) < dp(40)) return false;
+                    boolean next = (b.getX() < a.getX()) != !Lang.en(); // RTL in Persian
+                    gPage = (gPage + (next ? 1 : pages - 1)) % pages;
+                    showPills();
+                    return true;
+                }
+            });
+            grid.setOnTouchListener(new OnTouchListener() {
+                @Override public boolean onTouch(View v, android.view.MotionEvent e) { return gd.onTouchEvent(e) || true; }
+            });
+            for (int r = 0; r < grid.getChildCount(); r++) {
+                ViewGroup rr = (ViewGroup) grid.getChildAt(r);
+                for (int k = 0; k < rr.getChildCount(); k++) {
+                    final View pv = rr.getChildAt(k);
+                    pv.setOnTouchListener(new OnTouchListener() {
+                        @Override public boolean onTouch(View v, android.view.MotionEvent e) {
+                            return gd.onTouchEvent(e);
+                        }
+                    });
+                }
+            }
+        }
+        Lang.apply(this);
+    }
+
+    void showGrid() {
+        if (gboardMenu(getContext())) {
+            showPills();
+            return;
+        }
+        page = "grid";
+        body.removeAllViews();
+        header("امکانات بیشتر", "km_ic_close", closeL, "km_ic_settings", new OnClickListener() {
+            @Override public void onClick(View v) { run("settings"); }
+        });
+        int cols = 5;
+        LinearLayout row = null;
+        int style = FancyText.style(getContext());
+        for (int i = 0; i < TOOLS.length; i++) {
+            if (i % cols == 0) {
+                row = new LinearLayout(getContext());
+                body.addView(row, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+            }
+            final Tool t = TOOLS[i];
+            LinearLayout tile = new LinearLayout(getContext());
+            tile.setOrientation(VERTICAL);
+            tile.setGravity(Gravity.CENTER);
+            boolean on = "style".equals(t.key) && style > 0 || "onehand".equals(t.key) && OneHand.mode(getContext()) != 0 || "incognito".equals(t.key) && Modern.manualIncognito(getContext());
+            android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+            g.setColor(on ? pal.primaryContainer : pal.surfaceVariant);
+            g.setCornerRadius(dp(20));
+            if (on) g.setStroke(dp(2), pal.primary);
+            tile.setBackground(Ui.ripple(g, pal.ripple));
+            tile.addView(Ui.squircleIcon(getContext(), t.icon, t.color, 44));
+            String label = "style".equals(t.key) && style > 0 ? FancyText.NAMES[style] : t.label;
+            if (Lang.en() && !("style".equals(t.key) && style > 0)) label = shortEn(t.key, label);
+            TextView l = Ui.text(getContext(), label, 11.5f, on ? pal.onPrimaryContainer : pal.onSurface, on);
+            l.setSingleLine(true);
+            l.setEllipsize(TextUtils.TruncateAt.END);
+            l.setGravity(Gravity.CENTER);
+            l.setPadding(dp(2), dp(3), dp(2), 0);
+            tile.addView(l);
+            tile.setTag("tool:" + t.key);
+            tile.setOnClickListener(new OnClickListener() {
+                @Override public void onClick(View v) {
+                    v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                    run(t.key);
+                }
+            });
+            LayoutParams lp = new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+            lp.setMargins(dp(3), dp(3), dp(3), dp(3));
+            row.addView(tile, lp);
+        }
+        Lang.apply(this);
+    }
+
+    /** Tile labels are tiny: short English names. */
+    private static String shortEn(String key, String fa) {
+        if ("style".equals(key)) return "Style";
+        if ("fantezi".equals(key)) return "Beautify";
+        if ("erab".equals(key)) return "Diacritics";
+        if ("translate".equals(key)) return "Translate";
+        if ("sep".equals(key)) return "Split";
+        if ("date".equals(key)) return "Date";
+        if ("onehand".equals(key)) return "One hand";
+        if ("quick".equals(key)) return "Quick info";
+        if ("emoji".equals(key)) return "Emoji search";
+        if ("incognito".equals(key)) return "Incognito";
+        return Lang.t(fa);
+    }
+
+    void run(String key) {
+        try {
+            InputConnection ic = ims.getCurrentInputConnection();
+            if ("style".equals(key)) {
+                showStyles();
+            } else if ("fantezi".equals(key)) {
+                showFancy();
+            } else if ("erab".equals(key)) {
+                showErab();
+            } else if ("translate".equals(key)) {
+                // 3.6.2: translate is a bar above the visible keyboard with its own text box (TranslateBar)
+                close();
+                TranslateBar.open(ims);
+            } else if ("sep".equals(key)) {
+                showSep();
+            } else if ("date".equals(key)) {
+                showDate();
+            } else if ("onehand".equals(key)) {
+                close();
+                OneHand.toggle(frame);
+            } else if ("quick".equals(key)) {
+                close();
+                InfoPanel.toggle(ims);
+            } else if ("emoji".equals(key)) {
+                close();
+                EmojiSearch.open(ims);
+            } else if ("incognito".equals(key)) {
+                boolean on = !Modern.manualIncognito(ims);
+                Modern.setManualIncognito(ims, on);
+                Lang.toast(ims, on ? "حالت ناشناس روشن شد: کلمه‌ها، ایموجی‌های اخیر و کلیپ‌بورد ذخیره نمی‌شن" : "حالت ناشناس خاموش شد", Toast.LENGTH_SHORT).show();
+                showGrid();
+            } else if ("settings".equals(key)) {
+                close();
+                Intent i = new Intent().setClassName(ims, "com.milad.klidboard.customize.Perf").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                ims.startActivity(i);
+                ims.requestHideSelf(0);
+            }
+        } catch (Throwable t) {
+            Lang.toast(ims, "انجام نشد", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    // ------------------------------------------------------------------ shared page parts
+    private TextView hint(String s) {
+        TextView hint = Ui.text(getContext(), Lang.t(s), 11.5f, pal.onSurfaceVariant, false);
+        hint.setGravity(Gravity.CENTER);
+        hint.setPadding(dp(8), 0, dp(8), dp(4));
+        return hint;
+    }
+
+    /** A chip: card background, onSurface label; selected chips use the accent. */
+    private TextView chip(String label, boolean on, float sp) {
+        TextView t = Ui.text(getContext(), label, sp, on ? pal.onPrimary : pal.onSurface, on);
+        t.setSingleLine(true);
+        t.setEllipsize(TextUtils.TruncateAt.END);
+        t.setGravity(Gravity.CENTER);
+        t.setPadding(dp(6), 0, dp(6), 0);
+        t.setBackground(on ? pal.filled(getContext(), 16) : pal.card(getContext(), 16));
+        return t;
+    }
+
+    interface Pick {
+        void pick(int i);
+    }
+
+    /** Scrollable grid of chips. */
+    private void chips(String[] labels, int cols, int rowDp, float sp, int selected, final Pick pick) {
+        ScrollView sv = new ScrollView(getContext());
+        sv.setVerticalScrollBarEnabled(false);
+        LinearLayout list = new LinearLayout(getContext());
+        list.setOrientation(VERTICAL);
+        sv.addView(list);
+        LinearLayout row = null;
+        for (int i = 0; i < labels.length; i++) {
+            if (i % cols == 0) {
+                row = new LinearLayout(getContext());
+                list.addView(row, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(rowDp)));
+            }
+            final int idx = i;
+            TextView t = chip(labels[i], i == selected, sp);
+            t.setTag("chip:" + i);
+            t.setOnClickListener(new OnClickListener() {
+                @Override public void onClick(View v) {
+                    v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                    pick.pick(idx);
+                }
+            });
+            LayoutParams lp = new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+            lp.setMargins(dp(3), dp(3), dp(3), dp(3));
+            row.addView(t, lp);
+        }
+        if (row != null) {
+            for (int k = labels.length % cols; k > 0 && k < cols; k++) row.addView(new View(getContext()), new LayoutParams(0, 1, 1f));
+        }
+        body.addView(sv, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+    }
+
+    private interface Transform {
+        String apply(String in);
+    }
+
+    private void applyText(Transform tr) {
+        String[] src = ClassicTools.source(ims);
+        if (src == null) {
+            Lang.toast(ims, "متنی وجود ندارد", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        ClassicTools.replace(ims, "1".equals(src[1]), tr.apply(src[0]));
+    }
+
+    // ------------------------------------------------------------------ pages
+    void showStyles() {
+        page = "style";
+        body.removeAllViews();
+        header("سبک نوشتن", "km_ic_back", gridL, "km_ic_close", closeL);
+        body.addView(hint("هر چی تایپ کنی با این سبک نوشته می‌شه. انگلیسی و عدد همه‌ی سبک‌ها رو دارن؛ فارسی فقط سبک‌های علامت‌دار ✦"));
+        String[] samples = new String[FancyText.NAMES.length];
+        for (int i = 0; i < samples.length; i++) {
+            if (i == 0) samples[i] = Lang.t("معمولی");
+            else if (FancyText.PERSIAN[i]) samples[i] = FancyText.apply(i, i == 16 || i == 17 || i == 28 ? "سلام" : "Klid سلام") + " ✦";
+            else samples[i] = FancyText.apply(i, "Klid 123");
+        }
+        chips(samples, 3, 54, 15, FancyText.style(getContext()), new Pick() {
+            @Override public void pick(int st) {
+                FancyText.set(getContext(), st);
+                Lang.toast(getContext(), st == 0 ? "سبک نوشتن خاموش شد" : Lang.f("سبک «%s» روشن شد", FancyText.NAMES[st]), Toast.LENGTH_SHORT).show();
+                close();
+            }
+        });
+        Lang.apply(this);
+    }
+
+    void showFancy() {
+        page = "fantezi";
+        body.removeAllViews();
+        header("زیبا ساز متن", "km_ic_back", gridL, "km_ic_close", closeL);
+        body.addView(hint("یکی از حالتهای زیر را انتخاب کنید تا حروف مشابه در متن شما به حالت انتخاب شده تغییر یابند."));
+        // 3.8.1: the classic styles plus every «سبک نوشتن» style, applied to the selected / whole text
+        final int nc = ClassicTools.FANCY.length;
+        String[] labels = new String[nc + FancyText.NAMES.length - 1];
+        for (int i = 0; i < nc; i++) labels[i] = ClassicTools.FANCY[i][0];
+        for (int st = 1; st < FancyText.NAMES.length; st++) {
+            labels[nc + st - 1] = FancyText.PERSIAN[st] ? FancyText.apply(st, st == 16 || st == 17 || st == 28 ? "سلام" : "Klid سلام")
+                    : FancyText.apply(st, "Klid 123");
+        }
+        chips(labels, 2, 48, 16, -1, new Pick() {
+            @Override public void pick(final int i) {
+                applyText(new Transform() {
+                    @Override public String apply(String in) {
+                        return i < nc ? ClassicTools.fancy(i, in) : FancyText.apply(i - nc + 1, in);
+                    }
+                });
+            }
+        });
+    }
+
+    void showErab() {
+        page = "erab";
+        body.removeAllViews();
+        header("اعراب گذار متن", "km_ic_back", gridL, "km_ic_close", closeL);
+        body.addView(hint("یکی از حالتهای زیر را انتخاب کنید تا اعراب مورد نظر بر روی حروف بنشیند"));
+        String[] labels = new String[ClassicTools.ERAB_LABELS.length];
+        for (int i = 0; i < labels.length; i++) labels[i] = Lang.t(ClassicTools.ERAB_LABELS[i]);
+        chips(labels, 3, 52, 14, -1, new Pick() {
+            @Override public void pick(final int i) {
+                applyText(new Transform() {
+                    @Override public String apply(String in) { return ClassicTools.erab(i, in); }
+                });
+            }
+        });
+        Lang.apply(this);
+    }
+
+    void showSep() {
+        page = "sep";
+        body.removeAllViews();
+        header("جدا کننده متون", "km_ic_back", gridL, "km_ic_close", closeL);
+        body.addView(hint("اعداد یا کلمات خود را سلکت کنید"));
+        String[] labels = new String[ClassicTools.SEP_LABELS.length];
+        for (int i = 0; i < labels.length; i++) labels[i] = Lang.t(ClassicTools.SEP_LABELS[i]);
+        chips(labels, 3, 52, 14, -1, new Pick() {
+            @Override public void pick(final int i) {
+                applyText(new Transform() {
+                    @Override public String apply(String in) { return ClassicTools.separate(i, in); }
+                });
+            }
+        });
+        Lang.apply(this);
+    }
+
+    /** 3.8.1: «تاریخ امروز» asks which calendar and shape: each chip shows exactly what it will type. */
+    void showDate() {
+        page = "date";
+        body.removeAllViews();
+        header("تاریخ امروز", "km_ic_back", gridL, "km_ic_close", closeL);
+        body.addView(hint("شمسی، میلادی یا قمری؛ هر کدوم رو بزنی همون نوشته می‌شه"));
+        final String[] f = Tools.dateFormats();
+        int last = android.preference.PreferenceManager.getDefaultSharedPreferences(getContext()).getInt("km_date_fmt", -1);
+        chips(f, 2, 50, 13f, last, new Pick() {
+            @Override public void pick(int i) {
+                InputConnection ic = ims.getCurrentInputConnection();
+                if (ic != null) ic.commitText(f[i], 1);
+                android.preference.PreferenceManager.getDefaultSharedPreferences(getContext()).edit().putInt("km_date_fmt", i).apply();
+                close();
+            }
+        });
+        Lang.apply(this);
+    }
+
+    // ------------------------------------------------------------------ CI hook
+    /** Debuggable builds only (see TestHook): open the menu or one of its pages. */
+    static void test(String what) {
+        if ("tools".equals(what)) {
+            openPage(null);
+        } else if (what.startsWith("tools:")) {
+            openPage(what.substring(6));
+        } else if ("close".equals(what)) {
+            closeIfOpen();
+            TranslateBar.close();
+            EmojiSearch.close();
+            InfoPanel.closeIfOpen();
+        }
+    }
+}

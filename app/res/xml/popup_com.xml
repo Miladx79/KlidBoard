@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Keyboard android:keyWidth="13.499999%p" android:keyHeight="10.000002%p" android:horizontalGap="0.0px" android:verticalGap="4.999995%p"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <Row>
+        <Key android:codes="@integer/Keys_Char_domain_https" android:keyEdgeFlags="left" android:keyLabel="https" />
+        <Key android:codes="@integer/Keys_Char_domain_http" android:keyLabel="http" />
+        <Key android:codes="@integer/Keys_Char_domain_hotmail" android:keyLabel="\@HM" />
+        <Key android:codes="@integer/Keys_Char_domain_ymail" android:keyLabel="\@YM" />
+        <Key android:codes="@integer/Keys_Char_domain_yahoo" android:keyLabel="\@YA" />
+        <Key android:codes="@integer/Keys_Char_domain_gmail" android:keyLabel="\@GM" />
+        <Key android:keyEdgeFlags="right" android:keyLabel="\@" />
+    </Row>
+    <Row>
+        <Key android:codes="@integer/Keys_Char_domain_www" android:keyEdgeFlags="left" android:keyLabel="www." />
+        <Key android:codes="@integer/Keys_Char_domain_acir" android:keyLabel="ac.ir" />
+        <Key android:codes="@integer/Keys_Char_domain_me" android:keyLabel=".me" />
+        <Key android:codes="@integer/Keys_Char_domain_org" android:keyLabel=".org" />
+        <Key android:codes="@integer/Keys_Char_domain_net" android:keyLabel=".net" />
+        <Key android:codes="@integer/Keys_Char_domain_com" android:keyLabel=".com" />
+        <Key android:codes="@integer/Keys_Char_domain_ir" android:keyEdgeFlags="right" android:keyLabel=".ir" />
+    </Row>
+</Keyboard>

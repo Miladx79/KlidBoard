@@ -1,0 +1,304 @@
+package com.milad.klidboard.modern;
+
+import android.content.Context;
+import android.content.Intent;
+import android.inputmethodservice.InputMethodService;
+import android.text.TextUtils;
+import android.view.Gravity;
+import android.view.HapticFeedbackConstants;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.inputmethod.InputConnection;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+
+import java.util.List;
+
+/** "My info" menu drawn over the keyboard: category grid → items of that category → tap to type. */
+final class InfoPanel extends LinearLayout {
+    static final String TAG = "km_info_panel";
+
+    static void toggle(InputMethodService ims) {
+        FrameLayout frame = Modern.sKbFrame == null ? null : Modern.sKbFrame.get();
+        if (frame == null || frame.getChildCount() == 0) return;
+        View old = frame.findViewWithTag(TAG);
+        if (old != null) {
+            frame.removeView(old);
+            return;
+        }
+        ToolsPanel.closeIfOpen();
+        SavedPanel.closeIfOpen();
+        InfoPanel p = new InfoPanel(ims, frame, Palette.get(ims));
+        p.setTag(TAG);
+        frame.addView(p, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+
+    /** Debuggable builds only (TestHook): open the menu, or one category page. */
+    static void test(InputMethodService ims, String cat) {
+        closeIfOpen();
+        toggle(ims);
+        FrameLayout frame = Modern.sKbFrame == null ? null : Modern.sKbFrame.get();
+        View v = frame == null ? null : frame.findViewWithTag(TAG);
+        if (cat != null && v instanceof InfoPanel) {
+            QuickFill.Cat c = QuickFill.cat(cat);
+            if (c != null) ((InfoPanel) v).showCat(c);
+        }
+    }
+
+    static void closeIfOpen() {
+        FrameLayout frame = Modern.sKbFrame == null ? null : Modern.sKbFrame.get();
+        if (frame == null) return;
+        View old = frame.findViewWithTag(TAG);
+        if (old != null) frame.removeView(old);
+    }
+
+    private final InputMethodService ims;
+    private final FrameLayout frame;
+    private final Palette pal;
+    private final int fg, fg2;
+    private final LinearLayout body;
+    private final TextView title;
+    private final ImageView left, right;
+
+    private int dp(float v) {
+        return Ui.dp(getContext(), v);
+    }
+
+    private InfoPanel(InputMethodService ims, FrameLayout frame, Palette pal) {
+        super(ims);
+        this.ims = ims;
+        this.frame = frame;
+        this.pal = pal;
+        fg = pal.onSurface;
+        fg2 = pal.onSurfaceVariant;
+        setOrientation(VERTICAL);
+        setBackgroundColor(pal.surface);
+        setClickable(true);
+        setPadding(dp(8), dp(4), dp(8), dp(8));
+
+        LinearLayout header = new LinearLayout(ims);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        right = iconButton("km_ic_close");
+        left = iconButton("km_ic_settings");
+        title = Ui.text(ims, "", 16, fg, true);
+        title.setGravity(Gravity.CENTER);
+        header.addView(right, new LayoutParams(dp(44), dp(44)));
+        header.addView(title, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        header.addView(left, new LayoutParams(dp(44), dp(44)));
+        addView(header, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(46)));
+
+        body = new LinearLayout(ims);
+        body.setOrientation(VERTICAL);
+        addView(body, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        showGrid();
+    }
+
+    private ImageView iconButton(String icon) {
+        ImageView iv = new ImageView(getContext());
+        iv.setImageDrawable(Ui.tinted(getContext(), icon, fg));
+        iv.setScaleType(ImageView.ScaleType.CENTER);
+        iv.setBackground(pal.clear(getContext(), 22));
+        return iv;
+    }
+
+    private void close() {
+        frame.removeView(this);
+    }
+
+    private void openSettings(String cat) {
+        try {
+            Intent i = new Intent(getContext(), QuickFillActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            if (cat != null) i.putExtra("cat", cat);
+            getContext().startActivity(i);
+            close();
+            ims.requestHideSelf(0);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    void showGrid() {
+        body.removeAllViews();
+        title.setText(Lang.t("اطلاعات سریع"));
+        right.setImageDrawable(Ui.tinted(getContext(), "km_ic_close", fg));
+        right.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                close();
+            }
+        });
+        left.setImageDrawable(Ui.tinted(getContext(), "km_ic_settings", fg));
+        left.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                openSettings(null);
+            }
+        });
+        if (ToolsPanel.gboardMenu(getContext())) {
+            pills();
+            return;
+        }
+        int cols = 5;
+        LinearLayout row = null;
+        java.util.List<QuickFill.Cat> cats = QuickFill.ordered(getContext(), false);
+        for (int i = 0; i < cats.size(); i++) {
+            if (i % cols == 0) {
+                row = new LinearLayout(getContext());
+                body.addView(row, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+            }
+            final QuickFill.Cat c = cats.get(i);
+            int n = QuickFill.items(getContext(), c.id).size();
+            LinearLayout tile = new LinearLayout(getContext());
+            tile.setOrientation(VERTICAL);
+            tile.setGravity(Gravity.CENTER);
+            tile.setBackground(pal.card(getContext(), 20));
+            tile.addView(Ui.shapedIcon(getContext(), c.shape, c.icon, c.color, 44, pal.dark));
+            TextView l = Ui.text(getContext(), Lang.t(c.label), 11.5f, n > 0 ? fg : fg2, n > 0);
+            l.setSingleLine(true);
+            l.setEllipsize(TextUtils.TruncateAt.END);
+            l.setGravity(Gravity.CENTER);
+            tile.addView(l);
+            tile.setOnClickListener(new OnClickListener() {
+                @Override public void onClick(View v) {
+                    v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                    showCat(c);
+                }
+            });
+            LayoutParams lp = new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+            lp.setMargins(dp(3), dp(3), dp(3), dp(3));
+            row.addView(tile, lp);
+        }
+    }
+
+    /** Gboard look (same switch as the tools menu): two columns of pill buttons, scrolling when there are many. */
+    private void pills() {
+        java.util.List<QuickFill.Cat> cats = QuickFill.ordered(getContext(), false);
+        ScrollView sv = new ScrollView(getContext());
+        sv.setVerticalScrollBarEnabled(false);
+        LinearLayout list = new LinearLayout(getContext());
+        list.setOrientation(VERTICAL);
+        sv.addView(list);
+        LinearLayout row = null;
+        for (int i = 0; i < cats.size(); i++) {
+            if (i % 2 == 0) {
+                row = new LinearLayout(getContext());
+                list.addView(row, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(56)));
+            }
+            final QuickFill.Cat c = cats.get(i);
+            int n = QuickFill.items(getContext(), c.id).size();
+            LinearLayout pill = new LinearLayout(getContext());
+            pill.setGravity(Gravity.CENTER_VERTICAL);
+            pill.setPadding(dp(14), 0, dp(12), 0);
+            pill.setBackground(Ui.ripple(Ui.round(pal.surfaceVariant, dp(26)), pal.ripple));
+            int col = n > 0 ? fg : fg2;
+            android.widget.ImageView ic = new android.widget.ImageView(getContext());
+            ic.setImageDrawable(Ui.tinted(getContext(), c.icon, col));
+            pill.addView(ic, new LayoutParams(dp(22), dp(22)));
+            TextView l = Ui.text(getContext(), Lang.t(c.label), 14, col, n > 0);
+            l.setSingleLine(true);
+            l.setEllipsize(TextUtils.TruncateAt.END);
+            l.setPadding(dp(10), 0, dp(4), 0);
+            pill.addView(l, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            if (n > 0) {
+                TextView cnt = Ui.text(getContext(), Lang.en() ? String.valueOf(n) : String.valueOf(n).replace('0','۰').replace('1','۱').replace('2','۲').replace('3','۳').replace('4','۴').replace('5','۵').replace('6','۶').replace('7','۷').replace('8','۸').replace('9','۹'), 12, pal.onPrimaryContainer, true);
+                cnt.setGravity(Gravity.CENTER);
+                cnt.setPadding(dp(7), 0, dp(7), 0);
+                cnt.setMinWidth(dp(22));
+                cnt.setBackground(Ui.round(pal.primaryContainer, dp(11)));
+                pill.addView(cnt, new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(22)));
+            }
+            pill.setTag("qf_cat:" + c.id);
+            pill.setOnClickListener(new OnClickListener() {
+                @Override public void onClick(View v) {
+                    v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                    showCat(c);
+                }
+            });
+            LayoutParams lp = new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+            lp.setMargins(dp(5), dp(5), dp(5), dp(5));
+            row.addView(pill, lp);
+        }
+        if (row != null && cats.size() % 2 == 1) row.addView(new View(getContext()), new LayoutParams(0, 1, 1f));
+        body.addView(sv, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+
+    void showCat(final QuickFill.Cat c) {
+        body.removeAllViews();
+        title.setText(Lang.t(c.label));
+        right.setImageDrawable(Ui.tinted(getContext(), "km_ic_back", fg));
+        right.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                showGrid();
+            }
+        });
+        left.setImageDrawable(Ui.tinted(getContext(), "km_ic_add", fg));
+        left.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                openSettings(c.id);
+            }
+        });
+        List<QuickFill.Item> items = QuickFill.items(getContext(), c.id);
+        if (items.isEmpty()) {
+            LinearLayout empty = new LinearLayout(getContext());
+            empty.setOrientation(VERTICAL);
+            empty.setGravity(Gravity.CENTER);
+            empty.addView(Ui.shapedIcon(getContext(), c.shape, c.icon, c.color, 64, pal.dark));
+            TextView t = Ui.text(getContext(), Lang.f("هنوز چیزی برای «%s» ذخیره نکردی", c.label), 14, fg2, false);
+            t.setGravity(Gravity.CENTER);
+            t.setPadding(0, dp(10), 0, dp(10));
+            empty.addView(t);
+            int addBg = Contrast.ensureContainer(c.color, 0xFFFFFFFF, Contrast.TEXT);
+            TextView add = Ui.text(getContext(), Lang.t("+  افزودن"), 14, 0xFFFFFFFF, true);
+            add.setGravity(Gravity.CENTER);
+            add.setPadding(dp(22), dp(10), dp(22), dp(10));
+            add.setBackground(Ui.ripple(Ui.round(addBg, dp(22)), 0x44FFFFFF));
+            add.setOnClickListener(new OnClickListener() {
+                @Override public void onClick(View v) {
+                    openSettings(c.id);
+                }
+            });
+            empty.addView(add);
+            body.addView(empty, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            return;
+        }
+        ScrollView sv = new ScrollView(getContext());
+        LinearLayout list = new LinearLayout(getContext());
+        list.setOrientation(VERTICAL);
+        sv.addView(list);
+        for (final QuickFill.Item it : items) {
+            LinearLayout row = new LinearLayout(getContext());
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(dp(10), dp(6), dp(12), dp(6));
+            boolean gb = ToolsPanel.gboardMenu(getContext());
+            row.setBackground(gb ? Ui.ripple(Ui.round(pal.surfaceVariant, dp(29)), pal.ripple) : pal.card(getContext(), 18));
+            if (gb) row.setPadding(dp(14), dp(6), dp(18), dp(6));
+            Brands.Brand br = Brands.forItem(getContext(), c.id, it);
+            int brRes = br == null ? 0 : br.res(getContext());
+            row.addView(brRes != 0 ? Ui.badge(getContext(), brRes, 40) : Ui.shapedIcon(getContext(), c.shape, c.icon, c.color, 40, pal.dark));
+            LinearLayout texts = new LinearLayout(getContext());
+            texts.setOrientation(VERTICAL);
+            texts.setPadding(dp(12), 0, dp(4), 0);
+            String label = it.label == null || it.label.length() == 0 ? Lang.t(c.label) : it.label;
+            texts.addView(Ui.text(getContext(), label, 14, fg, true));
+            String pvs = QuickFill.preview(c, it);
+            if (br != null && (it.label == null || !it.label.contains(br.name()))) pvs = br.name() + " · " + pvs;
+            TextView pv = Ui.text(getContext(), pvs, 12.5f, fg2, false);
+            pv.setSingleLine(true);
+            pv.setEllipsize(TextUtils.TruncateAt.MIDDLE);
+            texts.addView(pv);
+            row.addView(texts, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            row.setOnClickListener(new OnClickListener() {
+                @Override public void onClick(View v) {
+                    v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                    InputConnection ic = ims.getCurrentInputConnection();
+                    if (ic != null) ic.commitText(it.value, 1);
+                    close();
+                }
+            });
+            LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(58));
+            lp.setMargins(dp(2), dp(3), dp(2), dp(3));
+            list.addView(row, lp);
+        }
+        body.addView(sv, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+}

@@ -1,0 +1,211 @@
+package com.milad.klidboard.modern;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
+import android.text.TextUtils;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.widget.CompoundButton;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.Switch;
+import android.widget.TextView;
+
+/** Telegram-iOS style grouped settings building blocks. */
+public final class Ios {
+    private Ios() {}
+
+    public static final int BLUE = 0xFF2E4AA8, TEAL = 0xFF14A39A, ORANGE = 0xFFF0A43A, PURPLE = 0xFF6E5AD6,
+            PINK = 0xFFD9577A, GRAY = 0xFF7C8396, GREEN = 0xFF34A853, RED = 0xFFE5484D, INDIGO = 0xFF4F5BD5, SKY = 0xFF2F9BE0;
+
+    public static int bg(Context c) { return Ui.color(c, "km_background", 0xFFF2F3F7); }
+    public static int card(Context c) { return Ui.color(c, "km_surface", 0xFFFFFFFF); }
+    public static int fg(Context c) { return Ui.color(c, "km_on_surface", 0xFF171A26); }
+    public static int fg2(Context c) { return Ui.color(c, "km_on_surface_variant", 0xFF5B6072); }
+    public static int accent(Context c) { return Ui.color(c, "km_primary", BLUE); }
+
+    /** Scaffold: top bar with back + title, scrolling column. Returns the column. */
+    public static LinearLayout page(final Activity a, String title, boolean back) {
+        try {
+            if (a.getActionBar() != null) a.getActionBar().hide();
+        } catch (Throwable ignored) {
+        }
+        int bg = bg(a);
+        try {
+            Window w = a.getWindow();
+            w.setStatusBarColor(bg);
+            w.setNavigationBarColor(bg);
+            if (Build.VERSION.SDK_INT >= 23 && !Ui.night(a))
+                w.getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | (Build.VERSION.SDK_INT >= 26 ? View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0));
+        } catch (Throwable ignored) {
+        }
+        LinearLayout outer = new LinearLayout(a);
+        outer.setOrientation(LinearLayout.VERTICAL);
+        outer.setBackgroundColor(bg);
+        LinearLayout bar = new LinearLayout(a);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setPadding(dp(a, 8), dp(a, 6), dp(a, 8), dp(a, 6));
+        if (back) {
+            ImageView b = new ImageView(a);
+            b.setImageDrawable(Ui.tinted(a, "km_tb_back", fg(a)));
+            if (Lang.en(a)) b.setRotation(180); // the icon points right (Persian back)
+            b.setPadding(dp(a, 11), dp(a, 11), dp(a, 11), dp(a, 11));
+            b.setBackground(Ui.ripple(Ui.round(card(a), dp(a, 22)), Ui.alpha(accent(a), 0x33)));
+            b.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    a.onBackPressed();
+                }
+            });
+            bar.addView(b, new LinearLayout.LayoutParams(dp(a, 44), dp(a, 44)));
+        }
+        TextView t = Ui.text(a, title, 19, fg(a), true);
+        t.setPadding(dp(a, 12), 0, dp(a, 12), 0);
+        t.setSingleLine(true);
+        t.setEllipsize(TextUtils.TruncateAt.END);
+        bar.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        outer.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(a, 60)));
+        ScrollView sv = new ScrollView(a);
+        sv.setFillViewport(true);
+        LinearLayout col = new LinearLayout(a);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setPadding(dp(a, 14), dp(a, 2), dp(a, 14), dp(a, 32));
+        sv.addView(col);
+        outer.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        a.setContentView(outer);
+        return col;
+    }
+
+    static int dp(Context c, float v) {
+        return Ui.dp(c, v);
+    }
+
+    /** A rounded group. header/footer may be null. */
+    public static LinearLayout section(LinearLayout col, String header, String footer) {
+        Context c = col.getContext();
+        if (header != null) {
+            TextView h = Ui.text(c, header, 13.5f, accent(c), true);
+            h.setPadding(dp(c, 16), dp(c, 18), dp(c, 16), dp(c, 7));
+            col.addView(h);
+        } else {
+            View s = new View(c);
+            col.addView(s, new LinearLayout.LayoutParams(1, dp(c, 16)));
+        }
+        LinearLayout box = new LinearLayout(c);
+        box.setOrientation(LinearLayout.VERTICAL);
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(card(c));
+        g.setCornerRadius(dp(c, 18));
+        box.setBackground(g);
+        box.setClipToOutline(true);
+        col.addView(box, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        if (footer != null) {
+            TextView f = Ui.text(c, footer, 12.5f, fg2(c), false);
+            f.setPadding(dp(c, 16), dp(c, 7), dp(c, 16), 0);
+            f.setLineSpacing(dp(c, 2), 1f);
+            col.addView(f);
+        }
+        return box;
+    }
+
+    /** Adds a row. icon may be null. trailing may be null (then a chevron is shown when click != null). */
+    public static LinearLayout row(LinearLayout box, String icon, int color, String title, String sub, View trailing, View.OnClickListener click) {
+        Context c = box.getContext();
+        if (box.getChildCount() > 0) {
+            View div = new View(c);
+            div.setBackgroundColor(Ui.alpha(fg2(c), 0x22));
+            LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, dp(c, 0.6f)));
+            dl.setMarginStart(icon != null ? dp(c, 62) : dp(c, 16));
+            box.addView(div, dl);
+        }
+        LinearLayout r = new LinearLayout(c);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setMinimumHeight(dp(c, 56));
+        r.setPadding(dp(c, 14), dp(c, 9), dp(c, 14), dp(c, 9));
+        if (icon != null) {
+            View ic = Ui.squircleIcon(c, icon, color, 32);
+            r.addView(ic);
+        }
+        LinearLayout tx = new LinearLayout(c);
+        tx.setOrientation(LinearLayout.VERTICAL);
+        tx.setPadding(icon != null ? dp(c, 14) : dp(c, 2), 0, dp(c, 8), 0);
+        TextView t = Ui.text(c, title, 15.5f, fg(c), false);
+        tx.addView(t);
+        if (sub != null && sub.length() > 0) {
+            TextView s = Ui.text(c, sub, 12.5f, fg2(c), false);
+            s.setMaxLines(2);
+            s.setEllipsize(TextUtils.TruncateAt.END);
+            s.setPadding(0, dp(c, 2), 0, 0);
+            s.setTag("sub");
+            tx.addView(s);
+        }
+        r.addView(tx, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        if (trailing != null) r.addView(trailing);
+        else if (click != null) {
+            ImageView ch = new ImageView(c);
+            ch.setImageDrawable(Ui.tinted(c, "km_s_chevron_left", Contrast.ensureIcon(Contrast.over(Ui.alpha(fg2(c), 0x99), card(c)), card(c))));
+            if (Lang.en(c) || (r.getLayoutDirection() == View.LAYOUT_DIRECTION_LTR && !rtl(c))) ch.setRotation(180);
+            r.addView(ch, new LinearLayout.LayoutParams(dp(c, 22), dp(c, 22)));
+        }
+        if (click != null) {
+            r.setBackground(Ui.ripple(null, Ui.alpha(accent(c), 0x22)));
+            r.setOnClickListener(click);
+        }
+        box.addView(r, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return r;
+    }
+
+    static boolean rtl(Context c) {
+        return c.getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+    }
+
+    /** Value text shown at the end of a row (e.g. the current choice). */
+    public static TextView value(Context c, String s) {
+        TextView v = Ui.text(c, s, 14, fg2(c), false);
+        v.setSingleLine(true);
+        v.setEllipsize(TextUtils.TruncateAt.END);
+        v.setMaxWidth(dp(c, 150));
+        return v;
+    }
+
+    public static Switch toggle(Context c, boolean on, CompoundButton.OnCheckedChangeListener l) {
+        Switch s = new Switch(c);
+        s.setChecked(on);
+        if (Build.VERSION.SDK_INT >= 23) {
+            int[][] st = {{android.R.attr.state_checked}, {}};
+            s.setThumbTintList(new ColorStateList(st, new int[]{0xFFFFFFFF, 0xFFFFFFFF}));
+            s.setTrackTintList(new ColorStateList(st, new int[]{TEAL, Ui.alpha(fg2(c), 0x66)}));
+            s.setTrackTintMode(android.graphics.PorterDuff.Mode.SRC);
+        }
+        s.setOnCheckedChangeListener(l);
+        return s;
+    }
+
+    /** Makes the whole row toggle the switch. */
+    public static void bindRowToSwitch(View row, final Switch s) {
+        row.setBackground(Ui.ripple(null, Ui.alpha(accent(row.getContext()), 0x22)));
+        row.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                s.toggle();
+            }
+        });
+    }
+
+    public static TextView bold(TextView t) {
+        t.setTypeface(Typeface.create(t.getTypeface(), Typeface.BOLD));
+        return t;
+    }
+
+    public static FrameLayout.LayoutParams center(int w, int h) {
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(w, h);
+        lp.gravity = Gravity.CENTER;
+        return lp;
+    }
+}

@@ -1,0 +1,1671 @@
+0⃣	جلد کلید: 0	0|جلد کلید|صفر|keycap: 0|keycap|zero
+1⃣	جلد کلید: 1	1|جلد کلید|یک|keycap: 1|keycap|one
+2⃣	جلد کلید: 2	2|جلد کلید|دو|keycap: 2|keycap|two
+3⃣	جلد کلید: 3	3|جلد کلید|سه|keycap: 3|keycap|three
+4⃣	جلد کلید: 4	4|جلد کلید|چهار|keycap: 4|four|keycap
+5⃣	جلد کلید: 5	5|پنج|جلد کلید|keycap: 5|five|keycap
+6⃣	جلد کلید: 6	6|جلد کلید|شش|keycap: 6|keycap|six
+7⃣	جلد کلید: 7	7|جلد کلید|هفت|keycap: 7|keycap|seven
+8⃣	جلد کلید: 8	8|جلد کلید|هشت|keycap: 8|eight|keycap
+9⃣	جلد کلید: 9	9|جلد کلید|نه|keycap: 9|keycap|nine
+ℹ	اطلاعات	i|information
+Ⓜ	حرف ام در دایره	m|ام|حرف M در دایره|حلقه|دایره|circled m|circle|circled
+■	مربع توپر	filled square|filled|square
+□	مربع توخالی	hollow square|hollow|square
+▢	مربع توخالی با گوشه‌های گرد	hollow square with rounded corners|corners|hollow|rounded|square|with
+▣	مربع توخالی حاوی مربع توپر	hollow square containing filled square|containing|filled|hollow|square
+▤	مربع توپر با راه‌راه افقی	square with horizontal fill|fill|horizontal|square|with
+▥	مربع توپر با راه‌راه عمودی	square with vertical fill|fill|square|vertical|with
+▦	مربع توپر با هاشور عمود بر هم	square orthogonal crosshatch fill|crosshatch|fill|orthogonal|square
+▧	مربع توپر با هاشور اریب چپ به راست	square upper left lower right fill|fill|left|lower|right|square|upper
+▨	مربع توپر با هاشور اریب راست به چپ	square upper right lower left fill|fill|left|lower|right|square|upper
+▩	مربع با هاشور اریب متقاطع	square diagonal crosshatch fill|crosshatch|diagonal|fill|square
+▪	مربع مشکی کوچک	شکل هندسی|مربع|black small square|black|geometric|small|square
+▫	مربع سفید کوچک	شکل هندسی|مربع|white small square|geometric|small|square|white
+▬	مستطیل توپر	filled rectangle|filled|rectangle
+▭	مستطیل توخالی	hollow rectangle|hollow|rectangle
+▮	مستطیل توپر عمودی	filled vertical rectangle|filled|rectangle|vertical
+▰	متوازی‌الاضلاع توپر	filled parallelogram|filled|parallelogram
+▲	مثلث روبه‌بالای توپُر	بالا|پیکان|توپُر|filled up-pointing triangle|arrow|filled|triangle|up|up-pointing
+△	مثلث توخالی با رأس به سمت بالا	توخالی|رأس به سمت بالا|مثلث|hollow up-pointing triangle|hollow|triangle|up-pointing
+▴	مثلث توپر کوچک با رأس رو به بالا	توپر|رأس روبه بالا|کوچک|مثلث|filled up-pointing small triangle|filled|small|triangle|up-pointing
+▵	مثلث توخالی کوچک با رأس رو به بالا	توخالی|رأس روبه بالا|کوچک|مثلث|hollow up-pointing small triangle|hollow|small|triangle|up-pointing
+▶	دکمهٔ پخش	پخش|پیکان|دکمه پخش|راست|مثلث|play button|arrow|button|play|right|triangle
+▷	مثلث توخالی با رأس به سمت راست	hollow right-pointing triangle|hollow|right-pointing|triangle
+▸	مثلث توپر کوچک با رأس به سمت راست	توپر|رأس به‌سمت راست|کوچک|مثلث|filled right-pointing small triangle|filled|right-pointing|small|triangle
+▹	مثلث توخالی کوچک با رأس به سمت راست	توخالی|رأس به‌سمت راست|کوچک|مثلث|hollow right-pointing small triangle|hollow|right-pointing|small|triangle
+►	مثلث توپر با رأس به سمت راست	توپر|رأس به‌سمت راست|نشانگر|filled right-pointing pointer|filled|pointer|right-pointing
+▻	مثلث توخالی کشیده با رأس به سمت راست	توخالی|رأس به‌سمت راست|نشانگر|hollow right-pointing pointer|hollow|pointer|right-pointing
+▼	مثلث روبه‌پایین توپُر	پایین|پیکان|توپُر|مثلث|filled down-pointing triangle|arrow|down|down-pointing|filled|triangle
+▽	مثلث توخالی با رأس به سمت پایین	توخالی|رأس به‌سمت پایین|مثلث|hollow down-pointing triangle|down-pointing|hollow|triangle
+▾	مثلث کوچک توپر با رأس به سمت پایین	توپر|رأس به‌سمت پایین|کوچک|مثلث|filled down-pointing small triangle|down-pointing|filled|small|triangle
+▿	مثلث کوچک توخالی با رأس به سمت پایین	توخالی|رأس به‌سمت پایین|کوچک|مثلث|hollow down-pointing small triangle|down-pointing|hollow|small|triangle
+◀	دکمهٔ برگرداندن	برگرداندن|پیکان|چپ|دکمه برگرداندن|قبل|مثلث|reverse button|arrow|button|left|reverse|triangle
+◁	مثلث توخالی با رأس به سمت چپ	hollow left-pointing triangle|hollow|left-pointing|triangle
+◂	مثلث کوچک توپر با رأس به سمت چپ	توپر|رأس به‌سمت چپ|کوچک|مثلث|filled left-pointing small triangle|filled|left-pointing|small|triangle
+◃	مثلث کوچک توخالی با رأس به سمت چپ	توخالی|رأس به‌سمت چپ|کوچک|مثلث|hollow left-pointing small triangle|hollow|left-pointing|small|triangle
+◄	مثلث توپر با رأس به سمت چپ	توپر|رأس به‌سمت چپ|نشانگر|filled left-pointing pointer|filled|left-pointing|pointer
+◅	مثلث کشیده توخالی با رأس به سمت چپ	توخالی|رأس به‌سمت چپ|نشانگر|hollow left-pointing pointer|hollow|left-pointing|pointer
+◆	لوزی توپر	توپر|لوزی|filled diamond|diamond|filled
+◇	لوزی توخالی	توخالی|لوزی|hollow diamond|diamond|hollow
+◈	لوزی توپر در لوزی توخالی	توپر|توخالی|شامل|لوزی|hollow diamond containing filled diamond|containing|diamond|filled|hollow
+◉	دایره توپر در دایره توخالی	بخش|توپر|توخالی|چشم‌ماهی|دایره|دایره‌ای|شامل|نقطه|هم‌مرکز|hollow circle containing filled circle|cicles|circle|circled|concentric|containing|dot|filled|fisheye|hollow|ward
+◊	لوزی	خشت|متوازی‌الاضلاع|lozenge|diamond|rhombus
+○	دایره توخالی	حلقه|دایره|hollow circle|circle|hollow|ring
+◌	دایره نقطه‌چین	دایره|نقطه‌چین|dotted circle|circle|dotted
+◍	دایره توپر عمودی	با|توپر|دایره|عمودی|circle with vertical fill|circle|fill|vertical|with
+◎	دوایر هم‌مرکز	دایره|دایره‌ها|دوتایی|هدف|هم‌مرکز|concentric circles|circle|circles|concentric|double|target
+●	دایره توپُر	دایره|filled circle|circle|filled
+◐	دایره با نیمه چپ پر	توپر|چپ|دایره|نیمه|circle left half filled|circle|filled|half|left
+◑	دایره با نیمه راست پر	توپر|دایره|راست|نیمه|circle right half filled|circle|filled|half|right
+◒	دایره با نیمه پایین پر	پایین|توپر|دایره|نیمه|circle lower half filled|circle|filled|half|lower
+◓	دایره با نیمه بالا پر	بالایی|توپر|دایره|نیمه|circle upper half filled|circle|filled|half|upper
+◔	دایره با یک‌چهارم بالا سمت راست پر	بالایی|توپر|دایره|راست|یک‌چهارم|circle upper right quadrant filled|circle|filled|quadrant|right|upper
+◕	دایره توپر با یک‌چهارم بالا سمت چپ خالی	اما|بالایی|توپر|چپ|دایره|همه|یک‌چهارم|circle all but upper left quadrant filled|all|but|circle|filled|left|quadrant|upper
+◖	نیم‌دایره سمت چپ توپر	توپر|چپ|دایره|نیمه|left half filled circle|circle|filled|half|left
+◗	نیم‌دایره سمت راست توپر	توپر|دایره|راست|نیمه|right half filled circle|circle|filled|half|right
+◘	بولت توخالی در مربع توپر	بولت|معکوس|inverse bullet|bullet|inverse
+◙	دایره توخالی در مربع توپر	توپر|توخالی|حاوی|دایره|مربع|معکوس|filled square containing hollow circle|circle|containing|filled|hollow|inverse|square
+◜	قوس یک‌چهارم سمت چپ بالای دایره	بالایی|چپ|قوس|مدّور|یک‌چهارم|upper left quadrant circular arc|arc|circular|left|quadrant|upper
+◝	قوس یک‌چهارم سمت راست بالای دایره	بالایی|راست|قوس|مدور|یک‌چهارم|upper right quadrant circular arc|arc|circular|quadrant|right|upper
+◞	قوس یک‌چهارم سمت راست پایین دایره	پایینی|راست|قوس|مدور|یک‌چهارم|lower right quadrant circular arc|arc|circular|lower|quadrant|right
+◟	قوس یک‌چهارم سمت چپ پایین دایره	پایینی|چپ|قوس|مدور|یک‌چهارم|lower left quadrant circular arc|arc|circular|left|lower|quadrant
+◠	قوس بالای دایره	بالایی|دایره|نصف|نیمه|upper half circle|circle|half|upper
+◡	قوس پایین دایره	lower half circle|circle|half|lower
+◢	مثلث توپر با زاویه قائمه در پایین سمت راست	پایینی|توپر|راست|زاویه قائمه|مثلث|filled lower right triangle|filled|lower|right|triangle
+◣	مثلث توپر با زاویه قائمه در پایین سمت چپ	پایینی|توپر|چپ|زاویه قائمه|مثلث|filled lower left triangle|filled|left|lower|triangle
+◤	مثلث توپر با زاویه قائمه در بالا سمت چپ	بالایی|توپر|چپ|زاویه قائمه|مثلث|filled upper left triangle|filled|left|triangle|upper
+◥	مثلث توپر با زاویه قائمه در بالا سمت راست	بالایی|توپر|راست|زاویه قائمه|مثلث|filled upper right triangle|filled|right|triangle|upper
+◦	بولت توخالی	بولت|توخالی|گلوله|hollow bullet|bullet|hollow
+◯	دایره توخالی بزرگ	حلقه|دایره|large hollow circle|circle|hollow|large|ring
+◳	مربع توخالی با یک‌چهارم بالا سمت راست	بالایی|توخالی|راست|مربع|یک‌چهارم|hollow square upper right quadrant|hollow|quadrant|right|square|upper
+◷	دایره توخالی با یک‌چهارم بالا سمت راست	با|بالایی|توخالی|دایره|راست|یک‌چهارم|hollow circle with upper right quadrant|circle|hollow|quadrant|right|upper|with
+◻	مربع سفید متوسط	شکل هندسی|مربع|white medium square|geometric|medium|square|white
+◼	مربع مشکی متوسط	شکل هندسی|مربع|black medium square|black|geometric|medium|square
+◽	مربع سفید نسبتاً کوچک	شکل هندسی|مربع|مربع سفید|white medium-small square|geometric|medium-small|square|white
+◾	مربع مشکی نسبتاً کوچک	شکل هندسی|مربع|مربع مشکی|black medium-small square|black|geometric|medium-small|square
+◿	مثلث در پایین سمت راست	lower right triangle|lower|right|triangle
+☀	خورشید	آب‌وهوا|آفتابی|اشعه|پرنور|خورشیدی|روشن|فضا|sun|bright|rays|space|sunny|weather
+☁	ابر	آب‌وهوا|cloud|weather
+☂	چتر	آب‌وهوا|باران|پوشاک|umbrella|clothing|rain
+☃	آدم برفی	آب‌وهوا|آدم برفی با برف|برف|سرما|snowman|cold|man|snow
+☄	ستاره دنباله‌دار	فضا|comet|space
+☎	تلفن	تلفن زدن|تلفن کردن|دورگو|گوشی|telephone|phone
+☑	مربع با علامت تیک	علامت تأیید|علامت تیک|علامت تیک خاکستری|مربع انتخاب با تیک|check box with check|✓|ballot|box|check|checked|done|off|tick
+☔	چتر خیس	آب‌وهوا|باران|پوشاک|چتر|قطره باران|umbrella with rain drops|clothing|drop|drops|rain|umbrella|weather
+☕	نوشیدنی گرم	بخار|چای|داغ|قهوه|نوشیدن|نوشیدنی|hot beverage|beverage|cafe|caffeine|chai|coffee|drink|hot|morning|steaming|tea
+☘	برگ شبدر	گیاه|shamrock|irish|plant
+☝	اشاره به بالا	اشاره|انگشت|بالا|بدن|دست|index pointing up|finger|hand|index|point|pointing|this|up
+☠	جمجمه و استخوان صلیبی	استخوان|استخوان صلیبی|جمجمه|خطر|صورت|علامت|مرگ|هیولا|skull and crossbones|bone|crossbones|dead|death|face|monster|skull
+☢	رادیواکتیو	اشعه|radioactive|sign
+☣	خطر زیستی	نماد خطر|نماد خطر زیستی|biohazard|sign
+☦	صلیب ارتدوکسی	صلیب|مذهب|مسیحیت|orthodox cross|christian|cross|orthodox|religion
+☪	هلال و ستاره	اسلام|مذهب|مسلمان|star and crescent|crescent|islam|muslim|ramadan|religion|star
+☮	نماد صلح	صلح|peace symbol|healing|peace|peaceful|symbol
+☯	یین و ینگ	تائو|مذهب|یانگ|یین|yin yang|difficult|lives|religion|tao|taoist|total|yang|yin|yinyang
+☸	چرخ دارما	بودائی|چرخ|دارما|مذهب|wheel of dharma|buddhist|dharma|religion|wheel
+☹	اخمو	اخم|صورت|غمگین|frowning face|face|frown|frowning|sad
+☺	لبخند	آرام|بسته|چشم|صورت|smiling face|face|happy|outlined|relaxed|smile|smiling
+♀	نشان ناهید	نماد جنس ماده|نماد زن|نماد ونوس|female sign|female|sign|woman
+♂	نشان مریخ	نماد جنس نر|نماد مارس|نماد مرد|male sign|male|man|sign
+♈	برج حمل	برج|حمل|فروردین|aries|horoscope|ram|zodiac
+♉	برج ثور	اردیبهشت|برج|ثور|taurus|bull|horoscope|ox|zodiac
+♊	برج جوزا	برج|جوزا|خرداد|gemini|horoscope|twins|zodiac
+♋	برج سرطان	برج|تیر|سرطان|cancer|crab|horoscope|zodiac
+♌	برج اسد	اسد|برج|مرداد|leo|horoscope|lion|zodiac
+♍	برج سنبله	برج|برج فلکی|سنبله|شهریور|virgo|horoscope|zodiac
+♎	برج میزان	برج|برج فلکی|مهر|میزان|libra|balance|horoscope|justice|scales|zodiac
+♏	برج عقرب	آبان|برج|عقرب|scorpio|horoscope|scorpion|scorpius|zodiac
+♐	برج قوس	آذر|برج|قوس|sagittarius|archer|horoscope|zodiac
+♑	برج جدی	برج|برج فلکی|جدی|دی|capricorn|goat|horoscope|zodiac
+♒	برج دلو	برج|بهمن|دلو|aquarius|bearer|horoscope|water|zodiac
+♓	برج حوت	اسفند|برج|حوت|pisces|fish|horoscope|zodiac
+♟	پیاده شطرنج	شطرنج|فداکردنی|فریب‌خورده|chess pawn|chess|dupe|expendable|pawn
+♠	خال پیک	بازی|پیک|خال|کارت|spade suit|card|game|spade|suit
+♣	خال گشنیز	بازی|خال|کارت|گشنیز|club suit|card|club|clubs|game|suit
+♥	خال دل	بازی|خال|دل|کارت|heart suit|card|emotion|game|heart|hearts|suit
+♦	خال خشت	بازی|خال|خشت|کارت|diamond suit|card|diamond|game|suit
+♨	چشمهٔ آب گرم	بخار|چشمه|چشمه آب گرم|داغ|گرم|hot springs|hot|hotsprings|springs|steaming
+♪	نت هشتم	موسیقی|نت|هشته|eighth note|eighth|music|note
+♭	بمل	بِمُل|موسیقی|نت|flat|bemolle|music|note
+♯	دیز	دایسیس|دِیز|موسیقی|نت|sharp|dièse|diesis|music|note
+♻	نماد بازیافت	بازیافت|recycling symbol|recycle|recycling|symbol
+♾	بی‌نهایت	برای همیشه|بی‌حدوحصر|کلی|infinity|forever|unbounded|universal
+♿	علامت صندلی چرخ‌دار	دسترسی|صندلی چرخ‌دار|معلول|wheelchair symbol|access|handicap|symbol|wheelchair
+⚒	چکش و کلنگ	ابزار|چکش|کلنگ|hammer and pick|hammer|pick|tool
+⚓	لنگر	ابزار|کشتی|anchor|ship|tool
+⚔	شمشیرهای ضرب‌دری	اسلحه|شمشیر|صلیب|متقاطع|crossed swords|crossed|swords|weapon
+⚕	نماد پزشکی	چوبدست اسقلبیوس|عصای آسکِلِپیوس|مار و عصا|نماد مار و عصا|medical symbol|aesculapius|medical|medicine|staff|symbol
+⚖	ترازو	آزادی|ابزار|برج فلکی|برج میزان|زودیاک|عدالت|معیار|وزن|balance scale|balance|justice|libra|scale|scales|tool|weight|zodiac
+⚗	انبیق	ابزار|بالن|پاکشگر|شیمی|صافی|کیمیاگری|alembic|chemistry|tool
+⚙	چرخ‌دنده	ابزار|gear|cog|cogwheel|tool
+⚛	نماد اتم	اتم|بی‌دین|atom symbol|atheist|atom|symbol
+⚜	نماد گل زنبق	شوالیه|فلور دِ لی|فلور-د-لی|fleur-de-lis|knights
+⚠	هشدار	اخطار|اعلام خطر|اعلام خطر کردن|تذکر|warning|caution
+⚡	ولتاژ بالا	الکتریسیته|الکتریکی|برق|بنگ|خطر|ولتاژ|high voltage|danger|electric|electricity|high|lightning|nature|thunder|thunderbolt|voltage|zap
+⚧	علامت تراجنسیتی	تراجنسیتی|transgender symbol|symbol|transgender
+⚪	دایره سفید	دایره|شکل هندسی|white circle|circle|geometric|white
+⚫	دایره مشکی	دایره|شکل هندسی|black circle|black|circle|geometric
+⚰	تابوت	مرگ|coffin|dead|death|vampire
+⚱	خاکستردان	خاکستر|سوزاندن|مرگ|funeral urn|ashes|death|funeral|urn
+⚽	توپ فوتبال	توپ|فوتبال|ورزش|soccer ball|ball|football|futbol|soccer|sport
+⚾	بیسبال	توپ|baseball|ball|sport
+⛄	آدم برفی بدون برف	آب‌وهوا|آدم برفی|برف|سرما|snowman without snow|cold|man|snow|snowman
+⛅	خورشید پشت ابر	آب‌وهوا|ابر|خورشید|sun behind cloud|behind|cloud|cloudy|sun|weather
+⛈	ابر با رعدوبرق و باران	آب‌وهوا|ابر|ابر با رعدوبرق|باران|رعدوبرق|cloud with lightning and rain|cloud|lightning|rain|thunder|thunderstorm
+⛎	برج حوا	برج فلکی|حامل|حوا|زودیاک|مار|ophiuchus|bearer|serpent|snake|zodiac
+⛏	کلنگ	ابزار|pick|hammer|mining|tool
+⛑	کلاه صلیب سرخ	ایمنی|صلیب|صورت|کلاه|rescue worker’s helmet|aid|cross|face|hat|helmet|rescue|worker’s
+⛓	غل و زنجیر	زنجیر|زنجیرها|غل|قیدوبند|chains|chain
+⛓‍💥	زنجیر پاره	شکستن، پاره شدن، زنجیر، دستبند، آزادی|broken chain|break|breaking|broken|chain|cuffs|freedom
+⛔	ورود ممنوع	ترافیک|خیر|ممنوع|نه|ورود|no entry|do|entry|fail|forbidden|no|not|pass|prohibited|traffic
+⛩	معبد شینتو	شینتو|مذهب|معبد|shinto shrine|religion|shinto|shrine
+⛪	کلیسا	دین|ساختمان|صلیب|مذهب|مسیحیت|church|bless|chapel|christian|cross|religion
+⛰	کوه	کوهستان|mountain
+⛱	چتر روی زمین	آب‌وهوا|باران|چتر|خورشید|umbrella on ground|ground|rain|sun|umbrella
+⛲	فواره	آب‌فشان|حوض و فواره|سرچشمه|فشانه|fountain
+⛳	پرچم در سوراخ	سوراخ|گلف|flag in hole|flag|golf|hole|sport
+⛴	فرابر	سرنشین|قایق|مسافر|ferry|boat|passenger
+⛵	قایق بادبانی	تفریح|تفریحی|دریا|قایق|کرجی|کشتی شخصی|وسیله نقلیه|sailboat|boat|resort|sailing|sea|yacht
+⛷	اسکی‌سوار	اسکی|برف|ورزش|skier|ski|snow
+⛸	اسکی روی یخ	اسکی|پاتیناژ|یخ|ice skate|ice|skate|skating
+⛹	شخص با توپ	آدم|بازیکن|بدن|بسکتبال|پرتاب آزاد|توپ|دریبل|قهرمان|مرد|ورزش|person bouncing ball|athletic|ball|basketball|bouncing|championship|dribble|net|person|player|throw
+⛹‍♀	زن و توپ	بازیکن بسکتبال|بسکتبال|توپ|توپ‌بازی|توپ‌بازی کردن|دختر بسکتبالیست|دختر ورزشکار|زن ورزشکار|ورزش|woman bouncing ball|athletic|ball|basketball|bouncing|championship|dribble|net|player|throw|woman
+⛹‍♂	مرد و توپ	بسکتبال|توپ|توپ‌بازی|توپ‌بازی کردن|man bouncing ball|athletic|ball|basketball|bouncing|championship|dribble|man|net|player|throw
+⛺	چادر	چادر زدن|چادرزنی|خیمه|کمپینگ|tent|camping
+⛽	پمپ بنزین	ایستگاه|بنزین|پمپ|سوخت|گاز|گازوئیل|fuel pump|diesel|fuel|fuelpump|gas|gasoline|pump|station
+✂	قیچی	ابزار|ابزار بریدن|scissors|cut|cutting|paper|tool
+✅	علامت تأیید	✓|دکمه|علامت تیک|علامت تیک سبز|check mark button|button|check|checked|checkmark|complete|completed|done|fixed|mark|tick
+✈	هواپیما	پرواز، جت، سفر، مسافرت|طیاره|وسیلهٔ نقلیه|airplane|aeroplane|fly|flying|jet|plane|travel
+✉	پاکت نامه	ایمیل|نامه|envelope|e-mail|email|letter
+✊	مشت کردن	بدن|کوبیدن|گره|مشت|raised fist|clenched|fist|hand|punch|raised|solidarity
+✋	دست بالابرده	احترام|بدن|بزن قدش|دست|دست بالا برده|سلام|raised hand|5|five|hand|high|raised|stop
+✌	علامت پیروزی	بدن|پیروزی|دست|وی|victory hand|hand|peace|v|victory
+✍	نوشتن با دست	دست|نوشتن|writing hand|hand|write|writing
+✏	مداد	با مداد نوشتن|مداد رنگی|pencil
+✒	قلم مشکی	قلم|نوک|black nib|black|nib|pen
+✔	علامت تیک	علامت تأیید|علامت تیک مشکی|check mark|✓|check|checked|checkmark|done|heavy|mark|tick
+✖	ضرب کردن	×|x|ایکس مشکی|ضرب|علامت|لغو|multiply|cancel|multiplication|sign
+✝	صلیب	مذهب|مسیحیت|latin cross|christ|christian|cross|latin|religion
+✡	ستارهٔ داود	داود|ستاره|مذهب|یهود|یهودی|star of david|david|jew|jewish|judaism|religion|star
+✨	درخشش	جرقه|ستاره|sparkles|*|magic|sparkle|star
+✳	ستاره هشت‌پره	ستاره|ستاره هشت پر|نشان ستاره هشت‌پر|eight-spoked asterisk|*|asterisk|eight-spoked
+✴	ستاره هشت‌پر	ستاره|eight-pointed star|*|eight-pointed|star
+❄	برف‌دانه	آب‌وهوا|برف|بلور برف|سرما|snowflake|cold|snow|weather
+❇	جرقه	برق|تلألو|جرقه زدن|درخشش|sparkle|*
+❌	ضربدر	x|ایکس قرمز|ضرب|علامت ضرب|لغو|نادرست|cross mark|×|cancel|cross|mark|multiplication|multiply
+❎	دکمه ایکس	دکمه ایکس سبز|دکمه بستن|علامت|مربع|cross mark button|×|button|cross|mark|multiplication|multiply|square|x
+❓	علامت سؤال قرمز	؟|سؤال|علامت|علامت‌گذاری|red question mark|?|mark|punctuation|question|red
+❔	علامت سؤال سفید	؟|سؤال|علامت|علامت‌گذاری|نقطه‌گذاری|white question mark|?|mark|outlined|punctuation|question|white
+❕	علامت تعجب سفید	!|تعجب|سفید|علامت|علامت‌گذاری|نقطه‌گذاری|white exclamation mark|bang|exclamation|mark|outlined|punctuation|white
+❗	علامت تعجب قرمز	!|تعجب|علامت|علامت‌گذاری|نقطه‌گذاری|red exclamation mark|bang|exclamation|mark|punctuation|red
+❣	علامت تعجب قلبی	سجاوندی|علامت|علامت تعجب|قلب|نشانه‌گذاری|heart exclamation|bang|exclamation|heart|heavy|mark|punctuation
+❤	قلب قرمز	قلب|red heart|emotion|heart|love|red
+❤‍🔥	قلب در آتش	سوزاندن|شهوت|عشق|قلب|قلب مقدس|heart on fire|burn|fire|heart|love|lust|sacred
+❤‍🩹	قلب التیام‌یافته	التیام‌یافته|تندرست|خوب شدن|در حال بازیابی|در حال بهبود|سالم‌تر|mending heart|healthier|heart|improving|mending|recovering|recuperating|well
+➕	بعلاوه	+|به‌علاوه|ریاضی|علامت|plus
+➖	تفریق	-|−|ریاضی|علامت|منها|minus|heavy|math|sign
+➗	تقسیم کردن	÷|تقسیم|ریاضی|علامت|divide|division|heavy|math|sign
+➡	پیکان راست	پیکان|جهت اصلی|شرق|مسیر|right arrow|arrow|cardinal|direction|east|right
+➰	حلقه مجعد	حلقه|مجعد|curly loop|curl|curly|loop
+➿	حلقه مجعد دوتایی	حلقه|دوبل|دوگانه|مجعد|double curly loop|curl|curly|double|loop
+⤴	پیکان خمیده بالا راست	پیکان|right arrow curving up|arrow|curving|right|up
+⤵	پیکان خمیده پایین راست	پایین|پیکان|right arrow curving down|arrow|curving|down|right
+⨧	بعلاوه با اندیس 2	plus subscript two|plus|subscript|two
+⨯	علامت ضربدر	vector cross product|cross|product|vector
+⨼	حاصلضرب درونی	interior product|interior|product
+⩣	وی با دو زیرخط	logical or double underbar|double|logical|or|underbar
+⩽	کوچکتر مساوی	less-than slanted equal|equal|less-than|slanted
+⪍	علامت کوچکتر روی تقریباً مساوی	less-than above similar equal|above|equal|less-than|similar
+⪚	بزرگتر مساوی	double-line equal greater-than|double-line|equal|greater-than|inequality|mathematics
+⪺	علامت می‌آید به دنبال روی نامساوی تقریبی	succeeds above not almost equal|above|almost|equal|not|succeeds
+⬅	پیکان چپ	پیکان|جهت اصلی|غرب|مسیر|left arrow|arrow|cardinal|direction|left|west
+⬆	پیکان بالا	پیکان|جهت اصلی|شمال|مسیر|up arrow|arrow|cardinal|direction|north|up
+⬇	پیکان پایین	پایین|پیکان|جنوب|جهت اصلی|مسیر|down arrow|arrow|cardinal|direction|down|south
+⬛	مربع مشکی بزرگ	شکل هندسی|مربع|black large square|black|geometric|large|square
+⬜	مربع سفید بزرگ	شکل هندسی|مربع|white large square|geometric|large|square|white
+⭐	ستاره سفید	ستاره|star|astronomy|medium|stars|white
+⭕	دایره قرمز توخالی	حلقه|دایره|دایره قرمز|دایره قرمز بزرگ|صحیح|hollow red circle|circle|heavy|hollow|large|o|red
+、	کامای اندیشه‌نگاری	اندیشه‌نگاری|کاما|ideographic comma|comma|ideographic
+。	نقطه اندیشه‌نگاشت	اندیشه‌نگاشت|توقف کامل|نقطه|ideographic period|full|ideographic|period|stop
+〈	پرانتز شکسته باز	پرانتز شکسته|شورون|کمانک|کمانک گوشه‌دار|کمانک نوک‌تیز|کنج‌دار|open angle bracket|angle|bracket|brackets|chevron|diamond|open|pointy|tuple
+〉	پرانتز شکسته بسته	پرانتز شکسته|شورون|کمانک|کمانک نوک‌تیز|کمانک‌های گوشه‌دار|کنج‌دار|close angle bracket|angle|bracket|brackets|chevron|close|diamond|pointy|tuple
+《	پرانتز شکسته دوتایی باز	پرانتز شکسته دوتایی|کمانک|open double angle bracket|angle|bracket|double|open
+》	پرانتز شکسته دوتایی بسته	پرانتز شکسته دوتایی|کمانک|close double angle bracket|angle|bracket|close|double
+「	کمانک گوشه‌دار باز	کمانک|کمانک گوشه‌دار|open corner bracket|bracket|corner|open
+」	کمانک گوشه‌دار بسته	کمانک|کمانک گوشه‌دار|close corner bracket|bracket|close|corner
+『	کمانک گوشه‌دار توخالی باز	کمانک|کمانک گوشه‌دار توخالی|open hollow corner bracket|bracket|corner|hollow|open
+』	کمانک گوشه‌دار توخالی بسته	کمانک|کمانک گوشه‌دار توخالی|close hollow corner bracket|bracket|close|corner|hollow
+【	کمانک لنزی توپر باز	کمانک|کمانک عدسی|کمانک لنزی|open black lens bracket|black|bracket|lens|lenticular|open
+】	کمانک لنزی توپر بسته	کمانک|کمانک عدسی|کمانک لنزی|close black lens bracket|black|bracket|close|lens|lenticular
+〔	کمانک لاک‌پشتی باز	کمان لاک‌پشتی|کمانک|کمانک لاک‌پشتی|open tortoise shell bracket|bracket|open|shell|tortoise
+〕	کمانک لاک‌پشتی بسته	کمان لاک‌پشتی|کمانک|کمانک لاک‌پشتی|close tortoise shell bracket|bracket|close|shell|tortoise
+〖	کمانک لنزی توخالی باز	کمانک|کمانک عدسی توخالی|کمانک لنزی توخالی|open hollow lens bracket|bracket|hollow|lens|lenticular|open
+〗	کمانک لنزی توخالی بسته	کمانک|کمانک عدسی توخالی|کمانک لنزی توخالی|close hollow lens bracket|bracket|close|hollow|lens|lenticular
+〰	خط موج‌دار	خط|علامت‌گذاری|موج‌دار|wavy dash|dash|punctuation|wavy
+〽	علامت تناوب بخش	بخش|علامت|part alternation mark|alternation|mark|part
+・	نقطه میانی کاتاکانا	کاتاکانا|نقطه|نقطه میانی|نقطه‌گذاری میانی|katakana middle dot|dot|dots|interpunct|katakana|middle|middot
+㊗	دکمهٔ «تبریک» به ژاپنی	تبریک|تبریک به ژاپنی|ژاپنی|شادباش|japanese “congratulations” button|button|congratulations|ideograph|japanese
+㊙	دکمهٔ «راز» به ژاپنی	راز|راز به ژاپنی|ژاپنی|japanese “secret” button|button|ideograph|japanese|secret
+﷼	ریال	ارز|واحد پول|rial|currency
+🀄	ماژونگ اژدهای قرمز	بازی|قرمز|ماژونگ|mahjong red dragon|dragon|game|mahjong|red
+🃏	جوکر	بازی|شیطان|کارت|ورق بازی|joker|card|game|wildcard
+🅰	دکمه آ (گروه خونی)	a|آ|دکمه A|گروه خونی|a button (blood type)|blood|button|type
+🅱	دکمه ب (گروه خونی)	b|ب|دکمه B|گروه خونی|b button (blood type)|blood|button|type
+🅾	دکمه اُ (گروه خونی)	o|اُ|دکمه O|گروه خونی|o button (blood type)|blood|button|type
+🅿	دکمه پی	p|پارکینگ|p button|button|parking
+🆎	دکمه آ ب (گروه خونی)	ab|آ ب|دکمه AB|گروه خونی|ab button (blood type)|blood|button|type
+🆑	دکمهٔ CL	cl|پاک کردن|دکمه CL|cl button|button
+🆒	دکمهٔ COOL	ای ول|ایوالله|باحال|سرد|کلمه COOL|کول|cool button|button|cool
+🆓	دکمهٔ FREE	آزاد|رایگان|free button|button|free
+🆔	دکمهٔ شناسایی	id|دکمهٔ ID|شناسه|کارت شناسایی|id button|button|identity
+🆕	دکمهٔ NEW	جدید|کلمه NEW|نو|new button|button|new
+🆖	دکمهٔ NG	ng|خوب نیست|دکمه NG|ng button|button
+🆗	دکمهٔ OK	ok|باشه|تأیید|دکمه اوکی|قبول|ok button|button|okay
+🆘	دکمه اس او اس	اس او اس|درخواست کمک|دکمه SOS|کمک|sos button|button|help|sos
+🆙	دکمهٔ !UP	up|بالا|دکمه !UP|علامت|up! button|button|mark|up!
+🆚	دکمهٔ VS	vs|در برابر|در مقابل|دربرابر|درمقابل|دکمه VS|vs button|button|versus
+🈁	دکمهٔ «اینجا» به ژاپنی	اشاره|اینجا|اینجا به ژاپنی|ژاپنی|japanese “here” button|button|here|japanese|katakana
+🈂	دکمهٔ «هزینهٔ خدمات» به ژاپنی	رایگان|ژاپنی|هزینه خدمات|japanese “service charge” button|button|charge|japanese|katakana|service
+🈚	دکمۀ «رایگان» به ژاپنی	اندیشه‌نگاشت|رایگان|ژاپنی|japanese “free of charge” button|button|charge|free|ideograph|japanese
+🈯	دکمۀ «رزروشده» به ژاپنی	اندیشه‌نگاشت|رزرو شده|رزروشده|ژاپنی|japanese “reserved” button|button|ideograph|japanese|reserved
+🈲	دکمۀ «ممنوع» به ژاپنی	اندیشه‌نگاشت|ژاپنی|ممنوع|ممنوع به ژاپنی|japanese “prohibited” button|button|ideograph|japanese|prohibited
+🈳	دکمۀ «پست خالی» به ژاپنی	اندیشه‌نگاشت|پست خالی|خالی|در دسترس|دردسترس|ژاپنی|japanese “vacancy” button|button|ideograph|japanese|vacancy
+🈴	دکمۀ «نمرهٔ قبولی» به ژاپنی	«نمرهٔ قبولی»|اندیشه‌نگاشت|ژاپنی|japanese “passing grade” button|button|grade|ideograph|japanese|passing
+🈵	دکمهٔ «پُر» به ژاپنی	پر|ژاپنی|غیرقابل دسترسی|موجود نیست|ناموجود|japanese “no vacancy” button|button|ideograph|japanese|no|vacancy
+🈶	دکمهٔ غیرمجانی به ژاپنی	رایگان نیست|ژاپنی|موجود|japanese “not free of charge” button|button|charge|free|ideograph|japanese|not
+🈷	دکمهٔ «مقدار ماهانه» به ژاپنی	ژاپنی|ماه|japanese “monthly amount” button|amount|button|ideograph|japanese|monthly
+🈸	دکمۀ «تقاضانامه» به ژاپنی	«تقاضانامه»|اندیشه‌نگاشت|پرسیدن|درخواست|درخواست به ژاپنی|دکمهٔ «تقاضانامه» به ژاپنی|ژاپنی|japanese “application” button|application|button|ideograph|japanese
+🈹	دکمۀ «تخفیف» به ژاپنی	اندیشه‌نگاشت|تخفیف|حراج|حراج به ژاپنی|ژاپنی|japanese “discount” button|button|discount|ideograph|japanese
+🈺	دکمۀ «آماده برای کسب‌وکار» به ژاپنی	«آماده برای کسب‌و‌کار»|اقدام|اندیشه‌نگاشت|ژاپنی|کار به ژاپنی|japanese “open for business” button|business|button|ideograph|japanese|open
+🉐	دکمهٔ «قیمت مناسب» به ژاپنی	ژاپنی|قیمت مناسب به ژاپنی|مقرون‌به‌صرفه|japanese “bargain” button|bargain|button|ideograph|japanese
+🉑	دکمۀ «قابل قبول» به ژاپنی	اندیشه‌نگاشت|پذیرش|پذیرفتن|پذیرفتن به ژاپنی|ژاپنی|قبول|japanese “acceptable” button|acceptable|button|ideograph|japanese
+🌀	چرخند	آب‌وهوا|پیچند|چرخ‌باد|طوفان موسمی|cyclone|dizzy|hurricane|twister|typhoon|weather
+🌁	مه‌آلود	آب‌وهوا|مه|foggy|fog
+🌂	چتر بسته	آب‌وهوا|باران|پوشاک|چتر|closed umbrella|closed|clothing|rain|umbrella
+🌃	شب پرستاره	آسمان شب|ستاره|شب|night with stars|night|star|stars
+🌄	طلوع در کوهستان	آب‌وهوا|بامداد|خورشید|صبح|طلوع|کوه|کوهستان|sunrise over mountains|morning|mountains|over|sun|sunrise
+🌅	طلوع	آفتاب|بامداد|خورشید|صبح|صبح زود|sunrise|morning|nature|sun
+🌆	نمای شهر هنگام غروب	آب‌وهوا|چشم‌انداز|خورشید|شهر|شهر در غروب|عصر|غروب|گرگ و میش|منظره|cityscape at dusk|at|building|city|cityscape|dusk|evening|landscape|sun|sunset
+🌇	غروب	چشم‌انداز|خورشید|ساختمان|غروب آفتاب|گرگ و میش|گرگ‌ومیش|منظره|sunset|building|dusk|sun
+🌈	رنگین کمان	آب‌وهوا|باران|جشن غرور|علامت همجنسگرایان|rainbow|gay|genderqueer|glbt|glbtq|lesbian|lgbt|lgbtq|lgbtqia|nature|pride|queer|rain|trans|transgender|weather
+🌉	پل در شب	پل|روی پل|شب|bridge at night|at|bridge|night
+🌊	موج آب	آب|اقیانوس|طبیعت|موج|موج سواری|موج‌سوار|موج‌سواری|water wave|nature|ocean|surf|surfer|surfing|water|wave
+🌋	آتشفشان	آب‌وهوا|فوران|کوه|کوهستان|volcano|eruption|mountain|nature
+🌌	راه شیری	آب‌وهوا|آسمان|سپهر|فضا|milky way|milky|space|way
+🌍	نقشهٔ اروپا-افریقا روی کره	آفریقا|اروپا|افریقا|جهان|دنیا|زمین|کرهٔ جغرافیایی|کرهٔ زمین|نقشه اروپا-آفریقا|globe showing europe-africa|africa|earth|europe|europe-africa|globe|showing|world
+🌎	نقشهٔ قارهٔ امریکا روی کره	آمریکا|امریکای شمالی و جنوبی|جهان|دنیا|زمین|کرهٔ جغرافیایی|کرهٔ زمین|نقشه آمریکا|globe showing americas|americas|earth|globe|showing|world
+🌏	نقشهٔ آسیا-اقیانوسیه روی کره	آسیا|استرالیا|جهان|دنیا|زمین|کرهٔ جغرافیایی|کرهٔ زمین|نقشه آسیا-اقیانوسیه|globe showing asia-australia|asia|asia-australia|australia|earth|globe|showing|world
+🌐	کره با نصف‌النهارها	جهان|دنیا|زمین|کرهٔ جغرافیایی|کرهٔ زمین|نصف‌النهار|globe with meridians|earth|globe|internet|meridians|web|world|worldwide
+🌑	ماه نو	تاریک|فضا|ماه|new moon|dark|moon|new|space
+🌒	هلال فزاینده ماه	آب‌وهوا|رو به بدر|سوی ماه تمام|فضا|ماه|هلال|waxing crescent moon|crescent|dreams|moon|space|waxing
+🌓	یک‌چهارم نخست	آب‌وهوا|اول|تربیع|فضا|ماه|نخست|یک‌چهارم|first quarter moon|first|moon|quarter|space
+🌔	کوژماه افزاینده	آب‌وهوا|بدر|برآمدگی|برآمدگی سوی ماه تمام|تحدب|رو به زمین|فضا|ماه|waxing gibbous moon|gibbous|moon|space|waxing
+🌕	ماه کامل	آب‌وهوا|بدر|تمام|فضا|کامل|ماه|full moon|full|moon|space
+🌖	کوژماه کاهنده	افول|تحدب|فضا|ماه|محاق|محدب کاهنده|waning gibbous moon|gibbous|moon|space|waning
+🌗	یک‌چهارم پایان	آب‌وهوا|آخر|انتها|تربیع|فضا|ماه|یک‌چهارم|last quarter moon|last|moon|quarter|space
+🌘	هلال کاهنده ماه	آب‌وهوا|داس ماه|سوی کمرنگی|فضا|ماه|مه‌داس|هلال|waning crescent moon|crescent|moon|space|waning
+🌙	هلال ماه	آب‌وهوا|داس ماه|فضا|ماه|مه‌داس|هلال|crescent moon|crescent|moon|ramadan|space
+🌚	صورت ماه نو	آب‌وهوا|صورت|فضا|ماه|new moon face|face|moon|new|space
+🌛	صورت یک‌چهارم اول	آب‌وهوا|اول|تربیع|صورت|صورت هلال اول|فضا|ماه|نخست|یک‌چهارم|first quarter moon face|face|first|moon|quarter|space
+🌜	صورت یک‌چهارم آخر	آب‌وهوا|آفتابی|اشعه|پرنور|روشن|صورت|صورت هلال آخر|فضا|ماه|یک‌چهارم|last quarter moon face|dreams|face|last|moon|quarter
+🌝	صورت ماه کامل	آب‌وهوا|تمام|روشن|صورت|فضا|ماه|full moon face|bright|face|full|moon
+🌞	صورت خورشید	آب‌وهوا|خورشید|روشن|صورت|فضا|sun with face|beach|bright|day|face|heat|shine|sun|sunny|sunshine|weather
+🌟	ستاره درخشان	جرقه|درخشان|ستاره|فروزان|glowing star|glittery|glow|glowing|night|shining|sparkle|star|win
+🌠	ستاره ثاقب	افتادن|دنباله‌دار|ستاره|سریع|فضا|shooting star|falling|night|shooting|space|star
+🌡	دماسنج	آب‌وهوا|دما|هوا|thermometer|weather
+🌤	خورشید پشت ابر کوچک	آب‌وهوا|ابر|خورشید|sun behind small cloud|behind|cloud|sun|weather
+🌥	خورشید پشت ابر بزرگ	آب‌وهوا|ابر|خورشید|sun behind large cloud|behind|cloud|sun|weather
+🌦	خورشید پشت ابر بارانی	آب‌وهوا|ابر|باران|خورشید|sun behind rain cloud|behind|cloud|rain|sun|weather
+🌧	ابر بارانی	آب‌وهوا|ابر|باران|cloud with rain|cloud|rain|weather
+🌨	ابر برفی	آب‌وهوا|ابر|برف|سرما|cloud with snow|cloud|cold|snow|weather
+🌩	ابر با برق	آب‌وهوا|ابر|رعدوبرق|cloud with lightning|cloud|lightning|weather
+🌪	گردباد	آب‌وهوا|ابر|تورنادو|چرخ‌باد|tornado|cloud|weather|whirlwind
+🌫	مه	آب‌وهوا|ابر|fog|cloud|weather
+🌬	صورت باد	آب‌وهوا|ابر|باد|صورت|وزیدن|wind face|blow|cloud|face|wind
+🌭	هات داگ	خوراکی|ساندویچ|سوسیس|غذا|hot dog|dog|frankfurter|hot|hotdog|sausage
+🌮	تاکو	خوراک|خوراکی|غذا|مکزیکی|taco|mexican
+🌯	بوریتو	غذا|مکزیکی|burrito|mexican|wrap
+🌰	فندق	گیاه|chestnut|almond|plant
+🌱	جوانه	جوان|گیاه|seedling|plant|sapling|sprout|young
+🌲	همیشه‌سبز	درخت|گیاه|evergreen tree|christmas|evergreen|forest|pine|tree
+🌳	درخت سبز	برگ‌ریز|درخت|گیاه|deciduous tree|deciduous|forest|green|habitat|shedding|tree
+🌴	نخل	درخت|گیاه|palm tree|beach|palm|plant|tree|tropical
+🌵	کاکتوس	گیاه|cactus|desert|drought|nature|plant
+🌶	فلفل قرمز	تند|داغ|فلفل|فلفل سرخ|گیاه|hot pepper|hot|pepper
+🌷	لاله	گل|گیاه|tulip|blossom|flower|growth|plant
+🌸	شکوفه گیلاس	شکوفه|گل|گیاه|گیلاس|cherry blossom|blossom|cherry|flower|plant|spring|springtime
+🌹	رز	گل|گیاه|rose|beauty|elegant|flower|love|plant|red|valentine
+🌺	گل ختمی	گل|گل بامیه|گیاه|hibiscus|flower|plant
+🌻	گل آفتابگردان	خورشید|گل|گیاه|sunflower|flower|outdoors|plant|sun
+🌼	شکوفه	گل|گیاه|blossom|buttercup|dandelion|flower|plant
+🌽	بلال ذرت	بلال|خوراک|خوراکی|دانه ذرت|ذرت|غذا|گیاه|ear of corn|corn|crops|ear|farm|maize|maze
+🌾	خوشه برنج	برنج|خوشه|دسته|گیاه|sheaf of rice|ear|grain|grains|plant|rice|sheaf
+🌿	گیاه دارویی	برگ|گیاه|herb|leaf|plant
+🍀	شبدر چهاربرگ	۴|برگ|چهار|شبدر|گیاه|four leaf clover|4|clover|four|four-leaf|irish|leaf|lucky|plant
+🍁	برگ افرا	افتادن|افرا|برگ|برگ‌ریز|پاییز|گیاه|maple leaf|falling|leaf|maple
+🍂	برگ‌ریزان	افتادن|برگ|پاییز|گیاه|fallen leaf|autumn|fall|fallen|falling|leaf
+🍃	رقص برگ در باد	باد|برگ|حرکت در باد|گیاه|وزیدن|leaf fluttering in wind|blow|flutter|fluttering|leaf|wind
+🍄	قارچ	گیاه|mushroom|fungus|toadstool
+🍄‍🟫	قارچ قهوه‌ای	چاشنی روی غذا|سبز شدن|سبزیجات|شکفتن|غذا|غذا، قارچ، طبیعت، سبزیجات|قارچ|قارچ دکمه ای|گیاهخواری|نوشیدنی|هاگ|brown mushroom|food|fungi|fungus|mushroom|nature|pizza|portobello|shiitake|shroom|spore|sprout|toppings|truffle|vegetable|vegetarian|veggie
+🍅	گوجه‌فرنگی	سبزیجات|گیاه|tomato|food|fruit|vegetable
+🍆	بادمجان	خوراک|خوراکی|سبزیجات|غذا|گیاه|eggplant|aubergine|vegetable
+🍇	انگور	گیاه|میوه|grapes|dionysus|fruit|grape
+🍈	طالبی	گیاه|میوه|melon|cantaloupe|fruit
+🍉	هندوانه	گیاه|میوه|watermelon|fruit
+🍊	نارنگی	گیاه|میوه|نارنجی|tangerine|c|citrus|fruit|nectarine|orange|vitamin
+🍋	لیمو ترش	گیاه|مرکبات|میوه|lemon|citrus|fruit|sour
+🍋‍🟩	لیمو	آبمیوه|ترش|تکیلا|طراوت بخش|کوکتل|مرکبات|مرکبات، میوه، گرمسیری|مزه تند|موهیتو|نوشیدنی|lime|acidity|citrus|cocktail|fruit|garnish|key|margarita|mojito|refreshing|salsa|sour|tangy|tequila|tropical|zest
+🍌	موز	گیاه|میوه|banana|fruit|potassium
+🍍	آناناس	گیاه|میوه|pineapple|colada|fruit|pina|tropical
+🍎	سیب سرخ	سیب|قرمز|گیاه|میوه|red apple|apple|diet|food|fruit|health|red|ripe
+🍏	سیب سبز	سبز|سیب|گیاه|میوه|green apple|apple|fruit|green
+🍐	گلابی	گیاه|میوه|pear|fruit
+🍑	هلو	گیاه|میوه|peach|fruit
+🍒	گیلاس	گیاه|میوه|cherries|berries|cherry|fruit|red
+🍓	توت‌فرنگی	توت|گیاه|میوه|strawberry|berry|fruit
+🍔	همبرگر	برگر|چیزبرگر|hamburger|burger|eat|fast|food|hungry
+🍕	پیتزا	پنیر|قاچ|pizza|cheese|food|hungry|pepperoni|slice
+🍖	گوشت با استخوان	استخوان|گوشت|meat on bone|bone|meat
+🍗	ران ماکیان	استخوان|پا|ران|ماکیان|مرغ|poultry leg|bone|chicken|drumstick|hungry|leg|poultry|turkey
+🍘	تردک برنجی	برنج|تردک|خوراک|خوراکی|غذا|کراکر|rice cracker|cracker|food|rice
+🍙	کوفته برنجی	برنج|توپ|ژاپنی|غذا|کوفته|rice ball|ball|food|japanese|rice
+🍚	برنج پخته	برنج|پخته|خوراک|خوراکی|غذا|cooked rice|cooked|food|rice
+🍛	برنج با کاری	برنج|کاری|curry rice|curry|food|rice
+🍜	کاسه نودل	بخار|داغ|رامن|رشته|کاسه|نودل|steaming bowl|bowl|chopsticks|food|noodle|pho|ramen|soup|steaming
+🍝	اسپاگتی	پاستا|ماکارونی|spaghetti|food|meatballs|pasta|restaurant
+🍞	نان	تکه|قرص|لقمه|نان جو|bread|carbs|food|grain|loaf|restaurant|toast|wheat
+🍟	سیب‌زمینی سرخ‌کرده	سرخ‌کرده|سیب‌زمینی|french fries|fast|food|french|fries
+🍠	سیب‌زمینی شیرین کباب‌شده	سیب زمینی شیرین|سیب‌زمینی|سیب‌زمینی شیرین|کبابی|roasted sweet potato|food|potato|roasted|sweet
+🍡	دانگو	تنقلات|چوب|خوراکی|دسر|ژاپنی|سیخ|شیرین|غذا|dango|dessert|japanese|skewer|stick|sweet
+🍢	اودن	سیخ|غذای دریایی|کباب|oden|food|kebab|restaurant|seafood|skewer|stick
+🍣	سوشی	خوراک ژاپنی|sushi|food
+🍤	میگو سوخاری	تمپورا|سرخ‌شده|شاه میگو|میگو|fried shrimp|fried|prawn|shrimp|tempura
+🍥	کیک ماهی	پیچ|شیرینی|کیک|ماهی|fish cake with swirl|cake|fish|food|pastry|restaurant|swirl
+🍦	بستنی قیفی	بستنی|تنقلات|خامه|خوراکی|دسر|شیرین|قیف|نرم|یخ|soft ice cream|cream|dessert|food|ice|icecream|restaurant|serve|soft|sweet
+🍧	یخ در بهشت	خوراک|خوراکی|دسر|شیرین|غذا|یخ|shaved ice|dessert|ice|restaurant|shaved|sweet
+🍨	بستنی	تنقلات|خوراکی|دسر|شیرین|یخ|ice cream|cream|dessert|food|ice|restaurant|sweet
+🍩	دونات	پیراشکی|خوراک|خوراکی|دسر|شیرین|غذا|doughnut|breakfast|dessert|donut|food|sweet
+🍪	کلوچه	دسر|شیرین|شیرینی|کوکی|cookie|chip|chocolate|dessert|sweet
+🍫	تخته شکلات	تکه|دسر|شکلات|شکلات کاکائوی|شیرین|کاکائو|chocolate bar|bar|candy|chocolate|dessert|halloween|sweet|tooth
+🍬	آب‌نبات‌	دسر|شکلات|شیرین|candy|cavities|dessert|halloween|restaurant|sweet|tooth|wrapper
+🍭	آب‌نبات‌چوبی	آب‌نبات|خروس‌قندی|دسر|شکلات|شیرین|lollipop|candy|dessert|food|restaurant|sweet
+🍮	کاستارد	پودینگ|دسر|شیرین|custard|dessert|pudding|sweet
+🍯	ظرف عسل	انگبین|شیرین|ظرف|عسل|عسلی|honey pot|barrel|bear|food|honey|honeypot|jar|pot|sweet
+🍰	شُرت‌کیک	دسر|شیرین|شیرینی|قاچ|کیک|shortcake|cake|dessert|pastry|slice|sweet
+🍱	جعبه بنتو	بنتو|جعبه|ژاپنی|غذا|bento box|bento|box|food
+🍲	ظرف غذا	خورش|pot of food|food|pot|soup|stew
+🍳	آشپزی	تابه|تخم‌مرغ|خوراک|خوراکی|سرخ کردن|غذا|نیمرو|cooking|breakfast|easy|egg|fry|frying|over|pan|restaurant|side|sunny|up
+🍴	کارد و چنگال	آشپزی|اولین وعده|تغذیه|چاقو|چنگال|خوردن|خوشمزه|رستوران|شام|صبحانه|غذا|قاشق و چنگال|کارد|گرسنه|لذیذ|ناهار|fork and knife|breakfast|breaky|cooking|cutlery|delicious|dinner|eat|feed|food|fork|hungry|knife|lunch|restaurant|yum|yummy
+🍵	فنجان چای بدون دسته	چای|فنجان چای|فنجان و نعلبکی|لیوان|نوشیدن|نوشیدنی|teacup without handle|beverage|cup|drink|handle|oolong|tea|teacup
+🍶	ساکی	بار|بطری|لیوان|میخانه|نوشیدن|نوشیدنی الکلی|sake|bar|beverage|bottle|cup|drink|restaurant
+🍷	جام شراب	بار|شراب|میخانه|نوشیدن|نوشیدنی الکلی|wine glass|alcohol|bar|beverage|booze|club|drink|drinking|drinks|glass|restaurant|wine
+🍸	جام کوکتل	بار|جام|کوکتل|مشروب|میخانه|نوشیدن|cocktail glass|alcohol|bar|booze|club|cocktail|drink|drinking|drinks|glass|mad|martini|men
+🍹	نوشیدنی استوایی	استوایی|بار|میخانه|نوشیدن|tropical drink|alcohol|bar|booze|club|cocktail|drink|drinking|drinks|drunk|mai|party|tai|tropical|tropics
+🍺	لیوان آب‌جو	آبجو|بار|لیوان|ماگ|میخانه|نوشیدن|beer mug|alcohol|ale|bar|beer|booze|drink|drinking|drinks|mug|octoberfest|oktoberfest|pint|stein|summer
+🍻	لیوان‌های آبجو را به‌هم زدن	آبجو|بار|به سلامتی|به هم زدن|به‌هم زدن لیوان‌های آبجو|لیوان آبجو|میخانه|نوشیدن|clinking beer mugs|alcohol|bar|beer|booze|bottoms|cheers|clink|clinking|drinking|drinks|mugs
+🍼	شیشه شیر	بچه|بطری|شیر|نوزاد|نوشیدن|baby bottle|babies|baby|birth|born|bottle|drink|infant|milk|newborn
+🍽	بشقاب و کارد و چنگال	آشپزی|بشقاب|چنگال|کارد|fork and knife with plate|cooking|dinner|eat|fork|knife|plate
+🍾	شامپاین جوشان	بار|بطری|بطری با چوب‌پنبه|پراندن|چوب‌پنبه|شامپانی|لیوان|میخانه|نوشیدنی الکلی|bottle with popping cork|bar|bottle|cork|drink|popping
+🍿	ذرت بوداده	بوداده|پاپ کرن|ذرت|popcorn|corn|movie|pop
+🎀	روبان	بزرگداشت|جشن|عید|ribbon|celebration
+🎁	هدیهٔ کادوشده	جشن|جعبه|کادو|هدیه|wrapped gift|birthday|bow|box|celebration|christmas|gift|present|surprise|wrapped
+🎂	کیک تولد	تولد|تولد مبارک|تولدت مبارک|جشن|دسر|روز تولد|شیرین|شیرینی|غذا|کیک|birthday cake|bday|birthday|cake|celebration|dessert|happy|pastry|sweet
+🎃	فانوس کدو تنبل	جشن|فانوس|هالووین|jack-o-lantern|celebration|halloween|jack|lantern|pumpkin
+🎄	درخت کریسمس	جشن|درخت|کریسمس|christmas tree|celebration|christmas|tree
+🎅	بابا نوئل	پدر|جشن|جن و پری|سانتا|فانتزی|کریسمس|santa claus|celebration|christmas|claus|fairy|fantasy|father|holiday|merry|santa|tale|xmas
+🎆	آتش‌بازی	بزرگداشت|جشن|عید|fireworks|boom|celebration|entertainment|yolo
+🎇	فشفشه	آتش‌بازی|بزرگداشت|جشن|عید|sparkler|boom|celebration|fireworks|sparkle
+🎈	بادکنک	بزرگداشت|جشن|عید|balloon|birthday|celebrate|celebration
+🎉	بمب کاغذ رنگی	بزرگداشت|جشن|عید|کاغذ رنگی|مهمانی|party popper|awesome|birthday|celebrate|celebration|excited|hooray|party|popper|tada|woohoo
+🎊	توپ پولکی	پولک|توپ|جشن|confetti ball|ball|celebrate|celebration|confetti|party|woohoo
+🎋	درخت تاناباتا	بنر|جشن|جشنواره|درخت|ژاپنی|tanabata tree|banner|celebration|japanese|tanabata|tree
+🎌	پرچم‌های ضرب‌دری	جشن|ژاپنی|صلیب|متقاطع|crossed flags|celebration|cross|crossed|flags|japanese
+🎍	تزئین کاج	بامبو|جشن|جشنواره|ژاپنی|کاج|گیاه|pine decoration|bamboo|celebration|decoration|japanese|pine|plant
+🎎	عروسک‌های ژاپنی	جشن|جشنواره|ژاپنی|عروسک|فستیوال|japanese dolls|celebration|doll|dolls|festival|japanese
+🎏	پرچم‌های ماهی در باد	بادنمای ماهی‌شکل|پرچم|جشن|ماهی|carp streamer|carp|celebration|streamer
+🎐	باد سِنج	باد|بادزنگ|بادسنج|توپ|جشن|جشنواره|wind chime|bell|celebration|chime|wind
+🎑	آئین مشاهدهٔ ماه کامل	جشن|ماه|مراسم|مراسم رؤیت ماه|moon viewing ceremony|celebration|ceremony|moon|viewing
+🎒	کوله‌پشتی	کولی|کیف|مدرسه|backpack|backpacking|bag|bookbag|education|rucksack|satchel|school
+🎓	کلاه فارغ‌التحصیلی	پوشاک|جشن|فارغ‌التحصیلی|کلاه|graduation cap|cap|celebration|clothing|education|graduation|hat|scholar
+🎖	مدال ارتشی	جشن|مدال|نظامی|military medal|award|celebration|medal|military
+🎗	روبان یادآوری	جشن|روبان|یادآوری|reminder ribbon|celebration|reminder|ribbon
+🎙	میکروفون استودیویی	استودیو|موسیقی|میکروفن|میکروفن استودیویی|میکروفون|studio microphone|mic|microphone|music|studio
+🎚	درجهٔ تنظیم‌کننده	لغزنده|موسیقی|میزان|level slider|level|music|slider
+🎛	دسته‌های کنترل	دسته|کنترل|موسیقی|control knobs|control|knobs|music
+🎞	حلقهٔ فیلم	حلقه فیلم|سینما|فریم|فیلم|film frames|cinema|film|frames|movie
+🎟	بلیت ورود	بلیت|بلیط|ورود|ورودی|ورودیه|admission tickets|admission|ticket|tickets
+🎠	چرخ‌وفلک اسبی	اسب|اسب چرخ و فلک|چرخ و فلک|چرخ‌وفلک|carousel horse|carousel|entertainment|horse
+🎡	چرخ‌وفلک	چرخ|چرخ و فلک|شهر بازی|ferris wheel|amusement|ferris|park|theme|wheel
+🎢	ترن هوایی	رولر|رولرکاستر|شهر بازی|roller coaster|amusement|coaster|park|roller|theme
+🎣	چوب ماهیگیری	چوب|ماهی|fishing pole|entertainment|fish|fishing|pole|sport
+🎤	میکروفون	کارائوکه|میکروفن|microphone|karaoke|mic|music|sing|sound
+🎥	دوربین سینمایی	دوربین|سینما|فیلم|movie camera|bollywood|camera|cinema|film|hollywood|movie|record
+🎦	سینما	دوربین|فیلم|cinema|camera|film|movie
+🎧	هدفون	دوگوشی|گوشی|headphone|earbud|sound
+🎨	پالت نقاشی	پالت|شستی نقاشی|موزه|نقاشی|هنر|artist palette|art|artist|artsy|arty|colorful|creative|entertainment|museum|painter|painting|palette
+🎩	کلاه مردانه استوانه‌ای	بالا|پوشاک|تاپ‌هت|کلاه|top hat|clothes|clothing|fancy|formal|hat|magic|top|tophat
+🎪	چادر سیرک	چادر|سیرک|circus tent|circus|tent
+🎫	بلیت	جواز|حواله|رسید|ticket|admission|stub
+🎬	کلاکت	تخته‌نشان|فیلم|clapper board|action|board|clapper|movie
+🎭	هنرهای نمایشی	تئاتر|سالن تئاتر|ماسک|ماسک نقاب|نمایش|هنر|performing arts|actor|actress|art|arts|entertainment|mask|performing|theater|theatre|thespian
+🎮	بازی ویدیویی	بازی|دسته|کنترل‌کننده|video game|controller|entertainment|game|video
+🎯	پیکان در قلب هدف	بازی|برخورد|پرتاب|دارت|ضربه مستقیم|هدف|وسط هدف|bullseye|bull|dart|direct|entertainment|game|hit|target
+🎰	ماشین پولی	اسلات|بازی|قمار|کازینو|ماشین|slot machine|casino|gamble|gambling|game|machine|slot|slots
+🎱	بیلیارد	۸|۸ توپ|بازی|بال|هشت|pool 8 ball|8|8ball|ball|billiard|eight|game|pool
+🎲	تاس بازی	بازی|تاس|game die|dice|die|entertainment|game
+🎳	بولینگ	بازی|توپ|bowling|ball|game|sport|strike
+🎴	کارت بازی گل‌دار	بازی|بازی کردن|ژاپنی|کارت|گل|flower playing cards|card|cards|flower|game|japanese|playing
+🎵	نت موسیقی	چنگ|موسیقی|نت|musical note|music|musical|note|sound
+🎶	نت‌های موسیقی	چنگ|موسیقی|نت|musical notes|music|musical|note|notes|sound
+🎷	ساکسیفون	بادی برنجی|ساز|موسیقی|saxophone|instrument|music|sax
+🎸	گیتار	الکتریک|راک|ساز|موسیقی|guitar|instrument|music|strat
+🎹	کیبورد موسیقی	پیانو|ساز|کیبورد|موسیقی|musical keyboard|instrument|keyboard|music|musical|piano
+🎺	ترومپت	بادی برنجی|ساز|ساکسیفون|شیپور|موسیقی|trumpet|instrument|music
+🎻	ویولن	ساز|موسیقی|violin|instrument|music
+🎼	پارتیتور	خط حامل|کلید سل|موسیقی|نت|نواختن موسیقی|musical score|music|musical|note|score
+🎽	لباس دو	بلوز|تی‌شرت|دویدن|ورزشی|running shirt|athletics|running|sash|shirt
+🎾	تنیس	توپ|راکت|tennis|ball|racquet|sport
+🎿	چوب اسکی	اسکی|برف|skis|ski|snow|sport
+🏀	بسکتبال	توپ|basketball|ball|hoop|sport
+🏁	پرچم شطرنجی	شطرنجی|مسابقه|ورزش|chequered flag|checkered|chequered|finish|flag|flags|game|race|racing|sport|win
+🏂	اسنوبرد	اسکی|برف|ورزش|snowboarder|ski|snow|snowboard|sport
+🏃	دونده	استقامت|بدن|تند|حرکت|دو|دویدن|سرعت|عجله|ماراتن|مرد|person running|fast|hurry|marathon|move|person|quick|race|racing|run|rush|speed
+🏃‍♀	زن دونده	دونده زن|دویدن|زن می‌دود|ماراتن|مسابقه دو|woman running|fast|hurry|marathon|move|quick|race|racing|run|rush|speed|woman
+🏃‍♂	مرد دونده	دونده مرد|دویدن|ماراتن|مرد می‌دود|مسابقه دو|man running|fast|hurry|man|marathon|move|quick|race|racing|run|rush|speed
+🏄	موج‌سوار	اقیانوس|امواج|تخته موج سواری|دریا|ساحل|متلاطم|مرد|مرد موج سوار|موج|موج سواری|موج‌سواری|person surfing|beach|ocean|person|sport|surf|surfer|surfing|swell|waves
+🏄‍♀	موج‌سوار زن	موج|موج‌سواری|موج‌سواری کردن|ورزش|woman surfing|beach|ocean|person|sport|surf|surfer|surfing|swell|waves
+🏄‍♂	موج‌سوار مرد	موج|موج‌سواری|موج‌سواری کردن|man surfing|beach|man|ocean|sport|surf|surfer|surfing|swell|waves
+🏅	مدال ورزشی	مدال|sports medal|award|gold|medal|sports|winner
+🏆	جام ورزشی	جایزه|جایزه ورزشی|کاپ قهرمانی|trophy|champion|champs|prize|slay|sport|victory|win|winning
+🏇	مسابقه اسب‌سواری	اسب|اسب‌سواری|مسابقه|ورزش|horse racing|horse|jockey|racehorse|racing|riding|sport
+🏈	فوتبال امریکایی	آمریکایی|امریکایی|توپ|فوتبال|american football|american|ball|bowl|football|sport|super
+🏉	راگبی	توپ|فوتبال|rugby football|ball|football|rugby|sport
+🏊	شناگر	آدم|استخر|بدن|سه گانه|شنا|شنای آزاد|کرال|مرد|مسابقه|person swimming|freestyle|person|sport|swim|swimmer|swimming|triathlon
+🏊‍♀	شناگر زن	آب‌تنی|شنا|شنا کردن|شناگر|ورزش|woman swimming|freestyle|man|sport|swim|swimmer|swimming|triathlon
+🏊‍♂	شناگر مرد	آب‌تنی|شنا|شنا کردن|شناگر|man swimming|freestyle|man|sport|swim|swimmer|swimming|triathlon
+🏋	وزنه‌بردار	آدم|بدنساز|بلند کردن|پاورلیفتینگ|دمبل|مرد|مرد وزنه بردار|نیرومند|ورزشکار|وزنه|وزنه برداری|person lifting weights|barbell|bodybuilder|deadlift|lifter|lifting|person|powerlifting|weight|weightlifter|weights|workout
+🏋‍♀	وزنه‌بردار زن	بلند کردن|وزنه|وزنه‌برداری|woman lifting weights|barbell|bodybuilder|deadlift|lifter|lifting|powerlifting|weight|weightlifter|weights|woman|workout
+🏋‍♂	وزنه‌بردار مرد	بلند کردن|وزنه|وزنه‌برداری|man lifting weights|barbell|bodybuilder|deadlift|lifter|lifting|man|powerlifting|weight|weightlifter|weights|workout
+🏌	گلف‌باز	آدم|بازیکن گلف|پرتاب|توپ|گلف|گلف باز|مرد|مرد گلف باز|ورزش|ورزشکار|person golfing|ball|birdie|caddy|driving|golf|golfing|green|person|pga|putt|range|tee
+🏌‍♀	گلف‌باز زن	بازی گلف|گلف|گلف‌بازی|گلف‌بازی کردن|ورزش|woman golfing|ball|birdie|caddy|driving|golf|golfing|green|pga|putt|range|tee|woman
+🏌‍♂	گلف‌باز مرد	بازی گلف|گلف|گلف‌بازی|گلف‌بازی کردن|man golfing|ball|birdie|caddy|driving|golf|golfing|green|man|pga|putt|range|tee
+🏍	موتورسیکلت	مسابقه|motorcycle|racing
+🏎	ماشین مسابقه	خودرو|مسابقه|racing car|car|racing|zoom
+🏏	کریکت	بازی|توپ|چوگان|دسته|ورزش|cricket game|ball|bat|cricket|game
+🏐	والیبال	بازی|توپ|volleyball|ball|game
+🏑	هاکی روی چمن	بازی|توپ|چمن|چوگان|دسته|هاکی|field hockey|ball|field|game|hockey|stick
+🏒	هاکی روی یخ	بازی|چوگان|دسته|هاکی|ورزش|یخ|ice hockey|game|hockey|ice|puck|stick
+🏓	پینگ‌پونگ	پینگ پونگ|تنیس|تنیس روی میز|توپ|دسته|راکت|میز|ورزش|ping pong|ball|bat|game|paddle|ping|pingpong|pong|table|tennis
+🏔	قلهٔ برفی	برف|سرد|قله برفی|کوه|snow-capped mountain|cold|mountain|snow|snow-capped
+🏕	چادرزنی	اردو|چادر زدن|کمپینگ|camping
+🏖	ساحل و سایبان	چتر|ساحل|سایه‌بان|beach with umbrella|beach|umbrella
+🏗	ساخت‌وساز ساختمانی	احداث|بنا|ساختمان|ساخت‌وساز|محل ساخت‌وساز|building construction|building|construction|crane
+🏘	منازل	چند خانه|خانه|‌خانه‌ها|ساختمان|ساختمان‌ها|houses|house
+🏙	نمای شهر	آسمانخراش|برج|ساختمان|شهر|شهری|منظره|نما|cityscape|city
+🏚	خانهٔ متروکه	خانه|ساختمان|متروک|derelict house|derelict|home|house
+🏛	ساختمان باستانی	ساختمان|قدیمی|کلاسیک|classical building|building|classical
+🏜	بیابان	کویر|desert
+🏝	جزیرهٔ خالی از سکنه	بدون سکنه|جزیره|خشکی|متروکه|desert island|desert|island
+🏞	پارک ملی	پارک|national park|national|park
+🏟	ورزشگاه	استادیوم|stadium
+🏠	خانه	ساختمان|منزل|house|building|country|heart|home|ranch|settle|simple|suburban|suburbia|where
+🏡	خانهٔ حیاط‌دار	باغ|حیاط|خانه|خانه حیاط‌دار|ساختمان|منزل|house with garden|building|country|garden|heart|home|house|ranch|settle|simple|suburban|suburbia|where
+🏢	ساختمان اداری	ساختمان|office building|building|city|cubical|job|office
+🏣	پست‌خانهٔ ژاپنی	اداره پست ژاپنی|پست|ژاپنی|ساختمان|japanese post office|building|japanese|office|post
+🏤	ادارهٔ پست	اداره پست|اروپایی|پست|پست‌خانه|ساختمان|post office|building|european|office|post
+🏥	بیمارستان	پزشک|دارو|دکتر|ساختمان|hospital|building|doctor|medicine
+🏦	بانک	ساختمان|bank|building
+🏧	نشان عابربانک	ای تی ام|بانک|خودپرداز|دستگاه|عابربانک|علامت خودپرداز|نشان خودپرداز|atm sign|atm|automated|bank|cash|money|sign|teller
+🏨	هتل	ساختمان|hotel|building
+🏩	هتل عشق‌ورزی	ساختمان|عشق|عشق‌بازی|هتل|love hotel|building|hotel|love
+🏪	بقالی	ساختمان|فروشگاه|convenience store|24|building|convenience|hours|store
+🏫	مدرسه	ساختمان|school|building
+🏬	فروشگاه بزرگ	بزرگ|ساختمان|فروشگاه|department store|building|department|store
+🏭	کارخانه	ساختمان|factory|building
+🏮	فانوس کاغذی قرمز	فانوس|قرمز|میخانه|می‌فروشی|نور|red paper lantern|bar|lantern|light|paper|red|restaurant
+🏯	قلعهٔ ژاپنی	ژاپنی|ساختمان|قلعه|japanese castle|building|castle|japanese
+🏰	قلعه	اروپایی|دژ|ساختمان|قصر|castle|building|european
+🏳	پرچم سفید	اهتزاز|پرچم|پرچم در اهتزاز|پرچم سفید در اهتزاز|دراهتزاز|سفید|white flag|flag|waving|white
+🏳‍⚧	پرچم تراجنسیتی	آبی روشن|پرچم|تراجنسیتی|سفید|صورتی|transgender flag|blue|flag|light|pink|transgender|white
+🏳‍🌈	پرچم رنگین‌کمان	پرچم دگرباشان|rainbow flag|bisexual|flag|gay|genderqueer|glbt|glbtq|lesbian|lgbt|lgbtq|lgbtqia|pride|queer|rainbow|trans|transgender
+🏴	پرچم سیاه	اهتزاز|پرچم|پرچم مشکی در اهتزاز|دراهتزاز|سیاه|مشکی|black flag|black|flag|waving
+🏴‍☠	پرچم دزدان دریایی	جولی راجر|چپاول|دزدان دریایی|غارت|گنج|pirate flag|flag|jolly|pirate|plunder|roger|treasure
+🏵	گل رزت	گل|گیاه|rosette|plant
+🏷	برچسب	اتیکت|اتیکت زدن|برچسب زدن|علامت|label|tag
+🏸	بدمینتون	بازی|پرتاب عالی|راکت|گوی پردار|badminton|birdie|game|racquet|shuttlecock
+🏹	تیر و کمان	اسلحه|برج فلکی|پیکان|تیر|زودیاک|کمان|bow and arrow|archer|archery|arrow|bow|sagittarius|tool|weapon|zodiac
+🏺	سبو	آشپزی|آمفورا|ابزار|برج فلکی|دلو|زودیاک|کوزه|ماه بهمن|نوشیدنی|amphora|aquarius|cooking|drink|jug|tool|weapon|zodiac
+🏻	پوست سفید	اصلاح‌گر شکلک|پوست|تن رنگ|رنگ پوست|نوع ۱ و ۲|light skin tone|1–2|light|skin|tone|type
+🏼	پوست روشن	اصلاح‌گر شکلک|پوست|تن پوست|رنگ پوست|نوع ۳|medium-light skin tone|3|medium-light|skin|tone|type
+🏽	پوست طلایی	اصلاح‌گر شکلک|پوست|پوست برنزه|تن پوست|رنگ پوست|نوع ۴|medium skin tone|4|medium|skin|tone|type
+🏾	پوست گندمی	اصلاح‌گر شکلک|پوست|پوست تیره|تن پوست|رنگ پوست|نوع ۵|medium-dark skin tone|5|medium-dark|skin|tone|type
+🏿	پوست آبنوسی	اصلاح‌گر شکلک|پوست|پوست تیره|تن پوست|رنگ پوست|نوع ۶|dark skin tone|6|dark|skin|tone|type
+🐀	موش صحرایی	خرموش|موش|rat|animal
+🐁	موش	جانور|حیوان|mouse|animal|animals
+🐂	گاو نر	برج ثور|برج فلکی|زودیاک|ox|animal|animals|bull|farm|taurus|zodiac
+🐃	بوفالوی آبی	آب|بوفالو|water buffalo|animal|buffalo|water|zoo
+🐄	گاو ماده	جانور|حیوان|گاو|cow|animal|animals|farm|milk|moo
+🐅	ببر	tiger|animal|big|cat|predator|zoo
+🐆	پلنگ	leopard|animal|big|cat|predator|zoo
+🐇	خرگوش	بانی|حیوان خانگی|rabbit|animal|bunny|pet
+🐈	گربه	جانور|حیوان|حیوان خانگی|cat|animal|animals|cats|kitten|pet
+🐈‍⬛	گربه سیاه	بدشانس|جاندار|جانور|حیوان|سیاه|گربه|گربه سان|گربه‌سان|میو|هالووین|black cat|animal|black|cat|feline|halloween|meow|unlucky
+🐉	اژدها	افسانه|جن و پری|dragon|animal|fairy|fairytale|knights|tale
+🐊	تمساح	سوسمار|کروکودیل|crocodile|animal|zoo
+🐋	نهنگ	جانور|حیوان|وال|whale|animal|beach|ocean
+🐌	حلزون	جانور|حیوان|خزنده|لیسک|snail|animal|escargot|garden|nature|slug
+🐍	مار	افعی|اهریمن|حامل|زودیاک|مارگیر|snake|animal|bearer|ophiuchus|serpent|zodiac
+🐎	اسب	اسب‌سواری|مسابقه|horse|animal|equestrian|farm|racehorse|racing
+🐏	قوچ	برج حمل|برج فلکی|زودیاک|گوسفند|ram|animal|aries|horns|male|sheep|zodiac|zoo
+🐐	بز	برج جدی|برج فلکی|بزغاله|جانور|حیوان|دام|زودیاک|goat|animal|capricorn|farm|milk|zodiac
+🐑	میش	جانور|حیوان|گوسفند|ewe|animal|baa|farm|female|fluffy|lamb|sheep|wool
+🐒	میمون	monkey|animal|banana
+🐓	خروس	rooster|animal|bird|ornithology
+🐔	مرغ	جوجه|chicken|animal|bird|ornithology
+🐕	سگ	جانور|حیوان خانگی|dog|animal|animals|dogs|pet
+🐕‍🦺	سگ کمکی	خدمت|دسترس‌پذیری|راهنما|سگ|قابلیت دسترسی|کمک|کمکی|service dog|accessibility|animal|assistance|dog|service
+🐖	خوک	ماده خوک|pig|animal|bacon|farm|pork|sow
+🐗	گراز نر	جانور|حیوان|خوک نر|گراز|boar|animal|pig
+🐘	فیل	جانور|حیوان|elephant|animal
+🐙	هشت‌پا	اختاپوس|جانور|حیوان|octopus|animal|creature|ocean
+🐚	صدف مارپیچی	صدف|مارپیچ|spiral shell|animal|beach|conch|sea|shell|spiral
+🐛	حشره	باگ|کرم|bug|animal|garden|insect
+🐜	مورچه	حشره|ماهی|ant|animal|garden|insect
+🐝	زنبور عسل	جانور|حشره|حیوان|honeybee|animal|bee|bumblebee|honey|insect|nature|spring
+🐞	کفشدوزک	حشره|سوسک|کفشدوز|lady beetle|animal|beetle|garden|insect|lady|ladybird|ladybug|nature
+🐟	ماهی	برج فلکی|حوت|زودیاک|fish|animal|dinner|fishes|fishing|pisces|zodiac
+🐠	ماهی استوایی	استوایی|ماهی|tropical fish|animal|fish|fishes|tropical
+🐡	ماهی بادکنکی	ماهی|blowfish|animal|fish
+🐢	لاک‌پشت	سنگ‌پشت|کاس‌پشت|کاسه‌پشت|turtle|animal|terrapin|tortoise
+🐣	جوجه ازتخم‌بیرون‌آمده	از تخم بیرون آمدن|تولد|جوجه|نوزاد|hatching chick|animal|baby|bird|chick|egg|hatching
+🐤	جوجه	نوزاد|نیم‌رخ جوجه|baby chick|animal|baby|bird|chick|ornithology
+🐥	جوجه از روبرو	تمام رخ جوجه|جوجه|نوزاد|front-facing baby chick|animal|baby|bird|chick|front-facing|newborn|ornithology
+🐦	پرنده	bird|animal|ornithology
+🐦‍⬛	پرنده سیاه	پرنده|حقه‌باز|حیوان|رخ|زاغ|سیاه|قارقار|کلاغ|منقار|black bird|animal|beak|bird|black|caw|corvid|crow|ornithology|raven|rook
+🐦‍🔥	ققنوس	برخاستن|تولد دوباره|جاودانه|جلال|زنده شدن|شکوه|فانتزی، پرنده آتشین، تولد دوباره، تناسخ|متحول شدن|مرغ آتش|نامیرا|phoenix|ascend|ascension|emerge|fantasy|firebird|glory|immortal|rebirth|reincarnation|reinvent|renewal|revival|revive|rise|transform
+🐧	پنگوئن	جانور|حیوان|penguin|animal|antarctica|bird|ornithology
+🐨	کوآلا	کوالا|koala|animal|australia|bear|down|face|marsupial|under
+🐩	پودل	سگ|poodle|animal|dog|fluffy
+🐪	شتر	جانور|حیوان|قوز|کوهان|camel|animal|desert|dromedary|hump|one
+🐫	شتر دو کوهان	باختری|جانور|حیوان|شتر|کوهان|two-hump camel|animal|bactrian|camel|desert|hump|two|two-hump
+🐬	دلفین	dolphin|animal|beach|flipper|ocean
+🐭	صورت موش	صورت|موش|mouse face|animal|face|mouse
+🐮	صورت گاو	جانور|حیوان|صورت|گاو|cow face|animal|cow|face|farm|milk|moo
+🐯	صورت ببر	ببر|صورت|tiger face|animal|big|cat|face|predator|tiger
+🐰	صورت خرگوش	بانی|حیوان خانگی|خرگوش|صورت|rabbit face|animal|bunny|face|pet|rabbit
+🐱	صورت گربه	جانور|حیوان|حیوان خانگی|صورت|گربه|cat face|animal|cat|face|kitten|kitty|pet
+🐲	صورت اژدها	اژدها|افسانه|جن و پری|صورت|dragon face|animal|dragon|face|fairy|fairytale|tale
+🐳	نهنگ در حال آب‌فشانی	آب‌فشانی|صورت|نهنگ|وال|spouting whale|animal|beach|face|ocean|spouting|whale
+🐴	صورت اسب	اسب|جانور|حیوان|صورت|horse face|animal|dressage|equine|face|farm|horse|horses
+🐵	صورت میمون	جانور|حیوان|صورت|میمون|monkey face|animal|banana|face|monkey
+🐶	صورت سگ	حیوان خانگی|سگ|صورت|dog face|adorbs|animal|dog|face|pet|puppies|puppy
+🐷	صورت خوک	خوک|صورت|pig face|animal|bacon|face|farm|pig|pork
+🐸	قورباغه	جانور|حیوان|صورت|frog|animal|face
+🐹	همستر	حیوان خانگی|صورت|hamster|animal|face|pet
+🐺	گرگ	جانور|حیوان|صورت|wolf|animal|face
+🐻	خرس	صورت|bear|animal|face|grizzly|growl|honey
+🐻‍❄	خرس قطبی	خرس|سفید|قطبی|polar bear|animal|arctic|bear|polar|white
+🐼	پاندا	صورت|panda|animal|bamboo|face
+🐽	دماغ خوک	خوک|دماغ|صورت|pig nose|animal|face|farm|nose|pig|smell|snout
+🐾	رد پنجه	اثر|پا|پنجه|رد|paw prints|feet|paw|paws|print|prints
+🐿	سنجاب راه‌راه	جانور|حیوان|سنجاب|سنجاب بلوچی|سنجاب راه‌راه بلوچی|chipmunk|animal|squirrel
+👀	دو چشم	بدن|چشم|دیدن|صورت|eyes|body|eye|face|googly|look|looking|omg|peep|see|seeing
+👁	چشم	بدن|eye|1|body|one
+👁‍🗨	چشم در حباب گفتار	بالون|چشم|حباب گفتار|شاهد|گفتگو|eye in speech bubble|balloon|bubble|eye|speech|witness
+👂	گوش	بدن|ear|body|ears|hear|hearing|listen|listening|sound
+👃	بینی	بدن|بو|بو دادن|دماغ|رایحه|فضول|nose|body|noses|nosey|odor|smell|smells
+👄	لب	بدن|دهان|mouth|beauty|body|kiss|kissing|lips|lipstick
+👅	زبان	بدن|tongue|body|lick|slurp
+👆	اشاره به بالا با پشت دست	اشاره|انگشت|بالا|بدن|پشت دست|دست|backhand index pointing up|backhand|finger|hand|index|point|pointing|up
+👇	اشاره به پایین	اشاره|انگشت|بدن|پایین|پشت دست|دست|backhand index pointing down|backhand|down|finger|hand|index|point|pointing
+👈	اشاره به چپ	اشاره|انگشت|بدن|پشت دست|دست|backhand index pointing left|backhand|finger|hand|index|left|point|pointing
+👉	اشاره به راست	اشاره|انگشت|بدن|پشت دست|دست|backhand index pointing right|backhand|finger|hand|index|point|pointing|right
+👊	مشت گره‌کرده	بدن|دست|کوبیدن|گره|گره کردن مشت|مشت|مشت دوستانه|مشت زدن|مشت کردن|oncoming fist|absolutely|agree|boom|bro|bruh|bump|clenched|correct|fist|hand|knuckle|oncoming|pound|punch|rock|ttyl
+👋	تکان دادن دست	آهای|اونجایی؟|با توام|بدن|بیرون|تا بعد|تکان|تکان دادن|خداحافظ|خوشامدگویی|دست|سلام|waving hand|bye|cya|g2g|greetings|gtg|hand|hello|hey|hi|later|outtie|ttfn|ttyl|wave|yo|you
+👌	علامت اوکی	اوکی|باشه|بدن|بله|تأیید|حتما|حتمی|دست|سه|عالی|علامت تایید|قبول|قطعا|گرفتم!|ok hand|awesome|bet|dope|fleek|fosho|got|gotcha|hand|legit|ok|okay|pinch|rad|sure|sweet|three
+👍	پسندیدن	1+|انگشت شست|ایول|باشه|بالا|بله|پرچم بالا|حتما|حله|خوب|دست|شست|عالی|فوق‌العاده|قانونی|قبول|قطعا|گرفتم!|thumbs up|+1|good|hand|like|thumb|up|yes
+👎	نپسندیدن	1-|پایین|دست|رد کردن|شست|نه|thumbs down|-1|bad|dislike|down|good|hand|no|nope|thumb|thumbs
+👏	دست زدن	بدن|دست|clapping hands|applause|approval|awesome|clap|congrats|congratulations|excited|good|great|hand|homie|job|nice|prayed|well|yay
+👐	دست‌های باز	باز|بدن|دست|open hands|hand|hands|hug|jazz|open|swerve
+👑	تاج	پوشاک|شاه|ملکه|crown|clothing|family|king|medieval|queen|royal|royalty|win
+👒	کلاه زنانه	پوشاک|زن|کلاه|woman’s hat|clothes|clothing|garden|hat|hats|party|woman|woman’s
+👓	عینک طبی	پوشاک|چشم|عینک|glasses|clothing|eye|eyeglasses|eyewear
+👔	کراوات	پوشاک|جدی|necktie|clothing|employed|serious|shirt|tie
+👕	تی‌شرت	بلوز|پوشاک|t-shirt|blue|casual|clothes|clothing|collar|dressed|shirt|shopping|tshirt|weekend
+👖	شلوار جین	پوشاک|جین|شلوار|jeans|blue|casual|clothes|clothing|denim|dressed|pants|shopping|trousers|weekend
+👗	پیراهن زنانه	پوشاک|زنانه|مجلسی|dress|clothes|clothing|dressed|fancy|shopping
+👘	کیمونو	پوشاک|ژاپنی|kimono|clothing|comfortable
+👙	بیکینی	پوشاک|شنا|مایو|bikini|bathing|beach|clothing|pool|suit|swim
+👚	لباس زنانه	پوشاک|زنانه|woman’s clothes|blouse|clothes|clothing|collar|dress|dressed|lady|shirt|shopping|woman|woman’s
+👛	کیف دستی	پوشاک|سکه|کیف|purse|clothes|clothing|coin|dress|fancy|handbag|shopping
+👜	کیف دوشی	پوشاک|کیف|handbag|bag|clothes|clothing|dress|lady|purse|shopping
+👝	کیف بدون تسمه زنانه	پوشاک|کیسه کوچک|کیف|کیف پول|کیف دستی|clutch bag|bag|clothes|clothing|clutch|dress|handbag|pouch|purse
+👞	کفش مردانه	پوشاک|کفش|مردانه|man’s shoe|brown|clothes|clothing|feet|foot|kick|man|man’s|shoe|shoes|shopping
+👟	کفش دویدن	اسنیکر|پوشاک|کفش|ورزشی|running shoe|athletic|clothes|clothing|fast|kick|running|shoe|shoes|shopping|sneaker|tennis
+👠	کفش پاشنه بلند	پاشنه|پوشاک|زن|کفش|high-heeled shoe|clothes|clothing|dress|fashion|heel|heels|high-heeled|shoe|shoes|shopping|stiletto|woman
+👡	صندل زنانه	پوشاک|زن|صندل|کفش|woman’s sandal|clothing|sandal|shoe|woman|woman’s
+👢	پوتین زنانه	بوت|پوتین|پوشاک|چکمه|زن|کفش|woman’s boot|boot|clothes|clothing|dress|shoe|shoes|shopping|woman|woman’s
+👣	رد پا	اثر|بدن|پوشاک|جای پا|footprints|barefoot|clothing|footprint|omw|print|walk
+👤	تندیس سایه‌نما	بالاتنه سایه نما|تندیس|سایه نما|سایه‌نما|سیاه‌نما|سیلوئت|ضد نور|عکس|نیم‌تنه|نیم‌چهره‌نما|bust in silhouette|bust|mysterious|shadow|silhouette
+👥	تندیس‌های سایه‌نما	تندیس|دو بالاتنه سایه نما|سایه‌نما|سیاه‌نما|سیلوئت|نیم‌چهره‌نما|busts in silhouette|bff|bust|busts|everyone|friend|friends|people|silhouette
+👦	پسر	آدم|پسربچه|جوان|مذکر|مرد|boy|bright-eyed|child|grandson|kid|son|young|younger
+👧	دختر	باکره|دوشیزه|girl|bright-eyed|child|daughter|granddaughter|kid|virgo|young|younger|zodiac
+👨	مرد	آقا|man|adult|bro
+👨‍⚕	مددکار بهداشت مرد	مددکار|مددکار بهداشت|مددکار بهداشت آقا|man health worker|doctor|health|healthcare|man|nurse|therapist|worker
+👨‍⚖	قاضی مرد	آقای قاضی|آقای وکیل|دادرس|دادستان|دادگاه|وکیل|man judge|judge|justice|law|man|scales
+👨‍✈	خلبان مرد	خلبان هواپیما|مهماندار مرد|هواپیما|هوانورد|man pilot|man|pilot|plane
+👨‍🌾	کشاورز مرد	برزگر|خوشه برنج|دهقان|زارع|کشت|man farmer|farmer|gardener|man|rancher
+👨‍🍳	آشپز مرد	آشپزی|پخت و پز|سرآشپز|شف|man cook|chef|cook|man
+👨‍🍼	مردی که به بچه شیر می‌دهد	انسان|بابا|بچه|بدن|پدر|پرستار کودک|دایه|شخص|شیر دادن|طفل|عشق|غذا دادن|فرد|مذکر|مراقبت|مرد|مردم|نفر|نوزاد|man feeding baby|baby|dad|father|feed|feeding|man|nanny|newborn|nursing
+👨‍🎓	دانشجوی مرد	دانش‌آموز|دانشجو|شاگرد|فارغ‌التحصیل|محصل|man student|graduate|man|student
+👨‍🎤	خواننده مرد	خواننده|ستاره|میکروفن|هنرمند|man singer|actor|entertainer|man|rock|rockstar|singer|star
+👨‍🎨	هنرمند مرد	آرتیست|تخته‌رنگ|نقاش|نقاش مرد|man artist|artist|man|palette
+👨‍🏫	آموزگار مرد	آقای معلم|استاد|دبیر|مدرس|معلم|man teacher|instructor|lecturer|man|professor|teacher
+👨‍🏭	کارگر کارخانه مرد	آدم|عمله|کارگر|کارگر کارخانه|man factory worker|assembly|factory|industrial|man|worker
+👨‍💻	کارشناس فناوری مرد	برنامه‌نویس|پی‌سی|رایانه|کامپیوتر|نرم‌افزار|man technologist|coder|computer|developer|inventor|man|software|technologist
+👨‍💼	کارمند مرد	تاجر|کارمند اداری|مدیر|مهندس|man office worker|architect|business|man|manager|office|white-collar|worker
+👨‍🔧	تعمیرکار مرد	برق‌کار|کارگر|لوله‌کش|مکانیک|man mechanic|electrician|man|mechanic|plumber|tradesperson
+👨‍🔬	دانشمند مرد	آدم|زیست‌شناس|شیمی‌دان|فیزیک‌دان|محقق|میکروب‌شناس|man scientist|biologist|chemist|engineer|man|mathematician|physicist|scientist
+👨‍🚀	فضانورد مرد	فضا|فضانوردی|کیهان‌نورد|man astronaut|astronaut|man|rocket|space
+👨‍🚒	آتش‌نشان مرد	آتش‌نشانی|مأمور آتش‌نشانی|ماشین آتش‌نشانی|man firefighter|fire|firefighter|firetruck|man
+👨‍🦯	مرد با عصای سفید	دسترس‌پذیری|قابلیت دسترسی|کور|مرد|نابینا|man with white cane|accessibility|blind|cane|man|probing|white
+👨‍🦼	مرد در صندلی چرخ‌دار برقی	دسترس‌پذیری|صندلی چرخ‌دار|قابلیت دسترسی|مرد|ویلچر|man in motorized wheelchair|accessibility|man|motorized|wheelchair
+👨‍🦽	مرد در صندلی چرخ‌دار دستی	دسترس‌پذیری|صندلی چرخ‌دار|قابلیت دسترسی|مرد|man in manual wheelchair|accessibility|man|manual|wheelchair
+👩	زن	خانم|woman|adult|lady
+👩‍⚕	مددکار بهداشت زن	مددکار|مددکار بهداشت|مددکار بهداشت خانم|woman health worker|doctor|health|healthcare|nurse|therapist|woman|worker
+👩‍⚖	قاضی زن	خانم قاضی|خانم وکیل|دادرس|دادگاه|وکیل|woman judge|judge|justice|law|scales|woman
+👩‍✈	خلبان زن	خلبان هواپیما|مهماندار زن|هواپیما|هوانورد|woman pilot|pilot|plane|woman
+👩‍🌾	کشاورز زن	برزگر|خوشه برنج|دهقان|زارع|کشت|woman farmer|farmer|gardener|rancher|woman
+👩‍🍳	آشپز زن	آشپزی|پخت و پز|سرآشپز|شف|woman cook|chef|cook|woman
+👩‍🍼	زنی که به بچه شیر می‌دهد	بچه|پرستار بچه|تغذیه|دایه|زن|شیردادن به کودک|غذا دادن|مادر|مراقبت|نوزاد|woman feeding baby|baby|feed|feeding|mom|mother|nanny|newborn|nursing|woman
+👩‍🎓	دانشجوی زن	دانش‌آموز|دانشجو|دانشجو زن|شاگرد|فارغ‌التحصیل|محصل|woman student|graduate|student|woman
+👩‍🎤	خواننده زن	خواننده|ستاره|میکروفن|هنرمند|woman singer|actor|entertainer|rock|rockstar|singer|star|woman
+👩‍🎨	هنرمند زن	آرتیست|تخته‌رنگ|نقاش|نقاش زن|woman artist|artist|palette|woman
+👩‍🏫	آموزگار زن	استاد|خانم معلم|دبیر|مدرس|معلم|woman teacher|instructor|lecturer|professor|teacher|woman
+👩‍🏭	کارگر کارخانه زن	آدم|عمله|کارگر|کارگر کارخانه|woman factory worker|assembly|factory|industrial|woman|worker
+👩‍💻	کارشناس فناوری زن	برنامه‌نویس|پی‌سی|رایانه|کامپیوتر|نرم‌افزار|woman technologist|coder|computer|developer|inventor|software|technologist|woman
+👩‍💼	کارمند زن	تاجر|کارمند اداری|مدیر|مهندس|woman office worker|architect|business|manager|office|white-collar|woman|worker
+👩‍🔧	تعمیرکار زن	برق‌کار|کارگر|لوله‌کش|مکانیک|woman mechanic|electrician|mechanic|plumber|tradesperson|woman
+👩‍🔬	دانشمند زن	زیست‌شناس|شیمی‌دان|فیزیک‌دان|محقق|میکروب‌شناس|woman scientist|biologist|chemist|engineer|mathematician|physicist|scientist|woman
+👩‍🚀	فضانورد زن	آدم|فضا|فضانوردی|کیهان‌نورد|woman astronaut|astronaut|rocket|space|woman
+👩‍🚒	آتش‌نشان زن	آتش‌نشانی|مأمور آتش‌نشانی|ماشین آتش‌نشانی|woman firefighter|fire|firefighter|firetruck|woman
+👩‍🦯	زن با عصای سفید	دسترس‌پذیری|زن|قابلیت دسترسی|کور|نابینا|woman with white cane|accessibility|blind|cane|probing|white|woman
+👩‍🦼	زن در صندلی چرخ‌دار برقی	دسترس‌پذیری|زن|صندلی چرخ‌دار|قابلیت دسترسی|ویلچر|woman in motorized wheelchair|accessibility|motorized|wheelchair|woman
+👩‍🦽	زن در صندلی چرخ‌دار دستی	دسترس‌پذیری|زن|صندلی چرخ‌دار|قابلیت دسترسی|ویلچر|woman in manual wheelchair|accessibility|manual|wheelchair|woman
+👪	خانواده	خانه‌وار|عائله|فامیل|فرزند|کودک|family|child
+👫	زن و مرد دست در‌ دست	دست|دست در دست|زن|زوج|مرد|woman and man holding hands|bae|bestie|bff|couple|dating|flirt|friends|hand|hold|man|twins|woman
+👬	دو مرد دست در دست	جوزا|دست در دست|دو مرد|دوپیکر|دوست|دوقلو|زوج|عاشق|مرد|همجنس‌گرا|men holding hands|bae|bestie|bff|boys|brothers|couple|dating|flirt|friends|hand|hold|men|twins
+👭	دو زن دست در دست	دست|دست در دست|زن|زوج|همجنس‌گرا|women holding hands|bae|bestie|bff|couple|dating|flirt|friends|girls|hand|hold|sisters|twins|women
+👮	پلیس	افسر|امنیت|ایست بازرسی|بازداشت|جریمه|دستگیر کردن|قانون|متوقف کردن|مرد|police officer|apprehend|arrest|citation|cop|law|officer|over|police|pulled|undercover
+👮‍♀	پلیس زن	افسر پلیس|افسر پلیس زن|بازداشت|بزن بغل|پلیس|جرم|جریمه|دستگیری|زن|قانون|مأمور پلیس زن|مامور|متوقف کردن|woman police officer|apprehend|arrest|citation|cop|law|officer|over|police|pulled|undercover|woman
+👮‍♂	پلیس مرد	افسر پلیس|افسر پلیس مرد|پلیس|مأمور پلیس مرد|man police officer|apprehend|arrest|citation|cop|law|man|officer|over|police|pulled|undercover
+👯	رقص	آدم|بانی|بهترین دوست|جشن|جفت|خرگوش|دختر|دوقلو|رقاص|رقصنده|زن|گوش|مهمانی|people with bunny ears|bestie|bff|bunny|counterpart|dancer|double|ear|identical|pair|party|partying|people|soulmate|twin|twinsies
+👯‍♀	زنان در پارتی	پارتی|پارتی دادن|مهمانی دادن|مهمانی رفتن|women with bunny ears|bestie|bff|bunny|counterpart|dancer|double|ear|identical|pair|party|partying|people|soulmate|twin|twinsies|women
+👯‍♂	مردان در پارتی	پارتی|پارتی دادن|مهمانی دادن|مهمانی رفتن|men with bunny ears|bestie|bff|bunny|counterpart|dancer|double|ear|identical|men|pair|party|partying|people|soulmate|twin|twinsies
+👰	شخص با تور عروس	ازدواج|تاج عروس|تور|شخص|عروس|عروسی|person with veil|person|veil|wedding
+👰‍♀	زن با تور عروس	تور عروس|زن|woman with veil|bride|veil|wedding|woman
+👰‍♂	مرد با تور عروس	تور عروس|مرد|man with veil|man|veil|wedding
+👱	آدم: موبلوند	آدم|انسان|بدن|بلوند|بور|صورت|طلایی|مرد|مرد مو بور|person: blond hair|blond|blond-haired|human|person
+👱‍♀	زن: موبور	آدم|بلوند|بور|زن بلوند|زن بور|صورت|طلایی|موطلایی|woman: blond hair|blond|blond-haired|blonde|hair|woman
+👱‍♂	مرد: مو بور	بلوند|بور|طلایی|مرد بلوند|مرد بور|man: blond hair|blond|blond-haired|hair|man
+👲	مرد با کلاه چینی	آدم|کلاه|کلاه ژاپنی|مرد|person with skullcap|cap|chinese|gua|guapi|hat|mao|person|pi|skullcap
+👳	مرد عمامه‌دار	آخوند|آدم|بدن|دستار|سربند|عمامه|مرد|ملا|person wearing turban|person|turban|wearing
+👳‍♀	زن با دستار	دستار|زن توربان به سر|عمامه|مرد دستار بر سر|woman wearing turban|turban|wearing|woman
+👳‍♂	مرد با دستار	دستار|عمامه|مرد توربان به سر|مرد دستار بر سر|man wearing turban|man|turban|wearing
+👴	پیرمرد	آدم|پیر|صورت|مرد|old man|adult|bald|elderly|gramps|grandfather|grandpa|man|old|wise
+👵	پیرزن	پیر|زن|old woman|adult|elderly|grandma|grandmother|granny|lady|old|wise|woman
+👶	نوزاد	بچه|خردسال|طفل|کودک|baby|babies|children|goo|infant|newborn|pregnant|young
+👷	کارگر	بازسازی|تعمیر|ساختمان سازی|ساختن|ساخت‌وساز|شغل|کار|کلاه|کلاه ایمنی|مرد|نوسازی|construction worker|build|construction|fix|hardhat|hat|man|person|rebuild|remodel|repair|work|worker
+👷‍♀	کارگر ساختمانی زن	ساختمان‌سازی|ساخت‌و‌ساز|کارگر مرد|کلاه ایمنی|woman construction worker|build|construction|fix|hardhat|hat|man|rebuild|remodel|repair|woman|work|worker
+👷‍♂	کارگر ساختمانی مرد	ساختمان‌سازی|ساخت‌و‌ساز|کارگر مرد|کلاه ایمنی|man construction worker|build|construction|fix|hardhat|hat|man|rebuild|remodel|repair|work|worker
+👸	شاهزاده خانم	آدم|افسانه|جن و پری|شاهدخت|شاهزاده|فانتزی|princess|crown|fairy|fairytale|fantasy|queen|royal|royalty|tale
+👹	دیو	جانور|جن و پری|صورت|فانتزی|هیولا|ogre|creature|devil|face|fairy|fairytale|fantasy|mask|monster|scary|tale
+👺	جن کوتوله	جانور|جن و پری|صورت|فانتزی|هیولا|goblin|angry|creature|face|fairy|fairytale|fantasy|mask|mean|monster|tale
+👻	روح	جانور|جن و پری|صورت|فانتزی|هیولا|ghost|boo|creature|excited|face|fairy|fairytale|fantasy|halloween|haunting|monster|scary|silly|tale
+👼	فرشته کوچولو	بچه|پری|صورت|فانتزی|فرشته|کودک|baby angel|angel|baby|church|face|fairy|fairytale|fantasy|tale
+👽	موجود فضایی	آدم فضایی|تخیلی|جانور|جن و پری|صورت|فانتزی|فرازمینی|فضا|فضایی|هیولا|alien|creature|extraterrestrial|face|fairy|fairytale|fantasy|monster|space|tale|ufo
+👾	هیولای فضایی	آدم فضایی|بیگانه|جانور|جن و پری|صورت|فرازمینی|فضایی|هیولا|alien monster|alien|creature|extraterrestrial|face|fairy|fairytale|fantasy|game|gamer|games|monster|pixelated|space|tale|ufo
+👿	چهره عصبانی با دو شاخ	دیو|شرور|شیطان|صورت|فانتزی|angry face with horns|angry|demon|devil|evil|face|fairy|fairytale|fantasy|horns|imp|mischievous|purple|shade|tale
+💀	جمجمه	اسکلت|بدن|جن و پری|صورت|مرگ|هیولا|skull|body|dead|death|face|fairy|fairytale|i’m|lmao|monster|tale|yolo
+💁	آماده کمک	اشاره|اطلاعات|بدن|تکان دادن مو|دست|زن|سرزنده|طعنه|غیبت|کمک|واقعا؟|person tipping hand|fetch|flick|flip|gossip|hand|person|sarcasm|sarcastic|sassy|seriously|tipping|whatever
+💁‍♀	زن کمک می‌کند	انعام دادن|انعام گرفتن|رو کردن|زن دستش را رو می‌کند|کمک کردن|woman tipping hand|fetch|flick|flip|gossip|hand|sarcasm|sarcastic|sassy|seriously|tipping|whatever|woman
+💁‍♂	مرد کمک می‌کند	اطلاعات|انعام دادن|انعام گرفتن|رو کردن|غیبت کردن|کمک|کمک کردن|مرد دستش را رو می‌کند|man tipping hand|fetch|flick|flip|gossip|hand|man|sarcasm|sarcastic|sassy|seriously|tipping|whatever
+💂	گارد نظامی	سرباز هنگ|گارد|گارد سلطنتی انگلستان|لندن|guard|buckingham|helmet|london|palace
+💂‍♀	گارد زن	آدم|سرباز هنگ|گارد نظامی|گارد نظامی زن|woman guard|buckingham|guard|helmet|london|palace|woman
+💂‍♂	گارد مرد	سرباز هنگ|گارد نظامی|گارد نظامی مرد|man guard|buckingham|guard|helmet|london|man|palace
+💃	رقاص	رقصیدن|woman dancing|dance|dancer|dancing|elegant|festive|flair|flamenco|groove|let’s|salsa|tango|woman
+💄	رژلب	آرایش|لوازم آرایش|lipstick|cosmetics|date|makeup
+💅	لاک زدن	آرایش|بدن|توجه|رسیدگی|زیبایی|لاک|مانیکور|ناخن|nail polish|bored|care|cosmetics|done|makeup|manicure|nail|polish|whatever
+💆	ماساژ صورت	آرامش|اسپا|تراپی|تنش|زن|سالن|سردرد|صورت|ماساژ|ماساژ گرفتن|نوازش کردن|person getting massage|face|getting|headache|massage|person|relax|relaxing|salon|soothe|spa|tension|therapy|treatment
+💆‍♀	ماساژ صورت زن	سالن ماساژ|ماساژ|ماساژ صورت برای خانم‌ها|woman getting massage|face|getting|headache|massage|relax|relaxing|salon|soothe|spa|tension|therapy|treatment|woman
+💆‍♂	ماساژ صورت مرد	سالن ماساژ|ماساژ|ماساژ صورت برای آقایان|man getting massage|face|getting|headache|man|massage|relax|relaxing|salon|soothe|spa|tension|therapy|treatment
+💇	آرایشگاه	آدم|آرایش کردن|آرایشگر|زن|زیبایی|سالن زیبایی|عروس|قیچی کردن مو|کوتاه کردن مو|person getting haircut|barber|beauty|chop|cosmetology|cut|groom|hair|haircut|parlor|person|shears|style
+💇‍♀	زن مو کوتاه می‌کند	آرایشگاه|آرایشگر|کوتاه کردن مو|مو|woman getting haircut|barber|beauty|chop|cosmetology|cut|groom|hair|haircut|parlor|person|shears|style|woman
+💇‍♂	مرد مو کوتاه می‌کند	آرایشگاه|آرایشگر|کوتاه کردن مو|مو|man getting haircut|barber|beauty|chop|cosmetology|cut|groom|hair|haircut|man|parlor|person|shears|style
+💈	چراغ سلمانی	آرایشگر|چراغ|سلمانی|کوتاه کردن مو|نماد|barber pole|barber|cut|fresh|haircut|pole|shave
+💉	سرنگ	آمپول|بیمار|پزشک|دارو|دکتر|سوزن|مریض|واکسن|syringe|doctor|flu|medicine|needle|shot|sick|tool|vaccination
+💊	قرص	بیمار|پزشک|دارو|pill|doctor|drugs|medicated|medicine|pills|sick|vitamin
+💋	بوسه ماتیکی	بوسه|بوسهٔ ماتیکی|عاشقانه|علامت|قلب|لب|kiss mark|dating|emotion|heart|kiss|kissing|lips|mark|romance|sexy
+💌	نامهٔ عاشقانه	ایمیل|عاشقانه|عشق|قلب|نامه|love letter|heart|letter|love|mail|romance|valentine
+💍	حلقه	الماس|عاشقانه|ring|diamond|engaged|engagement|married|romance|shiny|sparkling|wedding
+💎	جواهر	الماس|جواهرآلات|عاشقانه|gem stone|diamond|engagement|gem|jewel|money|romance|stone|wedding
+💏	بوسه	خانواده|داستان عاشقانه|زوج|عشق|kiss|anniversary|babe|bae|couple|date|dating|heart|love|mwah|person|romance|together|xoxo
+💐	دسته گل	عاشقانه|گل|گیاه|bouquet|anniversary|birthday|date|flower|love|plant|romance
+💑	زوج عاشق	داستان عاشقانه|زوج|عشق|قلب|couple with heart|anniversary|babe|bae|couple|dating|heart|kiss|love|person|relationship|romance|together|you
+💒	ازدواج	عاشقانه|عروسی|کلیسا|wedding|chapel|hitched|nuptials|romance
+💓	قلب تپنده	تپش|تپیدن|قلب|beating heart|143|beating|cardio|emotion|heart|heartbeat|ily|love|pulsating|pulse
+💔	قلب شکسته	شکستن|شکسته|قلب|broken heart|break|broken|crushed|emotion|heart|heartbroken|lonely|sad
+💕	دو قلب	۱۴۳|احساسات|بوسه|دو|دوست داشتن|دوستت دارم|سالگرد|عشق|قرار|قرار عشقی|قلب|two hearts|143|anniversary|date|dating|emotion|heart|hearts|ily|kisses|love|loving|two|xoxo
+💖	قلب درخشان	درخشش|قلب|هیجان‌زده|sparkling heart|143|emotion|excited|good|heart|ily|kisses|morning|night|sparkle|sparkling|xoxo
+💗	قلب هیجان‌زده	تپش|عصبی|قلب|هیجان‌زده|growing heart|143|emotion|excited|growing|heart|heartpulse|ily|kisses|muah|nervous|pulse|xoxo
+💘	قلب تیرخورده	الهه عشق|الههٔ عشق|تیر|عاشقانه|قلب|کوپید|heart with arrow|143|adorbs|arrow|cupid|date|emotion|heart|ily|love|romance|valentine
+💙	قلب آبی	آبی|قلب|blue heart|143|blue|emotion|heart|ily|love|romance
+💚	قلب سبز	سبز|قلب|green heart|143|emotion|green|heart|ily|love|romantic
+💛	قلب زرد	زرد|قلب|yellow heart|143|cardiac|emotion|heart|ily|love|yellow
+💜	قلب بنفش	احساسات|بنفش|بهترین|دل|دوستت دارم|عشق|قلب|purple heart|143|bestest|emotion|heart|ily|love|purple
+💝	قلب با روبان	روبان|قلب|ولنتاین|heart with ribbon|143|anniversary|emotion|heart|ily|kisses|ribbon|valentine|xoxo
+💞	قلب چرخان	چرخان|قلب|revolving hearts|143|adorbs|anniversary|emotion|heart|hearts|revolving
+💟	قلب تزئینی	تزئین|قلب|قلب تپنده|قلب درخشان|heart decoration|143|decoration|emotion|heart|hearth|purple|white
+💠	لوزی نقطه‌دار	درون|شکل هندسی|کمیک|لوزی|مصور|نقطه|diamond with a dot|comic|diamond|dot|geometric
+💡	لامپ	الکتریسیته|ایده|برق|حباب|نور|light bulb|bulb|comic|electric|idea|light
+💢	نماد عصبانیت	دیوانه|عصبانی|کمیک|مصور|anger symbol|anger|angry|comic|mad|symbol|upset
+💣	بمب	انفجار|کمیک|مصور|bomb|boom|comic|dangerous|explosion|hot
+💤	خروپف	خرناس|خسته|خواب|خواب‌آلود|شب|شب بخیر|کمیک|مصور|zzz|comic|good|goodnight|night|sleep|sleeping|sleepy|tired
+💥	برخورد	بوم|صدای انفجار|کمیک|مصور|collision|bomb|boom|collide|comic|explode
+💦	قطره‌های عرق	آب|تراوش|تعرق|چکیدن|عرق|قطره|کمیک|مصور|sweat droplets|comic|drip|droplet|droplets|drops|splashing|squirt|sweat|water|wet|work|workout
+💧	قطره	آب‌وهوا|سرما|عرق|کمیک|مصور|droplet|cold|comic|drop|nature|sad|sweat|tear|water|weather
+💨	به سرعت باد	دوان|سریع|کمیک|گرد پا|مصور|dashing away|away|cloud|comic|dash|dashing|fart|fast|go|gone|gotta|running|smoke
+💩	یه تپهٔ گه	ان|پشکل|پی‌پی|صورت|طنز|گه|مدفوع|هیولا|pile of poo|bs|comic|doo|dung|face|fml|monster|pile|poo|poop|smelly|smh|stink|stinks|stinky|turd
+💪	عضلهٔ بازو	بدن|عضله بازو|ماهیچه|مصور|ورزیده|flexed biceps|arm|beast|bench|biceps|bodybuilder|bro|curls|flex|gains|gym|jacked|muscle|press|ripped|strong|weightlift
+💫	سرگیجه	ستاره|ستاره دنباله دار|کمیک|مصور|dizzy|comic|shining|shooting|star|stars
+💬	بالن گفتار	بالن|حباب|دیالوگ|کمیک|گفتگو|مصور|speech balloon|balloon|bubble|comic|dialog|message|sms|speech|talk|text|typing
+💭	بالن افکار	بالن|بالن تفکر|حباب|فکر|کمیک|مصور|thought balloon|balloon|bubble|cartoon|cloud|comic|daydream|decisions|dream|idea|invent|invention|realize|think|thoughts|wonder
+💮	گل سفید	گل|white flower|flower|white
+💯	۱۰۰ امتیاز	۱۰۰|امتیاز|بی‌عیب‌ونقص|تمام|حقیقت|درست است|صد|کامل|نمره|وفادار|hundred points|100|a+|agree|clearly|definitely|faithful|fleek|full|hundred|keep|perfect|point|score|true|truth|yup
+💰	کیسهٔ پول	پول|دلار|کیسه پول|کیف|money bag|bag|bank|bet|billion|cash|cost|dollar|gold|million|money|moneybag|paid|paying|pot|rich|win
+💱	تبدیل ارز	ارز|بانک|پول|currency exchange|bank|currency|exchange|money
+💲	نماد دلار	ارز|پول|دلار|heavy dollar sign|billion|cash|charge|currency|dollar|heavy|million|money|pay|sign
+💳	کارت اعتباری	اعتبار|بانک|پول|کارت|credit card|bank|card|cash|charge|credit|money|pay
+💴	اسکناس ین	ارز|اسکناس|بانک|پول|ین|yen banknote|bank|banknote|bill|currency|money|note|yen
+💵	اسکناس دلار	ارز|اسکناس|بانک|پول|دلار|dollar banknote|bank|banknote|bill|currency|dollar|money|note
+💶	اسکناس یورو	ارز|اسکناس|بانک|پول|یورو|euro banknote|100|bank|banknote|bill|currency|euro|money|note|rich
+💷	اسکناس پوند	ارز|اسکناس|بانک|پول|پوند|pound banknote|bank|banknote|bill|billion|cash|currency|money|note|pound|pounds
+💸	اسکناس بال‌دار	ارز|اسکناس|بال|بانک|پول|money with wings|bank|banknote|bill|billion|cash|dollar|fly|million|money|note|pay|wings
+💹	نمودار صعودی با ین	ارز|بازار|پول|رشد|صعود|گراف|منحنی|نمودار|ین|chart increasing with yen|bank|chart|currency|graph|growth|increasing|market|money|rise|trend|upward|yen
+💺	جایگاه	جا|جای|صندلی|مسند|نشستن|نیمکت|seat|chair
+💻	رایانهٔ کیفی	پی‌سی|رایانه|رایانه کیفی|شخصی|لبتاب|laptop|computer|office|pc|personal
+💼	کیف اداری	اداره|briefcase|office
+💽	مینی دیسک	دیسک|رایانه|نوری|computer disk|computer|disk|minidisk|optical
+💾	فلاپی دیسک	دیسک|رایانه|فلاپی|floppy disk|computer|disk|floppy
+💿	سی‌دی	بلوری|دیسک|دی‌وی‌دی|رایانه|لوح فشرده|نوری|optical disk|blu-ray|cd|computer|disk|dvd|optical
+📀	دی‌وی‌دی	بلوری|دیسک|رایانه|سی‌دی|نوری|dvd|blu-ray|cd|computer|disk|optical
+📁	پوشه فایل	پوشه|فایل|file folder|file|folder
+📂	باز کردن پوشه فایل	باز کردن|پوشه|فایل|open file folder|file|folder|open
+📃	صفحهٔ تاشده	تا|جمع‌شده|سند|صفحه|صفحه تاشده|page with curl|curl|document|page|paper
+📄	صفحهٔ روبه‌بالا	سند|صفحه|صفحه روبه‌بالا|page facing up|document|facing|page|paper|up
+📅	تقویم	تاریخ|calendar|date
+📆	تقویم رومیزی	تقویم|tear-off calendar|calendar|tear-off
+📇	کارت‌های راهنما	راهنما|رولودکس|کارت|card index|card|index|old|rolodex|school
+📈	نمودار صعودی	رشد|صعودی|گراف|گرایش|نمودار|chart increasing|chart|data|graph|growth|increasing|right|trend|up|upward
+📉	نمودار نزولی	پایین|گراف|گرایش|نمودار|chart decreasing|chart|data|decreasing|down|downward|graph|negative|trend
+📊	نمودار ستونی	ستون|گراف|نمودار|bar chart|bar|chart|data|graph
+📋	تختهٔ گیره‌دار	تخته رسم|تخته رسم گیره‌دار|تخته زیردستی|تخته گیره‌دار|clipboard|do|list|notes
+📌	سنجاق	پونز|پین|pushpin|collage|pin
+📍	سنجاق ته‌گرد	پین|round pushpin|location|map|pin|pushpin|round
+📎	گیرهٔ کاغذ	کلیپ|گیره|گیره کاغذ|paperclip
+📏	خط‌کش	صاف|straight ruler|angle|edge|math|ruler|straight|straightedge
+📐	گونیا	خط‌کش|triangular ruler|angle|math|rule|ruler|set|slide|triangle|triangular
+📑	برچسب‌های نشانه‌گذاری	زبانه|علامت|علامت‌گذار|نشانه|bookmark tabs|bookmark|mark|marker|tabs
+📒	دفتر سیمی	دفتر|ledger|notebook
+📓	دفتر یادداشت	دفتر|دفترچه|کتابچه|notebook
+📔	دفتر با جلد سخت	جلد|دفتر|دفتر با جلد تزئینی|صحافی|کتاب|کتاب صحافی‌شده|یادداشت|notebook with decorative cover|book|cover|decorated|decorative|education|notebook|school|writing
+📕	کتاب بسته	بسته|کتاب|closed book|book|closed|education
+📖	کتاب باز	باز|کتاب|open book|book|education|fantasy|knowledge|library|novels|open|reading
+📗	کتاب سبز	سبز|کتاب|green book|book|education|fantasy|green|library|reading
+📘	کتاب آبی	آبی|کتاب|blue book|blue|book|education|fantasy|library|reading
+📙	کتاب نارنجی	کتاب|نارنجی|orange book|book|education|fantasy|library|orange|reading
+📚	چند کتاب	کتاب|books|book|education|fantasy|knowledge|library|novels|reading|school|study
+📛	برچسب نام	برچسب|نام|name badge|badge|name
+📜	طومار	کاغذ|کتیبه|نامه|نوشته|ورق|scroll|paper
+📝	یادداشت	مداد|یادداشت‌برداری|memo|communication|media|notes|pencil
+📞	گوشی تلفن	تلفن|گوشی|گیرنده|telephone receiver|communication|phone|receiver|telephone|voip
+📟	پیجر	پیج کردن|پی‌جو|pager|communication
+📠	دستگاه نمابر	دستگاه فاکس|دورنگار|فاکس|نمابر|fax machine|communication|fax|machine
+📡	آنتن ماهواره	آنتن|بشقاب|دیش|ماهواره|satellite antenna|aliens|antenna|contact|dish|satellite|science
+📢	بلندگو	بلند|بلندگوی بزرگ|خطابه عمومی|سخنرانی|عمومی|loudspeaker|address|communication|loud|public|sound
+📣	بلندگوی دستی	بلند|بلندگو|تشویق|هلهله|megaphone|cheering|sound
+📤	صندوق خروجی	ارسال|ایمیل|پست|سینی|صندوق|نامه|outbox tray|box|email|letter|mail|outbox|sent|tray
+📥	صندوق ورودی	پست|دریافت|سینی|صندوق|نامه|ورودی|inbox tray|box|email|inbox|letter|mail|receive|tray|zero
+📦	بسته	بسته پستی|بستهٔ پستی|صندوق|package|box|communication|delivery|parcel|shipping
+📧	ایمیل	میل|نامه|e-mail|email|letter|mail
+📨	پاکت نامهٔ ورودی	ایمیل|پاکت نامه|پاکت نامه ورودی|پست|دریافت|نامه|ورودی|incoming envelope|delivering|e-mail|email|envelope|incoming|letter|mail|receive|sent
+📩	پاکت نامه با پیکان	ارسال|ایمیل|پاکت نامه|پست|پیکان|خروجی|نامه|envelope with arrow|arrow|communication|down|e-mail|email|envelope|letter|mail|outgoing|send|sent
+📪	صندوق پستی بسته با پرچم پایین	بسته|پایین آمده|پست|صندوق پست|صندوق پستی|closed mailbox with lowered flag|closed|flag|lowered|mail|mailbox|postbox
+📫	صندوق پستی بسته با پرچم بالا	بسته|پست|صندوق پست|صندوق پستی|closed mailbox with raised flag|closed|communication|flag|mail|mailbox|postbox|raised
+📬	صندوق پستی باز با پرچم بالا	باز|پست|صندوق پست|صندوق پستی|open mailbox with raised flag|flag|mail|mailbox|open|postbox|raised
+📭	صندوق پستی باز با پرچم پایین	باز|پایین آمده|پست|صندوق پست|صندوق پستی|open mailbox with lowered flag|flag|lowered|mail|mailbox|open|postbox
+📮	صندوق پست	پست|صندوق پستی|postbox|mail|mailbox
+📯	شیپور پست	پست|پستی|شیپور|postal horn|horn|post|postal
+📰	روزنامه	اخبار|صفحه|newspaper|communication|news|paper
+📱	تلفن همراه	تلفن|گوشی|موبایل|همراه|mobile phone|cell|communication|mobile|phone|telephone
+📲	تلفن همراه با پیکان	پیکان|تلفن همراه|دریافت|گوشی|mobile phone with arrow|arrow|build|call|cell|communication|mobile|phone|receive|telephone
+📳	حالت لرزش	تلفن همراه|گوشی|لرزش|موبایل|ویبره|vibration mode|cell|communication|mobile|mode|phone|telephone|vibration
+📴	تلفن همراه خاموش	تلفن|تلفن همراه|خاموش|گوشی|موبایل|mobile phone off|cell|mobile|off|phone|telephone
+📵	تلفن همراه ممنوع	تلفن|تلفن همراه|گوشی|ممنوع|موبایل|نه|no mobile phones|cell|forbidden|mobile|no|not|phone|phones|prohibited|telephone
+📶	نوار سیگنال	آنتن|تلفن|تلفن همراه|سیگنال|گوشی|موبایل|نوار|antenna bars|antenna|bar|bars|cell|communication|mobile|phone|signal|telephone
+📷	دوربین	عکس|ویدیو|camera|photo|selfie|snap|tbt|trip|video
+📸	دوربین با فلاش	دوربین|فلاش|ویدیو|camera with flash|camera|flash|video
+📹	دوربین فیلم‌برداری	دوربین|ویدیو|video camera|camcorder|camera|tbt|video
+📺	تلویزیون	ویدیو|television|tv|video
+📻	رادیو	رادیویی|ویدئو|ویدیو|radio|entertainment|tbt|video
+📼	کاست ویدیویی	نوار|وی‌اچ‌اس|ویدیو|videocassette|old|school|tape|vcr|vhs|video
+📽	پروژکتور	سینما|فیلم|ویدیو|film projector|cinema|film|movie|projector|video
+📿	تسبیح	پوشاک|دعا|گردن‌بند|مذهب|مهره|prayer beads|beads|clothing|necklace|prayer|religion
+🔀	دکمهٔ پخش تصادفی	پیکان|متقاطع|shuffle tracks button|arrow|button|crossed|shuffle|tracks
+🔁	دکمهٔ تکرار	پیکان|تکرار|دکمه تکرار|repeat button|arrow|button|clockwise|repeat
+🔂	دکمهٔ یک‌بار تکرار	پیکان|تکرار|یک‌بار|repeat single button|arrow|button|clockwise|once|repeat|single
+🔃	جهت عقربه‌های ساعت	پیکان|تازه‌سازی|جهت حرکت عقربه‌های ساعت|clockwise vertical arrows|arrow|arrows|clockwise|refresh|reload|vertical
+🔄	خلاف جهت عقربه‌های ساعت	پیکان|خلاف حرکت عقربه‌های ساعت|counterclockwise arrows button|again|anticlockwise|arrow|arrows|button|counterclockwise|deja|refresh|rewindershins|vu
+🔅	دکمهٔ تار کردن صفحه	پایین|تار کردن|تار کردن صفحه|روشنایی|dim button|brightness|button|dim|low
+🔆	دکمهٔ روشن کردن صفحه	روشن|روشن کردن صفحه|روشنایی|bright button|bright|brightness|button|light
+🔇	بلندگوی خاموش	آرام|بلندگو|بلندگو خاموش|بی‌صدا|ساکت|میزان صدا|muted speaker|mute|muted|quiet|silent|sound|speaker
+🔈	بلندگو با صدای کم	بلندگو|صدا|صدای کم|کم|speaker low volume|low|soft|sound|speaker|volume
+🔉	بلندگو با صدای متعادل	بلندگو|بلندگو روشن|صدا|موج|میانه|نه کم نه زیاد|speaker medium volume|medium|sound|speaker|volume
+🔊	بلندگو با صدای بلند	بالا|بلند|بلندگو|بلندگو با صدای زیاد|زیاد|صدا|موج|speaker high volume|high|loud|music|sound|speaker|volume
+🔋	باتری	باطری|شارژ|شارژ کردن|battery
+🔌	دوشاخه	الکتریسیته|الکتریکی|برق|electric plug|electric|electricity|plug
+🔍	ذره‌بین روبه‌چپ	ابزار|جستجو|ذره‌بین|شیشه|magnifying glass tilted left|glass|lab|left|left-pointing|magnifying|science|search|tilted|tool
+🔎	ذره‌بین روبه‌راست	ابزار|جستجو|ذره‌بین|شیشه|magnifying glass tilted right|contact|glass|lab|magnifying|right|right-pointing|science|search|tilted|tool
+🔏	قفل با قلم	جوهر|حریم خصوصی|قفل|قلم|locked with pen|ink|lock|locked|nib|pen|privacy
+🔐	قفل و کلید	امن|بسته|قفل|کلید|locked with key|bike|closed|key|lock|locked|secure
+🔑	کلید	قفل|گذرواژه|key|keys|lock|major|password|unlock
+🔒	قفل	بسته|locked|closed|lock|private
+🔓	قفل باز	باز|قفل|unlocked|cracked|lock|open|unlock
+🔔	زنگ	زنگوله|ناقوس|bell|break|church|sound
+🔕	خط قرمز روی زنگوله	آرام|بی‌صدا|زنگوله|ساکت|ممنوع|نه|bell with slash|bell|forbidden|mute|no|not|prohibited|quiet|silent|slash|sound
+🔖	نشان‌گذار کتاب	چوب‌الف|چوق‌الف|علامت|bookmark|mark
+🔗	حلقهٔ زنجیر	اتصال|پیوند|حلقه|دانه زنجیر|دانهٔ زنجیر|link|links
+🔘	دکمهٔ رادیویی	دکمه|رادیو|شکل هندسی|radio button|button|geometric|radio
+🔙	پیکان عقب	برگشت|پیکان|back arrow|arrow|back
+🔚	پیکان پایان	پایان|پیکان|end arrow|arrow|end
+🔛	پیکان روشن	پیکان|روشن|علامت|on! arrow|arrow|mark|on!
+🔜	پیکان به‌زودی	بزودی|به‌زودی|پیکان|پیکان به زودی|soon arrow|arrow|brb|omw|soon
+🔝	پیکان رو	بالا|برتر|پیکان|top arrow|arrow|homie|top|up
+🔞	زیر ۱۸ سال ممنوع	۱۸|کمتر از سن قانونی|محدودیت سن|محدودیت سنی|ممنوع|هجده|هجده سال|no one under eighteen|18|age|eighteen|forbidden|no|not|one|prohibited|restriction|underage
+🔠	ورودی حروف بزرگ	بزرگ|حروف|لاتین|ورودی|input latin uppercase|abcd|input|latin|letters|uppercase
+🔡	ورودی حروف کوچک	الفبا|حروف|کوچک|لاتین|ورودی|input latin lowercase|abcd|input|latin|letters|lowercase
+🔢	ورودی عددی	۱۲۳۴|اعداد|input numbers|1234|input|numbers
+🔣	ورودی نماد	نمادها|ورودی|input symbols|&|%|♪|〒|input|symbols
+🔤	ورودی حروف لاتین	الفبا|حروف|لاتین|ورودی|input latin letters|abc|alphabet|input|latin|letters
+🔥	آتش	ابزار|شعله|fire|af|burn|flame|hot|lit|litaf|tool
+🔦	چراغ‌قوه	ابزار|الکتریسیته|نور|flashlight|electric|light|tool|torch
+🔧	آچار	ابزار|wrench|home|improvement|spanner|tool
+🔨	چکش	ابزار|پتک|hammer|home|improvement|repairs|tool
+🔩	پیچ و مهره	ابزار|پیچ|پیچ‌مهره|مهره|nut and bolt|bolt|home|improvement|nut|tool
+🔪	چاقوی آشپزخانه	آشپزی|ابزار|اسلحه|چاقو|ساطور|هوچو|kitchen knife|chef|cooking|hocho|kitchen|knife|tool|weapon
+🔫	تفنگ آب‌پاش	ابزار|اسلحه|تفنگ|رولور|کلت|water pistol|gun|handgun|pistol|revolver|tool|water|weapon
+🔬	میکروسکوپ	آزمایشگاه|ابزار|علم|microscope|experiment|lab|science|tool
+🔭	تلسکوپ	ابزار|اخترشناسی|علم|نجوم|telescope|contact|extraterrestrial|science|tool
+🔮	گوی	ابزار|بخت|بخت و اقبال|تخیلی|توپ|جن و پری|طالع‌بینی|فانتزی|کریستال|crystal ball|ball|crystal|fairy|fairytale|fantasy|fortune|future|magic|tale|tool
+🔯	ستارهٔ شش‌پر	اقبال|بخت|ستاره|ستاره شش پر|ستاره یهود|یهودیت|dotted six-pointed star|dotted|fortune|jewish|judaism|six-pointed|star
+🔰	نماد ژاپنی سطح مبتدی	ابتدایی|برگ|درجه نظامی|زرد|ژاپنی|مبتدی|japanese symbol for beginner|beginner|chevron|green|japanese|leaf|symbol|tool|yellow
+🔱	نیزهٔ سه‌شاخه	ابزار|سه‌شاخه|کشتی|لنگر|نیزه|trident emblem|anchor|emblem|poseidon|ship|tool|trident
+🔲	دکمۀ مربع مشکی	دکمه|شکل هندسی|مربع|black square button|black|button|geometric|square
+🔳	دکمۀ مربع سفید	توپُر|دکمه|دکمه مربع سفید|شکل هندسی|مربع|white square button|button|geometric|outlined|square|white
+🔴	دایره قرمز	دایره|شکل هندسی|قرمز|red circle|circle|geometric|red
+🔵	دایره آبی	آبی|دایره|شکل هندسی|blue circle|blue|circle|geometric
+🔶	لوزی نارنجی بزرگ	شکل هندسی|لوزی|نارنجی|large orange diamond|diamond|geometric|large|orange
+🔷	لوزی آبی بزرگ	آبی|شکل هندسی|لوزی|large blue diamond|blue|diamond|geometric|large
+🔸	لوزی نارنجی کوچک	شکل هندسی|لوزی|نارنجی|small orange diamond|diamond|geometric|orange|small
+🔹	لوزی آبی کوچک	آبی|شکل هندسی|لوزی|small blue diamond|blue|diamond|geometric|small
+🔺	مثلث با رأس بالا	بالا|شکل هندسی|قرمز|مثلث|red triangle pointed up|geometric|pointed|red|triangle|up
+🔻	مثلث با رأس پایین	پایین|شکل هندسی|قرمز|مثلث|red triangle pointed down|down|geometric|pointed|red|triangle
+🔼	دکمهٔ بالا	پیکان|دکمه|دکمه بالا|قرمز|upwards button|arrow|button|red|up|upwards
+🔽	دکمهٔ پایین	پایین|پیکان|دکمه|قرمز|downwards button|arrow|button|down|downwards|red
+🕉	اُم	مذهب|هندو|om|hindu|religion
+🕊	کبوتر	پرنده|پریدن|صلح|dove|bird|fly|ornithology|peace
+🕋	کعبه	اسلام|حج|دین|مسلمان|مکه|kaaba|hajj|islam|muslim|religion|umrah
+🕌	مسجد	اسلام|دین|مسلمان|mosque|islam|masjid|muslim|religion
+🕍	کنیسه	دین|مذهب|معبد|یهود|یهودی|synagogue|jew|jewish|judaism|religion|temple
+🕎	منورا	جای شمع|مذهب|menorah|candelabrum|candlestick|hanukkah|jewish|judaism|religion
+🕐	ساعت یک	۰۰|۱|۱:۰۰|ساعت|یک|one o’clock|1|1:00|clock|o’clock|one|time
+🕑	ساعت دو	۰۰|۲|۲:۰۰|دو|ساعت|two o’clock|2|2:00|clock|o’clock|time|two
+🕒	ساعت سه	۰۰|۳|۳:۰۰|ساعت|سه|three o’clock|3|3:00|clock|o’clock|three|time
+🕓	ساعت چهار	۰۰|۴|۴:۰۰|چهار|ساعت|four o’clock|4|4:00|clock|four|o’clock|time
+🕔	ساعت پنج	۰۰|۵|۵:۰۰|پنج|ساعت|five o’clock|5|5:00|clock|five|o’clock|time
+🕕	ساعت شش	۰۰|۶|۶:۰۰|ساعت|شش|six o’clock|6|6:00|clock|o’clock|six|time
+🕖	ساعت هفت	۰۰|۷|۷:۰۰|ساعت|هفت|seven o’clock|0|7|7:00|clock|o’clock|seven
+🕗	ساعت هشت	۰۰|۸|۸:۰۰|ساعت|هشت|eight o’clock|8|8:00|clock|eight|o’clock|time
+🕘	ساعت نه	۰۰|۹|۹:۰۰|ساعت|نه|nine o’clock|9|9:00|clock|nine|o’clock|time
+🕙	ساعت ده	۰۰|۱۰|۱۰:۰۰|ده|ساعت|ten o’clock|0|10|10:00|clock|o’clock|ten
+🕚	ساعت یازده	۰۰|۱۱|۱۱:۰۰|ساعت|یازده|eleven o’clock|11|11:00|clock|eleven|o’clock|time
+🕛	ساعت دوازده	۰۰|۱۲|۱۲:۰۰|دوازده|ساعت|twelve o’clock|12|12:00|clock|o’clock|time|twelve
+🕜	ساعت یک و نیم	۱|۱:۳۰|۳۰|ساعت|نیم|یک|one-thirty|1|1:30|30|clock|one|thirty|time
+🕝	ساعت دو و نیم	۲|۲:۳۰|۳۰|دو|ساعت|نیم|two-thirty|2|2:30|30|clock|thirty|time|two
+🕞	ساعت سه و نیم	۳|۳:۳۰|۳۰|ساعت|سه|نیم|three-thirty|3|3:30|30|clock|thirty|three|time
+🕟	ساعت چهار و نیم	۳۰|۴|۴:۳۰|چهار|ساعت|نیم|four-thirty|30|4|4:30|clock|four|thirty|time
+🕠	ساعت پنج و نیم	۳۰|۵|۵:۳۰|پنج|ساعت|نیم|five-thirty|30|5|5:30|clock|five|thirty|time
+🕡	ساعت شش و نیم	۳۰|۶|۶:۳۰|ساعت|شش|نیم|six-thirty|30|6|6:30|clock|six|thirty
+🕢	ساعت هفت و نیم	۳۰|۷|۷:۳۰|ساعت|نیم|هفت|seven-thirty|30|7|7:30|clock|seven|thirty
+🕣	ساعت هشت و نیم	۳۰|۸|۸:۰۰|۸:۳۰|ساعت|نیم|هشت|eight-thirty|30|8|8:30|clock|eight|thirty|time
+🕤	ساعت نه و نیم	۳۰|۹|۹:۳۰|ساعت|نه|نیم|nine-thirty|30|9|9:30|clock|nine|thirty|time
+🕥	ساعت ده و نیم	۱۰|۱۰:۳۰|۳۰|ده|ساعت|نیم|ten-thirty|10|10:30|30|clock|ten|thirty|time
+🕦	ساعت یازده و نیم	۱۱|۱۱:۳۰|۳۰|ساعت|نیم|یازده|eleven-thirty|11|11:30|30|clock|eleven|thirty|time
+🕧	ساعت دوازده و نیم	۱۲|۱۲:۳۰|۳۰|دوازده|ساعت|نیم|twelve-thirty|12|12:30|30|clock|thirty|time|twelve
+🕯	شمع	رمانتیک|شعله|نور|candle|light
+🕰	ساعت طاقچه‌ای	ساعت|mantelpiece clock|clock|mantelpiece|time
+🕳	چاله	سوراخ|hole
+🕴	پرواز مرد با لباس رسمی	شغل آزاد|کت و شلوار|کسب‌وکار|لباس رسمی|مرد|person in suit levitating|business|levitating|person|suit
+🕵	کارآگاه	جاسوس|detective|sleuth|spy
+🕵‍♀	کارآگاه زن	جاسوس|کارآگاه|کارآگاهی کردن|مأمور آگاهی|woman detective|detective|sleuth|spy|woman
+🕵‍♂	کارآگاه مرد	جاسوس|کارآگاه|کارآگاهی کردن|مأمور آگاهی|man detective|detective|man|sleuth|spy
+🕶	عینک آفتابی	تیره|چشم|sunglasses|dark|eye|eyewear|glasses
+🕷	عنکبوت	حشره|spider|animal|insect
+🕸	تار عنکبوت	تار|عنکبوت|spider web|spider|web
+🕹	دسته بازی	بازی|بازی ویدیویی|joystick|game|video|videogame
+🕺	مرد درحال رقص	رقص|شیک|مرد|man dancing|dance|dancer|dancing|elegant|festive|flair|flamenco|groove|let’s|man|salsa|tango
+🖇	زنجیرهٔ گیره	اتصال|حلقه|دو گیره کاغذ|گیره کاغذ|گیرهٔ کاغذ|linked paperclips|link|linked|paperclip|paperclips
+🖊	خودکار	با خودکار نوشتن|قلم خودکار|pen|ballpoint
+🖋	خودنویس	با خودنویس نوشتن|قلم|fountain pen|fountain|pen
+🖌	قلم‌مو	با قلم‌مو کشیدن|قلم مو|قلم موی نقاشی|paintbrush|painting
+🖍	مدادشمعی	با مدادشمعی کشیدن|مداد رنگی مومی|مداد شمعی|crayon
+🖐	دست با انگشتان باز	انگشت|انگشتان|بدن|بزن قدش|پنج|خداحافظی|دست|سلام|hand with fingers splayed|finger|fingers|hand|raised|splayed|stop
+🖕	انگشت میانه	انگشت|انگشت وسط|بدن|بیلاخ|دست|ناسزا|middle finger|finger|hand|middle
+🖖	سلام ولکان	اسپاک|انگشت|بدن|پیشتازان فضا|دست|سلام|ولکان|vulcan salute|finger|hand|hands|salute|vulcan
+🖤	قلب سیاه	تار|تاریک|تیره|دل|سنگ‌دل|سیاه|سیاه‌دل|شرور|شیطانی|قلب|black heart|black|evil|heart|wicked
+🖥	رایانهٔ میزی	رایانه|رایانه میزی|رومیزی|desktop computer|computer|desktop|monitor
+🖨	چاپگر	پرینتر|رایانه|printer|computer
+🖱	موشواره	۳|دکمه|رایانه|سه|ماوس|computer mouse|computer|mouse
+🖲	توپک	رایانه|trackball|computer
+🖼	عکس در قاب	تصویر|قاب|قاب عکس|موزه|نقاشی|هنر|framed picture|art|frame|framed|museum|painting|picture
+🗂	جداکننده	راهنما|کارت|card index dividers|card|dividers|index
+🗃	جعبه نگه‌داری کارت	پرونده|جعبه|فایل|کارت|card file box|box|card|file
+🗄	کشوی پرونده	پرونده|فایل|کابینت|کشو|file cabinet|cabinet|file|filing|paper
+🗑	سطل کاغذ باطله	سطل آشغال|سطل زباله|wastebasket|can|garbage|trash|waste
+🗒	دفترچهٔ یادداشت سیمی	سیمی|صفحه|یادداشت|spiral notepad|note|notepad|pad|spiral
+🗓	تقویم سیمی	تقویم|سیمی|صفحه|spiral calendar|calendar|pad|spiral
+🗜	پرس	ابزار|صحافی|clamp|compress|tool|vice
+🗝	کلید قدیمی	سرنخ|قدیمی|قفل|کلید|old key|clue|key|lock|old
+🗞	رول روزنامه	اخبار|رل|روزنامه|روزنامهٔ لوله‌شده|کاغذ|rolled-up newspaper|news|newspaper|paper|rolled|rolled-up
+🗡	خنجر	اسلحه|چاقو|dagger|knife|weapon
+🗣	درحال صحبت کردن	در حال صحبت|سایه|سایه‌نما|سر|صحبت|صحبت کردن|صورت|ضد نور|speaking head|face|head|silhouette|speak|speaking
+🗨	حباب گفتار چپ	دیالوگ|گفتگو|left speech bubble|balloon|bubble|dialog|left|speech
+🗯	حباب خشم راست	بالن|جنون|حباب|دیوانه|عصبانی|right anger bubble|anger|angry|balloon|bubble|mad|right
+🗳	صندوق رأی	انتخابات|رأی|رأی‌گیری|صندوق|ballot box with ballot|ballot|box
+🗺	نقشهٔ جهان	دنیا|نقشه|نقشه جهان|world map|map|world
+🗻	کوه فوجی	فوجی|کوه|mount fuji|fuji|mount|mountain|nature
+🗼	برج توکیو	برج|توکیو|دکل|tokyo tower|tokyo|tower
+🗽	مجسمهٔ آزادی	آزادی|مجسمه|نیویورک|statue of liberty|liberty|new|ny|nyc|statue|york
+🗾	نقشهٔ ژاپن	ژاپن|نقشه|map of japan|japan|map
+🗿	سردیس موآی	پیکره|پیکرهٔ موآی|پیکره موأی|تندیس|صورت|موآی|moai|face|moyai|statue|stoneface|travel
+😀	خنده	صورت|صورت با لبخند|لبخند|نیش باز|grinning face|cheerful|cheery|face|grin|grinning|happy|laugh|nice|smile|smiling|teeth
+😁	خندهٔ دندانی	تبسم|چشم|خنده|خنده دندونی|صورت|صورت شاد با چشمان خندان|لبخند|نیشخند|beaming face with smiling eyes|beaming|eye|eyes|face|grin|grinning|happy|nice|smile|smiling|teeth
+😂	صورت با اشک شادی	احساس|اشک شادی|بامزه|خنده|خنده بلند|خوشحالی|روده‌بر|صورتک|قهقهه|کرکر خنده|لذت|هاها|هرهر|face with tears of joy|crying|face|feels|funny|haha|happy|hehe|hilarious|joy|laugh|lmao|lol|rofl|roflmao|tear
+😃	صورت خندان	باز|خنده|دهان|صورت|لبخند|grinning face with big eyes|awesome|big|eyes|face|grin|grinning|happy|mouth|open|smile|smiling|teeth|yay
+😄	خندان	باز|چشم|خنده|دهان|صورت|صورتک با پوزخند و چشمان خندان|لب و چشم خندان|لبخند|grinning face with smiling eyes|eye|eyes|face|grin|grinning|happy|laugh|lol|mouth|open|smile|smiling
+😅	صورت خندان و عرق‌کرده	باز|خنده|خنده و عرق خوشحالی|دهان|شادی|صورت|عرق|لبخند|grinning face with sweat|cold|dejected|excited|face|grinning|mouth|nervous|open|smile|smiling|stress|stressed|sweat
+😆	صورت نیشخندزنان با چشم نیم‌باز	باز|بسته|چشم|چشم نیم‌بسته|خنده|دهان|شاد|صورت|لبخند|لبخندزنان|نیشخند|هاها|هرهر|grinning squinting face|closed|eyes|face|grinning|haha|hahaha|happy|laugh|lol|mouth|open|rofl|smile|smiling|squinting
+😇	هاله‌دار	صورت|فانتزی|فرشته|لبخند|معصوم|مقدس|ملیح|هاله|smiling face with halo|angel|angelic|angels|blessed|face|fairy|fairytale|fantasy|halo|happy|innocent|peaceful|smile|smiling|spirit|tale
+😈	صورت لبخندزنان با دوشاخ	افسانه|تخیلی|جن|خنده شرورانه|خنده شیطانی|شاخ|شرور|صورت|صورت خندان با دوشاخ|فانتزی|لبخند|smiling face with horns|demon|devil|evil|face|fairy|fairytale|fantasy|horns|purple|shade|smile|smiling|tale
+😉	چشمک	سکسی|شوخی|صورت|عشوه|لاس|winking face|face|flirt|heartbreaker|sexy|slide|tease|wink|winking|winks
+😊	لبخند خجالتی	چشم|خجالت|سرخ شدن|صورت|لبخند|smiling face with smiling eyes|blush|eye|eyes|face|glad|satisfied|smile|smiling
+😋	صورت درحال لیسیدن لب	به‌به|خوشمزه|صورت|صورت با زبان آب افتاده|لبخند|لذیذ|face savoring food|delicious|eat|face|food|full|hungry|savor|smile|smiling|tasty|um|yum|yummy
+😌	آسوده‌خاطر	آسوده خاطر|خیال راحت|صورت|relieved face|calm|face|peace|relief|relieved|zen
+😍	چشم‌های عاشق	چشم|صورت|عاشق|عشق|قلب|لبخند|smiling face with heart-eyes|143|bae|eye|face|feels|heart-eyes|hearts|ily|kisses|love|romance|romantic|smile|xoxo
+😎	چهره خندان با عینک دودی	باحال|جالب|خورشید|روشن|صورت|صورت خندان با عینک آفتابی|عینک|عینک آفتابی|لبخند|smiling face with sunglasses|awesome|beach|bright|bro|chilling|cool|face|rad|relaxed|shades|slay|smile|style|sunglasses|swag|win
+😏	پوزخند	تمسخر|صورت|smirking face|boss|dapper|face|flirt|homie|kidding|leer|shade|slick|sly|smirk|smug|snicker|suave|suspicious|swag
+😐	خنثی	بی‌احساس|بی‌روح|بی‌طرف|بی‌مزه|جدی|صورت|neutral face|awkward|blank|deadpan|expressionless|face|fine|jealous|meh|neutral|oh|shade|straight|unamused|unhappy|unimpressed|whatever
+😑	صورت بی‌حالت	بدون احساس|بدون حالت|بی‌بیان|بی‌حالت|صورت|گنگ|expressionless face|awkward|dead|expressionless|face|fine|inexpressive|jealous|meh|not|oh|omg|straight|uh|unhappy|unimpressed|whatever
+😒	کسل	بی‌حوصله|صورت|کسل‌کننده|unamused face|...|bored|face|fine|jealous|jel|jelly|pissed|smh|ugh|uhh|unamused|unhappy|weird|whatever
+😓	چهره سردرگریبان با عرق	احساسات|ترسیده|سرد|سردرد|سردرگریبان|صورت|عرق|عصبی|ناراحت|نزدیک|وایکینگ|downcast face with sweat|close|cold|downcast|face|feels|headache|nervous|sad|scared|sweat|yikes
+😔	چهره غمگین	افسرده|اندیشناک|پژمرده|صورت|غمگین|محزون|ناامید|ناراحت|pensive face|awful|bored|dejected|died|disappointed|face|losing|lost|pensive|sad|sucks
+😕	گیج‌شده	اخم|اِهِم|صورت|غمگین|گیج|گیج و مست|گیج‌کننده|متأسف|مطمئن|نمی‌دانم|نه|هوم|confused face|befuddled|confused|confusing|dunno|face|frown|hm|meh|not|sad|sorry|sure
+😖	سردرگم	به‌هم‌ریخته|صورت|گیج|confounded face|annoyed|confounded|confused|cringe|distraught|face|feels|frustrated|mad|sad
+😗	بوسیدن	بوسه|صورت|kissing face|143|date|dating|face|flirt|ily|kiss|love|smooch|smooches|xoxo|you
+😘	بوسه فرستادن	بوسه|بوسیدن|صورت|قلب|face blowing a kiss|adorbs|bae|blowing|face|flirt|heart|ily|kiss|love|lover|miss|muah|romantic|smooch|xoxo|you
+😙	بوسیدن با چشمان خندان	بوسه|بوسیدن|چشم|صورت|لبخند|لبخند و بوسه|kissing face with smiling eyes|143|closed|date|dating|eye|eyes|face|flirt|ily|kiss|kisses|kissing|love|night|smile|smiling
+😚	بوسهٔ خجالتی	بسته|بوسه|بوسه خجالتی|بوسیدن|چشم|صورت|kissing face with closed eyes|143|bae|blush|closed|date|dating|eye|eyes|face|flirt|ily|kisses|kissing|smooches|xoxo
+😛	صورت با زبان بیرون‌آمده	زبان|زبان بیرون آمده|زبانک|زبونک|صورت|face with tongue|awesome|cool|face|nice|party|stuck-out|sweet|tongue
+😜	صورت با چشمک و زبان بیرون آمده	جوک|چشم|چشمک زدن|زبان|زبانک انداختن و چشمک زدن|زبونک و چشمک|شوخی|صورت|صورتک|winking face with tongue|crazy|epic|eye|face|funny|joke|loopy|nutty|party|stuck-out|tongue|wacky|weirdo|wink|winking|yolo
+😝	زبونک با چشم بسته	آدم|بد|بدمزه|چشم|چشم بسته|زبان|زشت|صورت|فجیع|squinting face with tongue|closed|eye|eyes|face|gross|horrible|omg|squinting|stuck-out|taste|tongue|whatever|yolo
+😞	ناامید	صورت|غمگین|ناراحت|disappointed face|awful|blame|dejected|disappointed|face|fail|losing|sad|unhappy
+😟	چهره نگران	استرس|اندیشناک|پروانه|دلواپس|شگفت‌زده|صورت|عصبی|ناراحت|نگران|worried face|anxious|butterflies|face|nerves|nervous|sad|stress|stressed|surprised|worried|worry
+😠	عصبانی	دیوانه|صورت|angry face|anger|angry|blame|face|feels|frustrated|mad|maddening|rage|shade|unhappy|upset
+😡	خشمگین	خشم|دیوانه|سرخ|صورت|عصبانی|قرمز|لبو|enraged face|anger|angry|enraged|face|feels|mad|maddening|pouting|rage|red|shade|unhappy|upset
+😢	گریان	اشک|صورت|گریه|گریه کردن|ناراحت|crying face|awful|cry|crying|face|feels|miss|sad|tear|triste|unhappy
+😣	پافشاری	استقامت|اصرار|تلاش|سماجت|صورت|persevering face|concentrate|concentration|face|focus|headache|persevere|persevering
+😤	ژست برندگی با دلخوری	برنده|پیروزی|دود از دماغ|صورت|عصبانی|غرور|فتح|ناراحت|face with steam from nose|anger|angry|face|feels|fume|fuming|furious|fury|mad|nose|steam|triumph|unhappy|won
+😥	غمگین اما آسوده‌خاطر	آخیش|آسوده‌خاطر|اوف|پیچیده|تماس|راحت شدن|زمان|صورت|عرق|غمگین|مشوش|مضطرب|نزدیک|sad but relieved face|anxious|call|close|complicated|disappointed|face|not|relieved|sad|sweat|time|whew
+😦	چهره درهم‌کشیده با دهان باز	اخم|باز|باورنکردنی|توقع نداشتن|چهره|چهره درهم کشیده با دهان باز|دهان|صورت|نا باور|frowning face with open mouth|caught|face|frown|frowning|guard|mouth|open|scared|scary|surprise|what|wow
+😧	دردمند	صورت|مضطرب|نگران|anguished face|anguished|face|forgot|scared|scary|stressed|surprise|unhappy|what|wow
+😨	ترسیده	ترس|ترسناک|صورت|مضطرب|نگران|fearful face|afraid|anxious|blame|face|fear|fearful|scared|worried
+😩	ازپاافتاده	احساسات|بی‌حوصله|خسته|خوابالود|شکست|صورت|عصبانی|کسل|گرسنه|گریان|ناراحت|ناشاد|نههههه|weary face|crying|face|fail|feels|hungry|mad|nooo|sad|sleepy|tired|unhappy|weary
+😪	خواب‌آلود	خواب|صورت|sleepy face|crying|face|good|night|sad|sleep|sleeping|sleepy|tired
+😫	صورت خسته	احساسات|چرت زدن|خسته|صورت|غمگین|هزینه|tired face|cost|face|feels|nap|sad|sneeze|tired
+😬	دهن‌کجی	ادا و اصول|شکلک|صورت|منزجر|grimacing face|awk|awkward|dentist|face|grimace|grimacing|grinning|smile|smiling
+😭	هق‌هق گریه	اشک|صورت|گریه کردن|ناراحت|هق‌هق|loudly crying face|bawling|cry|crying|face|loudly|sad|sob|tear|tears|unhappy
+😮	دهان باز از تعجب	باز|تعجب|دهان|صورت|غافلگیری|همدردی|face with open mouth|believe|face|forgot|mouth|omg|open|shocked|surprised|sympathy|unbelievable|unreal|whoa|wow|you
+😮‍💨	صورتک در حال بازدم	آه|بازدم|بخار|خسته|سوت زدن|فوت کردن|نالیدن|نجوا کردن|نفس زدن|face exhaling|blow|blowing|exhale|exhaling|exhausted|face|gasp|groan|relief|sigh|smiley|smoke|whisper|whistle
+😯	مات و مبهوت	حیرت‌زده|صورت|غافلگیر|مات|مبهوت|متعجب|hushed face|epic|face|hushed|omg|stunned|surprised|whoa|woah
+😰	چهره مشوش با عرق	آبی|باز|ترس|دهان|سرد|صورت|عرق|anxious face with sweat|anxious|blue|cold|eek|face|mouth|nervous|open|rushed|scared|sweat|yikes
+😱	جیغ ترس	ترس|ترسناک|ترسیده|جویدن ناخن از ترس|جیغ|صورت|وحشتناک|face screaming in fear|epic|face|fear|fearful|munch|scared|scream|screamer|screaming|shocked|surprised|woah
+😲	بهت‌زده	شوکه شده|شوکه‌شده|صورت|کاملاً|مات|مبهوت|متعجب|هاج‌وواج|astonished face|astonished|cost|face|no|omg|shocked|totally|way
+😳	سرخ‌شده	بهت|حیرت|خجالت|سرخ شده|گیج|گیج و منگ|منگ|flushed face|amazed|awkward|crazy|dazed|dead|disbelief|embarrassed|face|flushed|geez|heat|hot|impressed|jeez|what|wow
+😴	خوابیده	تخت خواب|چرت|چهره|خروپف|خسته|خواب|خواب‌آلود|خوابیدن|شب|شب بخیر|شب خوش|صورت|صورتک|قیافه خواب‌آلود|هرچی|وقت خواب|sleeping face|bed|bedtime|face|good|goodnight|nap|night|sleep|sleeping|tired|whatever|yawn|zzz
+😵	گیج	صورت|face with crossed-out eyes|crossed-out|dead|dizzy|eyes|face|feels|knocked|out|sick|tired
+😵‍💫	صورتک با چشمان چرخشی	آی خدای من|سرگیجه|شکلک|گیج|مارپیچ|مشکل|هیپنوتیزم|وای|وه|face with spiral eyes|confused|dizzy|eyes|face|hypnotized|omg|smiley|spiral|trouble|whoa|woah|woozy
+😶	صورت بدون لب	آرام|بی‌صدا|دهان|ساکت|صورت|face without mouth|awkward|blank|expressionless|face|mouth|mouthless|mute|quiet|secret|silence|silent|speechless
+😶‍🌫	صورتک میان ابر	حواس‌پرت|سر در میان ابرها|صورتک در مه|صورتک میان ابرها|face in clouds|absentminded|clouds|face|fog|head
+😷	صورت با ماسک پزشکی	بیمار|تب|دارو|دکتر|سرد|سرما|سرماخورده|صورت|ماسک|مریض|face with medical mask|cold|dentist|dermatologist|doctor|dr|face|germs|mask|medical|medicine|sick
+😸	گربه با چشم‌های خندان	چشم|خنده|صورت|گربه|گربهٔ خندان|لبخند|grinning cat with smiling eyes|animal|cat|eye|eyes|face|grin|grinning|smile|smiling
+😹	گربهٔ خندان با اشک شوق	اشک|اشک شوق|شادی|صورت|گربه|گربه و قاه قاه خنده|cat with tears of joy|animal|cat|face|joy|laugh|laughing|lol|tear|tears
+😺	گربهٔ خندان	باز|خنده|دهان|صورت|گربه|گربه خندان|grinning cat|animal|cat|face|grinning|mouth|open|smile|smiling
+😻	گربهٔ خندان عاشق	چشم|صورت|عشق|قلب|گربه|گربه عاشق|لبخند|smiling cat with heart-eyes|animal|cat|eye|face|heart|heart-eyes|love|smile|smiling
+😼	گربه با پوزخند	پوزخند|صورت|طعنه|گربه|لبخند|cat with wry smile|animal|cat|face|ironic|smile|wry
+😽	گربه و بوسهٔ خجالتی	بوسه|چشم|صورت|گربه|گربه و بوسه خجالتی|kissing cat|animal|cat|closed|eye|eyes|face|kiss|kissing
+😾	گربهٔ اخمو	اخم|جانور|حیوان|صورت|گربه|گربه اخم کرده|pouting cat|animal|cat|face|pouting
+😿	گربهٔ گریان	اشک|صورت|گربه|گربه گریان|گریه|ناراحت|crying cat|animal|cat|cry|crying|face|sad|tear
+🙀	گربهٔ بهت‌زده	بهت‌زده|صورت|غافلگیر|گربه|متعجب|وای|weary cat|animal|cat|face|oh|surprised|weary
+🙁	چهره کمی اخم‌کرده	اخم|دلخور|صورت|غصه|غم|غمگین|ناراحت|slightly frowning face|face|frown|frowning|sad|slightly
+🙂	لبخند ملایم	صورت|لبخند|slightly smiling face|face|happy|slightly|smile|smiling
+🙂‍↔	تکان دادن افقی سر	نه، تکان سر|head shaking horizontally|head|horizontally|no|shake|shaking
+🙂‍↕	تکان دادن عمودی سر	تکان سر، بله|head shaking vertically|head|nod|shaking|vertically|yes
+🙃	صورت وارونه	صورت|لبخند|معکوس|وارونه|upside-down face|face|hehe|smile|upside-down
+🙄	نگاه کلافه	اوه|چشم|چشم چرخوندن|چشم‌ها|سایه|صورت|قیافه|کلافه|نگاه عاقل اندر سفیه|هرچی|face with rolling eyes|eyeroll|eyes|face|rolling|shade|ugh|whatever
+🙅	ابداً نه	جلوگیری|خیر|دست|زن|ژست|قبول نمی کنم|ممنوع|نه|هرگز|person gesturing no|forbidden|gesture|hand|no|not|person|prohibit
+🙅‍♀	زن نمی‌پذیرد	ابداً نه|رد|ژست مخالفت|مخالف بودن|ممنوع|نه|woman gesturing no|forbidden|gesture|hand|no|not|prohibit|woman
+🙅‍♂	مرد نمی‌پذیرد	ابداً نه|رد|ژست مخالفت|مخالف بودن|ممنوع|نه|man gesturing no|forbidden|gesture|hand|man|no|not|prohibit
+🙆	باشه	آه خدای من|اوکی|تأیید|تایید|خانم|دست|زن|ژست|قبول|ورزش کردن|person gesturing ok|exercise|gesture|gesturing|hand|ok|omg|person
+🙆‍♀	زن می‌پذیرد	اوکی|باشه|تأیید|درست|ژشت موافقت|woman gesturing ok|exercise|gesture|gesturing|hand|ok|omg|woman
+🙆‍♂	مرد می‌پذیرد	اوکی|باشه|تأیید|درست|ژشت موافقت|man gesturing ok|exercise|gesture|gesturing|hand|man|ok|omg
+🙇	عذرخواهی	آدم|التماس|ببخشید|پشیمانی|تعظیم|ژست|شرمنده|عبادت|متأسف|متاسفم|مدیتیشن|مرد|person bowing|apology|ask|beg|bow|bowing|favor|forgive|gesture|meditate|meditation|person|pity|regret|sorry
+🙇‍♀	زن تعظیم می‌کند	خواهش داشتن|درخواست کردن|عذرخواهی|عذرخواهی کردن|متأسف|woman bowing|apology|ask|beg|bow|bowing|favor|forgive|gesture|meditate|meditation|pity|regret|sorry|woman
+🙇‍♂	مرد تعظیم می‌کند	خواهش داشتن|درخواست کردن|عذرخواهی|عذرخواهی کردن|متأسف|man bowing|apology|ask|beg|bow|bowing|favor|forgive|gesture|man|meditate|meditation|pity|regret|sorry
+🙈	میمون شرنبین	اشاره|دیدن|شر|صورت|ممنوع|میمون|میمون خوش‌بین|نبین|نه|see-no-evil monkey|embarrassed|evil|face|forbidden|forgot|gesture|hide|monkey|no|omg|prohibited|scared|secret|smh|watch
+🙉	میمون شرنشنو	اشاره|شر|شنیدن|صورت|ممنوع|میمون|میمون خوش‌باور|میمون شر نشنو|نه|hear-no-evil monkey|animal|ears|evil|face|forbidden|gesture|hear|listen|monkey|no|not|prohibited|secret|shh|tmi
+🙊	میمون شرنگو	اشاره|حیوان|رازداری|سکوت|شر|صحبت|صورتک|ممنوع|میمون|میمون شر نگو|نگفتن|نه|speak-no-evil monkey|animal|evil|face|forbidden|gesture|monkey|no|not|oops|prohibited|quiet|secret|speak|stealth
+🙋	ای ول	اجازه|بالا|بیا اینجا|دست|زن|ژست|سوال|شاد|من|من را انتخاب کن|می دانم|می‌توانم کمک کنم|person raising hand|gesture|hand|here|know|me|person|pick|question|raise|raising
+🙋‍♀	زن دستش را بالا می‌برد	احترام|سلام دادن|سلام کردن|woman raising hand|gesture|hand|here|know|me|pick|question|raise|raising|woman
+🙋‍♂	مرد دستش را بالا می‌برد	احترام|سلام دادن|سلام کردن|man raising hand|gesture|hand|here|know|man|me|pick|question|raise|raising
+🙌	دست‌های بالا آورده	بالابرده|تحسین|تمجید|جشن|دست|ژست|هورا|raising hands|celebration|gesture|hand|hands|hooray|praise|raised|raising
+🙍	آدم اخمو	آدم|اخم|اشاره|بدن|دلخور|رنجیده|زن|ناامید|ناراحت|ناراضی|person frowning|annoyed|disappointed|disgruntled|disturbed|frown|frowning|frustrated|gesture|irritated|person|upset
+🙍‍♀	زن اخم می‌کند	اخمو|زن ابرو در هم می‌کشد|مرد عبوس|ناخشنود|ناراضی|woman frowning|annoyed|disappointed|disgruntled|disturbed|frown|frowning|frustrated|gesture|irritated|upset|woman
+🙍‍♂	مرد اخم می‌کند	اخمو|مرد ابرو در هم می‌کشد|مرد عبوس|ناخشنود|ناراضی|man frowning|annoyed|disappointed|disgruntled|disturbed|frown|frowning|frustrated|gesture|irritated|man|upset
+🙎	آدم ناراضی	آدم|اخم|جمع کردن لب|زن|ژست|عنق|قهر|قیافه گرفتن|ناامید|ناراحت|ناراضی|نق زدن|person pouting|disappointed|downtrodden|frown|grimace|person|pouting|scowl|sulk|upset|whine
+🙎‍♀	زن اخم‌وتخم می‌کند	ابرو در هم کشیدن|اخم و‌ تخم|اخمو|ترش‌رویی|عبوس|لب‌ولوچه آویزان|woman pouting|disappointed|downtrodden|frown|grimace|pouting|scowl|sulk|upset|whine|woman
+🙎‍♂	مرد اخم‌وتخم می‌کند	ابرو در هم کشیدن|اخم و‌ تخم|اخمو|ترش‌رویی|عبوس|لب‌ولوچه آویزان|man pouting|disappointed|downtrodden|frown|grimace|man|pouting|scowl|sulk|upset|whine
+🙏	خواهش می‌کنم	تشکر|تعظیم|خواهش|درخواست|دست|دستان دعاگو|دعا|دعا کردن|سپاس|لطفاً|folded hands|appreciate|ask|beg|blessed|bow|cmon|five|folded|gesture|hand|high|please|pray|thanks|thx
+🚀	موشک	فضا|موشک فضایی|وسیلهٔ فضایی|وسیله نقلیه|rocket|launch|rockets|space|travel
+🚁	هلیکوپتر	وسیله نقلیه|وسیلهٔ نقلیه|helicopter|copter|roflcopter|travel|vehicle
+🚂	لوکوموتیو	بخار|ریل|قطار|موتور|وسیله نقلیه|وسیلهٔ نقلیه|locomotive|caboose|engine|railway|steam|train|trains|travel
+🚃	واگن ریلی	الکتریکی|تراموا|خودرو|ریل|قطار|واگن|وسیله نقلیه|railway car|car|electric|railway|train|tram|travel|trolleybus
+🚄	قطار سریع‌السیر	ریل|سرعت|سریع‌السیر|شینکانسن|قطار|وسیله نقلیه|وسیلهٔ نقلیه|high-speed train|high-speed|railway|shinkansen|speed|train
+🚅	قطار تندرو	ریل|سرعت|سریع‌السیر|شینکانسن|قطار|قطار سریع‌السیر گلوله‌ای|گلوله|وسیله نقلیه|bullet train|bullet|high-speed|nose|railway|shinkansen|speed|train|travel
+🚆	قطار	راه‌آهن|ریل|وسیله نقلیه|وسیلهٔ نقلیه|train|arrived|choo|railway
+🚇	قطار شهری	راه‌آهن زیرزمینی|مترو|وسیله نقلیه|وسیلهٔ نقلیه|metro|subway|travel
+🚈	قطار سبک شهری	راه‌آهن|ریل|وسیله نقلیه|وسیلهٔ نقلیه|light rail|arrived|light|monorail|rail|railway
+🚉	ایستگاه قطار	راه‌آهن|ریل|قطار|وسیله نقلیه|وسیلهٔ نقلیه|station|railway|train
+🚊	تراموا	اتوبوس برقی|وسیله نقلیه|وسیلهٔ نقلیه|tram|trolleybus
+🚋	قطار خیابانی	تراموا|خودرو|واگن|وسیله نقلیه|وسیلهٔ نقلیه|tram car|bus|car|tram|trolley|trolleybus
+🚌	اتوبوس	وسیله نقلیه|وسیلهٔ نقلیه|bus|school|vehicle
+🚍	اتوبوس روبه‌جلو	اتوبوس|در حال آمدن|درحال آمدن|نزدیک‌شونده|وسیله نقلیه|وسیلهٔ نقلیه|oncoming bus|bus|cars|oncoming
+🚎	اتوبوس برقی	اتوبوس|برقی|تراموا|وسیله نقلیه|وسیلهٔ نقلیه|trolleybus|bus|tram|trolley
+🚏	ایستگاه اتوبوس	اتوبوس|ایستگاه|توقف|bus stop|bus|busstop|stop
+🚐	مینی‌بوس	اتوبوس|وسیله نقلیه|وسیلهٔ نقلیه|minibus|bus|drive|van|vehicle
+🚑	آمبولانس	وسیله نقلیه|وسیلهٔ نقلیه|ambulance|emergency|vehicle
+🚒	ماشین آتش‌نشانی	آتش|کامیون|موتور|وسیله نقلیه|وسیلهٔ نقلیه|fire engine|engine|fire|truck
+🚓	ماشین پلیس	پاترول|پلیس|خودرو|وسیله نقلیه|وسیلهٔ نقلیه|police car|5–0|car|cops|patrol|police
+🚔	ماشین پلیسی که نزدیک می‌شود	پلیس|خودرو|درحال آمدن|ماشین پلیس|نزدیک‌شونده|وسیله نقلیه|وسیلهٔ نقلیه|oncoming police car|car|oncoming|police
+🚕	تاکسی	وسیله نقلیه|وسیلهٔ نقلیه|taxi|cab|cabbie|car|drive|vehicle|yellow
+🚖	تاکسی‌ای که نزدیک می‌شود	تاکسی|تاکسی روبه‌جلو|در حال آمدن|درحال آمدن|نزدیک‌شونده|وسیله نقلیه|وسیلهٔ نقلیه|oncoming taxi|cab|cabbie|cars|drove|hail|oncoming|taxi|yellow
+🚗	خودرو	اتومبیل|خودروی سواری|ماشین|وسیله نقلیه|وسیلهٔ نقلیه|automobile|car|driving|vehicle
+🚘	خودرویی که نزدیک می‌شود	اتومبیل|اتوموبیل|خودرو|درحال آمدن|ماشین|نزدیک‌شونده|وسیله نقلیه|وسیلهٔ نقلیه|oncoming automobile|automobile|car|cars|drove|oncoming|vehicle
+🚙	خودروی شاسی‌بلند	اتوموبیل|اس‌یووی|تفریحی|خودروی بیابان|خودروی خانواده|رانندگی|شاسی‌بلند|ماشین|ماشین اسپرت|وسیله تفریحی|sport utility vehicle|car|drive|recreational|sport|sportutility|utility|vehicle
+🚚	کامیون پخش	تحویل|حمل‌ونقل|کامیون|ماشین حمل‌ونقل|وسیله نقلیه|وسیلهٔ نقلیه|delivery truck|car|delivery|drive|truck|vehicle
+🚛	کامیون مفصلی	کامیون|کامیون باری|کامیون دوتکه|ماشین باری|ماشین سنگین|مفصل|مفصلی|وسیله نقلیه|articulated lorry|articulated|car|drive|lorry|move|semi|truck|vehicle
+🚜	تراکتور	وسیله نقلیه|وسیلهٔ نقلیه|یدک‌کش|tractor|vehicle
+🚝	تک‌ریل	راه‌آهن تک‌ریلی|مونوریل|وسیله نقلیه|وسیلهٔ نقلیه|monorail|vehicle
+🚞	ریل کوهستانی	خودرو|راه‌آهن|ریل|کوه|کوهستان|وسیله نقلیه|وسیلهٔ نقلیه|mountain railway|car|mountain|railway|trip
+🚟	قطار معلق	ریل|قطار هوایی|معلق|وسیله نقلیه|وسیلهٔ نقلیه|suspension railway|railway|suspension
+🚠	تله‌کابین کوهستانی	تله کابین|تله‌اسکی|کابل|کابین|کوهستان|ماشین کابلی کوهستانی|وسیله نقلیه|وسیلهٔ نقلیه|mountain cableway|cable|cableway|gondola|lift|mountain|ski
+🚡	تراموای هوایی	تراموا|تله‌کابین|طناب نقاله|کابل|هوایی|وسیلهٔ نقلیه|aerial tramway|aerial|cable|car|gondola|ropeway|tramway
+🚢	کشتی	سرنشین|قایق|مسافر|وسیله نقلیه|وسیهٔ نقلیه|ship|boat|passenger|travel
+🚣	قایق پارویی	آدم|پارو|پاروزنی|دریاچه|رودخانه|قایق|مرد|مرد قایق سوار|ورزش|وسیله نقلیه|person rowing boat|boat|canoe|cruise|fishing|lake|oar|paddle|person|raft|river|row|rowboat|rowing
+🚣‍♀	پاروزن زن	پارو|پارو زدن|پاروزنی|زن پاروزن|woman rowing boat|boat|canoe|cruise|fishing|lake|oar|paddle|raft|river|row|rowboat|rowing|woman
+🚣‍♂	پاروزن مرد	پارو|پارو زدن|پاروزنی|مرد پاروزن|man rowing boat|boat|canoe|cruise|fishing|lake|man|oar|paddle|raft|river|row|rowboat|rowing
+🚤	قایق تندرو	قایق|قایق سرعتی|وسیله نقلیه|speedboat|billionaire|boat|lake|luxury|millionaire|summer|travel
+🚥	چراغ راهنمایی افقی	ترافیک|چراغ|علامت|horizontal traffic light|horizontal|intersection|light|signal|stop|stoplight|traffic
+🚦	چراغ راهنمایی عمودی	ترافیک|چراغ|علامت|vertical traffic light|drove|intersection|light|signal|stop|stoplight|traffic|vertical
+🚧	ساخت‌وساز	راه‌بند|سد|مانع|construction|barrier
+🚨	چراغ ماشین پلیس	آژیر|پلیس|چراغ|خودرو|وسیله نقلیه|وسیلهٔ نقلیه|police car light|alarm|alert|beacon|car|emergency|light|police|revolving|siren
+🚩	پرچم مثلثی	پرچم|سه‌گوش|لچکی|triangular flag|construction|flag|golf|post|triangular
+🚪	در	درب|راهرو|کمد|door|back|closet|front
+🚫	ممنوع	نه|ورود|prohibited|entry|forbidden|no|not|smoke
+🚬	سیگار	سیگار کشیدن|cigarette|smoking
+🚭	سیگار کشیدن ممنوع	سیگار کشیدن|ممنوع|نه|no smoking|forbidden|no|not|prohibited|smoke|smoking
+🚮	علامت ریختن زباله در زباله‌دان	آشغال|ریختن زباله در زباله‌دان|زباله|زباله‌دان|سطل آشغال|litter in bin sign|bin|litter|litterbin|sign
+🚯	ریختن زباله ممنوع	زباله|زباله نریزید|ممنوع|نه|no littering|forbidden|litter|littering|no|not|prohibited
+🚰	آب آشامیدنی	آب شرب|آشامیدنی|قابل شرب|قابل نوشیدن|نوشیدن|potable water|drinking|potable|water
+🚱	آب غیرآشامیدنی	آب|آشامیدنی|ممنوع|نه|نوشیدن|non-potable water|dry|non-drinking|non-potable|prohibited|water
+🚲	دوچرخه	دوچرخه سواری|ورزش|وسیله نقلیه|وسیلهٔ نقلیه|bicycle|bike|class|cycle|cycling|cyclist|gang|ride|spin|spinning
+🚳	دوچرخه ممنوع	دوچرخه|ممنوع|نه|وسیله نقلیه|no bicycles|bicycle|bicycles|bike|forbidden|no|not|prohibited
+🚴	دوچرخه‌سوار	آدم|تمرین|دوچرخه|دوچرخه سوار|رکاب زدن|کلاه ایمنی|مرد|مرد دوچرخه سوار|مسابقه|ورزشکار|person biking|bicycle|bicyclist|bike|biking|cycle|cyclist|person|riding|sport
+🚴‍♀	دوچرخه‌سوار زن	دوچرخه|دوچرخه‌سواری|رکاب زدن|woman biking|bicycle|bicyclist|bike|biking|cycle|cyclist|riding|sport|woman
+🚴‍♂	دوچرخه‌سوار مرد	دوچرخه|دوچرخه‌سواری|رکاب زدن|man biking|bicycle|bicyclist|bike|biking|cycle|cyclist|man|riding|sport
+🚵	دوچرخه کوهستان	آدم|چرخ|دوچرخه|دوچرخه سوار|دوچرخه‌سوار|رکاب زدن|قهرمان|کلاه ایمنی|کوهستان|مرد|مرد دوچرخه سوار|person mountain biking|bicycle|bicyclist|bike|biking|cycle|cyclist|mountain|person|riding|sport
+🚵‍♀	زن و دوچرخه‌سواری کوهستان	دوچرخه‌سوار کوهستان|دوچرخه‌سواری زنان|کوهستان|woman mountain biking|bicycle|bicyclist|bike|biking|cycle|cyclist|mountain|riding|sport|woman
+🚵‍♂	مرد و دوچرخه‌سواری کوهستان	دوچرخه‌سوار کوهستان|دوچرخه‌سواری مردان|کوهستان|man mountain biking|bicycle|bicyclist|bike|biking|cycle|cyclist|man|mountain|riding|sport
+🚶	عابر پیاده	آهسته قدم زدن|پرسه زدن|پیاده|پیاده روی|پیاده‌روی|پیاده‌گردی|پیمودن|راه رفتن|سرعت|قدم زدن|گردش|مرد|person walking|amble|gait|hike|man|pace|pedestrian|person|stride|stroll|walk|walking
+🚶‍♀	زن پیاده‌روی می‌کند	پیاده گشتن|پیاده‌روی|راه رفتن|راه‌پیمایی|woman walking|amble|gait|hike|man|pace|pedestrian|stride|stroll|walk|walking|woman
+🚶‍♂	مرد پیاده‌روی می‌کند	پیاده گشتن|پیاده‌روی|راه رفتن|راه‌پیمایی|man walking|amble|gait|hike|man|pace|pedestrian|stride|stroll|walk|walking
+🚷	عابر پیاده ممنوع	عابر پیاده|ممنوع|نه|no pedestrians|forbidden|no|not|pedestrian|pedestrians|prohibited
+🚸	عبور کودکان	ترافیک|عابر پیاده|عبور|کودک|children crossing|child|children|crossing|pedestrian|traffic
+🚹	توالت مردانه	توالت|سرویس بهداشتی|مردان|men’s room|bathroom|lavatory|man|men’s|restroom|room|toilet|wc
+🚺	توالت زنانه	توالت|زنان|سرویس بهداشتی|women’s room|bathroom|lavatory|restroom|room|toilet|wc|woman|women’s
+🚻	توالت عمومی	توالت|سرویس بهداشتی|restroom|bathroom|lavatory|toilet|wc
+🚼	نماد نوزاد	اتاق مادر و کودک|بچه|پوشک|تعویض|baby symbol|baby|changing|symbol
+🚽	توالت	دستشویی|مستراح|toilet|bathroom
+🚾	سرویس بهداشتی	توالت|water closet|bathroom|closet|lavatory|restroom|toilet|water|wc
+🚿	دوش	آب|حمام|shower|water
+🛀	فرد در وان	حمام|وان حمام|person taking bath|bath|bathtub|person|taking|tub
+🛁	وان حمام	حمام|bathtub|bath
+🛂	کنترل گذرنامه	کنترل|گذرنامه|passport control|control|passport
+🛃	گمرک	اداره گمرک|دفتر گمرک|گمرکات|customs|packing
+🛄	دریافت بار	بار|دریافت|baggage claim|arrived|baggage|bags|case|checked|claim|journey|packing|plane|ready|travel|trip
+🛅	امانت بار	امانت|بار|چمدان|left luggage|baggage|case|left|locker|luggage
+🛋	مبل راحتی و چراغ	چراغ|کاناپه|لامپ|مبل|هتل|couch and lamp|couch|hotel|lamp
+🛌	فرد در تختخواب	تخت خواب|چرت|خروپف|خسته|خواب|خوابیدن|شب|شب بخیر|هتل|وقت خواب|person in bed|bed|bedtime|good|goodnight|hotel|nap|night|person|sleep|tired|zzz
+🛍	کیف خرید	خرید|کیف|هتل|shopping bags|bag|bags|hotel|shopping
+🛎	زنگ میز پذیرش	پذیرش|زنگ|لابی|هتل|bellhop bell|bell|bellhop|hotel
+🛏	تختخواب	خوابیدن|هتل|bed|hotel|sleep
+🛐	محل عبادت	عبادت|مذهب|place of worship|place|pray|religion|worship
+🛑	علامت ایست	ایست|توقف|علامت|هشت ضلعی|هشت‌ضلعی|هشت‌وجهی|stop sign|octagonal|sign|stop
+🛒	گاری خرید	چرخ دستی|خرید|سبد|shopping cart|cart|shopping|trolley
+🛕	معبد هندو	معبد|هندو|hindu temple|hindu|temple
+🛖	کلبه	پناهگاه|خانه|خیمه|سرپناه|کلبه جنگلی|hut|home|house|roundhouse|shelter|yurt
+🛗	بالابر	آسانسور|جرثقیل|دسترس‌پذیری|elevator|accessibility|hoist|lift
+🛘	ریزش کوه	بهمن|خطر|زلزله|زمین‌لغزش|سنگ|فاجعه|کوه|landslide|avalanche|danger|disaster|earthquake|mountain|mudslide|rocks
+🛙	فانوس دریایی	امید|چراغ راهنما|دریا|دریایی|روشنایی|سیگنال|ناوبری|نور|هدایت|lighthouse|beacon|enlightenment|guidance|hope|light|maritime|navigation|sea|signal
+🛜	بی‌سیم	wlan|اتصال|اینترنت|باندپهن|تلفن هوشمند|رایانه|رهیاب|روتر|شبکه|گوشی هوشمند|نقطه اتصال|هات‌اسپات|وای فای|wireless|broadband|computer|connectivity|hotspot|internet|network|router|smartphone|wi-fi|wifi
+🛝	سرسره	بازی|بازی کردن|پارک بازی|زمین بازی|سر خوردن|سفر|مکان‌ها|playground slide|amusement|park|play|playground|playing|slide|sliding|theme
+🛞	چرخ	تایر|حلقه|خودرو|دور|سفر|لاستیک|مکان‌ها|وسیله نقلیه|wheel|car|circle|tire|turn|vehicle
+🛟	حلقه نجات	ایمنی|بویه|راهنمای شناور|سفر|شنا|شنا کردن|شناور|شناوه|محافظ|مکان‌ها|نجات|نجات غریق|نجات‌بخش|ring buoy|buoy|float|life|lifesaver|preserver|rescue|ring|safety|save|saver|swim
+🛠	چکش و آچار	آچار|ابزار|چکش|hammer and wrench|hammer|spanner|tool|wrench
+🛡	سپر	اسلحه|shield|weapon
+🛢	بشکه نفت	بشکه|نفت|oil drum|drum|oil
+🛣	بزرگراه	اتوبان|جاده|شاهراه|motorway|highway|road
+🛤	ریل قطار	راه‌آهن|ریل|قطار|railway track|railway|track|train
+🛥	قایق موتوری	قایق|قایق‌موتوری|لتکا|وسیله نقلیه|motor boat|boat|motor|motorboat
+🛩	هواپیمای کوچک	طیاره|هواپیما|وسیله نقلیه|وسیلهٔ نقلیه|small airplane|aeroplane|airplane|plane|small
+🛫	زمان حرکت هواپیما	اعلام ورود|حرکت|خروج|زمان حرکت|صعود هواپیما|هواپیما|وسیله نقلیه|airplane departure|aeroplane|airplane|check-in|departure|departures|plane
+🛬	زمان ورود هواپیما	به زمین نشستن|به‌زمین نشستن|رسیدن|فرود|نشستن|هواپیما|ورود|وسیله نقلیه|airplane arrival|aeroplane|airplane|arrival|arrivals|arriving|landing|plane
+🛰	ماهواره	فضا|وسیلهٔ فضایی|satellite|space
+🛳	کشتی مسافربری	کشتی|مسافر|مسافربری|مسافرتی|passenger ship|passenger|ship
+🛴	چرخ پایی	اسباب‌بازی|اسکوتر|بازی|روروک|ورزش|kick scooter|kick|scooter
+🛵	اسکوتر	اسکوتر موتوری|چرخ پایی برقی|روروک|روروک موتوری|موتور|motor scooter|motor|scooter
+🛶	بلم	پارو|زورق|قایق|قایق با پارو|قایقرانی|کانو|canoe|boat
+🛷	سورتمه	سورتمه اسبی|سورتمه بزرگ|sled|luge|sledge|sleigh|snow|toboggan
+🛸	بشقاب‌پرنده	بشقاب پرنده|شیء پرندهٔ ناشناس|فضایی|موجود فضایی|یو اف او|یواف‌اُ|flying saucer|aliens|extra|flying|saucer|terrestrial|ufo
+🛹	تختهٔ اسکیت	اسکیت|اسکیت بازی|اسکیت بورد|اسکیت‌بورد|اسکیت‌سواری|تخته|چرخ|skateboard|board|skate|skater|wheels
+🛺	اتوریکشا	توک توک|موتور سه چرخ|auto rickshaw|auto|rickshaw|tuk
+🛻	وانت	پیکاپ|حمل‌ونقل|خودرو|کامیون|کامیونت|کفی|ماشین باری|pickup truck|automobile|car|flatbed|pick-up|pickup|transportation|truck
+🛼	کفش اسکیت	اسکیت|پالیزه|تیغه|رول‌اسکیت|غلتک|ورزش|roller skate|blades|roller|skate|skates|sport
+🟠	دایره نارنجی	پرهون|دایره|نارنجی|orange circle|circle|orange
+🟡	دایره زرد	پرهون|دایره|زرد|yellow circle|circle|yellow
+🟢	دایره سبز	پرهون|دایره|سبز|green circle|circle|green
+🟣	دایره بنفش	بنفش|پرهون|دایره|purple circle|circle|purple
+🟤	دایره قهوه‌ای	پرهون|دایره|قهوه‌ای|brown circle|brown|circle
+🟥	مربع سرخ	چهارگوش|سرخ|قرمز|مربع|red square|card|penalty|red|square
+🟦	مربع آبی	آبی|چهارگوش|مربع|blue square|blue|square
+🟧	مربع نارنجی	چهارگوش|مربع|نارنجی|orange square|orange|square
+🟨	مربع زرد	چهارگوش|زرد|مربع|yellow square|card|penalty|square|yellow
+🟩	مربع سبز	چهارگوش|سبز|مربع|green square|green|square
+🟪	مربع بنفش	بنفش|چهارگوش|مربع|purple square|purple|square
+🟫	مربع قهوه‌ای	چهارگوش|قهوه‌ای|مربع|brown square|brown|square
+🟰	علامت تساوی پررنگ	برابر با|برابری|پاسخ|تساوی|جواب|ریاضی|heavy equals sign|answer|equal|equality|equals|heavy|math|sign
+🤌	انگشتان جمع‌شده	اشاره با دست|انگشتان|اَه|جمع‌شده|چی؟|دست|دست نگه داشتن|ریلکس|سؤال|ساکت شو|صبر|طنزآلود|هان؟|pinched fingers|fingers|gesture|hand|hold|huh|interrogation|patience|pinched|relax|sarcastic|ugh|what|zip
+🤍	قلب سفید	دل|سفید|قلب|white heart|143|heart|white
+🤎	قلب قهوه‌ای	دل|قلب|قهوه‌ای|brown heart|143|brown|heart
+🤏	دست در حال نیشگون گرفتن	انگشتان|تقریبا|سر سوزن|کمی|کوچک|مقدار اندک|مقدار کم|نیشگون|یه ذره|pinching hand|amount|bit|fingers|hand|little|pinching|small|sort
+🤐	دهان چفت	دهان|زیپ|صورت|قابل اعتماد|قفل|zipper-mouth face|face|keep|mouth|quiet|secret|shut|zip|zipper|zipper-mouth
+🤑	صورت پول‌دوست	پول|دهان|صورت|money-mouth face|face|money|money-mouth|mouth|paid
+🤒	تب‌دار	آدم|بیمار|تب|دماسنج|صورت|مریض|face with thermometer|face|ill|sick|thermometer
+🤓	خوره	احساس|باهوش|حرفه‌ای|خرخون|زرنگ|زیرک|شکلک|صورت|عجیب و غریب|عینک|متخصص|متفاوت|نابغه|هوشمند|nerd face|brainy|clever|expert|face|geek|gifted|glasses|intelligent|nerd|smart
+🤔	درحال تفکر	تفکر|صورت|فکر کردن|متفکر|thinking face|chin|consider|face|hmm|ponder|pondering|thinking|wondering
+🤕	سر باندپیچی‌شده	آسیب|با سر باندپیچی|باندپیچی|حادثه|درد|سر|صدمه|صورت|face with head-bandage|bandage|face|head-bandage|hurt|injury|ouch
+🤖	روبات	ربات|صورت|هیولا|robot|face|monster
+🤗	صورت خندان با دستان باز	آغوش|بغل کردن|در آغوش گرفتن|صورت|لبخند|smiling face with open hands|face|hands|hug|hugging|open|smiling
+🤘	نماد شاخ	انگشت|بدن|دست|راک|شاخ|شیطان|sign of the horns|finger|hand|horns|rock-on|sign
+🤙	دست به شکل تلفن	تلفن|تماس بگیر|دست|زنگ|زنگ بزن|call me hand|call|hand|hang|loose|me|shaka
+🤚	پشت دست روبه بالا	اجازه|بالا بردن دست|پشت دست|دست|دست باز|دست بالا بردن|موافقت|raised back of hand|back|backhand|hand|raised
+🤛	مشت به چپ	به چپ|چپ|مشت|left-facing fist|fist|left-facing|leftwards
+🤜	مشت به راست	به راست|راست|مشت|مشت مستقیم|right-facing fist|fist|right-facing|rightwards
+🤝	دست دادن	دست|قرار|قرار کاری|قول|ملاقات|موافق|handshake|agreement|deal|hand|meeting|shake
+🤞	انگشتان گره خورده	انگشت|بخت|پنجه|دست|شانس|گره|crossed fingers|cross|crossed|finger|fingers|hand|luck
+🤟	علامت دوستت دارم	دست|دوست دارم|دوستت دارم|سه انگشت|love-you gesture|fingers|gesture|hand|ily|love|love-you|three|you
+🤠	کلاه کابوی	صورت|صورت کلاه به سر|صورت کلاه‌به‌سر|کابوی|کلاه|گاوچران|cowboy hat face|cowboy|cowgirl|face|hat
+🤡	دلقک	بی‌عرضه|تلخک|صورت|لوده|clown face|clown|face
+🤢	حالت تهوع	استفراغ|بالا آوردن|بهم خوردن حال|تهوع|حال بد|حال به‌هم خوردن|صورت سبز|nauseated face|face|gross|nasty|nauseated|sick|vomit
+🤣	از خنده غش کردن	خنده|خنده‌دار|خندیدن|خوشحال|شاد|صورتک|قاه قاه|قهقهه|هاها|هرهر|rolling on the floor laughing|crying|face|floor|funny|haha|happy|hehe|hilarious|joy|laugh|lmao|lol|rofl|roflmao|rolling|tear
+🤤	آب افتادن دهان	آب افتاد|آب افتادن|دهان|دهن|drooling face|drooling|face
+🤥	صورت دروغگو	پینوکیو|دروغ|دروغگو|دماغ دراز|دماغ‌دراز|صورت|lying face|face|liar|lie|lying|pinocchio
+🤦	با کف دست به پیشانی زدن	تعجب|رنجش|زن|شوک|صورت|عصبانیت|کف دست|گذاشتن دست ها روی صورت|ناامیدی|ناباوری|وای نه|person facepalming|again|bewilder|disbelief|exasperation|facepalm|no|not|oh|omg|person|shock|smh
+🤦‍♀	زن با کف دست به پیشانی می‌زند	افتضاح|ای وای|با کف دست به پیشانی زدن|باورم نمیشه|باورم نمی‌شود|خجالت دارد|دست|زن|زن مستأصل|شوک|صورت|کف دست|گذاشتن دست ها روی صورت|ناامیدی|woman facepalming|again|bewilder|disbelief|exasperation|facepalm|no|not|oh|omg|shock|smh|woman
+🤦‍♂	مرد با کف دست به پیشانی می‌زند	افتضاح|ای وای|با کف دست به پیشانی زدن|خجالت|دست|شوک|صورت|کف دست|گذاشتن دست‌ها روی صورت|مرد|مستأصل|ناامید|ناباور|man facepalming|again|bewilder|disbelief|exasperation|facepalm|man|no|not|oh|omg|shock|smh
+🤧	عطسه	خیر باشد|درحال عطسه|دماغ قزمز|صورت|صورت در حال عطسه|عافیت باشد|sneezing face|face|fever|flu|gesundheit|sick|sneeze|sneezing
+🤨	صورت با ابروی بالاداده	سوءظن|شک|شکاک|صورت با ابروی بالا|عدم اعتماد|عدم تایید|face with raised eyebrow|disapproval|disbelief|distrust|emoji|eyebrow|face|hmm|mild|raised|skeptic|skeptical|skepticism|surprise|what
+🤩	فوق‌العاده	جذاب|چشمان|خندان|خنده|ستاره|صورت|لبخند|هیجان زده|هیجان‌انگیز|star-struck|excited|eyes|face|grinning|smile|star|starry-eyed|wow
+🤪	صورتک لوده	احمق|بزرگ|بی‌عقل|چشم|چشم ها|چشم های دیوانه|دیوانه|صورت دیوانه|کوچک|zany face|crazy|eye|eyes|face|goofy|large|small|zany
+🤫	هیس	بی‌صدا|ساکت|سکوت|صورت|هیس، ساکت، سکوت|shushing face|face|quiet|shh|shush|shushing
+🤬	صورت با نمادهایی روی دهان	خشمگین|دهان|سانسور|صورت|عصبانی|فحش دادن|ناسزاگویان|نماد|face with symbols on mouth|censor|cursing|cussing|face|mad|mouth|pissed|swearing|symbols
+🤭	صورتک با دست روی دهان	آخ|اوه|ای وای|دست روی دهان|راز|سورپرایز|شوک|صورت با دست جلوی دهان|وا|face with hand over mouth|face|giggle|giggling|hand|mouth|oops|realization|secret|shock|sudden|surprise|whoops
+🤮	درحال استفراغ	استفراغ|بالا آوردن|تهوع، بیماری|دچار تهوع|مریض|ناخوش|face vomiting|barf|ew|face|gross|puke|sick|spew|throw|up|vomit|vomiting
+🤯	سر منفجرشده	دود از سر بلند شدن|شوکه|شوکه‌شده|غیر ممکن|متعجب|exploding head|blown|explode|exploding|head|mind|mindblown|no|shocked|way
+🤰	زن باردار	باردار|بچه در شکم|حامله|زن|شکم|شیکم|pregnant woman|pregnant|woman
+🤱	تغذیه با شیر مادر	تغذیه|سینه|شیر دادن به نوزاد|شیر مادر|شیردهی|طفل|breast-feeding|baby|breast|feeding|mom|mother|nursing|woman
+🤲	دست دعا	آرزو|دعا|راز و نیاز|عبادت|نماز|palms up together|cupped|dua|hands|palms|pray|prayer|together|up|wish
+🤳	خودگرفت	سلفی|عکس از خود|selfie|camera|phone
+🤴	شاهزاده	آقازاده|تاج به سر|شهزاده|prince|crown|fairy|fairytale|fantasy|king|royal|royalty|tale
+🤵	شخص با کت و شلوار و پاپیون	پاپیون|جوان|خوش تیپ|داماد|شادوماد|شاه داماد|شخص|کت و شلوار و پاپیون|مرد|person in tuxedo|formal|person|tuxedo|wedding
+🤵‍♀	زن با کت و شلوار و پاپیون	زن|کت و شلوار و پاپیون|woman in tuxedo|formal|tuxedo|wedding|woman
+🤵‍♂	مرد با کت و شلوار و پاپیون	کت و شلوار و پاپیون|مرد|man in tuxedo|formal|groom|man|tuxedo|wedding
+🤶	مامان نوئل	پیرزن|خاله ریزه|کریسمس|مادربزرگ|مامان بزرگ|mrs. claus|celebration|christmas|claus|fairy|fantasy|holiday|merry|mother|mrs|santa|tale|xmas
+🤷	شانه بالا انداختن	بدن|به من چه|حالا هرچی|زن|شاید|شک|شک داشتن|کی میدونه|ندانستن|نمی‌دانم|person shrugging|doubt|dunno|guess|idk|ignorance|indifference|knows|maybe|person|shrug|shrugging|whatever|who
+🤷‍♀	زن شانه بالا می‌اندازد	آدم|احتمالا|بدن|به من چه|بی‌تفاوتی|حالا هر چی|زن|شانه بالا انداختن|شاید|شک|مطمئن نبودن|ندانستن|نمی دانم|نمی‌دانم|woman shrugging|doubt|dunno|guess|idk|ignorance|indifference|knows|maybe|shrug|shrugging|whatever|who|woman
+🤷‍♂	مرد شانه بالا می‌اندازد	احتمالا|به من چه|بی‌تفاوتی|حالا هر چی|شانه بالا انداختن|شاید|شک|کی میدونه|مرد|مطمئن نبودن|ندانستن|نمی دونم|نمی‌دانم|man shrugging|doubt|dunno|guess|idk|ignorance|indifference|knows|man|maybe|shrug|shrugging|whatever|who
+🤸	حرکت چرخ و فلک	بازی|پشتک|چرخ زدن|چرخ و فلک|زن|ژیمناستیک|شاد|فعال|کله ملق|هیجان زده|وارو زدن|ورزش|person cartwheeling|active|cartwheel|cartwheeling|excited|flip|gymnastics|happy|person|somersault
+🤸‍♀	زنِ چرخ‌وفلک‌زن	پشتک|چرخ زدن|چرخ و فلک|چرخ‌وفلک|حرکت چرخ‌وفلک زنان|خوشحال|زن|زن حرکت چرخ‌وفلک می‌زند|فعال|کله معلق|معلق زدن|هیجان زده|وارو زدن|woman cartwheeling|active|cartwheel|cartwheeling|excited|flip|gymnastics|happy|somersault|woman
+🤸‍♂	مردِ چرخ‌وفلک‌زن	پشتک|چرخ زدن|چرخ و فلک|چرخ‌وفلک|چرخیدن|حرکت چرخ‌وفلک مردان|خوشحال|فعال|کله معلق|مرد|مرد حرکت چرخ‌وفلک می‌زند|هیجان زده|وارو زدن|man cartwheeling|active|cartwheel|cartwheeling|excited|flip|gymnastics|happy|man|somersault
+🤹	ژانگولربازی	بالانس|تردستی|توپ|چشم بندی|چندکاره|حرکت نمایشی|سیرک|شعبده|شعبده باز|شعبده بازی|شعبده‌باز|شعبده‌بازی|شیرین کاری|مرد|مهارت|نمایش|person juggling|act|balance|balancing|handle|juggle|juggling|manage|multitask|person|skill
+🤹‍♀	زن ژانگولربازی می‌کند	تردست زن|تردستی|ژانگولر|شعبده‌بازی|woman juggling|act|balance|balancing|handle|juggle|juggling|manage|multitask|skill|woman
+🤹‍♂	مرد ژانگولربازی می‌کند	تردست مرد|تردستی|توپ|چشم بندی|ژانگولر|سیرک|شعبده|شعبده باز|شعبده بازی|شعبده‌بازی|شیرین کاری|مرد|نمایش|man juggling|act|balance|balancing|handle|juggle|juggling|man|manage|multitask|skill
+🤺	شمشیربازی	رزمی|ورزش|person fencing|fencer|fencing|person|sword
+🤼	کُشتی‌گیران	پسر|تورنمنت|رقابت|زورآزمایی|کشتی|کُشتی|کشتی گیر|کُشتی‌گیر|مبارزه|مرد|مسابقات قهرمانی|مسابقه|ورزش|people wrestling|combat|duel|grapple|people|ring|tournament|wrestle|wrestling
+🤼‍♀	کُشتی‌گیر زن	آدم|تورنمنت|دست و پنجه نرم کردن|زن|زورآزمایی|قهرمان|کشتی|کُشتی|کُشتی گرفتن|کشتی گیر|کشتی‌گیر|مبارزه|مسابقه|women wrestling|combat|duel|grapple|ring|tournament|women|wrestle|wrestling
+🤼‍♂	کُشتی‌گیر مرد	بدن|تورنمنت|دست و پنجه نرم کردن|زورآزمایی|کشتی|کُشتی|کُشتی گرفتن|کشتی گیر|کشتی‌گیر|مبارزه|مرد|مرد کشتی گیر|مسابقه|men wrestling|combat|duel|grapple|men|ring|tournament|wrestle|wrestling
+🤽	واترپلو	آدم|استخر|بازی|پرتاب|شنا|شوت|مرد|مسابقه|ورزش|ورزش آبی|person playing water polo|person|playing|polo|sport|swimming|water|waterpolo
+🤽‍♀	واترپلو زنان	استخر|بازی|پرتاب|زن|زن ورزشکار|شنا|شوت|واترپلو|واترپلو بازی کردن|ورزش|ورزش آبی|woman playing water polo|playing|polo|sport|swimming|water|waterpolo|woman
+🤽‍♂	واترپلو مردان	آدم|استخر|بدن|پرتاب|شنا|شوت|مرد|مسابقه|واترپلو|واترپلو بازی کردن|ورزش|ورزش آبی|man playing water polo|man|playing|polo|sport|swimming|water|waterpolo
+🤾	هندبال	پرتاب|پرتاب کردن|توپ|توپ را انداختن|دریبل|شوت|مرد|مسابقه|ورزش|ورزش تیمی|person playing handball|athletics|ball|catch|chuck|handball|hurl|lob|person|pitch|playing|sport|throw|toss
+🤾‍♀	هندبالیست زن	آدم|انداختن|بدن|پرتاب|پرتاب کردن|توپ|زن|شوت|هندبال|هندبال بازی کردن|هندبالیست|woman playing handball|athletics|ball|catch|chuck|handball|hurl|lob|pitch|playing|sport|throw|toss|woman
+🤾‍♂	هندبالیست مرد	هندبال|هندبال بازی کردن|هندبالیست|man playing handball|athletics|ball|catch|chuck|handball|hurl|lob|man|pitch|playing|sport|throw|toss
+🤿	ماسک غواصی	غواصی|غواصی اسکوبا|غواصی سطحی|ورزش|diving mask|diving|mask|scuba|snorkeling
+🥀	گل پژمرده	پژمرده|دل شکسته|غمگین|گل|wilted flower|dying|flower|wilted
+🥁	طبل	درام|ساز|کوبه‌ای|موسیقی|drum|drumsticks|music
+🥂	صدای به‌هم خوردن پیاله‌ها	به سلامتی|پیاله|جشن|جلینگ|صدای به هم خوردن دو پیاله|مشروب|نوشیدن|clinking glasses|celebrate|clink|clinking|drink|glass|glasses
+🥃	لیوان ته‌گنبدی	الکل|بی‌دسته|جرعه|قُلُپ|لیوان|لیوان پهن|مشروب|نوشابه الکلی|ویسکی|tumbler glass|glass|liquor|scotch|shot|tumbler|whiskey|whisky
+🥄	قاشق	اسباب سفره|ظروف میز غذا|قاشق غذا خوری|قاشق غذاخوری|لوازم صرف غذا|spoon|eat|tableware
+🥅	دروازه	گل|goal net|goal|net
+🥇	مدال طلا	اول|جایگاه اول|سکوی اول|طلا|مدال|نخست|نفر اول|1st place medal|1st|first|gold|medal|place
+🥈	مدال نقره	جایگاه دوم|دوم|مدال|نفر دوم|2nd place medal|2nd|medal|place|second|silver
+🥉	مدال برنز	برنز|جایگاه سوم|سکوی سوم|سوم|مدال|نفر سوم|3rd place medal|3rd|bronze|medal|place|third
+🥊	دست‌کش بوکس	بوکس|دستکش|boxing glove|boxing|glove
+🥋	لباس هنرهای رزمی	تکواندو|جودو|رزمی|کاراته|هنرهای رزمی|یونیفورم|martial arts uniform|arts|judo|karate|martial|taekwondo|uniform
+🥌	سنگ کرلینگ	بازی|سنگ|سنگ خارا|شطرنج یخی|curling stone|curling|game|rock|stone
+🥍	لاکراس	بازی|توپ|چوب|چوب بلند|دروازه|دسته|راکت|گل|ورزش|lacrosse|ball|goal|sports|stick
+🥎	سافت‌بال	بازی|توپ|دستکش|سافت بال|ضربه پایین‌دست|ورزش|softball|ball|glove|sports|underarm
+🥏	فریزبی	بازی با فریزبی|بازی بشقاب‌پرنده|بشقاب پرنده|دیسک|flying disc|disc|flying|ultimate
+🥐	کرواسان	پیراشکی|کروسان|نان|نون|croissant|bread|breakfast|crescent|food|french|roll
+🥑	آووکادو	خوراکی|غذا|میوه|avocado|food|fruit
+🥒	خیار	خیارشور|سبزیجات|غذا|میوه|cucumber|food|pickle|vegetable
+🥓	بیکن	صبحانه|غذا|گوشت|گوشت خوک|گوشت خوک سوده‌شده|گوشت سوده‌شده|bacon|breakfast|food|meat
+🥔	سیب زمینی	خوراکی|سبزیجات|سیب‌زمینی|صیفی|صیفیجات|غذا|potato|food|vegetable
+🥕	هویج	خوراکی|سبزیجات|غذا|carrot|food|vegetable
+🥖	نان باگت	باگت|نان|نون|baguette bread|baguette|bread|food|french
+🥗	سالاد سبزیجات	سالاد|سبزی|سبزیجات|غذا|green salad|food|green|salad
+🥘	ماهیتابه غذا	املت|پلو اسپانیایی|دیگ|غذا|ماهی‌تابه|shallow pan of food|casserole|food|paella|pan|shallow
+🥙	لقمه	جایرو|غذا|فلافل|کباب|کباب ترکی|نان پیتا|stuffed flatbread|falafel|flatbread|food|gyro|kebab|stuffed
+🥚	تخم مرغ	آبپز|غذا|egg|breakfast|food
+🥛	لیوان شیر	شیر|لیوان|نوشیدن|glass of milk|drink|glass|milk
+🥜	بادام زمینی	بادام|بادم زمینی|بادوم|peanuts|food|nut|peanut|vegetable
+🥝	کیوی	خوراکی|غذا|میوه|kiwi fruit|food|fruit|kiwi
+🥞	پنکیک	کیک|کیک تابه‌ای|pancakes|breakfast|crêpe|food|hotcake|pancake
+🥟	کوفته	امپاندا|پیروگی|جیائوزی|دامپلینگ|کوفته سرخ‌شده|گیوزا|dumpling|empanada|gyōza|jiaozi|pierogi|potsticker
+🥠	شیرینی شانس	پیشگویی|شرینی شانسی|غیب‌گویی|fortune cookie|cookie|fortune|prophecy
+🥡	جعبه بردنی	تحویل غذا|جعبه غذا|سطل صدف خوراکی|ظرف غذای ژاپنی|ظرف غذای گاغذی|takeout box|box|chopsticks|delivery|food|oyster|pail|takeout
+🥢	چاپ‌استیک	چاپ استیک|چوب غذاخوری|چوب‌های غذا|هاشی|chopsticks|hashi|jeotgarak|kuaizi
+🥣	کاسه و قاشق	آش برنج|حلیم صبحانه|خوراک|خوراکی|شله|صبحانه|غذا|کاسه با قاشق|bowl with spoon|bowl|breakfast|cereal|congee|oatmeal|porridge|spoon
+🥤	فنجان با نی	آب|آب‌میوه|افشره|سودا|لیموناد|لیوان با نی|نوشابه|نوشابهٔ گازدار|cup with straw|cup|drink|juice|malt|soda|soft|straw|water
+🥥	نارگیل	پیناکولادا|نخل|coconut|colada|palm|piña
+🥦	بروکلی	کلم|broccoli|cabbage|wild
+🥧	پای	پای سیب|خمیر شیرینی|شیرینی|کیک|مواد روی کیک|pie|apple|filling|fruit|meat|pastry|pumpkin|slice
+🥨	چوب‌شور	پریتزل|پیراشکی|تنقلات|خوراکی|شیرینی|غذا|نان پیچانده|pretzel|convoluted|twisted
+🥩	برش گوشت	استیک|تکه گوشت|کوشت با استخوان دنده|کوشت با استخوان گوسفند|گوشت|گوشت با استخوان خوک|گوشت قرمز|cut of meat|chop|cut|lambchop|meat|porkchop|red|steak
+🥪	ساندویچ	نان|sandwich|bread
+🥫	غذای کنسروشده	قوطی|کنسرو|canned food|can|canned|food
+🥬	برگ‌سبز	برگ|برگر|سالاد|سبز|سبزی|سبزیجات|کاهو|کلم|کلم بروکلی|کلم کالی|گیاه|leafy green|bok|burgers|cabbage|choy|green|kale|leafy|lettuce|salad
+🥭	انبه	استوایی|غذا|گرمسیری|مانگو|منگو|میوه|mango|food|fruit|tropical
+🥮	کیک ماه	پاییز|جشنواره|خزان|فستیوال|کیک|یوئه‌بینگ|moon cake|autumn|cake|festival|moon|yuèbǐng
+🥯	نان بیگل	بیگل|دونات|صبحانه|مالیدن|نان|نان حجیم|نان حلقوی|نان گرد|نانوایی|bagel|bakery|bread|breakfast|schmear
+🥰	صورت خندان و عاشق	۳|دوستت دارم|ستایش|شما|شیفتگی|صورتک|عاشقی|عشق|قلب|قلب‌ها|لبخند|لبخندزنان|smiling face with hearts|3|adore|crush|face|heart|hearts|ily|love|romance|smile|smiling|you
+🥱	صورت خمیازه‌کش	بی‌حوصله|چرت|چهره|خروپف|خسته|خمیازه|خواب|خواب‌آلود|خواب‌الود|دهن دره|دهن‌دره|شب|شب بخیر|شکلک خمیازه|صدای خمیازه|کسل|هرچی|وقت خواب|yawning face|bedtime|bored|face|goodnight|nap|night|sleep|sleepy|tired|whatever|yawn|yawning|zzz
+🥲	چهرهٔ خندان با اشک	آسوده‌خاطر|اشک|اشک شوق|خرسند|خندان|درد|سربلند|شاد|قدردان|لبخند|مسرور|مفتخر|smiling face with tear|face|glad|grateful|happy|joy|pain|proud|relieved|smile|smiley|smiling|tear|touched
+🥳	چهره درحال جشن گرفتن	بوغ|بوق|بوق و سرنا|پارتی|تولد|تولد مبارک|تولدت مبارک|جشن|جشن و سور|سرنا|سور|شکلک|صورت|صورتک|کلاه|کله|مهمانی|هورا|هیجان|partying face|bday|birthday|celebrate|celebration|excited|face|happy|hat|hooray|horn|party|partying
+🥴	نشئه	از خود بیخود|چشمان بالا و پایین|چشمهای تا به تا|حیران|خل|خل و چل|خنگ|دهان لرزان|سرخوش|سرگشته|شنگول|گیج|لوچ|مبهوت|مست|مست و ملنگ|ملنگ|منگ|هپروت|woozy face|dizzy|drunk|eyes|face|intoxicated|mouth|tipsy|uneven|wavy|woozy
+🥵	خیلی گرم	برافروخته|تب|تب و لرز|تب‌دار|حرارت|دارم میمیرم|داغ|زبان|سوزان|صورت|عرق|عرق‌کرده|قرمز|قرمزشده|کله|گرم|گرما|گرمازده|لرز|hot face|dying|face|feverish|heat|hot|panting|red-faced|stroke|sweating|tongue
+🥶	خیلی سرد	آبی|دندان|دندون لرز|زیر صفر|سرد|سرما|سرمازدگی|سرمازده|شکلک|صورت|صورتک|قندیل|کبودشده|لرز|لرزیدن|یخ|یخ‌زده|cold face|blue|blue-faced|cold|face|freezing|frostbite|icicles|subzero|teeth
+🥷	نینجا	آدم|آدم‌کش|افراد|انسان|جنگ|جنگجو|دزدکی|سرباز|شخص|فرد|مبارزه|مخفی|مردم|مهارت|ninja|assassin|fight|fighter|hidden|person|secret|skills|sly|soldier|stealth|war
+🥸	تغییرقیافه داده	ابرو|احساسات|بینی|تغییر قیافه|تغییرقیافه|جاسوس|چهره|ریش|سبیل|شخص|شکلک|عینک|قیافه مبدل|ناشناس|disguised face|disguise|eyebrow|face|glasses|incognito|moustache|mustache|nose|person|spy|tache|tash
+🥹	چهره با چشمان پراشک	احساسات|اشک شوق|افتخار|اوه|تحسین|خجالت‌زده|سپاسگزار|سپاسگزاری|شرمنده|صورتک|غمگین|قدردانی|گریان|لطفاً|مغرور|مفتخر|مقاومت|face holding back tears|admiration|aww|back|cry|embarrassed|face|feelings|grateful|gratitude|holding|joy|please|proud|resist|sad|tears
+🥺	التماس‌کنان	التماس|اندوهگین|تمنا|چرا|چشم‌ها|حیوونکی|خواهش|درشت|دلسوزی|زیبا|صورتک|pleading face|begging|big|eyes|face|mercy|not|pleading|please|pretty|puppy|sad|why
+🥻	ساری	پیراهن|پیراهن زنانه|لباس|sari|clothing|dress
+🥼	روپوش آزمایشگاه	آزمایش|آزمایشگاه|پزشک|دانش|دانشمند|دکتر|روپوش|روپوش آزمایشگاهی|روپوش سفید|طبیب|عالم|علم|لباس|lab coat|clothes|coat|doctor|dr|experiment|jacket|lab|scientist|white
+🥽	عینک ایمنی	آب|اسکی|جوش کاری|جوشکاری|شنا|شیرجه|عینک|غواصی|محافظ چشم|goggles|dive|eye|protection|scuba|swimming|welding
+🥾	چکمه راه‌پیمایی	اردو زدن|پوتین|پیاده روی|چکمه|راه‌پیمایی|طبیعت گردی|کفش|کفش قهوه ای|کمپ|کمپینگ|کوله‌گردی|کوه پیمایی|کوهنوردی|hiking boot|backpacking|boot|brown|camping|hiking|outdoors|shoe
+🥿	کفش بی‌پاشنه	دمپایی|کفش|کفش باله|کفش باله‌مانند|کفش تخت|کفش خانه|کفش راحتی|flat shoe|ballet|comfy|flat|flats|shoe|slip-on|slipper
+🦀	خرچنگ	برج فلکی|زودیاک|سرطان|crab|cancer|zodiac
+🦁	شیر	برج فلکی|زودیاک|شیر جنگل|صورت|lion|alpha|animal|face|leo|mane|order|rawr|roar|safari|strong|zodiac
+🦂	عقرب	برج عقرب|برج فلکی|زودیاک|کژدم|scorpion|scorpio|scorpius|zodiac
+🦃	بوقلمون	گوشت بوقلمون|turkey|bird|gobble|thanksgiving
+🦄	تک‌شاخ	اسب تک شاخ|صورت|unicorn|face
+🦅	عقاب	پرنده|eagle|animal|bird|ornithology
+🦆	مرغابی	پرنده|duck|animal|bird|ornithology
+🦇	خفاش	حیوان|خون‌آشام|خوناشام|bat|animal|vampire
+🦈	کوسه	ماهی|shark|animal|fish
+🦉	جغد	بیدار|پرنده|خردمند|شب زنده دار|owl|animal|bird|ornithology|wise
+🦊	روباه	جانور|حیوان|صورت|fox|animal|face
+🦋	پروانه	حشره|زیبا|عاشق|butterfly|insect|pretty
+🦌	گوزن	جانور|حیوان|deer|animal
+🦍	گوریل	جانور|حیوان|gorilla|animal
+🦎	مارمولک	خزنده|lizard|animal|reptile
+🦏	کرگدن	حیوان|rhinoceros|animal
+🦐	میگو	جانور دریایی|ماهی|shrimp|food|shellfish|small
+🦑	ماهی مرکب	اختاپوس|جانور دریایی|هشت‌پا|squid|animal|food|mollusk
+🦒	زرافه	خال|خال‌خالی|لکه‌لکه|نقطه‌نقطه|giraffe|animal|spots
+🦓	گورخر	حیوان راه‌راه|راه‌راه|گور|zebra|animal|stripe
+🦔	جوجه‌تیغی	پرخار|تیغ‌دار|جوجه تیغی|خارپشت|خارخاری|خاردار|hedgehog|animal|spiny
+🦕	سوسمار	برانتوسور|برکیوسور|دایناسور|دایناسور دوپا|sauropod|brachiosaurus|brontosaurus|dinosaur|diplodocus
+🦖	تی‌رکس	تیرانوسوروس|دایناسور|مارمولک ستمگر|t-rex|dinosaur|rex|t|tyrannosaurus
+🦗	جیرجیرک	حشره، جیرجیرک|زنجره|ملخ|cricket|animal|bug|grasshopper|insect|orthoptera
+🦘	کانگورو	استرالیا|اسکیپی|بچه کانگورو|پرش|پریدن|جانور|جهش|جهیدن|حیوان|کیسه داران|کیسه‌دار|kangaroo|animal|joey|jump|marsupial
+🦙	لاما	آلپاکا|پشم|جانور|حیوان|شتر لاما|شترچه|گواناکو|لامای وحشی|وایکونا|ویکونیا|llama|alpaca|animal|guanaco|vicuña|wool
+🦚	طاووس	پرنده|پرنده زیبا|تظاهر|جانور|حیوان|خرامیدن|خودنما|خودنمایی|رنگارنگ|طاووس ماده|ظاهری|فخرفروشی|مغرور|peacock|animal|bird|colorful|ornithology|ostentatious|peahen|pretty|proud
+🦛	اسب آبی	اسب‌آبی|جاندار|جانور|حیوان|hippopotamus|animal|hippo
+🦜	طوطی	پرحرف|پرنده|جاندار|جانور|حرف زدن|حیوان|دزد دریایی|دزدان دریایی|سخنگو|یاوه‌گویی|parrot|animal|bird|ornithology|pirate|talk
+🦝	راکون	باهوش|پستاندار|جاندار|جانور|حیوان|خاکستری|خجالتی|کمرو|کنجکاو|ماهر|raccoon|animal|curious|sly
+🦞	لابستر	آبزی|اقیانوس|انبرک|جاندار|جانور|چنگال|چنگک|حیوان|دریا|سوپ غلیظ|شاه میگو|غذای دریایی|میگو|lobster|animal|bisque|claws|seafood
+🦟	پشه	آلودگی|آلوده|بیماری|تب|حشره|مالاریا|مریضی|نیش|ویروس|mosquito|bite|disease|fever|insect|malaria|pest|virus
+🦠	میکروب	آمیب|باکتری|تک سلولی|تک یاخته ای|جاندار تک یاخته‌ای|دانش|دانشمند|زیست|شیمی|علم|علوم|موجود ذره بینی|ویروس|microbe|amoeba|bacteria|science|virus
+🦡	گورکن	جاندار|جانور|حیوان|خرسک|راسو|رودک|رودک عسل خوار|شغار|گورکن عسل خوار|گورکن عسل‌خوار|badger|animal|honey|pester
+🦢	قو	بچه قو|پرنده|جاندار|جانور|جوجه اردک زشت|جوجه قو|جوجهٔ قو|حیوان|قوبچه|swan|animal|bird|cygnet|duckling|ornithology|ugly
+🦣	ماموت	انقراض|انهدام|بزرگ|پستاندار|پشمالو|جاندار|جانور|حیوان|طبیعت|عاج|منقرض|mammoth|animal|extinction|large|tusk|wooly
+🦤	دودو	انقراض|انهدام|بزرگ|پرنده|جانور|جزیره موریس|حیوان|طبیعت|منقرض|dodo|animal|bird|extinction|large|ornithology
+🦥	تنبل	تن پرور|جانور|حیوان|کاهل|کند|sloth|lazy|slow
+🦦	سمور آبی	بازی‌گوش|جانور|حیوان|ماهی‌گیری|otter|animal|fishing|playful
+🦧	اورانگوتان	جانور|حیوان|کپی|میمون|orangutan|animal|ape|monkey
+🦨	راسو	بوی گند|جانور|حیوان|گندو|skunk|animal|stink
+🦩	فلامینگو	استوایی|براق|جانور|حیوان|گرمسیر|flamingo|animal|bird|flamboyant|ornithology|tropical
+🦪	صدف خوراکی	آبزی|خوراک|خوراکی|دریایی|شیرجه|غذا|غواصی|مروارید|oyster|diving|pearl
+🦫	بیدستر	بیدَستَر|جانور|حیوان|دندان|سد|سگ آبی|beaver|animal|dam|teeth
+🦬	گاومیش	بایسون|بوفالو|پستاندار|جاندار|جانور|حیوان|گله|ویسنت|bison|animal|buffalo|herd|wisent
+🦭	فُک	اقیانوس|جاندار|جانور|حیوان|دریا|شیر دریایی|طبیعت|seal|animal|lion|ocean|sea
+🦮	سگ راهنما	جانور|حیوان|دسترس‌پذیری|راهنما|قابلیت دسترسی|نابینا|guide dog|accessibility|animal|blind|dog|guide
+🦯	عصای سفید	دسترس‌پذیری|قابلیت دسترسی|کور|نابینا|white cane|accessibility|blind|cane|probing|white
+🦰	موقرمز	سرخ‌مو|سرخ‌موی|موسرخ|موی قرمز|red hair|ginger|hair|red|redhead
+🦱	موفرفری	تابدار|فرفری|مجعد|موی فرفری|موی مجعد|curly hair|afro|curly|hair|ringlets
+🦲	تاس	بدون مو|بی‌مو|تراشیده|شیمی‌درمانی|طاس|کچل|bald|chemotherapy|hair|hairless|no|shaven
+🦳	موسفید	پیر|خاکستری|سفید|موی خاکستری|موی سفید|white hair|gray|hair|old|white
+🦴	استخوان	استخوان بندی|استخوان جناق|اسکلت|سگ|bone|bones|dog|skeleton|wishbone
+🦵	لنگ	اندام|پا|ران|زانو|ساق پا|لگد|leg|bent|foot|kick|knee|limb
+🦶	پا	پایکوبی|قوزک|لگد|foot|ankle|feet|kick|stomp
+🦷	دندان	دندانپزشک|سفید|عصب کشی|tooth|dentist|pearly|teeth|white
+🦸	ابرقهرمان	ابرقدرت|خوب|دلاور|سوپرمن|شیرزن|شیرمرد|قهرمان|مرد|نیکوکار|superhero|good|hero|superpower
+🦸‍♀	ابرقهرمان زن	ابرقدرت|ابرقهرمان|خوب|دلاور|شیرزن|قهرمان|woman superhero|good|hero|heroine|superhero|superpower|woman
+🦸‍♂	ابرقهرمان مرد	ابرقدرت|ابرقهرمان|خوب|دلاور|شیرمرد|قهرمان|man superhero|good|hero|man|superhero|superpower
+🦹	ابرشرور	آدم شرور|ابرقدرت|اهریمن|بدجنس|تبهکار|جانی|جنایتکار|خبیث|خلافکار|شرور|شرور بزرگ|مجرم|مرد|supervillain|bad|criminal|evil|superpower|villain
+🦹‍♀	ابرشرور زن	آدم شرور|ابرقدرت|اهریمن|تبهکار|زن|woman supervillain|bad|criminal|evil|superpower|supervillain|villain|woman
+🦹‍♂	ابرشرور مرد	آدم شرور|ابرقدرت|اهریمن|تبهکار|مرد|man supervillain|bad|criminal|evil|man|superpower|supervillain|villain
+🦺	جلیقه ایمنی	اورژانس|ایمنی|جلیقه|وضعیت اضطراری|safety vest|emergency|safety|vest
+🦻	سمعک در گوش	دسترس‌پذیری|قابلیت دسترسی|کم شنوا|کم‌شنوایی|ear with hearing aid|accessibility|aid|ear|hard|hearing
+🦼	صندلی چرخ‌دار برقی	دسترس‌پذیری|صندلی چرخ‌دار|قابلیت دسترسی|motorized wheelchair|accessibility|motorized|wheelchair
+🦽	صندلی چرخ‌دار دستی	دسترس‌پذیری|صندلی چرخ‌دار|قابلیت دسترسی|ویلچر|manual wheelchair|accessibility|manual|wheelchair
+🦾	بازوی مکانیکی	اندام ساختگی|اندام مصنوعی|پروستتیک|دسترس‌پذیری|عضو مصنوعی|قابلیت دسترسی|mechanical arm|accessibility|arm|mechanical|prosthetic
+🦿	پای مکانیکی	اندام ساختگی|دسترس‌پذیری|قابلیت دسترسی|mechanical leg|accessibility|leg|mechanical|prosthetic
+🧀	قاچ پنیر	پنیر|خوراک|خوراکی|غذا|cheese wedge|cheese|wedge
+🧁	کیک فنجانی	دسر|شکر|شیرین|شیرینی|قنادی|قند|کیک|کیک یزدی|نانوایی|cupcake|bakery|dessert|sprinkles|sugar|sweet|treat
+🧂	نمک	ادویه|بامزه|بانمک|چاشنی|شور|طعم|مزه|نمک پاش|نمک‌پاش|نمکدان|salt|condiment|flavor|mad|salty|shaker|taste|upset
+🧃	پاکت نوشیدنی	آب میوه|پاکت|پاکت آب‌میوه|شیرین|نوشیدنی|نی|beverage box|beverage|box|juice|straw|sweet
+🧄	سیر	چاشنی|خوراک|خوراکی|غذا|garlic|flavoring
+🧅	پیاز	چاشنی|طعم‌دهنده|onion|flavoring
+🧆	فلافل	خوراک|خوراکی|غذا|کوفته|کوفته ریزه|کوفته قلقلی|نخود|falafel|chickpea|meatball
+🧇	وافل	آهن|خاگینه|صبحانه|مردد|waffle|breakfast|indecisive|iron
+🧈	کره	لبنیات|butter|dairy
+🧉	ماته	نوشیدنی|mate|drink
+🧊	قالب یخ	سرد|کوه یخ|کوه یخی|یخ|ice|cold|cube|iceberg
+🧋	چای حُبابی	آشامیدنی|تایوان|چای|چای حباب دار|چای حباب‌دار|حباب|شیر|غذا|مروارید|نوشیدنی|bubble tea|boba|bubble|food|milk|pearl|tea
+🧌	غول	افراد|افسانه|بدن|تخیلی|ترول|ترول کردن|قلدری کردن|مزاحمت|هیولا|troll|fairy|fantasy|monster|tale|trolling
+🧍	آدم ایستاده	آدم|انسان|ایستادن|ایستاده|سر پا|سرپا|person standing|person|stand|standing
+🧍‍♀	زن ایستاده	ایستاده|زن|woman standing|stand|standing|woman
+🧍‍♂	مرد ایستاده	ایستاده|مرد|man standing|man|stand|standing
+🧎	آدم زانوزده	دو زانو|دو زانو نشستن|دوزانو|روی زانو|زانو زدن|زانوزده|زانوها|person kneeling|kneel|kneeling|knees|person
+🧎‍♀	زن زانوزده	زانوزده|زن|woman kneeling|kneel|kneeling|knees|woman
+🧎‍♂	مرد زانوزده	زانوزده|مرد|man kneeling|kneel|kneeling|knees|man
+🧏	آدم ناشنوا	دسترس‌پذیری|شنیدن|قابلیت دسترسی|کر|گوش|ناشنوا|deaf person|accessibility|deaf|ear|gesture|hear|person
+🧏‍♀	زن ناشنوا	زن|ناشنوا|deaf woman|accessibility|deaf|ear|gesture|hear|woman
+🧏‍♂	مرد ناشنوا	مرد|ناشنوا|deaf man|accessibility|deaf|ear|gesture|hear|man
+🧐	صورت با عینک یک‌چشمی	با کلاس|بدگمانی|پولدار|تخیلی|ثروتمند|سوءظن|صورت با ذره بین|face with monocle|classy|face|fancy|monocle|rich|stuffy|wealthy
+🧑	شخص	بزرگسال|جنس خنثی|جنس نامشخص|person|adult
+🧑‍⚕	مأمور بهداشت	پرستار|پزشک|درمانگر|مراقبت بهداشتی|health worker|doctor|health|healthcare|nurse|therapist|worker
+🧑‍⚖	قاضی	ترازو|judge|justice|law|scales
+🧑‍✈	خلبان	هواپیما|pilot|plane
+🧑‍🌾	کشاورز	باغبان|مزرعه‌دار|farmer|gardener|rancher
+🧑‍🍳	آشپز	سرآشپز|cook|chef
+🧑‍🍼	شخصی که به بچه شیر می‌دهد	پرستار بچه|تغذیه|دایه|شخص|شخصی که به بچه غذا می‌دهد|شیر|طفل|غذا دادن|فرد|مادر|مراقبت|مرد|مردم|نفر|نوزاد|person feeding baby|baby|feed|feeding|nanny|newborn|nursing|parent
+🧑‍🎄	نوئل	بابا نوئل|تعطیلات|شخص|کریسمس|کریسمس مبارک|کلاه|نوئل، کریسمس|mx claus|celebration|christmas|claus|fairy|fantasy|holiday|merry|mx|santa|tale|xmas
+🧑‍🎓	دانش‌آموز	دانشجو|فارغ‌التحصیل|student|graduate
+🧑‍🎤	خواننده	بازیگر|راک|ستاره|هنرپیشه|singer|actor|entertainer|rock|rockstar|star
+🧑‍🎨	هنرمند	پالت رنگ|artist|palette
+🧑‍🏫	معلم	استاد|مربی|teacher|instructor|lecturer|professor
+🧑‍🏭	کارگر کارخانه	صنعتی|کارخانه|کارگر|مونتاژ|factory worker|assembly|factory|industrial|worker
+🧑‍💻	متخصص	برنامه‌نویس|کدنویس|مخترع|نرم‌افزار|technologist|coder|computer|developer|inventor|software
+🧑‍💼	کارمند	کارمند اداری|کسب و کار|مدیر|معمار|office worker|architect|business|manager|office|white-collar|worker
+🧑‍🔧	مکانیک	برق‌کار|لوله‌کش|mechanic|electrician|plumber|tradesperson
+🧑‍🔬	دانشمند	زیست‌شناس|شیمی‌دان|فیزیک‌دان|مهندس|scientist|biologist|chemist|engineer|mathematician|physicist
+🧑‍🚀	فضانورد	موشک|astronaut|rocket|space
+🧑‍🚒	مأمور آتش‌نشانی	ماشین آتش‌نشانی|firefighter|fire|firetruck
+🧑‍🤝‍🧑	اشخاصی دست در دست هم	دست|دست در دست|زوج|شخص|نگهداشتن|people holding hands|bae|bestie|bff|couple|dating|flirt|friends|hand|hold|people|twins
+🧑‍🦯	شخصی با عصای راهنما	دسترس‌پذیری|شخصی با عصای سفید|نابینا|person with white cane|accessibility|blind|cane|person|probing|white
+🧑‍🦼	شخصی با صندلی چرخ‌دار موتوری	دسترس‌پذیری|صندلی چرخ‌دار|person in motorized wheelchair|accessibility|motorized|person|wheelchair
+🧑‍🦽	شخصی با صندلی چرخ‌دار دستی	دسترس‌پذیری|صندلی چرخ‌دار|person in manual wheelchair|accessibility|manual|person|wheelchair
+🧑‍🧑‍🧒	خانواده: بزرگسال، بالغ، کودک	بالغ|بزرگسال|خانواده|کودک|family: adult, adult, child|adult|child|family
+🧑‍🧑‍🧒‍🧒	خانواده: بزرگسال، بالغ، کودک، فرزند	بالغ|بزرگسال|خانواده|فرزند|کودک|family: adult, adult, child, child|adult|child|family
+🧑‍🧒	خانواده: بزرگسال، کودک	بزرگسال|خانواده|فرزند|کودک|family: adult, child|adult|child|family
+🧑‍🧒‍🧒	خانواده: بزرگسال، کودک، فرزند	بالغ|بزرگسال|خانواده|فرزند|کودک|family: adult, child, child|adult|child|family
+🧑‍🩰	رقصنده باله	باله|رقصنده|ballet dancer|ballet|dancer
+🧒	بچه	بی‌جنس|جنس خنثی|جوان|کودک|child|bright-eyed|grandchild|kid|young|younger
+🧓	میان‌سال	پیر|پیر، مسن، میانسال|جنس خنثی|مسن|older person|adult|elderly|grandparent|old|person|wise
+🧔	مرد: ریش‌دار	آدم|ریش|ریش‌دار|ریشو|صورت|مرد|مرد با ریش|person: beard|beard|bearded|person|whiskers
+🧔‍♀	زن: ریش	ریش|زن|woman: beard|beard|bearded|whiskers|woman
+🧔‍♂	مرد: ریش	ریش|مرد|man: beard|beard|bearded|man|whiskers
+🧕	زن با روسری	پوشش سر زنان|تخل|حجاب|روسری|زن با حجاب|مانتیلا|woman with headscarf|bandana|head|headscarf|hijab|kerchief|mantilla|tichel|woman
+🧖	فردی در حمام بخار	آرام شدن|آرامش|اتاق بخار|اسپا|بخار|حمام|ریلکس کردن|زن|سونا|لوکس|person in steamy room|day|luxurious|pamper|person|relax|room|sauna|spa|steam|steambath|unwind
+🧖‍♀	زن در حمام بخار	اتاق بخار|حمام بخار|سونا|woman in steamy room|day|luxurious|pamper|relax|room|sauna|spa|steam|steambath|unwind|woman
+🧖‍♂	مرد در حمام بخار	اتاق بخار|حمام بخار|سونا|man in steamy room|day|luxurious|man|pamper|relax|room|sauna|spa|steam|steambath|unwind
+🧗	فردی کوه‌نوردی می‌کند	بدن|زن|زن کوه نورد|صخره نورد|صخره نوردی|قوی|کوه نوردی|کوه‌پیما|کوه‌نورد|ورزش|ورزشکار|person climbing|climb|climber|climbing|mountain|person|rock|scale|up
+🧗‍♀	زن کوه‌نوردی می‌کند	زن کوه‌پیما|زن کوه‌نورد|woman climbing|climb|climber|climbing|mountain|rock|scale|up|woman
+🧗‍♂	مرد کوه‌نوردی می‌کند	مرد کوه‌پیما|مرد کوه‌نورد|man climbing|climb|climber|climbing|man|mountain|rock|scale|up
+🧘	فرد در حالت خلسه	آدم|آرامش|چارزانو|خلسه|ذن|ریلکس|زن|مدیتیشن|مراقبه|مکاشفه|نیلوفر آبی|یوگا|person in lotus position|cross|legged|legs|lotus|meditation|peace|person|position|relax|serenity|yoga|yogi|zen
+🧘‍♀	زن در حالت خلسه	آرامش|چارزانو|خلسه|ذن|زن|فرد در حالت خلسه|مدیتیشن|مراقبه|مکاشفه|نیلوفر آبی|یوگا|woman in lotus position|cross|legged|legs|lotus|meditation|peace|position|relax|serenity|woman|yoga|yogi|zen
+🧘‍♂	مرد در حالت خلسه	آدم|آرامش|چارزانو|خلسه|ذن|ریلکس|فرد در حالت خلسه|مدیتیشن|مراقبه|مرد|مکاشفه|نیلوفر آبی|یوگا|man in lotus position|cross|legged|legs|lotus|man|meditation|peace|position|relax|serenity|yoga|yogi|zen
+🧙	ساحر	آدم|احضار|افسانه|افسون|افسونگر|بدن|تخیلی|جادو|جادوگر|جادوگر زن|ساحره|فراخواندن|مرد|mage|fantasy|magic|play|sorcerer|sorceress|sorcery|spell|summon|witch|wizard
+🧙‍♀	ساحر زن	افسونگر|جادوگر زن|زن جادوگر|ساحره|woman mage|fantasy|mage|magic|play|sorcerer|sorceress|sorcery|spell|summon|witch|wizard|woman
+🧙‍♂	ساحر مرد	ساحر|طلسم‌گر مرد|مرد جادوگر|man mage|fantasy|mage|magic|man|play|sorcerer|sorceress|sorcery|spell|summon|witch|wizard
+🧚	پری	ابرون|افسانه|بال|پادشاه پریان|پروانه|تخیلی|تیتانیا|جن و پری|زن|شاپرک|فانتزی|ملکه پریان|هاب‌گابلین|fairy|fairytale|fantasy|myth|person|pixie|tale|wings
+🧚‍♀	پری زن	تیتانیا|ملکه پریان|woman fairy|fairy|fairytale|fantasy|myth|person|pixie|tale|titania|wings|woman
+🧚‍♂	پری مرد	ابرون|پادشاه پریان|جن و پری|لولو|هاب‌گابلین|man fairy|fairy|fairytale|fantasy|man|myth|oberon|person|pixie|puck|tale|wings
+🧛	خون‌آشام	ترسناک|خون|خون آشام|دراکولا|دندان|دندان نیش|فرا طبیعی|لباس مخصوص|مرد|مرده متحرک|هالووین|vampire|blood|dracula|fangs|halloween|scary|supernatural|teeth|undead
+🧛‍♀	دراکولای زن	زن دراکولا|مرده متحرک|woman vampire|blood|fangs|halloween|scary|supernatural|teeth|undead|vampire|woman
+🧛‍♂	خون‌آشام مرد	دراکولا|مرده متحرک|man vampire|blood|fangs|halloween|man|scary|supernatural|teeth|undead|vampire
+🧜	دریامردمان	افسانه|افسونگر|اقیانوس|بالاتنه انسان پایین‌تنه ماهی|پری|پری دریایی|دریازن|زن|زیر دریا|عمق دریا|ماهی|موجودات دریایی|merperson|creature|fairytale|folklore|ocean|sea|siren|trident
+🧜‍♀	پری دریایی	دریازن|mermaid|creature|fairytale|folklore|merwoman|ocean|sea|siren|trident
+🧜‍♂	دریامرد	تریتون|merman|creature|fairytale|folklore|neptune|ocean|poseidon|sea|siren|trident|triton
+🧝	اِلف	آدم|افسانه|افسون|الف|جادویی|جن|سحرآمیز|فانتزی|کوتوله|مرد|elf|elves|enchantment|fantasy|folklore|magic|magical|myth
+🧝‍♀	اِلف زن	جادویی|سحرآمیز|woman elf|elf|elves|enchantment|fantasy|folklore|magic|magical|myth|woman
+🧝‍♂	اِلف مرد	جادویی|سحرآمیز|man elf|elf|elves|enchantment|fantasy|folklore|magic|magical|man|myth
+🧞	جن	آدم|آرزو|بدن|پری|چراغ جادو|غول چراغ|غول چراغ جادو|مالیدن چراغ جادو|مرد|genie|djinn|fantasy|jinn|lamp|myth|rub|wishes
+🧞‍♀	زن جن	جن|جن زن|غول چراغ|woman genie|djinn|fantasy|genie|jinn|lamp|myth|rub|wishes|woman
+🧞‍♂	مرد جن	جن|جن مرد|غول چراغ|man genie|djinn|fantasy|genie|jinn|lamp|man|myth|rub|wishes
+🧟	مرده متحرک	آخر زمان|آخرالزمان|آدم|اسکلت|بدن|جسد متحرک|زامبی|زن زامبی|وحشتناک|zombie|apocalypse|dead|halloween|horror|scary|undead|walking
+🧟‍♀	مرده متحرک زن	جسد متحرک|زامبی مرد|مرده متحرک مرد|woman zombie|apocalypse|dead|halloween|horror|scary|undead|walking|woman|zombie
+🧟‍♂	مرده متحرک مرد	جسد متحرک|زامبی زن|مرده متحرک زن|man zombie|apocalypse|dead|halloween|horror|man|scary|undead|walking|zombie
+🧠	مغز	باهوش|خردمند|زیرک|عاقل|brain|intelligent|smart
+🧡	قلب نارنجی	نارنجی|orange heart|143|heart|orange
+🧢	کلاه لبه‌دار	کلاه|کلاه بیسبال|نقاب|billed cap|baseball|bent|billed|cap|dad|hat
+🧣	روسری	سرد|شال گردن|گردن|scarf|bundle|cold|neck|up
+🧤	دستکش	دست|gloves|hand
+🧥	پالتو	ژاکت|کاپشن|کت|coat|brr|bundle|cold|jacket|up
+🧦	جوراب	جوراب ساق بلند|socks|stocking
+🧧	پاکت سرخ	اقبال|پاکت پول|پاکت قرمز|پول|جشن چینی|خوش شانس|کادو|لای‌سی|هدیه|هونگ بائو|red envelope|envelope|gift|good|hóngbāo|lai|luck|money|red|see
+🧨	ترقه	آتش|آتش بازی|آتش‌بازی|انفجار|ترقه بازی|ترکیدن|جرقه|دینامیت|ماده منفجره|محترقه|منفجر|مواد منفجره|نور|firecracker|dynamite|explosive|fire|fireworks|light|pop|popping|spark
+🧩	قطعه پازل	پازل|جورچین|جورساز|چسب|چفت|چفت کردن|قطعه|معما|هم چفتی|puzzle piece|clue|interlocking|jigsaw|piece|puzzle
+🧪	لولهٔ آزمایشگاه	آزمایش|آزمایشگاه|دانش|دانشمند|شیمی|شیمی دان|شیمیدان|علم|علوم|لابراتوار|لوله آزمایش|test tube|chemist|chemistry|experiment|lab|science|test|tube
+🧫	ظرف کشت	آزمایشگاه|باکتری|بیولوژی|پتری دیش|دانشمند|زیست شناسی|زیست‌شناس|زیست‌شناسی|کشت میکروب|لابراتوار|میکروب|petri dish|bacteria|biologist|biology|culture|dish|lab|petri
+🧬	دی‌ان‌ای	تکامل|دی ان ای|زندگی|زیست|زیست شناس|زیست شناسی|زیست‌شناس|ژن|ژنتیک|فرگشت|وراثت|dna|biologist|evolution|gene|genetics|life
+🧭	قطب‌نما	جهت|جهت یابی|جهتیابی|رهیابی|قبله نما|قطب نما|مسابقٔ دوصحرایی به‌کمک قطب‌نما|مسیر|مسیریابی|مغناطیس|مغناطیسی|ناوبری|compass|direction|magnetic|navigation|orienteering
+🧮	چرتکه	برآورد|حساب|حساب و کتاب|ماشین حساب|محاسبات|محاسبه|abacus|calculation|calculator
+🧯	کپسول آتش‌نشانی	۱۱۵|آتش|آتش خاموش کن|آتش خاموش‌کن|آتش نشانی|اطفای حریق|خاموش کردن|کپسول آتش نشانی|fire extinguisher|extinguish|extinguisher|fire|quench
+🧰	جعبه‌ابزار	ابزار|تعمیرکار|جعبه|جعبه سرخ|جعبه قرمز|جعبه‌آچار|صندوق|صندوقچه|گنجه|مکانیک|مهندس|toolbox|box|chest|mechanic|red|tool
+🧱	دیوار آجری	آجر|آجری|دیوار|ساروج|سفال|ملاط|brick|bricks|clay|mortar|wall
+🧲	آهن‌ربا	Vote آهن‌ربا|آهنربای نعلی|جاذبه|جذب|حرف یو|قطب مثبت|قطب منفی|مغناطیسی|نعل|نعل اسب|نعلی شکل|magnet|attraction|horseshoe|magnetic|negative|positive|shape|u
+🧳	چمدان	بار بستن|بستن|بسته|بسته بندی|تعطیلات|جامه‌دان|سفر|کیف|کیف چرخدار|مسافرت|luggage|bag|packing|roller|suitcase|travel
+🧴	بطری لوسیون	بطری|شامپو|شیشه لوسیون|ضد آفتاب|ظرف|کرم ضدآفتاب|لوسیون|مرطوب کننده|مرطوب‌کننده|نرم کننده|lotion bottle|bottle|lotion|moisturizer|shampoo|sunscreen
+🧵	نخ	خیاطی|دوخت و دوز|سوزن|قرقره|ماسوره|نخ و سوزن|thread|needle|sewing|spool|string
+🧶	نخ بافندگی	بافتن|بافتنی|بافندگی|توپ|ریسمان|قلاب بافی|قلاب‌بافی|کاموا|گلوله نخ|yarn|ball|crochet|knit
+🧷	سنجاق قفلی	پانک‌راک|پوشک|سنجاق|سوزن|safety pin|diaper|pin|punk|rock|safety
+🧸	تدی خرسه	اسباب بازی|اسباب‌بازی|بازیچه|پشمالو|خرس|عروسک|مخملی|نرم|teddy bear|bear|plaything|plush|stuffed|teddy|toy
+🧹	جارو	آب و جارو|تمیز کردن|تمیزکاری|جادوگر|جارو دستی|جارو زدن|خانه تکانی|ساحره|broom|cleaning|sweeping|witch
+🧺	سبد	پیک نیک|پیک‌نیک|حصیر|سبد شستشو|سبد لباس|کشاورزی|لباسشویی|مزرعه|basket|farming|laundry|picnic
+🧻	رول کاغذ	حوله کاغذی|حولهٔ کاغذی|دستمال توالت|دستمال کاغذی|رول|کاغذ توالت|roll of paper|paper|roll|toilet|towels
+🧼	صابون	بهداشت|تمیز|تمیز کردن|تمیزی|حمام|حمام کردن|ظرف صابون|کف|گلنار|نوار|soap|bar|bathing|clean|cleaning|lather|soapdish
+🧽	لیف حمام	آب کشیدن|اسفنج|پاک کردن|پرمنفذ|تمیز|تمیز کردن|تمیزکاری|جاذب|جذب|خانه تکانی|لیف|sponge|absorbing|cleaning|porous|soak
+🧾	رسید	ثبت|حساب و کتاب|حسابداری|حسابرسی|دفتردار|دفترداری|صورت حساب|صورتحساب|فاکتور|گواهی|مدرک|receipt|accounting|bookkeeping|evidence|invoice|proof
+🧿	نظرقربانی	آبی|جادو|جادو جنبل|چشم بد|چشم حسود|چشم زخم|چشم شور|چشم نظر|سحر|طلسم|مهره|نظر قربانی|nazar amulet|amulet|bead|blue|charm|evil-eye|nazar|talisman
+🩰	کفش باله	باله|رقص|کفش|ballet shoes|ballet|dance|shoes
+🩱	مایو یک‌تکه	لباس حمام|مایو|one-piece swimsuit|bathing|one-piece|suit|swimsuit
+🩲	شورت اسلیپ	شورت|لباس زیر|مایو|یک‌تکه|briefs|bathing|one-piece|suit|swimsuit|underwear
+🩳	شلوارک	شلوار|لباس حمام|لباس زیر|لباس شنا|مایو|shorts|bathing|pants|suit|swimsuit|underwear
+🩴	دمپایی لاانگشتی	دمپایی|دمپایی چوبی لاانگشتی|دمپایی ساحلی|ساحل|صندل|کفش|thong sandal|beach|flip|flop|sandal|sandals|shoe|thong|thongs|zōri
+🩵	قلب آبی کم‌رنگ	آبی|آبی آسمانی|آبی روشن|احساسات|خاص|دوستت دارم|سبزآبی|عشق|علاقه|فیروزه‌ای|قلب|ناز|light blue heart|143|blue|cute|cyan|emotion|heart|ily|light|like|love|sky|special|teal
+🩶	قلب خاکستری	۱۴۳|احساس|خاص|خاکستری|دوستت دارم|رنگ خاکستری لوح|عشق|قلب|نقره‌ای|ویژه|grey heart|143|emotion|gray|grey|heart|ily|love|silver|slate|special
+🩷	قلب صورتی	۱۴۳|احساس|بامزه|خاص|دوست داشتن|دوستت دارم|دوست‌داشتنی|صورتی|عشق|علاقه|قلب|ناز|pink heart|143|adorable|cute|emotion|heart|ily|like|love|pink|special|sweet
+🩸	قطره خون	اهدای خون|پریود|خون|خون‌ریزی|دارو|رگل|صدمه|عادت ماهانه|عادت ماهیانه|قاعدگی|drop of blood|bleed|blood|donation|drop|injury|medicine|menstruation
+🩹	چسب زخم	چسب|adhesive bandage|adhesive|bandage
+🩺	گوشی پزشکی	پزشک|دارو|دکتر|قلب|stethoscope|doctor|heart|medicine
+🩻	اشعه ایکس	استخوان|اسکلت|اشیاء|پرتو ایکس|پزشکی|جمجمه|دکتر|x-ray|bones|doctor|medical|skeleton|skull|xray
+🩼	عصای زیر بغل	آسیب‌دیده|اشیاء|چوب|چوب‌دستی|صدمه|عصا|کمک|کمک حرکت|مجروح|ناتوانی|یاری|crutch|aid|cane|disability|help|hurt|injured|mobility|stick
+🪀	یویو	اسباب‌بازی|نوسان|yo-yo|fluctuate|toy
+🪁	بادبادک	اوج گرفتن|پرواز|kite|fly|soar
+🪂	چتر نجات	پاراسیل|پاراسیلینگ|چتربازی|کایت‌سواری|parachute|hang-glide|parasail|skydive
+🪃	بومرنگ	ابزار|استرالیا|اسلحه|اشیا|بومی|سلاح|شکار|کمانه|واجهش|boomerang|rebound|repercussion|weapon
+🪄	عصای سحرآمیز	جادو|جادوگر|چوبدستی|سحرآمیز|عصای جادویی|magic wand|magic|magician|wand|witch|wizard
+🪅	پینیاتا	آب نبات|پیناتا|پینادا|جشن|جشن گرفتن|سینکو دی مایو|مکزیکی|مهمانی|piñata|candy|celebrate|celebration|cinco|de|festive|mayo|party|pinada|pinata
+🪆	عروسک تودرتو	بابوشکا|تودرتو|روسی|روسیه|عروسک|عروسک چوبی|فعالیت|فعالیت‌ها|ماتروشکا|nesting dolls|babooshka|baboushka|babushka|doll|dolls|matryoshka|nesting|russia
+🪇	ساز جغجغه‌ای	پرکاشن|تکان دادن|جغجغه|چاچا|رقص|ساز|سازهای کوبه‌ای|لرزش|ماراکا|مهمانی|موسیقی|maracas|cha|dance|instrument|music|party|percussion|rattle|shake|shaker
+🪈	فلوت	ارکستر|بادی چوبی|پیکولو|ساز|فلوت‌زن|گروه مارش|گروه موسیقی|موسیقی|نی|نی‌زن|نی‌لبک|flute|band|fife|flautist|instrument|marching|music|orchestra|piccolo|pipe|recorder|woodwind
+🪉	چنگ	ارکستر|خدای عشق|ساز|عشق|موسیقی|harp|cupid|instrument|love|music|orchestra
+🪊	شیپور	جاز|ساز|ساز بادی|غمگین|لغزاندن|موسیقی|trombone|brass|instrument|jazz|music|sad|slide
+🪋	شهاب‌سنگ	آخرالزمان|ستاره|سقوط|سنگ|فضا|گرانش|گوی آتشین|meteor|apocalypse|falling|fireball|gravity|rock|space|star
+🪌	پاک‌کن	اشتباه|برداشتن|پاک کردن|تصحیح|حذف کردن|خطا|لغو کردن|مالیدن|نقاشی|نوشتن|eraser|correction|delete|drawing|erase|error|mistake|remove|rub|undo|writing
+🪍	تور دسته‌دار	تله|توری|جمع کردن|گرفتن|net with handle|catch|collect|mesh|trap
+🪎	صندوق جواهرات	اشیای ارزشمند|پول|ثروت|جایزه|جواهر|جواهرات|طلا|غنیمت|نقره|treasure chest|gem|gold|jewels|loot|money|prize|silver|valuables|wealth
+🪏	بیل	بیلچه|حفر کردن|سوراخ|کج‌بیل|shovel|bury|dig|garden|hole|plant|scoop|snow|spade
+🪐	سیاره حلقه‌دار	دلگیر|زحل|سیاره|ringed planet|planet|ringed|saturn|saturnine
+🪑	صندلی	بشین|بنشین|نشستن|نیمکت|chair|seat|sit
+🪒	ریش‌تراش	اصلاح|تراشیدن|تیز|خودتراش|razor|sharp|shave
+🪓	تبر	تیشه|جدا کردن|چوب|قطع کردن|axe|ax|chop|hatchet|split|wood
+🪔	چراغ دایا	چراغ|چراغ روغنی|چراغ فتیله‌ای|دایا|روغن|فتیله|diya lamp|diya|lamp|light|oil
+🪕	بانجو	ساز|ساز زهی|کمانچه|موسیقی|banjo|music|stringed
+🪖	کلاه‌خود	ارتش|جنگ|جنگجو|سرباز|نظامی|military helmet|army|helmet|military|soldier|war|warrior
+🪗	آکوردئون	آکاردئون|ارغنون|ساز|ساز بادی|موسیقی|accordion|box|concertina|instrument|music|squeeze|squeezebox
+🪘	طبل بلند	ریتم|ساز|ضرب|طبل|کانگا|long drum|beat|conga|drum|instrument|long|rhythm
+🪙	سکه	پول|پولدار|دلار|طلا|فلز|گنجینه|نقره|یورو|coin|dollar|euro|gold|metal|money|rich|silver|treasure
+🪚	اره نجاری	ابزار|اره|چوب‌بُر|نجار|carpentry saw|carpenter|carpentry|cut|lumber|saw|tool|trim
+🪛	پیچ‌گوشتی	ابزار|اشیا|پیچ|پیچ گوشتی|پیچ گوشتی تخت|screwdriver|flathead|handy|screw|tool
+🪜	نردبان	اشیا|بالا رفتن|پله|پلهٔ نردبان|ladder|climb|rung|step
+🪝	قلاب	انحنا|به‌دام انداختن|خمیدگی|گرفتن|نقطه فروش|hook|catch|crook|curve|ensnare|point|selling
+🪞	آینه	آرایش|آینه طبی|انعکاس|بازتاب|منعکس‌کننده|mirror|makeup|reflection|reflector|speculum
+🪟	پنجره	چشم‌انداز|دریچه|شفاف|قاب|هوای تازه|window|air|frame|fresh|opening|transparent|view
+🪠	لوله‌بازکن	اشیا|توالت|دستشویی|لوله باز کن|لوله‌کش|مستراح|مکش|مکینه|plunger|cup|force|plumber|poop|suction|toilet
+🪡	سوزن خیاطی	بخیه|خیاطی|دوختن|سوزن|کوک|گل‌دوزی|نخ|sewing needle|embroidery|needle|sew|sewing|stitches|sutures|tailoring|thread
+🪢	گره	پیچاندن|دوقلو|طناب|کراوات|knot|cord|rope|tangled|tie|twine|twist
+🪣	سطل	بشکه|خمره|دلو|bucket|cask|pail|vat
+🪤	تله موش	پنیر|تله|دام|طعمه|mouse trap|bait|cheese|lure|mouse|mousetrap|snare|trap
+🪥	مسواک	برس|بهداشت|تمیز کردن|حمام|دندان|مربوط به دندان|toothbrush|bathroom|brush|clean|dental|hygiene|teeth|toiletry
+🪦	سنگ قبر	درگذشته|سنگ قبر عمودی|شادروان|گورستان|مرحوم|مرده|مرگ|مقبره|یادبود|یادمان|headstone|cemetery|dead|grave|graveyard|memorial|rip|tomb|tombstone
+🪧	پلاکارد	اعتراض|اعتصاب|اعلامیه|پلاک|تظاهرات|علامت|نشانه|placard|card|demonstration|notice|picket|plaque|protest|sign
+🪨	صخره	تخته سنگ|جامد|زمخت|سفت|سفر|سنگ|سنگین|قلوه سنگ|محکم|مسافرت و مکان‌ها|rock|boulder|heavy|solid|stone|tough
+🪩	توپ آینه‌ای	آینه|توپ|توپ چرخنده دیسکو|درخشش|دیسکو|رقص|رقص نور دیسکو|فعالیت‌ها|مهمانی|mirror ball|ball|dance|disco|glitter|mirror|party
+🪪	کارت شناسایی	اشیا‌ء|امنیت|برگه هویت|شناسنامه|شناسه|گواهینامه|مجوز|مدرک|مدرک شناسایی|هویت|identification card|card|credentials|document|id|identification|license|security
+🪫	باتری ضعیف	اشیاء|الکترونیکی|انرژی ضعیف|باتری|باتری خالی|تخلیه شارژ|تخلیه‌شده|low battery|battery|drained|electronic|energy|low|power
+🪬	خمسه	اقبال|بخت|پنجه|چشم زخم|دست|طلسم|فاطمه|کف دست|محافظت|مریم|هدایت|hamsa|amulet|fatima|fortune|guide|hand|mary|miriam|palm|protect|protection
+🪭	بادبزن	تق تق|خجالتی|خنک|خنک کردن|رقص|سرمایش|گرم|لرزش|folding hand fan|clack|clap|cool|cooling|dance|fan|flirt|flutter|folding|hand|hot|shy
+🪮	شانه جداکننده	آفریقایی|جارو|جدا کردن|جداکردن|جداکننده|شانه|مدل موی آفریقایی|مو|موی چتری آفریقایی|hair pick|afro|comb|groom|hair|pick
+🪯	خندا	آیین|اعتقاد|باور|خالسا|خاندا|دیگ و تیغ و فتح|سیک|مذهب|khanda|deg|fateh|khalsa|religion|sikh|sikhism|tegh
+🪰	مگس	بیماری|پوسیدن|تسه تسه|جاندار|جانور|حشره|حیوان|خرمگس|طبیعت|کرم حشره|مگس بطری فیروزه‌ای|مگس خانگی|fly|animal|disease|insect|maggot|pest|rotting
+🪱	کرم	انگل|جاندار|جانور|حیوان|طبیعت|کرم حلقوی|کرم خاکی|worm|animal|annelid|earthworm|parasite
+🪲	سوسک	جاندار|جانور|حشره|حیوان|سرگین غلتانک|طبیعت|قاب بالان|قاب‌بالان|beetle|animal|bug|insect
+🪳	سوسک حمام	بی‌ریخت|جاندار|جانور|حشره|حیوان|سوسک|طبیعت|cockroach|animal|insect|pest|roach
+🪴	گیاه گلدانی	بی‌ثمر|تزیین|خانه|دکور|رشد|طبیعت|کسل‌کننده|گل|گل و گیاه|گلخانه|گلدان|گیاه|مراقبت|potted plant|decor|grow|house|nurturing|plant|pot|potted
+🪵	چوب	الوار|تیر|کنده|wood|log|lumber|timber
+🪶	پَر	بال|بال و پَر|پر|پرنده|پرواز|جانور|حیوان|سَبُک|طبیعت|feather|bird|flight|light|plumage
+🪷	نیلوفر	آراستگی|آرامش|بودایی|حیوانات|خلوص|زیبایی|صلح|طبیعت|گل|لوتوس|متانت|نیلوفر آبی|هند|هندو|ویتنام|lotus|beauty|buddhism|calm|flower|hinduism|peace|purity|serenity
+🪸	مرجان	آبسنگ|اقیانوس|تغییرات آب‌وهوایی|حیوانات|دریا|صخره|طبیعت|coral|change|climate|ocean|reef|sea
+🪹	آشیانه خالی	آشیانه|پرنده|حیوانات|خانه|شاخه|طبیعت|لانه کردن|empty nest|branch|empty|home|nest|nesting
+🪺	آشیانه با تخم	آشیانه|پرنده|تخم|تخم‌ها|حیوانات|شاخه|طبیعت|لانه کردن|nest with eggs|bird|branch|egg|eggs|nest|nesting
+🪻	سنبل	استوخودوس|اسطوخودوس|بنفش|بنفشه|بهار|درختچه|شکوفه|گل|گل میمون|گیاه|لوپن|مامیران آبی|نیلی|یاس|یاسی|hyacinth|bloom|bluebonnet|flower|indigo|lavender|lilac|lupine|plant|purple|shrub|snapdragon|spring|violet
+🪼	عروس دریایی	آبزی|آبزیان|آکواریوم|اقیانوس|بی‌مهره|پلانکتون|جواهرنشان|حیوان|دریا|دریایی|سوختن|شاخک|عروس|لزج|نیش|نیش‌دار|jellyfish|animal|aquarium|burn|invertebrate|jelly|life|marine|ocean|ouch|plankton|sea|sting|stinger|tentacles
+🪽	بال	آسمانی|اساطیر|اوج گرفتن|پرواز|پرواز کردن|صعود|فرشته|فرشته‌گون|هوانوردی|wing|angelic|ascend|aviation|bird|fly|flying|heavenly|mythology|soar
+🪾	درخت بدون برگ	بی‌ثمر|خشکسالی|درخت بی‌برگ|زمستان|leafless tree|bare|barren|branches|dead|drought|leafless|tree|trunk|winter|wood
+🪿	غاز	احمق|اردک|پرنده|حیوان|خنگ|دسته|صدای غاز|مرغابی|goose|animal|bird|duck|flock|fowl|gaggle|gander|geese|honk|ornithology|silly
+🫀	قلب	اندام|بدن|تپش|دل|سرخ|ضربان قلب|عضو|قلب واقعی|کالبدشناسی|مرکز|نبض|anatomical heart|anatomical|beat|cardiology|heart|heartbeat|organ|pulse|real|red
+🫁	ریه	افراد|اندام|انسان|بازدم|بدن|تنفس|دستگاه تنفسی|دم|دم و بازدم|شش|شش‌ها|فرد|نفس|lungs|breath|breathe|exhalation|inhalation|lung|organ|respiration
+🫂	درآغوش گرفتن	آغوش|انسان|بدن|بغل|بغل کردن|تشکر|خداحافظ|خداحافظی|دوستی|راحتی|روبوسی|سلام|عشق|محبت|مردم|people hugging|comfort|embrace|farewell|friendship|goodbye|hello|hug|hugging|love|people|thanks
+🫃	مرد باردار	افراد|باد کرده|باردار|بدن|پر|پرخور|پرخوری|پرخوری کردن|شکم|شکم برآمده|مرد|pregnant man|belly|bloated|full|man|overeat|pregnant
+🫄	آدم باردار	افراد|باد کرده|باردار|بدن|پر|پرخور|پرخوری|پرخوری کردن|شکم|pregnant person|belly|bloated|full|overeat|person|pregnant|stuffed
+🫅	آدم تاج‌دار	اشراف|افراد|بدن|پادشاه|پادشاهی|تاج|سلطنتی|شاه|شاهانه|ملکه|person with crown|crown|monarch|noble|person|regal|royal|royalty
+🫆	اثر انگشت	ایمنی|پزشکی قانونی|هویت|fingerprint|clue|crime|detective|forensics|identity|mystery|print|safety|trace
+🫈	جانور پشمالو	آدم وحشی|پاگنده|پشمالو|جنگل|ساسکواچ|غول‌پیکر|نهان‌جاندار|یتی|hairy creature|bigfoot|cryptid|forest|giant|hairy|sasquatch|woodwose|yeti
+🫌	پروانه شهریار	امید|تغییر|حشره|دگردیسی|دگرگونی|شکننده|لارو پروانه|مهاجرت|monarch butterfly|caterpillar|change|fragile|hope|insect|metamorphosis|migration|transformation
+🫍	نهنگ قاتل	اقیانوس|دریازی|نهنگ|orca|marine|ocean|whale
+🫎	موس	پستاندار|حیوان|شاخ|گوزن|گوزن شمالی|moose|alces|animal|antlers|elk|mammal
+🫏	الاغ	پستاندار|حیوان|شیهه|قاطر|کره الاغ|کله‌شق|لگد|donkey|animal|ass|burro|hinny|mammal|mule|stubborn
+🫐	توت آبی	آبی|تمشک آبی|توت|توت‌آبی|سیاه گیله|غذا|قره‌گیله|میوه|blueberries|berries|berry|bilberry|blue|blueberry|food|fruit
+🫑	فلفل دلمه‌ای	سبزیجات|غذا|فلفل|فلفل سبز|bell pepper|bell|capsicum|food|pepper|vegetable
+🫒	زیتون	غذا|olive|food
+🫓	نان مسطح	آره پا|آره‌پا|پیتا|غذا|غذا و آشامیدنی|گوردیتا|لواش|نان|flatbread|arepa|bread|food|gordita|lavash|naan|pita
+🫔	تامال	پانونها|غذا|لقمه|مکزیکی|tamale|food|mexican|pamonha|wrapped
+🫕	فوندو	آب شده|پنیر|سوییس|شکلات|غذا|قابلمه|fondue|cheese|chocolate|food|melted|pot|ski
+🫖	قوری	چای|دم کردن|غذا|قوریِ‌چای|نوشیدن|teapot|brew|drink|food|pot|tea
+🫗	ریختن مایع	آب|اتفاقی|تصادف|خالی کردن|خوراک|ریختن|سر رفتن|غذا|لیوان|نوشابه|نوشیدنی|وای|pouring liquid|accident|drink|empty|glass|liquid|oops|pour|pouring|spill|water
+🫘	لوبیا	حبوبات|خوراک|غذا|کلیه|کوچک|نوشیدنی|beans|food|kidney|legume|small
+🫙	شیشه دهان‌گشاد	ادویه|تهی|خالی|خوراک|سس|ظرف شیشه‌ای|غذا|قوطی|مغازه|نوشیدنی|jar|condiment|container|empty|nothing|sauce|store
+🫚	زنجبیل	آبجو|ادویه|تندرستی|داروی گیاهی|ریشه|زنجفیل|سلامت|طبیعی|گیاه|ginger root|beer|ginger|health|herb|natural|root|spice
+🫛	نخودفرنگی	حبوبات|دولپه‌ای|ساقه لوبیا|سبزیجات|سویا|سویای سبز|غلاف|لوبیا|نخود|pea pod|beans|beanstalk|edamame|legume|pea|pod|soybean|vegetable|veggie
+🫜	سبزیجات ریشه‌ای	باغچه|چغندر|ریشه|سبزیجات|شلغم|root vegetable|beet|food|garden|radish|root|salad|turnip|vegetable|vegetarian
+🫝	خیارشور	آب نمک|تخمیر|چاشنی|چاشنی ترش|خیارسبز|خیارشور کوچک|دردسر|pickle|brine|condiment|cucumber|ferment|gherkin|relish|trouble
+🫟	لکه رنگ	پاشیدن|جشنواره رنگ|رنگ|لکه|splatter|drip|holi|ink|liquid|mess|paint|spill|stain
+🫠	چهره درحال ذوب شدن	آب شدن|احساسات|حل شدن|داغ|ذوب شدن|شرمنده|شکلک|کنایه|کنایه‌آمیز|گرما|مایع|ناپدید شدن|هاها|melting face|disappear|dissolve|embarrassed|face|haha|heat|hot|liquid|lol|melt|melting|sarcasm|sarcastic
+🫡	چهره سلام‌کنان	آفتابی|احترام|احساسات|افراد|اوکی|بله|بله خانم|بله قربان|سلام|سلام نظامی|شکلک|موفق باشید|saluting face|face|good|luck|ma’am|ok|respect|salute|saluting|sir|troops|yes
+🫢	چهره با چشمان باز و دست روی دهان	آه خدای من|احساسات|ترس|حیرت|خجالت|سکوت|شکلک|شگفتی|شوکه شدن|غافلگیری|مبهوت|ناباوری|face with open eyes and hand over mouth|amazement|awe|disbelief|embarrass|eyes|face|gasp|hand|mouth|omg|open|over|quiet|scared|shock|surprise
+🫣	چهره با نگاه دزدکی	احساسات|پنهان شدن|پنهان کردن|ترسیده|خجالت کشیدن|خجالتی|خیره شدن|دید زدن|زیرچشمی|شرمندگی|شرمنده|شکلک|شیفته|عواطف|نگاه دزدکی|face with peeking eye|captivated|embarrass|eye|face|hide|hiding|peek|peeking|peep|scared|shy|stare
+🫤	صورت با دهان کج	بی‌تفاوت|حالا هر چی|دهان|سرخوردگی|سرخورده|سردرگم|سردرگمی|شک و تردید|شکاک|صورتک|کج|مشکوک|مهم نیست|ناامید|نامطمئن|face with diagonal mouth|confused|confusion|diagonal|disappointed|doubt|doubtful|face|frustrated|frustration|meh|mouth|skeptical|unsure|whatever|wtv
+🫥	چهره با خط‌چین	احساسات|افسرده|برایم مهم نیست|برون‌گرا|پنهان|حالا که چی|حالا هر چی|شکلک|ناپدید|نامرئی|dotted line face|depressed|disappear|dotted|face|hidden|hide|introvert|invisible|line|meh|whatever|wtv
+🫦	گازگرفتن لب	بوسه|ترس|دلواپس|سکسی|عشوه‌گری|عصبی|گاز گرفتن|لب|لوندی|مضطرب|معاشقه|نگران|نگرانی|biting lip|anxious|bite|biting|fear|flirt|flirting|kiss|lip|lipstick|nervous|sexy|uncomfortable|worried|worry
+🫧	حباب	آروغ|اشیاء|تمیزی|حباب‌ها|زیر آب|شناور|صابون|مروارید|bubbles|bubble|burp|clean|floating|pearl|soap|underwater
+🫨	چهره لرزان	ارتعاش|تعجب|دیوانه|زلزله|شگفت‌زده|شگفتی|شوک|صورت|گیج|لرزان|لرزش|متعجب|مرتعش|وای|وحشت|shaking face|crazy|daze|earthquake|face|omg|panic|shaking|shock|surprise|vibrate|whoa|wow
+🫩	چهره با چشمان پف‌آلود	بی‌رمق|چهره با چشمان پف‌کرده|خسته|خواب‌آلود|face with bags under eyes|bags|bored|exhausted|eyes|face|fatigued|late|sleepy|tired|weary
+🫪	صورت درهم‌ریخته	آسیب‌پذیر|پف‌کرده|شوکه‌شده|متعجب|نگرانی|وحشت|distorted face|anxiety|bloated|panic|shocked|surprised|vulnerable
+🫫	صورت ترک‌خورده	آشکار شدن|پنهان‌سازی|تاب‌آوری|تنش|دگرگونی|شکستن|فروپاشی|cracking face|breaking|crumbling|masking|resilience|reveal|tension|transformation
+🫯	گردوخاک جنگ و جدال	بحث و جدل|جنجال|جنگ|غوغا|کُشتی|کشمکش|مباحثه|مخالفت|fight cloud|argument|brawl|debate|disagreement|fight|ruckus|wrestle
+🫰	دست با انگشت اشاره و شست متقاطع	افراد|بدن|بشکن|پول|ثروت|دست|عشق|قلب|گران|hand with index finger and thumb crossed|<3|crossed|expensive|finger|hand|heart|index|love|money|snap|thumb
+🫱	دست به سمت راست	افراد|بدن|به سمت راست|تکان دادن|دست|دست دادن|راست|رسیدن|نگه داشتن|rightwards hand|hand|handshake|hold|reach|right|rightward|rightwards|shake
+🫲	دست به سمت چپ	افراد|بدن|به سمت چپ|تکان دادن|چپ|دست|دست دادن|رسیدن|نگه داشتن|leftwards hand|hand|handshake|hold|left|leftward|leftwards|reach|shake
+🫳	کف دست به پایین	افتادن|افتاده|افراد|انداختن|بدن|برداشتن|بلند کردن|دست|رها کردن|کیش کردن|مرخص کردن|palm down hand|dismiss|down|drop|dropped|hand|palm|pick|shoo|up
+🫴	کف دست به بالا	افراد|بدن|برداشتن|بلند کردن|به من بگو|بیا|پیشنهاد|تعارف|دست|فراخواندن|گرفتن|نگه داشتن|نمی‌دانم|palm up hand|beckon|catch|come|hand|hold|know|lift|me|offer|palm|tell
+🫵	اشاره به بیننده	اشاره|اشاره کردن|افراد|انگشت|بدن|تو|دست|سقلمه|سیخونک زدن|شما|index pointing at the viewer|at|finger|hand|index|pointing|poke|viewer|you
+🫶	شکل قلب با دست	افراد|بدن|دست‌ها|دوستت دارم|عاشقتم|عشق|قلب|heart hands|<3|hands|heart|love|you
+🫷	دست فشاردهنده به سمت چپ	امتناع|انتظار|ایست|بزن قدش|توقف|دست|رد کردن|سمت چپ|صبر کردن|فشار|مسدود کردن|منتظر بمان|هل دادن|leftwards pushing hand|block|five|halt|hand|high|hold|leftward|leftwards|pause|push|pushing|refuse|slap|stop|wait
+🫸	دست فشاردهنده به سمت راست	امتناع|انتظار|بزن قدش|توقف|رد کردن|سمت راست|صبر کردن|فشار|مسدود کردن|منتظر بمان|rightwards pushing hand|block|five|halt|hand|high|hold|pause|push|pushing|refuse|rightward|rightwards|slap|stop|wait
+🫹	شست به سمت چپ	آن|اشاره|این|چپ|خنثی|گرفتن|leftwards thumb sign|grip|left|neutral|point|that|this
+🫺	شست به سمت راست	آن|اشاره|این|خنثی|راست|گرفتن|rightwards thumb sign|grip|neutral|point|right|that|this

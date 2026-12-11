@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Keyboard android:keyWidth="10.000002%p" android:keyHeight="8.000004%p" android:horizontalGap="0.0px"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <Row>
+        <Key android:codes="@integer/Keys_Multi_11" android:keyEdgeFlags="left" android:keyLabel="&lt;" />
+        <Key android:codes="@integer/Keys_Multi_12" android:keyLabel=">" />
+        <Key android:codes="@integer/Keys_Multi_14" android:keyLabel="/" />
+        <Key android:codes="@integer/Keys_Multi_15" android:keyLabel="\\" />
+        <Key android:codes="@integer/Keys_Multi_16" android:keyLabel="(" />
+        <Key android:codes="@integer/Keys_Multi_17" android:keyEdgeFlags="right" android:keyLabel=")" />
+        <Key android:codes="@integer/Keys_Multi_19" android:keyEdgeFlags="right" android:keyLabel="123" />
+    </Row>
+    <Row>
+        <Key android:codes="@integer/Keys_Multi_1" android:keyEdgeFlags="left" android:keyLabel="," />
+        <Key android:codes="@integer/Keys_Multi_2" android:keyLabel="\?" />
+        <Key android:codes="@integer/Keys_Multi_3" android:keyLabel="!" />
+        <Key android:codes="@integer/Keys_Multi_4" android:keyLabel="`" />
+        <Key android:codes="@integer/Keys_Multi_13" android:keyLabel="|" />
+        <Key android:codes="@integer/Keys_Multi_5" android:keyLabel="\@" />
+        <Key android:codes="@integer/Keys_Multi_20" android:keyEdgeFlags="right" android:keyLabel="ⓐ⒝" />
+    </Row>
+    <Row>
+        <Key android:codes="@integer/Keys_Multi_6" android:keyEdgeFlags="left" android:keyIcon="@drawable/key_cp" />
+        <Key android:codes="@integer/Keys_Multi_7" android:keyIcon="@drawable/key_paste" />
+        <Key android:codes="@integer/Keys_Multi_8" android:keyIcon="@drawable/key_mic" />
+        <Key android:codes="@integer/Keys_Multi_9" android:keyIcon="@drawable/key_smile" />
+        <Key android:codes="@integer/Keys_Multi_10" android:keyIcon="@drawable/key_setting" />
+        <Key android:codes="@integer/Keys_Multi_21" android:keyEdgeFlags="right" android:keyLabel="aA" />
+    </Row>
+</Keyboard>

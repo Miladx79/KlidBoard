@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Keyboard android:keyWidth="10.000002%p" android:keyHeight="@dimen/key_height"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:rk="http://schemas.android.com/apk/res-auto">
+    <Row android:keyHeight="0.0px" android:horizontalGap="0.0px" android:verticalGap="5.0dip" />
+    <Row android:keyWidth="9.099997%p" android:keyHeight="@dimen/key_height_num" android:rowEdgeFlags="top">
+        <Key android:codes="@integer/Keys_Key_1_fa" android:keyEdgeFlags="left" android:keyLabel="۱" rk:bgnum="true" rk:nhideable="true" />
+        <Key android:codes="@integer/Keys_Key_2_fa" android:keyLabel="۲" rk:bgnum="true" rk:nhideable="true" />
+        <Key android:codes="@integer/Keys_Key_3_fa" android:keyLabel="۳" rk:bgnum="true" rk:nhideable="true" />
+        <Key android:codes="@integer/Keys_Key_4_fa" android:keyLabel="۴" rk:bgnum="true" rk:nhideable="true" />
+        <Key android:codes="@integer/Keys_Key_5_fa" android:keyLabel="۵" rk:bgnum="true" rk:nhideable="true" />
+        <Key android:codes="@integer/Keys_Key_6_fa" android:keyLabel="۶" rk:bgnum="true" rk:nhideable="true" />
+        <Key android:codes="@integer/Keys_Key_7_fa" android:keyLabel="۷" rk:bgnum="true" rk:nhideable="true" />
+        <Key android:codes="@integer/Keys_Key_8_fa" android:keyLabel="۸" rk:bgnum="true" rk:nhideable="true" />
+        <Key android:codes="@integer/Keys_Key_9_fa" android:keyLabel="۹" rk:bgnum="true" rk:nhideable="true" />
+        <Key android:codes="@integer/Keys_Key_0_fa" android:popupKeyboard="@xml/popup_fill" android:keyLabel="۰" rk:bgnum="true" rk:nhideable="true" />
+        <Key android:codes="@integer/Keys_Char_NimFasele" android:keyEdgeFlags="right" android:isModifier="true" android:isSticky="true" android:keyIcon="@drawable/key_nimf" rk:bgc="true" rk:nhideable="true" />
+    </Row>
+    <Row android:keyHeight="0.0px" android:horizontalGap="0.0px" android:verticalGap="2.0dip" />
+    <Row>
+        <Key android:codes="1589" android:popupKeyboard="@xml/popup" android:popupCharacters="ضڝڞۻ" android:keyEdgeFlags="left" android:keyLabel="ص" />
+        <Key android:codes="1602" android:popupKeyboard="@xml/popup" android:popupCharacters="ڧڨ" android:keyLabel="ق" />
+        <Key android:codes="1601" android:popupKeyboard="@xml/popup" android:popupCharacters="ْڢڣڤݠݡڥڦ" android:keyLabel="ف" />
+        <Key android:codes="1594" android:popupKeyboard="@xml/popup" android:popupCharacters="ݟݞݝۼ؏" android:keyLabel="غ" />
+        <Key android:codes="1593" android:keyLabel="ع" />
+        <Key android:codes="1607" android:popupKeyboard="@xml/popup" android:popupCharacters="ةھہۀ" android:keyLabel="ه" />
+        <Key android:codes="1582" android:popupKeyboard="@xml/popup" android:popupCharacters="ڂݗ" android:keyLabel="خ" />
+        <Key android:codes="1581" android:popupKeyboard="@xml/popup" android:popupCharacters="ځ" android:keyLabel="ح" />
+        <Key android:codes="1580" android:popupKeyboard="@xml/popup" android:popupCharacters="ڃڄ" android:keyLabel="ج" />
+        <Key android:codes="1670" android:popupKeyboard="@xml/popup" android:popupCharacters="ڇڅڿݘ" android:keyEdgeFlags="right" android:keyLabel="چ" />
+    </Row>
+    <Row>
+        <Key android:codes="1588" android:popupKeyboard="@xml/popup" android:popupCharacters="ݜۺ" android:keyEdgeFlags="left" android:keyLabel="ش" />
+        <Key android:codes="1587" android:popupKeyboard="@xml/popup" android:popupCharacters="ښڛݭ" android:keyLabel="س" />
+        <Key android:codes="1740" android:popupKeyboard="@xml/popup" android:popupCharacters="؁ےيئێۍ" android:keyLabel="ى" />
+        <Key android:codes="1576" android:popupKeyboard="@xml/popup" android:popupCharacters="ݔٮٻݕٹ" android:keyLabel="ب" />
+        <Key android:codes="1604" android:popupKeyboard="@xml/popup" android:popupCharacters="ڵݪڷڸڶ" android:keyLabel="ل" />
+        <Key android:codes="1575" android:popupKeyboard="@xml/popup" android:popupCharacters="إأءاٵآ" android:keyLabel="ا" />
+        <Key android:codes="1578" android:popupKeyboard="@xml/popup_te_htc" android:keyLabel="ت" />
+        <Key android:codes="1606" android:popupKeyboard="@xml/popup" android:popupCharacters="ݧݩڹںڽ" android:keyLabel="ن" />
+        <Key android:codes="1605" android:popupKeyboard="@xml/popup" android:popupCharacters="ݥݦ" android:keyLabel="م" />
+        <Key android:codes="1705" android:popupKeyboard="@xml/popup" android:popupCharacters="ݢݣݤڬڭكڪئ" android:keyEdgeFlags="right" android:keyLabel="ک" />
+    </Row>
+    <Row>
+        <Key android:horizontalGap="2.4999976%p" android:codes="1591" android:popupKeyboard="@xml/popup" android:popupCharacters="ڟظ" android:keyEdgeFlags="left" android:keyLabel="ط" />
+        <Key android:codes="1586" android:popupKeyboard="@xml/popup" android:popupCharacters="ڗڙژݫ" android:keyLabel="ز" />
+        <Key android:codes="1585" android:popupKeyboard="@xml/popup" android:popupCharacters="ڕࢪڔږ" android:keyLabel="ر" />
+        <Key android:codes="1584" android:popupKeyboard="@xml/popup" android:popupCharacters="כڊڋڌڍڎڐ" android:keyLabel="ذ" />
+        <Key android:codes="1583" android:keyLabel="د" />
+        <Key android:codes="1662" android:popupKeyboard="@xml/popup" android:popupCharacters="ݐݒڀ" android:keyLabel="پ" />
+        <Key android:codes="1608" android:popupKeyboard="@xml/popup" android:popupCharacters="ۅۊۋۏؤۆࢱ" android:keyLabel="و" />
+        <Key android:codes="1711" android:popupKeyboard="@xml/popup" android:popupCharacters="ڱڲڳڴء" android:keyLabel="گ" />
+        <Key android:keyWidth="17.499996%p" android:codes="-5" android:keyEdgeFlags="right" android:isModifier="true" android:isRepeatable="true" android:keyIcon="@drawable/key_delete" rk:bgc="true" />
+    </Row>
+    <Row android:id="@id/row_voice" android:verticalGap="0.0dip" android:rowEdgeFlags="bottom">
+        <Key android:keyWidth="10.000002%p" android:codes="@integer/Keys_Func_Custom_CHMode" android:popupKeyboard="@xml/popup_fill" android:keyEdgeFlags="left" android:keyLabel="نماد" rk:bgc="true" />
+        <Key android:keyWidth="10.000002%p" android:codes="@integer/Keys_Func_Custom_CHLang" android:keyLabel="Ab" rk:bgc="true" />
+        <Key android:keyWidth="0.0%p" android:codes="@integer/Keys_Func_Mic" android:popupKeyboard="@xml/popup_fill" />
+        <Key android:keyWidth="10.000002%p" android:codes="@integer/Keys_Func_Multi_fa" android:popupKeyboard="@xml/popup_multi_fa" android:keyIcon="@drawable/key_mic" rk:bgc="true" rk:pos="1" />
+        <Key android:keyWidth="10.000002%p" android:codes="@integer/Keys_Func_Custom_Space" android:keyIcon="@drawable/key_space" />
+        <Key android:keyWidth="10.000002%p" android:codes="@integer/Keys_Func_Multi_fa" android:popupKeyboard="@xml/popup_multi_fa" android:keyIcon="@drawable/key_mic" rk:bgc="true" rk:pos="2" />
+        <Key android:keyWidth="10.000002%p" android:codes="46" android:popupKeyboard="@xml/popup_erab" android:keyLabel="." rk:bgc="true" />
+        <Key android:keyWidth="10.000002%p" android:codes="10" android:keyEdgeFlags="right" android:keyIcon="@drawable/key_enter" rk:bgc="true" rk:pos="3" />
+    </Row>
+    <Row android:keyHeight="0.0px" android:horizontalGap="0.0px" android:verticalGap="7.0dip" />
+</Keyboard>
