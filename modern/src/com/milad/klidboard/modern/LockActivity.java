@@ -400,7 +400,7 @@ public class LockActivity extends Activity {
                 return;
             }
             if (AppLock.setSecret(this, type, s)) {
-                AppLock.unlocked(this);
+                AppLock.unlocked(this, fromKeyboard);
                 done = true;
                 setResult(RESULT_OK);
                 finish();
@@ -439,7 +439,7 @@ public class LockActivity extends Activity {
 
     private void success() {
         done = true;
-        AppLock.unlocked(this);
+        AppLock.unlocked(this, fromKeyboard);
         int others = startMissed;
         long last = AppLock.missedLast(this);
         AppLock.clearMissed(this);

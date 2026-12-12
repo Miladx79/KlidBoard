@@ -180,7 +180,7 @@ public class LockSettings extends Activity {
         Ui.show(new AlertDialog.Builder(this).setTitle(Lang.t("دوباره قفل بشه")).setSingleChoiceItems(n, cur, new DialogInterface.OnClickListener() {
             @Override public void onClick(DialogInterface d, int w) {
                 AppLock.setTimeout(LockSettings.this, t[w]);
-                AppLock.unlocked(LockSettings.this);
+                AppLock.unlocked(LockSettings.this, false);
                 d.dismiss();
                 build();
             }

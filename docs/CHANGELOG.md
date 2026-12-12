@@ -4,6 +4,7 @@
 ### Fixed
 - Quick Info lock: closing the keyboard (back, home, switching apps or chats) now hides locked items and locks again right away; before, an unlocked category could stay open until the keyboard left the text field.
 - A lock screen closed without unlocking no longer keeps a half-open session around.
+- App lock: unlocking Quick Info from the keyboard no longer unlocks the Klid Board app (each side now asks on its own).
 
 ### New
 - Real logos instead of letters for Digikala, Snapp, Divar, Torob, Aparat, Filimo, Namava, Bale, Eitaa, Rubika, Soroush, Irancell, Hamrah-e Aval, RighTel, Microsoft, LinkedIn, Xbox, Amazon, ChatGPT, Outlook, Yahoo, Yandex, AOL, Fastmail and every exchange and wallet.

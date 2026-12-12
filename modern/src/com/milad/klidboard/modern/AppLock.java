@@ -240,11 +240,12 @@ public final class AppLock {
 
     // ------------------------------------------------------------------ sessions
 
-    static void unlocked(Context c) {
+    /** Opens only the side that was unlocked: the keyboard's Quick Info never opens the app, and the other way round. */
+    static void unlocked(Context c, boolean fromKeyboard) {
         long t = timeout(c), now = SystemClock.elapsedRealtime();
         long until = t <= 0 ? Long.MAX_VALUE : now + t;
-        sAppUntil = until;
-        sQiUntil = until;
+        if (fromKeyboard) sQiUntil = until;
+        else sAppUntil = until;
     }
 
     static boolean appOpen() {
