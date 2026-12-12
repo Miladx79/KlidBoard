@@ -6,6 +6,8 @@ import cairosvg
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 sys.path.insert(0, os.path.dirname(__file__))
 from brands import BANKS, NETS, COINS, SI_COIN, LETTER_COIN, SPOT_ALIAS
+from brands_more import MAIL, APP, EX, NEW_COINS, SYM
+import json, urllib.request
 
 EXT, REPO = sys.argv[1], sys.argv[2]
 OUT = os.path.join(REPO, "app/res/drawable-nodpi")
@@ -56,8 +58,68 @@ def letters(txt, col):
     d.text(((S - w) / 2, S / 2 - 28 if len(t) <= 3 else S / 2 - 22), t, fill=(255, 255, 255, 255), font=f)
     return base
 
-def save(name, im):
-    im.save(os.path.join(OUT, name + ".png"), optimize=True)
+def save(name, im, small=False):
+    if small: im = im.resize((96, 96), Image.LANCZOS)
+    try:
+        q = im.quantize(colors=128, method=Image.Quantize.FASTOCTREE)
+        q.save(os.path.join(OUT, name + ".png"), optimize=True)
+    except Exception:
+        im.save(os.path.join(OUT, name + ".png"), optimize=True)
+
+def si(slug):
+    p = os.path.join(EXT, "si_%s.svg" % slug)
+    if not os.path.exists(p):
+        data = urllib.request.urlopen("https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/%s.svg" % slug).read()
+        if b"<svg" not in data: raise IOError(slug)
+        open(p, "wb").write(data)
+    return p
+
+def ms(sym):
+    p = os.path.join(EXT, "ms_%s.svg" % sym)
+    if not os.path.exists(p):
+        u = "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/web/%s/materialsymbolsrounded/%s_fill1_24px.svg" % (sym, sym)
+        open(p, "wb").write(urllib.request.urlopen(u).read())
+    return p
+
+def luma(col):
+    r, g, b = hexc(col)
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
+
+FA_FONT = os.path.join(REPO, "app/res/font/vazirmatn.ttf")
+
+def letters2(txt, col):
+    base = disc(hexc(col))
+    d = ImageDraw.Draw(base)
+    fa = any("\u0600" <= ch <= "\u06ff" for ch in txt)
+    n = len(txt)
+    sz = (70 if fa else 64 if n == 1 else 50 if n == 2 else 40) * S // 144
+    f = ImageFont.truetype(FA_FONT if fa else "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", sz)
+    if fa:
+        try: f.set_variation_by_name("Bold")
+        except Exception: pass
+    fill = (17, 17, 17, 255) if luma(col) > 0.72 else (255, 255, 255, 255)
+    bb = d.textbbox((0, 0), txt, font=f)
+    d.text(((S - (bb[2] - bb[0])) / 2 - bb[0], (S - (bb[3] - bb[1])) / 2 - bb[1]), txt, fill=fill, font=f)
+    return base
+
+def logo_badge(slug, col, txt=None):
+    try:
+        return logo_badge0(slug, col)
+    except Exception as e:
+        print("logo fallback", slug, e)
+        return letters2(txt or slug[:1].upper(), col)
+
+def logo_badge0(slug, col):
+    if luma(col) > 0.72:
+        logo = fit(svg_png(si(slug), 512, 512, recolor="#111111"), int(S * 0.56))
+        return paste_center(disc(hexc(col)), logo)
+    c = col if col != "#000000" else "#111111"
+    logo = fit(svg_png(si(slug), 512, 512, recolor=c), int(S * 0.56))
+    return paste_center(disc((255, 255, 255), hexc(c), 4), logo)
+
+def glyph_badge(sym, col):
+    g = fit(svg_png(ms(sym), 512, 512, recolor="#FFFFFF"), int(S * 0.56))
+    return paste_center(disc(hexc(col)), g)
 
 rows = []
 zeg = os.path.join(EXT, "logos-per-banks/SVG Assets/Bank/Color")
@@ -114,15 +176,43 @@ for key, title in COINS:
     save("km_br_coin_" + key.replace("1", "one"), im)
     rows.append(("coin", key, title, title, col, "", ""))
 
+# 3.10.0: every coin of the CC0 icon set (smaller badges), newer coins as lettered badges
+known = {r[1] for r in rows if r[0] == "coin"}
+man = json.load(open(os.path.join(EXT, "cryptocurrency-icons/manifest.json")))
+for m in man:
+    k = m["symbol"].lower()
+    f = os.path.join(spot, k + ".svg")
+    if k in known or not os.path.exists(f) or not re.match(r"^[a-z0-9]+$", k) or k[0].isdigit(): continue
+    known.add(k)
+    save("km_br_coin_" + k.replace("1", "one"), svg_png(f, S, S), small=True)
+    rows.append(("coin", k, m["name"], m["name"], m.get("color", "#888888").upper()[:7], "", ""))
+for k, name, col in NEW_COINS:
+    if k in known: continue
+    known.add(k)
+    save("km_br_coin_" + k.replace("1", "one"), letters2(k.upper()[:4], col), small=True)
+    rows.append(("coin", k, name, name, col, "", ""))
+for key, fa, en, slug, col, txt, doms in MAIL:
+    save("km_br_mail_" + key, logo_badge(slug, col) if slug else letters2(txt, col), small=True)
+    rows.append(("mail", key, fa, en, col, "", "", doms))
+for key, fa, en, slug, col, txt in EX:
+    save("km_br_ex_" + key, logo_badge(slug, col) if slug else letters2(txt, col), small=True)
+    rows.append(("ex", key, fa, en, col, "", ""))
+for key, fa, en, slug, col, txt in APP:
+    save("km_br_app_" + key, logo_badge(slug, col) if slug else letters2(txt, col), small=True)
+    rows.append(("app", key, fa, en, col, "", ""))
+for key, fa, en, sym, col, cats in SYM:
+    save("km_br_sym_" + key, glyph_badge(sym, col), small=True)
+    rows.append(("sym", key, fa, en, col, "", "", cats))
+
 with open(os.path.join(REPO, "app/assets/brands.tsv"), "w", encoding="utf-8") as o:
-    o.write("# kind\tkey\tfa\ten\tcolor\tcard_bins\tsheba_codes  (generated by tools/brands/gen_brands.py)\n")
+    o.write("# kind\tkey\tfa\ten\tcolor\tcard_bins\tsheba_codes\textra (mail domains / sym categories)  (generated by tools/brands/gen_brands.py)\n")
     for r in rows: o.write("\t".join(r) + "\n")
 
 # contact sheet for review
 names = [("km_br_%s_%s" % (r[0], r[1].replace("1", "one"))) for r in rows]
-cols = 12
+cols = 24
 sheet = Image.new("RGBA", (cols * (S + 8), ((len(names) + cols - 1) // cols) * (S + 8)), (40, 44, 52, 255))
 for i, n in enumerate(names):
-    sheet.alpha_composite(Image.open(os.path.join(OUT, n + ".png")), ((i % cols) * (S + 8) + 4, (i // cols) * (S + 8) + 4))
+    sheet.alpha_composite(Image.open(os.path.join(OUT, n + ".png")).convert("RGBA").resize((S, S)), ((i % cols) * (S + 8) + 4, (i // cols) * (S + 8) + 4))
 sheet.save("/tmp/brands_sheet.png")
 print(len(rows), "badges")

@@ -563,6 +563,32 @@ adb shell input text abcd; sleep 1; adb shell input keyevent KEYCODE_ENTER; slee
 tb0 lockoff 1; lkstate
 adb shell input keyevent KEYCODE_HOME; sleep 1
 
+# ---- Quick Info icons (3.10): mail providers, apps, symbols, search, crop from a photo ----
+adb shell am start -W -n $PKG/.customize.Perf >/dev/null; sleep 2; tb0 qfseed 1
+for C in email password crypto address; do
+  adb shell am start -W -n $PKG/.modern.QuickFillActivity --es cat $C --ez auto false >/dev/null; sleep 3; shot ic_list_$C
+done
+adb shell am start -W -n $PKG/.modern.QuickFillActivity --es cat email --ez auto false >/dev/null; sleep 2
+tb0 qfpick:email 3; shot ic_pick_email; tb0 qfkind:app 2; shot ic_pick_email_apps; tb0 qfkind:sym 2; shot ic_pick_email_sym
+tb0 "qfsearch:bin" 2; shot ic_pick_search_bin; tb0 "qfsearch:خانه" 2; shot ic_pick_search_home
+adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell am start -W -n $PKG/.modern.QuickFillActivity --es cat crypto --ez auto false >/dev/null; sleep 2
+tb0 qfpick:crypto 3; shot ic_pick_crypto; adb shell input swipe $(px 0.5 0.75) $(px 0.5 0.3) 200; sleep 1; shot ic_pick_crypto_scrolled
+tb0 qfkind:ex 2; shot ic_pick_crypto_ex; adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell am start -W -n $PKG/.modern.QuickFillActivity --es cat address --ez auto false >/dev/null; sleep 2
+tb0 qfpick:address 3; shot ic_pick_address; adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell am start -W -n $PKG/.modern.QuickFillActivity --es cat phone --ez auto false >/dev/null; sleep 2
+tb0 qfpick:phone 3; shot ic_pick_phone; adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell input keyevent KEYCODE_BACK; sleep 1
+tb0 cropdemo 4; shot ic_crop_0
+adb shell input swipe $(px 0.5 0.45) $(px 0.35 0.3) 500; sleep 1; shot ic_crop_moved
+OK=$(node_xy text "تأیید"); [ -n "$OK" ] && adb shell input tap $OK; sleep 2
+adb logcat -c; tb0 iconfiles 1; adb logcat -d -s KBTEST:I | grep -o "iconfiles.*" | tee -a "$LK"
+adb shell input keyevent KEYCODE_HOME; sleep 1
+kb_up
+tb0 quick:email 3; shot ic_kb_email; tb0 quick:password 3; shot ic_kb_password; tb0 quick:crypto 3; shot ic_kb_crypto; tb0 quick:address 3; shot ic_kb_address; tb0 close 1
+adb shell input keyevent KEYCODE_HOME; sleep 1
+
 adb exec-out run-as $PKG cat $PREFS > "$OUT/prefs_after.xml" 2>/dev/null || true
 adb exec-out run-as $PKG cat files/last_crash.txt > "$OUT/last_crash.txt" 2>/dev/null || true
 

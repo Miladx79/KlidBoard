@@ -325,8 +325,8 @@ final class InfoPanel extends LinearLayout {
             row.setBackground(gb ? Ui.ripple(Ui.round(pal.surfaceVariant, dp(29)), pal.ripple) : pal.card(getContext(), 18));
             if (gb) row.setPadding(dp(14), dp(6), dp(18), dp(6));
             Brands.Brand br = Brands.forItem(getContext(), c.id, it);
-            int brRes = br == null ? 0 : br.res(getContext());
-            row.addView(brRes != 0 ? Ui.badge(getContext(), brRes, 40) : Ui.shapedIcon(getContext(), c.shape, c.icon, c.color, 40, pal.dark));
+            View iv = Brands.itemIcon(getContext(), c.id, it, 40);
+            row.addView(iv != null ? iv : Ui.shapedIcon(getContext(), c.shape, c.icon, c.color, 40, pal.dark));
             LinearLayout texts = new LinearLayout(getContext());
             texts.setOrientation(VERTICAL);
             texts.setPadding(dp(12), 0, dp(4), 0);

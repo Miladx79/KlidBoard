@@ -101,6 +101,11 @@ final class TestHook {
         return e;
     }
 
+    private static View findTag(String tag) {
+        View r = QuickFillActivity.sPicker == null ? null : QuickFillActivity.sPicker.get();
+        return r == null ? null : r.findViewWithTag(tag);
+    }
+
     static void run(Context c, String w) throws Exception {
         android.util.Log.i("KBTEST", "do " + w);
         InputMethodService ims = Modern.ims();
@@ -195,7 +200,23 @@ final class TestHook {
             cr.add(new QuickFill.Item("Bitcoin", "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh"));
             cr.add(new QuickFill.Item("", "0x52908400098527886E0F7030069857D2E4169EE7"));
             cr.add(new QuickFill.Item("TON", "EQD4FPq-PRDieyQKkizFTRtSDyucUIqrj0v_zXJmqaDp6_0t"));
+            cr.add(new QuickFill.Item("Binance UID", "123456789"));
             QuickFill.save(a, "crypto", cr);
+            java.util.List<QuickFill.Item> em = new java.util.ArrayList<QuickFill.Item>();
+            em.add(new QuickFill.Item("شخصی", "milad@gmail.com"));
+            em.add(new QuickFill.Item("کار", "milad@outlook.com"));
+            em.add(new QuickFill.Item("", "milad@proton.me"));
+            em.add(new QuickFill.Item("یاهو قدیمی", "milad_old@yahoo.com"));
+            QuickFill.save(a, "email", em);
+            java.util.List<QuickFill.Item> pw = new java.util.ArrayList<QuickFill.Item>();
+            pw.add(new QuickFill.Item("رمز اینستاگرام", "secret-1"));
+            pw.add(new QuickFill.Item("Telegram 2FA", "secret-2"));
+            pw.add(new QuickFill.Item("وای‌فای خونه", "secret-3", "sym:wifi"));
+            QuickFill.save(a, "password", pw);
+            java.util.List<QuickFill.Item> ad = new java.util.ArrayList<QuickFill.Item>();
+            ad.add(new QuickFill.Item("خونه", "تهران، خیابان آزادی، پلاک ۱۲", "sym:home"));
+            ad.add(new QuickFill.Item("محل کار", "تهران، ونک، برج ۲", "sym:work"));
+            QuickFill.save(a, "address", ad);
             android.util.Log.i("KBTEST", "qfseed ok");
         } else if (w.startsWith("qfaddv:")) {
             android.app.Activity a = sAct.get();
@@ -207,6 +228,29 @@ final class TestHook {
             }
         } else if (w.startsWith("tstyle:")) {
             android.preference.PreferenceManager.getDefaultSharedPreferences(c).edit().putString("km_tools_style", w.substring(7)).apply();
+        } else if ("cropdemo".equals(w)) {
+            Context a = c.getApplicationContext();
+            java.io.File f = new java.io.File(a.getCacheDir(), "cropdemo.png");
+            android.graphics.Bitmap bm = android.graphics.Bitmap.createBitmap(900, 1200, android.graphics.Bitmap.Config.ARGB_8888);
+            android.graphics.Canvas cv = new android.graphics.Canvas(bm);
+            cv.drawColor(0xFF2E4AA8);
+            android.graphics.Paint pt = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            pt.setColor(0xFFF0A43A); cv.drawCircle(300, 380, 220, pt);
+            pt.setColor(0xFF14A39A); cv.drawCircle(640, 860, 260, pt);
+            pt.setColor(0xFFFFFFFF); pt.setTextSize(120); cv.drawText("Klid", 220, 1100, pt);
+            java.io.FileOutputStream o = new java.io.FileOutputStream(f);
+            bm.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, o);
+            o.close();
+            a.startActivity(new Intent(a, IconCropActivity.class).setData(android.net.Uri.fromFile(f)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        } else if ("iconfiles".equals(w)) {
+            java.io.File[] fs = CustomIcons.dir(c).listFiles();
+            android.util.Log.i("KBTEST", "iconfiles " + (fs == null ? 0 : fs.length));
+        } else if (w.startsWith("qfsearch:")) {
+            View sv = findTag("qf_icon_search");
+            if (sv instanceof android.widget.EditText) ((android.widget.EditText) sv).setText(w.substring(9));
+        } else if (w.startsWith("qfkind:")) {
+            View k = findTag("qf_icon_kind:" + w.substring(7));
+            if (k != null) k.performClick();
         } else if (w.startsWith("qfpick:")) {
             android.app.Activity a = sAct.get();
             if (a instanceof QuickFillActivity) {

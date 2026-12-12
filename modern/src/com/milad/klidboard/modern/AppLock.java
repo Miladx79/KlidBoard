@@ -56,7 +56,12 @@ public final class AppLock {
     private static int sStarted;
     private static boolean sPending;
     private static String sPendingCat;
-    private static long sPendingAt;
+    private static long sPendingAt, sKeepUntil;
+
+    /** The user is choosing a photo for an icon (gallery is another app): don't relock on the way out. */
+    static void keepOpenForPicker() {
+        sKeepUntil = SystemClock.elapsedRealtime() + 180_000L;
+    }
     private static final ArrayList<WeakReference<Activity>> sLive = new ArrayList<WeakReference<Activity>>();
 
     static SharedPreferences p(Context c) {
@@ -230,6 +235,7 @@ public final class AppLock {
     }
 
     static void lockAll() {
+        sKeepUntil = 0;
         sAppUntil = 0;
         sQiUntil = 0;
     }
@@ -305,7 +311,7 @@ public final class AppLock {
         if (!configured(a)) return false;
         if (a instanceof LockSettings) return true;
         if (appLock(a)) return true;
-        return a instanceof QuickFillActivity && qiAny(a);
+        return (a instanceof QuickFillActivity || a instanceof IconCropActivity) && qiAny(a);
     }
 
     public static void init(Application app) {
@@ -351,7 +357,8 @@ public final class AppLock {
 
             @Override public void onActivityStopped(Activity a) {
                 sStarted = Math.max(0, sStarted - 1);
-                if (sStarted == 0 && !a.isChangingConfigurations() && timeout(a) <= 0 && !(a instanceof LockActivity)) sAppUntil = 0;
+                if (sStarted == 0 && !a.isChangingConfigurations() && timeout(a) <= 0 && !(a instanceof LockActivity)
+                        && SystemClock.elapsedRealtime() > sKeepUntil) sAppUntil = 0;
             }
 
             @Override public void onActivitySaveInstanceState(Activity a, Bundle b) {

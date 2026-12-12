@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.10.0 – 2026-12-13
+### New
+- **App lock.** Lock Klid Board with a PIN, a password or a pattern, and unlock with your fingerprint if you like. Choose what is locked: the whole app (every settings screen), all of Quick Info, or only some Quick Info categories (for example passwords and emails, while address and postcode stay free). Locked categories show a small lock on the keyboard and ask before opening.
+- Hard to get around: the code is stored only as a salted PBKDF2 hash in a separate file that backups don't include; after 5 wrong tries the lock waits 30 seconds and doubles each time (survives reboots and clock changes); fingerprint unlock is tied to a Keystore key that Android deletes if a new fingerprint is added; every screen is checked when it comes to the front; locked screens are hidden from screenshots and the recent-apps preview; unlocks end when the screen turns off, after the time you choose, or as soon as you leave. A forgotten code can only be reset by erasing all Klid Board data. App backup through adb/Google is off.
+- **Hundreds of new Quick Info icons**: every coin of the CC0 crypto icon set plus newer Binance coins (546 in total), exchanges and wallets (Binance, OKX, KuCoin, Bybit, Nobitex, Wallex, Trust Wallet, MetaMask, Tonkeeper…), email providers (Gmail, Outlook/Hotmail, Yahoo, Proton, iCloud, Zoho, Tuta, Yandex…), apps and sites for passwords (Google, Apple, Instagram, Telegram, WhatsApp, X, GitHub, Netflix, Steam, Bale, Eitaa, Digikala, Snapp…), and symbols for every category (home, work, school, parents' home, mobile, landline, mailbox, parcel, person, Wi‑Fi, key…).
+- Email addresses show their provider automatically, and names like "Instagram password" or "Binance UID" pick the right logo.
+- **Your own photo as an icon**: pick a photo from the gallery, drag the circle onto the part you want, pinch to size it, confirm.
+- New icon picker with search and tabs.
+
 ## 3.9.0 – 2026-12-11
 ### New
 - **Bank, card and coin badges in Quick Info.** Card numbers and Sheba/IBANs show their bank automatically (37 Iranian banks, detected from the card BIN or the Sheba bank code, including Blu Bank and the banks merged into Sepah). International cards show Visa, Mastercard, Amex, Discover, JCB or Diners; PayPal, Wise, Revolut, Payoneer, Apple Pay, Google Pay and more can be picked by hand.

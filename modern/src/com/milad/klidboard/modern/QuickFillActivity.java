@@ -3,6 +3,7 @@ package com.milad.klidboard.modern;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.InputType;
 import android.text.TextUtils;
@@ -31,6 +32,7 @@ public class QuickFillActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         dark = Ui.night(this);
+        CustomIcons.cleanup(this);
         surface = Ui.color(this, "km_surface", 0xFFFFFFFF);
         onSurface = Ui.color(this, "km_on_surface", 0xFF171A26);
         variant = Ui.color(this, "km_on_surface_variant", 0xFF5B6072);
@@ -107,8 +109,8 @@ public class QuickFillActivity extends Activity {
             r.setPadding(dp(14), dp(10), dp(6), dp(10));
             r.setBackground(Ui.ripple(Ui.round(surface, dp(22)), Ui.alpha(primary, 0x33)));
             Brands.Brand br = Brands.forItem(this, c.id, it);
-            int brRes = br == null ? 0 : br.res(this);
-            View ico = brRes != 0 ? Ui.badge(this, brRes, 40) : Ui.squircleIcon(this, c.icon, c.color, 40);
+            View ico = Brands.itemIcon(this, c.id, it, 40);
+            if (ico == null) ico = Ui.squircleIcon(this, c.icon, c.color, 40);
             LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(dp(40), dp(40));
             ilp.setMargins(0, 0, dp(12), 0);
             r.addView(ico, ilp);
@@ -209,9 +211,9 @@ public class QuickFillActivity extends Activity {
                 iconRow.removeAllViews();
                 QuickFill.Item probe = new QuickFill.Item(name.getText().toString(), val.getText().toString(), icon[0]);
                 Brands.Brand b = Brands.forItem(QuickFillActivity.this, c.id, probe);
-                int r = b == null ? 0 : b.res(QuickFillActivity.this);
-                iconRow.addView(r != 0 ? Ui.badge(QuickFillActivity.this, r, 34) : Ui.squircleIcon(QuickFillActivity.this, c.icon, c.color, 34));
-                String t = b == null ? Lang.t("آیکون: پیش‌فرض") : (icon[0].length() == 0 ? Lang.f("تشخیص خودکار: %s", b.name()) : b.name());
+                View iv = Brands.itemIcon(QuickFillActivity.this, c.id, probe, 34);
+                iconRow.addView(iv != null ? iv : Ui.squircleIcon(QuickFillActivity.this, c.icon, c.color, 34));
+                String t = icon[0].startsWith("img:") ? Lang.t("عکس خودت") : b == null ? Lang.t("آیکون: پیش‌فرض") : (icon[0].length() == 0 ? Lang.f("تشخیص خودکار: %s", b.name()) : b.name());
                 TextView tv = Ui.text(QuickFillActivity.this, t, 13.5f, onSurface, false);
                 tv.setPadding(dp(10), 0, dp(6), 0);
                 iconRow.addView(tv, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -253,66 +255,179 @@ public class QuickFillActivity extends Activity {
                 }).setNegativeButton("انصراف", null));
     }
 
-    /** Grid of badges (banks / networks / coins for this category) plus «automatic» and «category icon». */
-    void pickIcon(QuickFill.Cat c, String current, final Brands.Pick done) {
-        ScrollView sv = new ScrollView(this);
-        LinearLayout list = new LinearLayout(this);
-        list.setOrientation(LinearLayout.VERTICAL);
-        list.setPadding(dp(12), dp(6), dp(12), dp(6));
-        sv.addView(list);
+    private Brands.Pick pendingPick;
+    static java.lang.ref.WeakReference<View> sPicker;
+    private static final int REQ_IMAGE = 81, REQ_CROP = 82;
+
+    /**
+     * 3.10.0 icon picker: search box, one tab per kind (apps, mail providers, exchanges, coins, banks, symbols…),
+     * a lazy grid, and «from gallery» to cut a round icon out of your own photo.
+     */
+    void pickIcon(final QuickFill.Cat c, final String current, final Brands.Pick done) {
         final android.app.Dialog[] dlg = new android.app.Dialog[1];
-        java.util.List<String[]> cells = new java.util.ArrayList<String[]>();
-        cells.add(new String[]{"", Lang.t("خودکار")});
-        cells.add(new String[]{"-", Lang.t("آیکون دسته")});
-        String[] kinds = Brands.kindsFor(c.id);
-        String[] kindTitle = {"bank", "بانک‌ها", "net", "کارت‌ها و کیف‌پول‌ها", "coin", "ارزهای دیجیتال"};
-        for (String k : kinds) {
-            cells.add(new String[]{"#", ""});
-            for (int t = 0; t < kindTitle.length; t += 2) if (kindTitle[t].equals(k)) cells.get(cells.size() - 1)[1] = Lang.t(kindTitle[t + 1]);
-            for (Brands.Brand b : Brands.ofKind(this, k)) cells.add(new String[]{b.id(), b.name()});
-        }
-        LinearLayout row = null;
-        int col = 0;
-        for (final String[] cell : cells) {
-            if ("#".equals(cell[0])) {
-                TextView h = Ui.text(this, cell[1], 13, variant, true);
-                h.setPadding(dp(6), dp(14), dp(6), dp(4));
-                list.addView(h);
-                row = null;
-                continue;
-            }
-            if (row == null || col == 4) {
-                row = new LinearLayout(this);
-                list.addView(row);
-                col = 0;
-            }
-            LinearLayout cellV = new LinearLayout(this);
-            cellV.setOrientation(LinearLayout.VERTICAL);
-            cellV.setGravity(Gravity.CENTER_HORIZONTAL);
-            cellV.setPadding(dp(2), dp(6), dp(2), dp(6));
-            boolean sel = cell[0].equals(current == null ? "" : current);
-            cellV.setBackground(Ui.ripple(Ui.round(sel ? Ui.alpha(primary, 0x33) : 0, dp(14)), Ui.alpha(primary, 0x33)));
-            Brands.Brand b = Brands.byId(this, cell[0]);
-            int r = b == null ? 0 : b.res(this);
-            if (r != 0) cellV.addView(Ui.badge(this, r, 44));
-            else cellV.addView(Ui.squircleIcon(this, "".equals(cell[0]) ? "km_ic_auto_awesome" : c.icon, "".equals(cell[0]) ? Ui.SAFFRON : c.color, 44));
-            TextView t = Ui.text(this, cell[1], 11, onSurface, false);
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setPadding(dp(12), dp(4), dp(12), 0);
+        sPicker = new java.lang.ref.WeakReference<View>(col);
+
+        LinearLayout actions = new LinearLayout(this);
+        String[][] acts = {{"", "خودکار", "km_ic_auto_awesome"}, {"-", "آیکون دسته", c.icon}, {"img", "از گالری", "km_s_image"}};
+        for (final String[] a : acts) {
+            LinearLayout cell = new LinearLayout(this);
+            cell.setOrientation(LinearLayout.VERTICAL);
+            cell.setGravity(Gravity.CENTER_HORIZONTAL);
+            cell.setPadding(dp(2), dp(6), dp(2), dp(6));
+            boolean sel = a[0].equals(current == null ? "" : current) || ("img".equals(a[0]) && current != null && current.startsWith("img:"));
+            cell.setBackground(Ui.ripple(Ui.round(sel ? Ui.alpha(primary, 0x33) : Ui.alpha(primary, dark ? 0x1A : 0x0D), dp(16)), Ui.alpha(primary, 0x33)));
+            View ic = "img".equals(a[0]) && current != null && current.startsWith("img:") ? CustomIcons.view(this, current, 40) : null;
+            if (ic == null) ic = Ui.squircleIcon(this, a[2], "".equals(a[0]) ? Ui.SAFFRON : "-".equals(a[0]) ? c.color : Ui.ROSE, 40);
+            cell.addView(ic);
+            TextView t = Ui.text(this, Lang.t(a[1]), 12, onSurface, false);
             t.setGravity(Gravity.CENTER);
-            t.setMaxLines(2);
-            t.setEllipsize(TextUtils.TruncateAt.END);
-            cellV.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            cellV.setTag("qf_icon:" + cell[0]);
-            cellV.setOnClickListener(new View.OnClickListener() {
+            cell.addView(t);
+            cell.setTag("qf_icon:" + a[0]);
+            cell.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
-                    done.picked(cell[0]);
                     if (dlg[0] != null) dlg[0].dismiss();
+                    if ("img".equals(a[0])) pickImage(done);
+                    else done.picked(a[0]);
                 }
             });
-            row.addView(cellV, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            col++;
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            lp.setMargins(dp(3), dp(3), dp(3), dp(3));
+            actions.addView(cell, lp);
         }
-        if (row != null) for (; col < 4; col++) row.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
-        dlg[0] = Ui.show(new AlertDialog.Builder(this).setTitle(Lang.t("انتخاب آیکون")).setView(sv).setNegativeButton(Lang.t("انصراف"), null));
+        col.addView(actions);
+
+        final EditText search = new EditText(this);
+        search.setHint(Lang.t("جستجو: مثلاً gmail، بایننس، خانه…"));
+        search.setSingleLine(true);
+        search.setTextSize(14);
+        search.setTextColor(onSurface);
+        search.setHintTextColor(variant);
+        search.setBackground(Ui.round(Ui.alpha(primary, dark ? 0x22 : 0x10), dp(20)));
+        search.setPadding(dp(14), dp(9), dp(14), dp(9));
+        search.setTag("qf_icon_search");
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        slp.setMargins(dp(3), dp(8), dp(3), dp(4));
+        col.addView(search, slp);
+
+        final String[] kinds = Brands.kindsFor(c.id);
+        final String[] kind = {kinds[0]};
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        final LinearLayout chips = new LinearLayout(this);
+        hs.addView(chips);
+        col.addView(hs);
+
+        final java.util.List<Brands.Brand> shown = new java.util.ArrayList<Brands.Brand>();
+        final android.widget.GridView grid = new android.widget.GridView(this);
+        grid.setNumColumns(4);
+        grid.setVerticalSpacing(dp(2));
+        grid.setSelector(new android.graphics.drawable.ColorDrawable(0));
+        grid.setTag("qf_icon_grid");
+        final android.widget.BaseAdapter ad = new android.widget.BaseAdapter() {
+            @Override public int getCount() { return shown.size(); }
+            @Override public Object getItem(int i) { return shown.get(i); }
+            @Override public long getItemId(int i) { return i; }
+            @Override public View getView(int i, View cv, ViewGroup parent) {
+                Brands.Brand b = shown.get(i);
+                LinearLayout cell = new LinearLayout(QuickFillActivity.this);
+                cell.setOrientation(LinearLayout.VERTICAL);
+                cell.setGravity(Gravity.CENTER_HORIZONTAL);
+                cell.setPadding(dp(2), dp(6), dp(2), dp(4));
+                boolean sel = b.id().equals(current);
+                cell.setBackground(Ui.ripple(Ui.round(sel ? Ui.alpha(primary, 0x33) : 0, dp(14)), Ui.alpha(primary, 0x33)));
+                int r = b.res(QuickFillActivity.this);
+                cell.addView(r != 0 ? Ui.badge(QuickFillActivity.this, r, 44) : Ui.squircleIcon(QuickFillActivity.this, c.icon, c.color, 44));
+                TextView t = Ui.text(QuickFillActivity.this, b.name(), 11, onSurface, false);
+                t.setGravity(Gravity.CENTER);
+                t.setMaxLines(2);
+                t.setEllipsize(TextUtils.TruncateAt.END);
+                cell.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(30)));
+                cell.setTag("qf_icon:" + b.id());
+                return cell;
+            }
+        };
+        grid.setAdapter(ad);
+        final Runnable[] refresh = new Runnable[1];
+        refresh[0] = new Runnable() {
+            @Override public void run() {
+                String q = search.getText().toString().trim().toLowerCase(java.util.Locale.US).replace('ي', 'ی').replace('ك', 'ک');
+                shown.clear();
+                for (String k : kinds) {
+                    if (q.length() == 0 && !k.equals(kind[0])) continue;
+                    for (Brands.Brand b : Brands.ofKind(QuickFillActivity.this, k)) {
+                        if (!b.suits(c.id) && q.length() == 0) continue;
+                        if (q.length() > 0 && !(b.key.contains(q) || b.en.toLowerCase(java.util.Locale.US).contains(q) || b.fa.contains(q))) continue;
+                        shown.add(b);
+                    }
+                }
+                chips.removeAllViews();
+                for (final String k : kinds) {
+                    boolean on = q.length() == 0 && k.equals(kind[0]);
+                    TextView ch = Ui.text(QuickFillActivity.this, Lang.t(Brands.kindTitle(k)), 13, on ? 0xFFFFFFFF : onSurface, on);
+                    ch.setPadding(dp(14), dp(7), dp(14), dp(7));
+                    ch.setBackground(Ui.ripple(Ui.round(on ? primary : Ui.alpha(primary, dark ? 0x22 : 0x12), dp(18)), Ui.alpha(primary, 0x33)));
+                    ch.setTag("qf_icon_kind:" + k);
+                    ch.setOnClickListener(new View.OnClickListener() {
+                        @Override public void onClick(View v) {
+                            kind[0] = k;
+                            if (search.getText().length() > 0) search.setText("");
+                            else refresh[0].run();
+                            grid.setSelection(0);
+                        }
+                    });
+                    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                    lp.setMargins(dp(3), dp(4), dp(3), dp(6));
+                    chips.addView(ch, lp);
+                }
+                ad.notifyDataSetChanged();
+            }
+        };
+        search.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence q, int a, int b, int d) {}
+            @Override public void onTextChanged(CharSequence q, int a, int b, int d) {}
+            @Override public void afterTextChanged(android.text.Editable e) { refresh[0].run(); }
+        });
+        grid.setOnItemClickListener(new android.widget.AdapterView.OnItemClickListener() {
+            @Override public void onItemClick(android.widget.AdapterView<?> p, View v, int i, long id) {
+                done.picked(shown.get(i).id());
+                if (dlg[0] != null) dlg[0].dismiss();
+            }
+        });
+        refresh[0].run();
+        int h = (int) (getResources().getDisplayMetrics().heightPixels * 0.52f);
+        col.addView(grid, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, h));
+        dlg[0] = Ui.show(new AlertDialog.Builder(this).setTitle(Lang.t("انتخاب آیکون")).setView(col).setNegativeButton(Lang.t("انصراف"), null));
+    }
+
+    /** Gallery → crop circle → "img:…" icon. */
+    private void pickImage(Brands.Pick done) {
+        pendingPick = done;
+        AppLock.keepOpenForPicker();
+        try {
+            Intent i = new Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE);
+            startActivityForResult(Intent.createChooser(i, Lang.t("یه عکس انتخاب کن")), REQ_IMAGE);
+        } catch (Throwable t) {
+            try {
+                startActivityForResult(new Intent(Intent.ACTION_PICK).setType("image/*"), REQ_IMAGE);
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req == REQ_IMAGE && res == RESULT_OK && data != null && data.getData() != null) {
+            AppLock.keepOpenForPicker();
+            startActivityForResult(new Intent(this, IconCropActivity.class).setData(data.getData()).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), REQ_CROP);
+        } else if (req == REQ_CROP && res == RESULT_OK && data != null && pendingPick != null) {
+            String id = data.getStringExtra(IconCropActivity.EXTRA_ICON);
+            if (id != null) pendingPick.picked(id);
+            pendingPick = null;
+        }
     }
 
     /** Row of previews for the Quick Info icon style (pref km_qi_icon_style). */

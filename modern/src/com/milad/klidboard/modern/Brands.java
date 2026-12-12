@@ -25,6 +25,8 @@ public final class Brands {
         public final String kind, key, fa, en;
         public final int color;
         final String[] bins, sheba;
+        /** mail: domains; sym: categories it suits ("*" = all). */
+        final String[] extra;
 
         Brand(String[] f) {
             kind = f[0];
@@ -39,6 +41,13 @@ public final class Brands {
             color = col;
             bins = f.length > 5 && f[5].length() > 0 ? f[5].split(",") : new String[0];
             sheba = f.length > 6 && f[6].length() > 0 ? f[6].split(",") : new String[0];
+            extra = f.length > 7 && f[7].length() > 0 ? f[7].split(",") : new String[0];
+        }
+
+        boolean suits(String cat) {
+            if (!"sym".equals(kind)) return true;
+            for (String e : extra) if (e.equals("*") || e.equals(cat)) return true;
+            return false;
         }
 
         public String id() {
@@ -183,28 +192,113 @@ public final class Brands {
         return k == null ? null : find(c, "coin", k);
     }
 
-    /** The badge an item shows: the one picked by hand, else detected from its value, else null (category icon). */
+    /** Mail provider from the address's domain (gmail.com, outlook.com, proton.me…). */
+    public static Brand mail(Context c, String value) {
+        String v = value == null ? "" : value.trim().toLowerCase(Locale.US);
+        int at = v.lastIndexOf('@');
+        if (at < 0 || at == v.length() - 1) return null;
+        String dom = v.substring(at + 1);
+        for (Brand b : all(c)) {
+            if (!"mail".equals(b.kind)) continue;
+            for (String d : b.extra) if (dom.equals(d) || dom.endsWith("." + d)) return b;
+        }
+        return null;
+    }
+
+    /** A brand named in the item's label («رمز اینستاگرام», "Binance UID"…), only among the given kinds. */
+    public static Brand byLabel(Context c, String label, String... kinds) {
+        if (label == null) return null;
+        String l = label.toLowerCase(Locale.US).replace('ي', 'ی').replace('ك', 'ک');
+        if (l.trim().length() < 2) return null;
+        for (String k : kinds) {
+            for (Brand b : all(c)) {
+                if (!b.kind.equals(k) || "sym".equals(k)) continue;
+                String en = b.en.toLowerCase(Locale.US);
+                if (b.key.length() >= 3 && word(l, b.key)) return b;
+                if (en.length() >= 3 && (word(l, en) || (en.contains(" ") && l.contains(en)))) return b;
+                String fa = b.fa.replace("\u200c", "");
+                String lf = l.replace("\u200c", "");
+                if (fa.length() >= 3 && !fa.equals("@") && lf.contains(fa)) return b;
+            }
+        }
+        return null;
+    }
+
+    private static boolean word(String hay, String w) {
+        int i = hay.indexOf(w);
+        while (i >= 0) {
+            boolean a = i == 0 || !Character.isLetterOrDigit(hay.charAt(i - 1)) || hay.charAt(i - 1) > 0x5ff;
+            int e = i + w.length();
+            boolean z = e >= hay.length() || !Character.isLetterOrDigit(hay.charAt(e)) || hay.charAt(e) > 0x5ff;
+            if (a && z) return true;
+            i = hay.indexOf(w, i + 1);
+        }
+        return false;
+    }
+
+    /** The badge an item shows: the one picked by hand, else detected from its name / value, else null (category icon). */
     public static Brand forItem(Context c, String cat, QuickFill.Item it) {
         if (it == null) return null;
-        if ("-".equals(it.icon)) return null;
+        if ("-".equals(it.icon) || (it.icon != null && it.icon.startsWith("img:"))) return null;
         Brand picked = byId(c, it.icon);
         if (picked != null) return picked;
         if ("card".equals(cat)) return card(c, it.value);
         if ("sheba".equals(cat)) return sheba(c, it.value);
-        if ("crypto".equals(cat)) return coin(c, it.label, it.value);
-        if ("other".equals(cat) || "password".equals(cat)) {
+        if ("crypto".equals(cat)) {
+            Brand b = byLabel(c, it.label, "ex");
+            return b != null ? b : coin(c, it.label, it.value);
+        }
+        if ("email".equals(cat)) {
+            Brand b = mail(c, it.value);
+            return b != null ? b : byLabel(c, it.label, "mail", "app");
+        }
+        if ("phone".equals(cat)) return byLabel(c, it.label, "app");
+        if ("password".equals(cat)) {
+            Brand b = byLabel(c, it.label, "app", "mail", "ex", "bank");
+            if (b == null) b = mail(c, it.label);
+            if (b == null) b = card(c, it.value);
+            return b;
+        }
+        if ("other".equals(cat)) {
             Brand b = card(c, it.value);
             if (b == null && it.value != null && it.value.toUpperCase(Locale.US).startsWith("IR")) b = sheba(c, it.value);
+            if (b == null) b = byLabel(c, it.label, "app", "ex", "mail", "bank");
             return b;
         }
         return null;
     }
 
-    /** Kinds offered by the picker for a category. */
+    /** The view for an item's icon: a photo the user cropped, a brand badge, or null (use the category icon). */
+    public static android.view.View itemIcon(Context c, String cat, QuickFill.Item it, int sizeDp) {
+        if (it != null && it.icon != null && it.icon.startsWith("img:")) {
+            android.view.View v = CustomIcons.view(c, it.icon, sizeDp);
+            if (v != null) return v;
+        }
+        Brand b = forItem(c, cat, it);
+        int r = b == null ? 0 : b.res(c);
+        return r != 0 ? Ui.badge(c, r, sizeDp) : null;
+    }
+
+    /** Kinds offered by the picker for a category, in order. */
     public static String[] kindsFor(String cat) {
-        if ("card".equals(cat)) return new String[]{"bank", "net"};
-        if ("sheba".equals(cat)) return new String[]{"bank"};
-        if ("crypto".equals(cat)) return new String[]{"coin", "net"};
-        return new String[]{"bank", "net", "coin"};
+        if ("card".equals(cat)) return new String[]{"bank", "net", "sym"};
+        if ("sheba".equals(cat)) return new String[]{"bank", "sym"};
+        if ("crypto".equals(cat)) return new String[]{"coin", "ex", "net", "sym"};
+        if ("email".equals(cat)) return new String[]{"mail", "app", "sym"};
+        if ("password".equals(cat)) return new String[]{"app", "mail", "ex", "sym", "bank", "net", "coin"};
+        if ("phone".equals(cat)) return new String[]{"sym", "app"};
+        if ("address".equals(cat) || "postal".equals(cat)) return new String[]{"sym"};
+        if ("name".equals(cat)) return new String[]{"sym", "app"};
+        return new String[]{"sym", "app", "mail", "ex", "bank", "net", "coin"};
+    }
+
+    public static String kindTitle(String k) {
+        if ("bank".equals(k)) return "بانک‌ها";
+        if ("net".equals(k)) return "کارت‌ها و کیف‌پول‌ها";
+        if ("coin".equals(k)) return "ارزهای دیجیتال";
+        if ("ex".equals(k)) return "صرافی‌ها و ولت‌ها";
+        if ("mail".equals(k)) return "ایمیل‌ها";
+        if ("app".equals(k)) return "برنامه‌ها و سایت‌ها";
+        return "نمادها";
     }
 }
