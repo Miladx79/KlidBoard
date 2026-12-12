@@ -885,3 +885,69 @@ Klid Board نسخه 3.3.1	Klid Board version 3.3.1
 کارت‌ها و کیف‌پول‌ها	Cards & wallets
 ارزهای دیجیتال	Crypto
 انتخاب آیکون	Choose icon
+اثر انگشت‌های گوشی عوض شده؛ برای امنیت، باز کردن با اثر انگشت خاموش شد. رمزت رو وارد کن و دوباره روشنش کن.	The phone's fingerprints changed, so fingerprint unlock was switched off for safety. Enter your code and turn it on again.
+اثر انگشت در دسترس نیست؛ رمزت رو وارد کن.	Fingerprint isn't available; enter your code.
+برای باز کردن قفل، اثر انگشتت رو بزن	Touch the sensor to unlock
+استفاده از رمز	Use code
+اثر انگشت شناخته نشد	Fingerprint not recognised
+اثر انگشت	Fingerprint
+رمز رو فراموش کردی؟	Forgot it?
+یه الگوی جدید بکش	Draw a new pattern
+یه پین جدید وارد کن	Enter a new PIN
+یه رمز عبور جدید وارد کن	Enter a new password
+دوباره همون الگو رو بکش	Draw the same pattern again
+دوباره همون پین رو وارد کن	Enter the same PIN again
+دوباره همون رمز رو وارد کن	Enter the same password again
+Klid Board قفله	Klid Board is locked
+دست‌کم ۴ نقطه رو به هم وصل کن	Connect at least 4 dots
+۴ تا ۱۲ رقم	4 to 12 digits
+دست‌کم ۴ حرف	At least 4 characters
+برای باز کردن، الگوت رو بکش	Draw your pattern to unlock
+برای باز کردن، پینت رو وارد کن	Enter your PIN to unlock
+برای باز کردن، رمزت رو وارد کن	Enter your password to unlock
+تأیید	OK
+پین باید دست‌کم ۴ رقم باشه	The PIN needs at least 4 digits
+رمز باید دست‌کم ۴ حرف باشه	The password needs at least 4 characters
+با بار اول یکی نبود؛ از اول وارد کن	That didn't match. Start again
+ذخیره نشد؛ دوباره امتحان کن	Couldn't save it; try again
+اشتباه بود. %s تلاش دیگه تا قفل موقت	Wrong. %s more tries before a timeout
+اشتباه بود	Wrong
+تلاش‌های اشتباه زیاد شد. %s دیگه دوباره امتحان کن	Too many wrong tries. Try again in %s
+انگشتت رو روی حسگر بذار	Put your finger on the sensor
+فراموشی رمز	Forgot your code
+برای امنیت، رمز رو نمی‌شه بازیابی کرد. تنها راه، پاک کردن همه‌ی داده‌های Klid Board است: تنظیمات، اطلاعات سریع و متن‌های ذخیره‌شده. بعدش برنامه از اول شروع می‌شه.	For safety the code can't be recovered. The only way is to erase all Klid Board data: settings, Quick info and saved texts. The app then starts fresh.
+پاک کردن همه چیز	Erase everything
+پین (عدد)	PIN (numbers)
+الگو	Pattern
+قفل و امنیت	Lock & security
+قفل	Lock
+یه قفل انتخاب کن تا بتونی برنامه یا اطلاعات سریع رو پشتش ببری.	Choose a lock to protect the app or your Quick info.
+نوع قفل	Lock type
+تغییر الگو	Change pattern
+تغییر رمز	Change code
+باز کردن با اثر انگشت	Unlock with fingerprint
+اگه اثر انگشت جدیدی به گوشی اضافه بشه، خودش خاموش می‌شه	Turns itself off if a new fingerprint is added to the phone
+چه چیزهایی قفل بشن	What to lock
+بخش‌هایی که قفل ندارن مثل همیشه کار می‌کنن؛ برای بقیه اول باید قفل رو باز کنی.	Unlocked parts work as usual; for the rest you unlock first.
+کل برنامه Klid Board	The whole Klid Board app
+تنظیمات، پوسته‌ها، پشتیبان‌گیری و همه‌ی صفحه‌ها	Settings, themes, backup and every screen
+کل اطلاعات سریع	All of Quick info
+منوی اطلاعات سریع روی کیبورد و صفحه‌ی ویرایشش	The Quick info menu on the keyboard and its editor
+قفل جدا برای هر بخش اطلاعات سریع	Lock each Quick info category
+الان کل اطلاعات سریع قفله. برای قفل دسته‌به‌دسته، «کل اطلاعات سریع» رو خاموش کن.	All of Quick info is locked now. Turn off "All of Quick info" to lock category by category.
+مثلاً رمزها و ایمیل‌ها قفل باشن ولی آدرس و کد پستی آزاد. روی کیبورد کنار بخش‌های قفل یه قفل کوچیک می‌بینی.	For example lock passwords and emails but keep address and postcode free. Locked categories show a small lock on the keyboard.
+دوباره قفل بشه	Lock again
+با خاموش شدن صفحه‌ی گوشی همیشه فوراً قفل می‌شه.	Always locks right away when the screen turns off.
+بعد از باز کردن	After unlocking
+امنیت	Security
+رمزت هیچ‌جا ذخیره نمی‌شه، فقط اثرش (هش) با نمک تصادفی. بعد از ۵ تلاش اشتباه، قفل ۳۰ ثانیه صبر می‌کنه و هر بار دو برابر می‌شه. صفحه‌های قفل‌شده از اسکرین‌شات و پیش‌نمایش برنامه‌های اخیر پنهان می‌مونن. اگه رمز رو فراموش کنی، فقط می‌شه کل داده‌های Klid Board رو پاک کرد.	Your code is never stored, only a salted hash. After 5 wrong tries the lock waits 30 seconds, doubling each time. Locked screens are hidden from screenshots and the recent-apps preview. If you forget the code, the only way out is erasing all Klid Board data.
+خاموش کردن قفل	Turn lock off
+قفل و همه‌ی تنظیماتش پاک می‌شه و برنامه و اطلاعات سریع بدون رمز باز می‌شن.	The lock and its settings are removed; the app and Quick info open without a code.
+خاموش کن	Turn off
+فوراً بعد از خروج	Right after leaving
+بعد از ۳۰ ثانیه	After 30 seconds
+بعد از ۱ دقیقه	After 1 minute
+بعد از ۵ دقیقه	After 5 minutes
+اثر انگشت روی این گوشی در دسترس نیست	Fingerprint isn't available on this phone
+باز کردن با اثر انگشت روشن شد	Fingerprint unlock is on
+قفل ذخیره شد	Lock saved

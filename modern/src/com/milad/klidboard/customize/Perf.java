@@ -81,6 +81,7 @@ public class Perf extends Activity {
 
         g = Ios.section(root, null, null);
         row(g, "km_s_badge", Ios.SKY, "اطلاعات سریع", cls("com.milad.klidboard.modern.QuickFillActivity"));
+        row(g, "km_s_lock", Ios.RED, "قفل و امنیت", cls("com.milad.klidboard.modern.LockSettings"));
         row(g, "km_s_toolbar", Ios.INDIGO, "نوار هوشمند", PrefPage.open(this, "bar"));
         row(g, "km_s_swipe", Ios.GREEN, "تایپ و سوییپ", PrefPage.open(this, "typing"));
         row(g, "km_s_volume_up", Ios.RED, "صدا و لرزش", PrefPage.open(this, "hw"));

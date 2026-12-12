@@ -157,6 +157,26 @@ final class TestHook {
                 String[] v = a.getResources().getStringArray(Ui.res(a, "themeval", "array"));
                 PrefPage.ListSheet.show(a, Lang.t("پوسته"), "km_audit_dummy", e, v, "8", null, null);
             }
+        } else if (w.startsWith("lockset:")) {
+            String[] q = w.substring(8).split(":", 2);
+            AppLock.setSecret(c, q[0], q[1]);
+            AppLock.lockAll();
+            android.util.Log.i("KBTEST", "lock set " + q[0]);
+        } else if (w.startsWith("lockopt:")) {
+            String[] q = w.substring(8).split(":", 2);
+            AppLock.setBool(c, q[0], Boolean.parseBoolean(q[1]));
+        } else if (w.startsWith("lockcat:")) {
+            String[] q = w.substring(8).split(":", 2);
+            AppLock.setQiCat(c, q[0], Boolean.parseBoolean(q[1]));
+        } else if ("lockoff".equals(w)) {
+            AppLock.disable(c);
+        } else if ("locknow".equals(w)) {
+            AppLock.lockAll();
+        } else if ("lockstate".equals(w)) {
+            android.util.Log.i("KBTEST", "lockstate type=" + AppLock.type(c) + " app=" + AppLock.appLock(c) + " qiAll=" + AppLock.qiAll(c)
+                    + " cats=" + AppLock.qiCats(c) + " appOpen=" + AppLock.appOpen() + " qiOpen=" + AppLock.qiOpen()
+                    + " fails=" + AppLock.fails(c) + " wait=" + AppLock.waitLeft(c) + " showing=" + LockActivity.sShowing
+                    + " top=" + (sAct.get() == null ? "-" : sAct.get().getClass().getSimpleName()));
         } else if ("qfseed".equals(w)) {
             Context a = c.getApplicationContext();
             java.util.List<QuickFill.Item> cards = new java.util.ArrayList<QuickFill.Item>();

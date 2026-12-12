@@ -27,6 +27,11 @@ final class InfoPanel extends LinearLayout {
         View old = frame.findViewWithTag(TAG);
         if (old != null) {
             frame.removeView(old);
+            closed(ims);
+            return;
+        }
+        if (AppLock.qiNeedsUnlock(ims, null)) {
+            AppLock.askFromKeyboard(ims, null);
             return;
         }
         ToolsPanel.closeIfOpen();
@@ -52,7 +57,31 @@ final class InfoPanel extends LinearLayout {
         FrameLayout frame = Modern.sKbFrame == null ? null : Modern.sKbFrame.get();
         if (frame == null) return;
         View old = frame.findViewWithTag(TAG);
-        if (old != null) frame.removeView(old);
+        if (old != null) {
+            frame.removeView(old);
+            closed(((InfoPanel) old).ims);
+        }
+    }
+
+    /** Hides the panel when it shows something behind the lock (keyboard left the field, screen off…). */
+    static void closeIfSecret() {
+        FrameLayout frame = Modern.sKbFrame == null ? null : Modern.sKbFrame.get();
+        View old = frame == null ? null : frame.findViewWithTag(TAG);
+        if (old instanceof InfoPanel && ((InfoPanel) old).secret) closeIfOpen();
+    }
+
+    private static void closed(InputMethodService ims) {
+        AppLock.secureWindow(ims, false);
+        AppLock.onPanelClosed(ims);
+    }
+
+    private boolean secret;
+
+    /** Small lock shown next to a category that needs unlocking. */
+    private android.graphics.drawable.Drawable lockMark(int color) {
+        android.graphics.drawable.Drawable d = Ui.tinted(getContext(), "km_s_lock", color);
+        if (d != null) d.setBounds(0, 0, dp(13), dp(13));
+        return d;
     }
 
     private final InputMethodService ims;
@@ -106,6 +135,7 @@ final class InfoPanel extends LinearLayout {
 
     private void close() {
         frame.removeView(this);
+        closed(ims);
     }
 
     private void openSettings(String cat) {
@@ -121,6 +151,10 @@ final class InfoPanel extends LinearLayout {
 
     void showGrid() {
         body.removeAllViews();
+        if (secret) {
+            secret = false;
+            AppLock.secureWindow(ims, false);
+        }
         title.setText(Lang.t("اطلاعات سریع"));
         right.setImageDrawable(Ui.tinted(getContext(), "km_ic_close", fg));
         right.setOnClickListener(new OnClickListener() {
@@ -157,6 +191,10 @@ final class InfoPanel extends LinearLayout {
             l.setSingleLine(true);
             l.setEllipsize(TextUtils.TruncateAt.END);
             l.setGravity(Gravity.CENTER);
+            if (AppLock.qiNeedsUnlock(getContext(), c.id)) {
+                l.setCompoundDrawablesRelative(lockMark(n > 0 ? fg : fg2), null, null, null);
+                l.setCompoundDrawablePadding(dp(3));
+            }
             tile.addView(l);
             tile.setOnClickListener(new OnClickListener() {
                 @Override public void onClick(View v) {
@@ -199,6 +237,14 @@ final class InfoPanel extends LinearLayout {
             l.setEllipsize(TextUtils.TruncateAt.END);
             l.setPadding(dp(10), 0, dp(4), 0);
             pill.addView(l, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            if (AppLock.qiNeedsUnlock(getContext(), c.id)) {
+                android.widget.ImageView lk = new android.widget.ImageView(getContext());
+                lk.setImageDrawable(Ui.tinted(getContext(), "km_s_lock", col));
+                lk.setTag("qf_lock:" + c.id);
+                LayoutParams llp = new LayoutParams(dp(16), dp(16));
+                llp.setMarginEnd(dp(6));
+                pill.addView(lk, llp);
+            }
             if (n > 0) {
                 TextView cnt = Ui.text(getContext(), Lang.en() ? String.valueOf(n) : String.valueOf(n).replace('0','۰').replace('1','۱').replace('2','۲').replace('3','۳').replace('4','۴').replace('5','۵').replace('6','۶').replace('7','۷').replace('8','۸').replace('9','۹'), 12, pal.onPrimaryContainer, true);
                 cnt.setGravity(Gravity.CENTER);
@@ -223,7 +269,13 @@ final class InfoPanel extends LinearLayout {
     }
 
     void showCat(final QuickFill.Cat c) {
+        if (AppLock.qiNeedsUnlock(getContext(), c.id)) {
+            AppLock.askFromKeyboard(ims, c.id);
+            return;
+        }
         body.removeAllViews();
+        secret = AppLock.qiLocked(getContext(), c.id);
+        AppLock.secureWindow(ims, secret);
         title.setText(Lang.t(c.label));
         right.setImageDrawable(Ui.tinted(getContext(), "km_ic_back", fg));
         right.setOnClickListener(new OnClickListener() {

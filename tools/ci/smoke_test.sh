@@ -479,6 +479,90 @@ adb shell am start -W -n $PKG/.modern.ThemePicker >/dev/null; sleep 3; shot rd_t
 adb shell am start -W -n $PKG/.customize.Perf >/dev/null; sleep 3; shot rd_settings; adb shell input keyevent KEYCODE_BACK; sleep 1
 adb shell am start -W -n $PKG/.modern.PrefPage --es page look >/dev/null; sleep 3; shot rd_look; adb shell input keyevent KEYCODE_BACK; sleep 1
 
+# ---- App lock (3.10): gate on every screen, wrong tries, wait, keyboard Quick Info per category, pattern, password ----
+LK="$OUT/lock.txt"; : > "$LK"
+lkstate() { adb logcat -c; tb0 lockstate 1; adb logcat -d -s KBTEST:I | grep -o "lockstate.*" | tail -1 | tee -a "$LK"; }
+node_xy() {  # node_xy <attr> <value> -> "x y" centre of the first matching node
+  adb shell uiautomator dump /data/local/tmp/lk.xml >/dev/null 2>&1
+  adb exec-out cat /data/local/tmp/lk.xml 2>/dev/null | python3 -c "
+import sys,re
+s=sys.stdin.read(); a,v=sys.argv[1],sys.argv[2]
+for m in re.finditer(r'<node [^>]*>',s):
+    n=m.group(0)
+    if (a+'=\"'+v+'\"') in n:
+        b=re.search(r'bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"',n)
+        if b: print((int(b.group(1))+int(b.group(3)))//2,(int(b.group(2))+int(b.group(4)))//2); break" "$1" "$2"
+}
+node_box() {
+  adb shell uiautomator dump /data/local/tmp/lk.xml >/dev/null 2>&1
+  adb exec-out cat /data/local/tmp/lk.xml 2>/dev/null | python3 -c "
+import sys,re
+s=sys.stdin.read(); v=sys.argv[1]
+for m in re.finditer(r'<node [^>]*>',s):
+    n=m.group(0)
+    if ('content-desc=\"'+v+'\"') in n:
+        b=re.search(r'bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"',n)
+        if b: print(*b.groups()); break" "$1"
+}
+pin() {  # pin 1234 -> taps the digits and OK on the lock screen
+  for d in $(echo "$1" | grep -o .); do XY=$(node_xy content-desc "$d"); [ -n "$XY" ] && adb shell input tap $XY; sleep 0.3; done
+  XY=$(node_xy content-desc ok); [ -n "$XY" ] && adb shell input tap $XY; sleep 2
+}
+adb exec-out run-as $PKG cat $PREFS > /tmp/cur.xml 2>/dev/null || true
+python3 tools/ci/setpref.py /tmp/cur.xml /tmp/new.xml km_app_lang=string:fa theme=string:8
+adb push /tmp/new.xml /data/local/tmp/kp.xml >/dev/null
+adb shell "cat /data/local/tmp/kp.xml | run-as $PKG sh -c 'mkdir -p shared_prefs; cat > $PREFS'"
+adb shell am force-stop $PKG
+adb shell ime enable $PKG/.KlidBoardMain >/dev/null; adb shell ime set $PKG/.KlidBoardMain >/dev/null
+adb shell am start -W -n $PKG/.customize.Perf >/dev/null; sleep 3; shot lk_0_perf_before
+tb0 lockset:pin:1234 1; tb0 lockopt:app:true 1; tb0 lockcat:password:true 1; tb0 lockcat:email:true 1; lkstate
+adb shell input keyevent KEYCODE_HOME; sleep 1
+adb shell am start -W -n $PKG/.customize.Perf >/dev/null; sleep 3; shot lk_1_gate; lkstate
+pin 9999; shot lk_2_wrong; lkstate
+pin 1234; shot lk_3_open; lkstate
+adb shell am start -W -n $PKG/.modern.LockSettings >/dev/null; sleep 3; shot lk_4_settings
+adb shell input swipe $(px 0.5 0.8) $(px 0.5 0.25) 300; sleep 1; shot lk_5_settings_scrolled
+adb shell input swipe $(px 0.5 0.8) $(px 0.5 0.25) 300; sleep 1; shot lk_6_settings_end
+adb shell input keyevent KEYCODE_HOME; sleep 2
+adb shell am start -W -n $PKG/.modern.QuickFillActivity >/dev/null; sleep 3; shot lk_7_regate_qfa; lkstate
+adb shell input keyevent KEYCODE_BACK; sleep 2; shot lk_8_after_back; lkstate
+adb shell am start -W -n $PKG/.customize.Perf >/dev/null; sleep 3
+for t in 1 2 3 4 5; do pin 0000; done; shot lk_9_wait; lkstate
+sleep 31; shot lk_10_wait_over; pin 1234; lkstate
+adb shell input keyevent KEYCODE_HOME; sleep 1
+# keyboard: email + password locked, others free
+kb_up
+tb0 quick 3; shot lk_11_kb_menu
+tb0 quick:card 3; shot lk_12_kb_card_free; lkstate
+tb0 close 2; tb0 quick 2; tb0 quick:password 4; shot lk_13_kb_ask; lkstate
+pin 1234; sleep 2; adb shell dumpsys input_method | grep -q "mInputShown=true" || { adb shell input tap $FX $FY; sleep 2; }; sleep 1; shot lk_14_kb_after_unlock; lkstate
+tb0 close 2; sleep 1; lkstate
+tb0 quick 2; tb0 quick:email 4; shot lk_15_kb_ask_again; lkstate
+adb shell input keyevent KEYCODE_BACK; sleep 3; shot lk_16_kb_cancelled; lkstate
+tb0 close 1
+# whole Quick info locked
+tb0 lockopt:qi_all:true 1; adb shell input tap $FX $FY; sleep 2; tb0 quick 4; shot lk_17_kb_all_ask; lkstate
+adb shell input keyevent KEYCODE_BACK; sleep 2
+tb0 lockopt:qi_all:false 1
+# pattern
+adb shell input keyevent KEYCODE_HOME; sleep 1
+tb0 lockset:pattern:0,1,2,5,8 1
+adb shell am start -W -n $PKG/.customize.Perf >/dev/null; sleep 3; shot lk_18_pattern
+B=$(node_box pattern)
+if [ -n "$B" ]; then
+  set -- $B; X0=$1; Y0=$2; X1=$3; Y1=$4
+  P() { echo $(( X0 + (X1-X0)*(1+2*($1%3))/6 )) $(( Y0 + (Y1-Y0)*(1+2*($1/3))/6 )); }
+  adb shell input motionevent DOWN $(P 0); for d in 1 2 5 8; do sleep 0.15; adb shell input motionevent MOVE $(P $d); done; adb shell input motionevent UP $(P 8)
+  sleep 3; shot lk_19_pattern_after; lkstate
+fi
+# password
+adb shell input keyevent KEYCODE_HOME; sleep 1
+tb0 lockset:password:abcd 1
+adb shell am start -W -n $PKG/.customize.Perf >/dev/null; sleep 4; shot lk_20_password
+adb shell input text abcd; sleep 1; adb shell input keyevent KEYCODE_ENTER; sleep 3; shot lk_21_password_after; lkstate
+tb0 lockoff 1; lkstate
+adb shell input keyevent KEYCODE_HOME; sleep 1
+
 adb exec-out run-as $PKG cat $PREFS > "$OUT/prefs_after.xml" 2>/dev/null || true
 adb exec-out run-as $PKG cat files/last_crash.txt > "$OUT/last_crash.txt" 2>/dev/null || true
 

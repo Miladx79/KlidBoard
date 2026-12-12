@@ -54,6 +54,7 @@ public final class Modern {
     public static void onAppCreate(Application app) {
         installCrashLogger(app);
         try { Lang.init(app); } catch (Throwable ignored) {}
+        try { AppLock.init(app); } catch (Throwable ignored) {}
         try { TestHook.register(app); } catch (Throwable ignored) {}
     }
 
@@ -154,6 +155,10 @@ public final class Modern {
      */
     public static void onKeyboardShown(InputMethodService ims, View kb) {
         TestHook.attach(ims, kb);
+        try {
+            AppLock.onKeyboardShown(ims);
+        } catch (Throwable ignored) {
+        }
         try {
             startClipboardWatcher(ims);
             try {
@@ -326,6 +331,12 @@ public final class Modern {
 
     /** Replacement for InputMethodService.setCandidatesViewShown(). Hiding is ignored to avoid the keyboard jumping. */
     public static void setBarShown(InputMethodService ims, boolean shown) {
+        if (!shown) {
+            try {
+                AppLock.onInputFinished(ims);
+            } catch (Throwable ignored) {
+            }
+        }
         FrameLayout holder = sBarHolder.get();
         if (holder == null || !shown || TranslateBar.active() || EmojiSearch.active() || ClipChip.active()) return;
         if (holder.getChildCount() > 0 && isSmartBar(holder.getChildAt(0))) holder.setVisibility(View.VISIBLE);
@@ -361,6 +372,15 @@ public final class Modern {
         }
         sIncognito = inc;
         manualIncognito(ims);
+        final InputMethodService fims = ims;
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
+            @Override public void run() {
+                try {
+                    AppLock.onKeyboardShown(fims);
+                } catch (Throwable ignored) {
+                }
+            }
+        }, 350);
     }
 
     /**
