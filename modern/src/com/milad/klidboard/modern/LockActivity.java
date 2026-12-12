@@ -63,7 +63,7 @@ public class LockActivity extends Activity {
             }
             sShowing = true;
         }
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        if (AppLock.shield(this)) getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         fg = Ios.fg(this);
         fg2 = Ios.fg2(this);
         acc = Ios.accent(this);

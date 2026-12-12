@@ -59,6 +59,13 @@ public final class AppLock {
     private static long sPendingAt, sKeepUntil;
 
     /** The user is choosing a photo for an icon (gallery is another app): don't relock on the way out. */
+    /** Debug builds may turn the screenshot shield off for CI screenshots (TestHook "lockshots"); release builds never. */
+    static boolean sNoShield;
+
+    static boolean shield(Context c) {
+        return !(sNoShield && (c.getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0);
+    }
+
     static void keepOpenForPicker() {
         sKeepUntil = SystemClock.elapsedRealtime() + 180_000L;
     }
@@ -298,7 +305,7 @@ public final class AppLock {
     /** Keeps protected info out of screenshots, screen recording and the recents preview. */
     static void secureWindow(InputMethodService ims, boolean on) {
         try {
-            if (on) ims.getWindow().getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+            if (on && shield(ims)) ims.getWindow().getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
             else ims.getWindow().getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
         } catch (Throwable ignored) {
         }
@@ -338,7 +345,7 @@ public final class AppLock {
                 sLive.add(new WeakReference<Activity>(a));
                 try {
                     if (a instanceof LockActivity || a instanceof LockSettings || (a instanceof QuickFillActivity && qiAny(a)))
-                        a.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+                        if (shield(a)) a.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
                     if (Build.VERSION.SDK_INT >= 33 && guards(a)) a.setRecentsScreenshotEnabled(false);
                 } catch (Throwable ignored) {
                 }

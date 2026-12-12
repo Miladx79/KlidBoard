@@ -515,7 +515,7 @@ adb shell "cat /data/local/tmp/kp.xml | run-as $PKG sh -c 'mkdir -p shared_prefs
 adb shell am force-stop $PKG
 adb shell ime enable $PKG/.KlidBoardMain >/dev/null; adb shell ime set $PKG/.KlidBoardMain >/dev/null
 adb shell am start -W -n $PKG/.customize.Perf >/dev/null; sleep 3; shot lk_0_perf_before
-tb0 lockset:pin:1234 1; tb0 lockopt:app:true 1; tb0 lockcat:password:true 1; tb0 lockcat:email:true 1; lkstate
+tb0 lockshots 1; tb0 lockset:pin:1234 1; tb0 lockopt:app:true 1; tb0 lockcat:password:true 1; tb0 lockcat:email:true 1; lkstate
 adb shell input keyevent KEYCODE_HOME; sleep 1
 adb shell am start -W -n $PKG/.customize.Perf >/dev/null; sleep 3; shot lk_1_gate; lkstate
 pin 9999; shot lk_2_wrong; lkstate

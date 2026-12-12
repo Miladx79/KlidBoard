@@ -355,7 +355,9 @@ public class QuickFillActivity extends Activity {
             @Override public void run() {
                 String q = search.getText().toString().trim().toLowerCase(java.util.Locale.US).replace('ي', 'ی').replace('ك', 'ک');
                 shown.clear();
-                for (String k : kinds) {
+                java.util.List<String> order = new java.util.ArrayList<String>(java.util.Arrays.asList(kinds));
+                if (q.length() > 0) for (String k : new String[]{"app", "mail", "ex", "coin", "bank", "net", "sym"}) if (!order.contains(k)) order.add(k);
+                for (String k : order) {
                     if (q.length() == 0 && !k.equals(kind[0])) continue;
                     for (Brands.Brand b : Brands.ofKind(QuickFillActivity.this, k)) {
                         if (!b.suits(c.id) && q.length() == 0) continue;
@@ -375,7 +377,11 @@ public class QuickFillActivity extends Activity {
                             kind[0] = k;
                             if (search.getText().length() > 0) search.setText("");
                             else refresh[0].run();
-                            grid.setSelection(0);
+                            grid.post(new Runnable() {
+                                @Override public void run() {
+                                    grid.setSelection(0);
+                                }
+                            });
                         }
                     });
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);

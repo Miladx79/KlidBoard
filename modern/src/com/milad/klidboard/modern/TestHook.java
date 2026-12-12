@@ -173,6 +173,8 @@ final class TestHook {
         } else if (w.startsWith("lockcat:")) {
             String[] q = w.substring(8).split(":", 2);
             AppLock.setQiCat(c, q[0], Boolean.parseBoolean(q[1]));
+        } else if ("lockshots".equals(w)) {
+            AppLock.sNoShield = true;
         } else if ("lockoff".equals(w)) {
             AppLock.disable(c);
         } else if ("locknow".equals(w)) {
