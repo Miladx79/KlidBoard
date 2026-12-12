@@ -635,6 +635,41 @@ ex	phantom	فانتوم	Phantom	#AB9FF2
 ex	exodus	اکسودوس	Exodus	#1F2033		
 ex	ledger	لجر	Ledger	#000000		
 ex	trezor	ترزور	Trezor	#141609		
+ex	bingx	بینگ‌ایکس	BingX	#2A54FF		
+ex	coinex	کوینکس	CoinEx	#00C2A8		
+ex	lbank	ال‌بانک	LBank	#FFD100		
+ex	bitfinex	بیت‌فینکس	Bitfinex	#16B157		
+ex	bitstamp	بیت‌استمپ	Bitstamp	#20D17B		
+ex	gemini	جمینای	Gemini	#FF5E3A		
+ex	cryptocom	کریپتو دات کام	Crypto.com	#103F68		
+ex	upbit	آپ‌بیت	Upbit	#093687		
+ex	bithumb	بیت‌هامب	Bithumb	#FF6B00		
+ex	poloniex	پولونیکس	Poloniex	#0D8C5A		
+ex	bitmart	بیت‌مارت	BitMart	#22232A		
+ex	whitebit	وایت‌بیت	WhiteBIT	#1A1A1A		
+ex	pionex	پایونکس	Pionex	#FF7A1A		
+ex	toobit	توبیت	Toobit	#2B6DF6		
+ex	xt	ایکس‌تی	XT.com	#A6FF00		
+ex	weex	ویکس	WEEX	#F0C419		
+ex	hyperliquid	هایپرلیکوئید	Hyperliquid	#97FCE4		
+ex	uniswap	یونی‌سواپ	Uniswap	#FF007A		
+ex	pancakeswap	پنکیک‌سواپ	PancakeSwap	#1FC7D4		
+ex	stonfi	استون‌فای	STON.fi	#0098EA		
+ex	dedust	ددآست	DeDust	#111111		
+ex	safepal	سیف‌پل	SafePal	#4A21EF		
+ex	tangem	تنجم	Tangem	#111111		
+ex	atomic	اتمیک ولت	Atomic Wallet	#1E3A8A		
+ex	mytonwallet	مای‌تون‌ولت	MyTonWallet	#0088CC		
+ex	tronlink	ترون‌لینک	TronLink	#2B6AF6		
+ex	abantether	آبان تتر	Aban Tether	#2F3FD8		
+ex	ompfinex	او‌ام‌پی‌فینکس	OMPFinex	#2EB088		
+ex	arzpaya	ارزپایا	Arzpaya	#1C8C5E		
+ex	tetherland	تترلند	Tetherland	#0E9C83		
+ex	pooleno	پولنو	Pooleno	#1AB394		
+ex	bit24	بیت۲۴	Bit24	#1A56DB		
+ex	bitbarg	بیت‌برگ	Bitbarg	#4285F4		
+ex	sarmayex	سرمایکس	Sarmayex	#6B3BF5		
+ex	exir	اکسیر	Exir	#0E2C5E		
 ex	telegramwallet	ولت تلگرام	Telegram Wallet	#26A5E4		
 app	google	گوگل	Google	#4285F4		
 app	apple	اپل	Apple ID	#000000		

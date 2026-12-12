@@ -5725,3 +5725,13 @@
 
     return-object v0
 .end method
+
+.method public onWindowHidden()V
+    .locals 0
+
+    invoke-super {p0}, Landroid/inputmethodservice/InputMethodService;->onWindowHidden()V
+
+    invoke-static {p0}, Lcom/milad/klidboard/modern/Modern;->onWindowHidden(Landroid/inputmethodservice/InputMethodService;)V
+
+    return-void
+.end method

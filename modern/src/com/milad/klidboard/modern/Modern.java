@@ -55,6 +55,11 @@ public final class Modern {
         installCrashLogger(app);
         try { Lang.init(app); } catch (Throwable ignored) {}
         try { AppLock.init(app); } catch (Throwable ignored) {}
+        try {
+            // 3.10.1: Vazirmatn (index 10, see ModernFonts) is the key font on a fresh install
+            android.content.SharedPreferences sp = android.preference.PreferenceManager.getDefaultSharedPreferences(app);
+            if (!sp.contains("mkeyfont")) sp.edit().putInt("mkeyfont", 10).apply();
+        } catch (Throwable ignored) {}
         try { TestHook.register(app); } catch (Throwable ignored) {}
     }
 
@@ -330,6 +335,14 @@ public final class Modern {
     }
 
     /** Replacement for InputMethodService.setCandidatesViewShown(). Hiding is ignored to avoid the keyboard jumping. */
+    /** Keyboard window hidden (hooked from KlidBoardMain.onWindowHidden). */
+    public static void onWindowHidden(InputMethodService ims) {
+        try {
+            AppLock.onWindowHidden(ims);
+        } catch (Throwable ignored) {
+        }
+    }
+
     public static void setBarShown(InputMethodService ims, boolean shown) {
         if (!shown) {
             try {

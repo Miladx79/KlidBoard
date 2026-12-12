@@ -209,7 +209,8 @@ public final class AppLock {
             p.edit().putInt("fails", 0).putLong("wait_ms", 0).commit();
         } else {
             int f = p.getInt("fails", 0) + 1;
-            SharedPreferences.Editor e = p.edit().putInt("fails", f);
+            SharedPreferences.Editor e = p.edit().putInt("fails", f)
+                    .putInt("missed", p.getInt("missed", 0) + 1).putLong("missed_last", System.currentTimeMillis());
             if (f >= FREE_TRIES) {
                 long w = BASE_WAIT << Math.min(f - FREE_TRIES, 7);
                 e.putLong("wait_ms", Math.min(w, MAX_WAIT)).putLong("wait_at", SystemClock.elapsedRealtime());
@@ -217,6 +218,19 @@ public final class AppLock {
             e.commit();
         }
         return ok;
+    }
+
+    /** Wrong tries since the last time the right code was entered (someone else may have tried). */
+    static int missed(Context c) {
+        return p(c).getInt("missed", 0);
+    }
+
+    static long missedLast(Context c) {
+        return p(c).getLong("missed_last", 0);
+    }
+
+    static void clearMissed(Context c) {
+        p(c).edit().putInt("missed", 0).commit();
     }
 
     /** Fingerprint passed (verified through the Keystore key by Bio). */
@@ -272,13 +286,20 @@ public final class AppLock {
 
     /** Keyboard is back on screen: reopen the info panel where the user was going. */
     static void onKeyboardShown(InputMethodService ims) {
-        if (sPendingCat == null || LockActivity.sShowing) return;
-        if (SystemClock.elapsedRealtime() - sPendingAt > 120_000L) {
+        if (LockActivity.sShowing) return;
+        if (!qiOpen()) {
+            try {
+                InfoPanel.closeIfSecret();
+            } catch (Throwable ignored) {
+            }
+        }
+        if (sPendingCat == null) return;
+        if (!qiOpen() || SystemClock.elapsedRealtime() - sPendingAt > 120_000L) {
+            // the lock screen was closed without unlocking, or it is too late to reopen
             sPendingCat = null;
             sPending = false;
             return;
         }
-        if (!qiOpen()) return;
         String cat = sPendingCat;
         sPendingCat = null;
         sPending = false;
@@ -288,18 +309,29 @@ public final class AppLock {
         }
     }
 
-    /** The keyboard left a field: hide protected info and (default mode) lock it again. */
+    /** True while the user is in the middle of unlocking from the keyboard (don't relock under them). */
+    private static boolean unlocking() {
+        return LockActivity.sShowing || (sPendingCat != null && SystemClock.elapsedRealtime() - sPendingAt < 120_000L && qiOpen());
+    }
+
+    /** The keyboard left a field: hide protected info and, by default, lock again. */
     static void onInputFinished(InputMethodService ims) {
+        if (LockActivity.sShowing) return;
         try {
             InfoPanel.closeIfSecret();
         } catch (Throwable ignored) {
         }
-        if (!sPending && sApp != null && timeout(sApp) <= 0) sQiUntil = 0;
+        if (!unlocking() && sApp != null && timeout(sApp) <= 0) sQiUntil = 0;
+    }
+
+    /** The keyboard was hidden (back, home, app switch…): same as leaving the field. */
+    public static void onWindowHidden(InputMethodService ims) {
+        onInputFinished(ims);
     }
 
     /** Info panel closed (default mode locks right away). */
     static void onPanelClosed(Context c) {
-        if (!sPending && timeout(c) <= 0) sQiUntil = 0;
+        if (!unlocking() && timeout(c) <= 0) sQiUntil = 0;
     }
 
     /** Keeps protected info out of screenshots, screen recording and the recents preview. */

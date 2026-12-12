@@ -117,6 +117,37 @@ def logo_badge0(slug, col):
     logo = fit(svg_png(si(slug), 512, 512, recolor=c), int(S * 0.56))
     return paste_center(disc((255, 255, 255), hexc(c), 4), logo)
 
+LOGO_ALIAS = {"gemini": "geminiex"}
+
+def logo_file(key):
+    p = os.path.join(EXT, "logo", LOGO_ALIAS.get(key, key) + ".png")
+    if not os.path.exists(p): return None
+    im = Image.open(p).convert("RGBA")
+    return im if im.size[0] >= 48 else None
+
+def file_badge(im, col):
+    """A brand's own app icon: full-bleed icons are cut to the circle, transparent logos sit on a white disc."""
+    w, h = im.size
+    corners = [im.getpixel((2, 2))[3], im.getpixel((w - 3, 2))[3], im.getpixel((2, h - 3))[3], im.getpixel((w - 3, h - 3))[3]]
+    big = S * 4
+    if min(corners) > 200:
+        sq = im.resize((big, big), Image.LANCZOS)
+        mask = Image.new("L", (big, big), 0)
+        ImageDraw.Draw(mask).ellipse((4, 4, big - 5, big - 5), fill=255)
+        out = Image.new("RGBA", (big, big), (0, 0, 0, 0))
+        out.paste(sq, (0, 0), mask)
+        r, g, b, a = sq.getpixel((big // 2, 6))
+        if r > 235 and g > 235 and b > 235:
+            ImageDraw.Draw(out).ellipse((4, 4, big - 5, big - 5), outline=(0, 0, 0, 40), width=6)
+        return out.resize((S, S), Image.LANCZOS)
+    logo = fit(im, int(S * 0.64))
+    return paste_center(disc((255, 255, 255), hexc(col if luma(col) < 0.8 else "#B0B0B0"), 4), logo)
+
+def any_badge(key, slug, col, txt):
+    lf = logo_file(key)
+    if lf is not None: return file_badge(lf, col)
+    return logo_badge(slug, col, txt) if slug else letters2(txt, col)
+
 def glyph_badge(sym, col):
     g = fit(svg_png(ms(sym), 512, 512, recolor="#FFFFFF"), int(S * 0.56))
     return paste_center(disc(hexc(col)), g)
@@ -192,13 +223,13 @@ for k, name, col in NEW_COINS:
     save("km_br_coin_" + k.replace("1", "one"), letters2(k.upper()[:4], col), small=True)
     rows.append(("coin", k, name, name, col, "", ""))
 for key, fa, en, slug, col, txt, doms in MAIL:
-    save("km_br_mail_" + key, logo_badge(slug, col) if slug else letters2(txt, col), small=True)
+    save("km_br_mail_" + key, any_badge(key, slug, col, txt) if not slug else logo_badge(slug, col), small=True)
     rows.append(("mail", key, fa, en, col, "", "", doms))
 for key, fa, en, slug, col, txt in EX:
-    save("km_br_ex_" + key, logo_badge(slug, col) if slug else letters2(txt, col), small=True)
+    save("km_br_ex_" + key, any_badge(key, slug, col, txt) if not slug else logo_badge(slug, col), small=True)
     rows.append(("ex", key, fa, en, col, "", ""))
 for key, fa, en, slug, col, txt in APP:
-    save("km_br_app_" + key, logo_badge(slug, col) if slug else letters2(txt, col), small=True)
+    save("km_br_app_" + key, any_badge(key, slug, col, txt) if not slug else logo_badge(slug, col), small=True)
     rows.append(("app", key, fa, en, col, "", ""))
 for key, fa, en, sym, col, cats in SYM:
     save("km_br_sym_" + key, glyph_badge(sym, col), small=True)

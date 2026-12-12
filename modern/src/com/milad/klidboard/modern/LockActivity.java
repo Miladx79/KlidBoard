@@ -62,6 +62,7 @@ public class LockActivity extends Activity {
                 return;
             }
             sShowing = true;
+            startMissed = AppLock.missed(this);
         }
         if (AppLock.shield(this)) getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         fg = Ios.fg(this);
@@ -420,6 +421,14 @@ public class LockActivity extends Activity {
         else prompt(Lang.t("اشتباه بود"));
     }
 
+    private int startMissed;
+
+    private String num2(String s) {
+        StringBuilder b = new StringBuilder();
+        for (char ch : s.toCharArray()) b.append(ch >= '0' && ch <= '9' ? (char) ('۰' + (ch - '0')) : ch);
+        return b.toString();
+    }
+
     private String num(long n) {
         String s = String.valueOf(n);
         if (Lang.en()) return s;
@@ -431,6 +440,13 @@ public class LockActivity extends Activity {
     private void success() {
         done = true;
         AppLock.unlocked(this);
+        int others = startMissed;
+        long last = AppLock.missedLast(this);
+        AppLock.clearMissed(this);
+        if (others > 0) {
+            String t = new java.text.SimpleDateFormat("HH:mm", java.util.Locale.US).format(new java.util.Date(last));
+            Lang.toast(this, Lang.f("⚠️ از آخرین باز کردن، %s بار رمز اشتباه وارد شده (آخرین بار ساعت %s)", num(others), Lang.en() ? t : num2(t)), android.widget.Toast.LENGTH_LONG).show();
+        }
         setResult(RESULT_OK);
         try {
             InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);

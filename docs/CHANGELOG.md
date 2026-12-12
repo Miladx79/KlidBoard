@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.10.1 – 2026-12-13
+### Fixed
+- Quick Info lock: closing the keyboard (back, home, switching apps or chats) now hides locked items and locks again right away; before, an unlocked category could stay open until the keyboard left the text field.
+- A lock screen closed without unlocking no longer keeps a half-open session around.
+
+### New
+- Real logos instead of letters for Digikala, Snapp, Divar, Torob, Aparat, Filimo, Namava, Bale, Eitaa, Rubika, Soroush, Irancell, Hamrah-e Aval, RighTel, Microsoft, LinkedIn, Xbox, Amazon, ChatGPT, Outlook, Yahoo, Yandex, AOL, Fastmail and every exchange and wallet.
+- 35 more exchanges and wallets: BingX, CoinEx, LBank, Bitfinex, Bitstamp, Gemini, Crypto.com, Upbit, Bithumb, Poloniex, BitMart, WhiteBIT, Pionex, Toobit, XT, WEEX, Hyperliquid, Uniswap, PancakeSwap, STON.fi, DeDust, SafePal, Tangem, Atomic, MyTonWallet, TronLink, Aban Tether, OMPFinex, Arzpaya, Tetherland, Pooleno, Bit24, Bitbarg, Sarmayex, Exir.
+- Intruder alert: after you unlock, Klid Board tells you if someone entered a wrong code since your last unlock, and when.
+- Vazirmatn is the default key font on new installs.
+
 ## 3.10.0 – 2026-12-13
 ### New
 - **App lock.** Lock Klid Board with a PIN, a password or a pattern, and unlock with your fingerprint if you like. Choose what is locked: the whole app (every settings screen), all of Quick Info, or only some Quick Info categories (for example passwords and emails, while address and postcode stay free). Locked categories show a small lock on the keyboard and ask before opening.

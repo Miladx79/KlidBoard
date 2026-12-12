@@ -536,6 +536,11 @@ tb0 quick 3; shot lk_11_kb_menu
 tb0 quick:card 3; shot lk_12_kb_card_free; lkstate
 tb0 close 2; tb0 quick 2; tb0 quick:password 4; shot lk_13_kb_ask; lkstate
 pin 1234; sleep 2; adb shell dumpsys input_method | grep -q "mInputShown=true" || { adb shell input tap $FX $FY; sleep 2; }; sleep 1; shot lk_14_kb_after_unlock; lkstate
+# 3.10.1 bug: hide the keyboard with the unlocked category open, come back -> must ask again
+adb shell input keyevent KEYCODE_BACK; sleep 2; shot lk_14a_hidden; lkstate
+adb shell input tap $FX $FY; sleep 2; tb0 quick:password 4; shot lk_14b_reopen_asks; lkstate
+adb shell input keyevent KEYCODE_BACK; sleep 2
+adb shell dumpsys input_method | grep -q "mInputShown=true" || { adb shell input tap $FX $FY; sleep 2; }
 tb0 close 2; sleep 1; lkstate
 tb0 quick 2; tb0 quick:email 4; shot lk_15_kb_ask_again; lkstate
 adb shell input keyevent KEYCODE_BACK; sleep 3; shot lk_16_kb_cancelled; lkstate
