@@ -622,6 +622,7 @@ adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input tap $FX $FY; sle
 tb0 "type:۱۲×۳+۵" 1; tb0 barrun:calc 1; tb0 fieldtext 1; shot v311_calc
 tb0 barrun:selword 1; sleep 1; shot v311_selword; tb0 barrun:delword 1; tb0 fieldtext 1
 tb0 shortcut 1; tb0 fieldtext 1; shot v311_shortcut
+for IP in m b h n c; do tb0 "pref:km_icon_pack=$IP" 1; adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input tap $FX $FY; sleep 2; shot v311_ip_$IP; done; tb0 "pref:km_icon_pack=r" 1
 tb0 "type: 2026/12/13" 1; tb0 barrun:digits 1; tb0 fieldtext 1
 tb0 barx: 1
 # ---- 3.11: bottom row editor (widths + order) ----

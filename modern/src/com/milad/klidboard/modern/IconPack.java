@@ -8,6 +8,7 @@ import android.graphics.drawable.InsetDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.preference.PreferenceManager;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
 
 /** Smart-bar icon packs. "k" = classic (theme's own icons), r/f/o/s = Material Symbols styles, c = colourful chips. */
@@ -15,8 +16,8 @@ public final class IconPack {
     private IconPack() {}
 
     public static final String PREF = "km_icon_pack";
-    public static final String[] PACKS = {"r", "f", "o", "s", "c", "q", "g", "t", "p", "k"};
-    public static final String[] NAMES = {"گرد", "توپر", "خطی", "تیز", "دایره‌ی رنگی", "مربع رنگی (iOS)", "گرادیان", "ملایم", "پاستلی", "کلاسیک"};
+    public static final String[] PACKS = {"r", "f", "o", "s", "m", "c", "q", "g", "t", "p", "b", "h", "n", "k"};
+    public static final String[] NAMES = {"گرد", "توپر", "خطی", "تیز", "رنگی بی‌قاب", "دایره‌ی رنگی", "مربع رنگی (iOS)", "گرادیان", "ملایم", "پاستلی", "حلقه‌ای", "شیشه‌ای", "نئون", "کلاسیک"};
     static final String[] KEYS = {"emoji", "toolboxl", "google", "ctl", "ctr", "sellall", "cut", "copy", "paste", "cp", "quick", "x_undo", "x_redo", "x_selword", "x_wleft", "x_wright", "x_home", "x_end", "x_delword", "x_pasteplain", "x_calc", "x_digits", "x_zwnj", "x_date", "x_translate", "x_esearch", "x_onehand", "x_incognito", "x_theme", "x_settings", "x_share", "x_hide", "x_lockqi"};
     static final int[] CHIP = {0xFF2E4AA8, 0xFF14A39A, 0xFFF0A43A, 0xFF7A5AE0, 0xFFE0567A, 0xFF2F9BE0, 0xFF34A853};
 
@@ -40,6 +41,39 @@ public final class IconPack {
         if (r == 0) return null;
         Drawable d = c.getResources().getDrawable(r).mutate();
         float dens = c.getResources().getDisplayMetrics().density;
+        // 3.11 packs: m = coloured glyph only (Samsung-like), b = coloured ring, h = glass bubble, n = neon glow
+        if ("m".equals(pack)) {
+            int col = CHIP[index % CHIP.length];
+            int bg = fg == 0 ? 0xFF808080 : Contrast.best(fg);
+            d.setColorFilter(Contrast.ensure(Ui.mix(col, bg == 0xFF000000 ? 0xFFFFFFFF : 0xFF000000, 18), bg, Contrast.ICON), PorterDuff.Mode.SRC_IN);
+            return d;
+        }
+        if ("b".equals(pack) || "h".equals(pack) || "n".equals(pack)) {
+            int col = CHIP[index % CHIP.length];
+            int under = fg == 0 ? 0xFF808080 : Contrast.best(fg);
+            boolean darkBar = under == 0xFF000000;
+            GradientDrawable ring = new GradientDrawable();
+            ring.setShape(GradientDrawable.OVAL);
+            int glyph;
+            if ("b".equals(pack)) {
+                int c2 = Contrast.ensure(darkBar ? Ui.mix(col, 0xFFFFFFFF, 30) : col, under, Contrast.ICON);
+                ring.setStroke(Math.round(1.6f * dens), c2);
+                glyph = c2;
+            } else if ("h".equals(pack)) {
+                ring.setColor(darkBar ? 0x26FFFFFF : 0x14000000);
+                ring.setStroke(Math.max(1, Math.round(0.8f * dens)), darkBar ? 0x40FFFFFF : 0x22000000);
+                glyph = fg;
+            } else {
+                int neon = Ui.mix(col, 0xFFFFFFFF, 35);
+                ring.setColor(Ui.alpha(neon, 0x1F));
+                ring.setStroke(Math.round(1.4f * dens), Ui.alpha(neon, 0xCC));
+                glyph = Contrast.ensure(neon, darkBar ? 0xFF000000 : 0xFFFFFFFF, Contrast.ICON);
+            }
+            d.setTintList(android.content.res.ColorStateList.valueOf(glyph));
+            d.setTintMode(PorterDuff.Mode.SRC_IN);
+            int in = (int) (5f * dens);
+            return new LayerDrawable(new Drawable[]{ring, new InsetDrawable(d, in)});
+        }
         boolean chip = "c".equals(pack) || "q".equals(pack) || "g".equals(pack) || "t".equals(pack) || "p".equals(pack);
         if (chip) {
             // Chip colours are contrast-checked: the glyph always reaches 3:1 on its chip.
@@ -132,7 +166,11 @@ public final class IconPack {
             }
             if (!(v instanceof ImageView)) continue;
             ((ImageView) v).setScaleType(ImageView.ScaleType.FIT_CENTER);
-            v.setPadding(pad, pad, pad, pad);
+            // narrow cells (many buttons on the bar): keep the icon close to the chosen size
+            int hp = pad;
+            ViewGroup.LayoutParams lp = v.getLayoutParams();
+            if (lp != null && lp.width > 0) hp = Math.max(Math.round(2 * d), Math.min(pad, (lp.width - Math.round(size(c) * d)) / 2));
+            v.setPadding(hp, pad, hp, pad);
         }
     }
 }

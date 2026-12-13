@@ -242,6 +242,11 @@ final class TestHook {
             String m = w.substring(7);
             android.preference.PreferenceManager.getDefaultSharedPreferences(c).edit().putString("km_ui_style", "classic".equals(m) ? "classic" : "glass")
                     .putString("km_ui_mode", "light".equals(m) ? "light" : "dark").apply();
+        } else if (w.startsWith("pref:")) {
+            // pref:<key>=<string value>  (debug builds only, like every TestHook command)
+            String kv = w.substring(5);
+            int eq = kv.indexOf('=');
+            if (eq > 0) android.preference.PreferenceManager.getDefaultSharedPreferences(c).edit().putString(kv.substring(0, eq), kv.substring(eq + 1)).commit();
         } else if ("qfotp".equals(w)) {
             java.util.List<QuickFill.Item> o = new java.util.ArrayList<QuickFill.Item>();
             o.add(new QuickFill.Item("GitHub", "JBSWY3DPEHPK3PXP"));
