@@ -62,36 +62,99 @@ public class Perf extends Activity {
         }
     }
 
+    /** One category of the home list: key, icon, colour, title, subtitle. */
+    private static final String[][] CATS = {
+            {"look", "km_s_palette", "PURPLE", "ظاهر", "پوسته، پس‌زمینه، شکل و اندازه‌ی کلیدها، حالت شب"},
+            {"bar", "km_s_toolbar", "AMBER", "نوار هوشمند", "دکمه‌ها، ترتیب، پک و رنگ آیکون‌ها"},
+            {"typing", "km_s_swipe", "GREEN", "تایپ و حرکات", "سوییپ، دوضربه‌ای، میان‌برهای متنی، کلیدهای دلخواه"},
+            {"quick", "km_s_badge", "SKY", "اطلاعات سریع", "ایمیل، رمز، کارت، کد ملی و کد دومرحله‌ای"},
+            {"new", "km_s_auto_awesome", "TEAL", "امکانات کیبورد", "ترجمه، متن فانتزی، تاریخ، یک‌دست، منوی امکانات"},
+            {"privacy", "km_s_shield", "BLUE", "قفل و حریم خصوصی", "قفل برنامه، حالت ناشناس، کلیپ‌بورد"},
+            {"hw", "km_s_volume_up", "ORANGE", "صدا و لرزش", "مدل و بلندی صدای کلید، شدت لرزش"},
+            {"backup", "km_s_backup", "INDIGO", "پشتیبان‌گیری", "ذخیره و برگردوندن همه‌ی تنظیمات"},
+            {"help", "km_s_help", "TEAL2", "راهنما", "ترفندها و امکانات کیبورد"},
+            {"about", "km_s_info", "RED", "درباره و به‌روزرسانی", "سازنده، نسخه و به‌روزرسانی"},
+    };
+
+    static int catColor(String n) {
+        if ("PURPLE".equals(n)) return Ios.PURPLE;
+        if ("AMBER".equals(n)) return Ios.AMBER;
+        if ("GREEN".equals(n)) return Ios.GREEN;
+        if ("SKY".equals(n)) return Ios.SKY;
+        if ("TEAL".equals(n)) return 0xFF14B8A6;
+        if ("BLUE".equals(n)) return Ios.BLUE;
+        if ("ORANGE".equals(n)) return Ios.ORANGE;
+        if ("INDIGO".equals(n)) return Ios.INDIGO;
+        if ("TEAL2".equals(n)) return 0xFF00897B;
+        if ("RED".equals(n)) return Ios.RED;
+        return Ios.GRAY;
+    }
+
+    private Intent catIntent(String key) {
+        String M = "com.milad.klidboard.modern.";
+        if ("quick".equals(key)) return cls(M + "QuickFillActivity");
+        if ("help".equals(key)) return cls(M + "HelpActivity");
+        if ("about".equals(key)) return cls(M + "AboutActivity");
+        return PrefPage.open(this, key);
+    }
+
     private void build() {
-        variant = Ui.color(this, "km_on_surface_variant", 0xFF5B6072);
-        LinearLayout root = Ios.page(this, "تنظیمات", false);
-        root.addView(hero());
+        variant = Ios.fg2(this);
+        LinearLayout root = Ios.page(this, "", false);
+        // the big Mi Cloner title
+        TextView title = Ui.text(this, Lang.t("تنظیمات"), 38, Ios.fg(this), true);
+        title.setTag("km_home_title");
+        title.setPadding(dp(8), dp(22), dp(8), dp(18));
+        root.addView(title);
 
-        LinearLayout g = Ios.section(root, null, null);
-        final boolean en = Lang.en(this);
-        TextView lv = Lang.keep(Ios.value(this, en ? "English" : "فارسی"));
-        Ios.row(g, "km_s_translate", Ios.PURPLE, en ? "App language" : "زبان برنامه / App language", null, lv, new View.OnClickListener() {
-            @Override public void onClick(View v) { langDialog(); }
-        });
+        boolean on = enabled(), def = isDefault();
+        if (!(on && def)) {
+            LinearLayout g = new LinearLayout(this);
+            g.setOrientation(LinearLayout.VERTICAL);
+            root.addView(g);
+            final boolean fOn = on;
+            segRow(g, "km_s_keyboard", Ios.RED, on ? "انتخاب Klid Board" : "فعال کردن کیبورد",
+                    on ? "فعاله ولی کیبورد پیش‌فرض نیست؛ بزن تا انتخابش کنی" : "هنوز فعال نشده؛ بزن تا تو تنظیمات گوشی روشنش کنی", 0, 1, new View.OnClickListener() {
+                        @Override public void onClick(View v) {
+                            if (!fOn) go(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS));
+                            else {
+                                try {
+                                    ((InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE)).showInputMethodPicker();
+                                } catch (Throwable ignored) {
+                                }
+                            }
+                        }
+                    });
+            View sp = new View(this);
+            root.addView(sp, new LinearLayout.LayoutParams(1, dp(14)));
+        }
 
-        // 3.11: search across the settings
+        // search
         final LinearLayout results = new LinearLayout(this);
         results.setOrientation(LinearLayout.VERTICAL);
-        final android.widget.EditText search = new android.widget.EditText(this);
-        search.setTag("km_search");
-        search.setHint(Lang.t("🔍 جستجو در تنظیمات"));
-        search.setSingleLine(true);
-        search.setTextSize(14);
-        search.setTextColor(Ios.fg(this));
-        search.setHintTextColor(variant);
-        search.setPadding(dp(16), dp(12), dp(16), dp(12));
-        search.setBackground(com.milad.klidboard.modern.Glass.on(this) ? com.milad.klidboard.modern.Glass.card(this, dp(22)) : Ui.round(Ui.color(this, "km_surface", 0xFFFFFFFF), dp(22)));
-        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        slp.topMargin = dp(14);
-        root.addView(search, slp);
-        root.addView(results);
         final LinearLayout main = new LinearLayout(this);
         main.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout sbox = new LinearLayout(this);
+        sbox.setGravity(Gravity.CENTER_VERTICAL);
+        sbox.setPadding(dp(18), 0, dp(10), 0);
+        sbox.setBackground(com.milad.klidboard.modern.Glass.card(this, dp(28)));
+        ImageView sic = new ImageView(this);
+        sic.setImageDrawable(Ui.tinted(this, "km_s_search", variant));
+        sbox.addView(sic, new LinearLayout.LayoutParams(dp(22), dp(22)));
+        final android.widget.EditText search = new android.widget.EditText(this);
+        search.setTag("km_search");
+        search.setHint(Lang.t("جستجو در تنظیمات"));
+        search.setSingleLine(true);
+        search.setTextSize(15);
+        search.setTextColor(Ios.fg(this));
+        search.setHintTextColor(variant);
+        search.setBackground(null);
+        search.setPadding(dp(12), dp(14), dp(8), dp(14));
+        sbox.addView(search, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        root.addView(sbox, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(56)));
+        View gap = new View(this);
+        root.addView(gap, new LinearLayout.LayoutParams(1, dp(14)));
+        root.addView(results);
         root.addView(main);
         search.addTextChangedListener(new android.text.TextWatcher() {
             @Override public void beforeTextChanged(CharSequence q, int a, int b, int d) {}
@@ -101,99 +164,124 @@ public class Perf extends Activity {
                 results.removeAllViews();
                 main.setVisibility(q.length() == 0 ? View.VISIBLE : View.GONE);
                 if (q.length() == 0) return;
-                LinearLayout rg = Ios.section(results, Lang.t("نتیجه‌ها"), null);
-                int n = 0;
+                java.util.List<Object[]> hits = new java.util.ArrayList<Object[]>();
                 for (final Object[] it : index()) {
                     String t = Lang.t((String) it[2]), sub = Lang.t((String) it[3]);
-                    if (!(t.toLowerCase().contains(q.toLowerCase()) || sub.toLowerCase().contains(q.toLowerCase()) || ((String) it[2]).contains(q) || ((String) it[3]).contains(q))) continue;
-                    Ios.row(rg, (String) it[0], (Integer) it[1], t, sub, null, new View.OnClickListener() {
+                    String ql = q.toLowerCase();
+                    if (t.toLowerCase().contains(ql) || sub.toLowerCase().contains(ql) || ((String) it[2]).contains(q) || ((String) it[3]).contains(q)) hits.add(it);
+                }
+                if (hits.isEmpty()) {
+                    segRow(results, "km_s_info", Ios.GRAY, "چیزی پیدا نشد", null, 0, 1, null);
+                    return;
+                }
+                for (int i = 0; i < hits.size(); i++) {
+                    final Object[] it = hits.get(i);
+                    segRow(results, (String) it[0], (Integer) it[1], (String) it[2], (String) it[3], i, hits.size(), new View.OnClickListener() {
                         @Override public void onClick(View v) { go((Intent) it[4]); }
                     });
-                    n++;
                 }
-                if (n == 0) Ios.row(rg, "km_s_info", Ios.GRAY, Lang.t("چیزی پیدا نشد"), null, null, null);
             }
         });
 
-        g = Ios.section(main, Lang.t("ظاهر"), null);
-        row(g, "km_s_palette", Ios.BLUE, "پوسته‌ها", "ده‌ها پوسته‌ی رنگی، چرمی، چوبی، نئونی و…", cls("com.milad.klidboard.modern.ThemePicker"));
-        row(g, "km_s_wallpaper", Ios.TEAL, "پس‌زمینه", "عکس از گالری، رنگ یا گرادیان دلخواه", cls("com.milad.klidboard.modern.BgStudio"));
-        row(g, "km_s_keyboard", Ios.ORANGE, "ظاهر کیبورد", "اندازه، فونت، شکل کلیدها، ردیف اعداد", PrefPage.open(this, "look"));
-        row(g, "km_s_space_bar", Ios.PURPLE, "ردیف آخر کیبورد", "پهنای نماد، زبان، فاصله، نقطه و اینتر؛ جابه‌جایی‌شون", cls("com.milad.klidboard.modern.BottomRowActivity"));
-        row(g, "km_s_brush", Ios.PINK, "ظاهر برنامه", "طرح شیشه‌ای شب و روز یا طرح کلاسیک", null);
-
-        g = Ios.section(main, Lang.t("امکانات"), null);
-        row(g, "km_s_badge", Ios.SKY, "اطلاعات سریع", "ایمیل، رمز، کارت، کد ملی… با یه لمس", cls("com.milad.klidboard.modern.QuickFillActivity"));
-        row(g, "km_s_lock", Ios.RED, "قفل و امنیت", "پین، رمز، الگو یا اثر انگشت", cls("com.milad.klidboard.modern.LockSettings"));
-        row(g, "km_s_toolbar", Ios.INDIGO, "نوار هوشمند", "دکمه‌ها، آیکون‌ها و کلمات پیشنهادی", PrefPage.open(this, "bar"));
-        row(g, "km_s_swipe", Ios.GREEN, "تایپ و سوییپ", "کشیدن روی کیبورد، دوضربه‌ای، حرف بزرگ", PrefPage.open(this, "typing"));
-        row(g, "km_s_volume_up", Ios.RED, "صدا و لرزش", "صدای کلیدها و شدت لرزش", PrefPage.open(this, "hw"));
-        row(g, "km_s_auto_awesome", Ios.ORANGE, "امکانات تازه", "ترجمه، متن فانتزی، تاریخ، یک‌دست", PrefPage.open(this, "new"));
-        row(g, "km_s_bolt", Ios.PINK, "میان‌برهای متنی", "«مچکر» + فاصله ← «خیلی ممنونم، لطف کردی»", cls("com.milad.klidboard.modern.ShortcutsActivity"));
-
-        g = Ios.section(main, Lang.t("بیشتر"), null);
-        row(g, "km_s_backup", Ios.TEAL, "پشتیبان‌گیری", "ذخیره و برگردوندن همه‌ی تنظیمات", PrefPage.open(this, "backup"));
-        row(g, "km_s_help", Ios.BLUE, "راهنما", "ترفندها و امکانات کیبورد", cls("com.milad.klidboard.modern.HelpActivity"));
-        row(g, "km_s_info", Ios.GRAY, "درباره و به‌روزرسانی", "سازنده، نسخه و به‌روزرسانی", cls("com.milad.klidboard.modern.AboutActivity"));
-        root = main;
+        for (int i = 0; i < CATS.length; i++) {
+            final String[] c = CATS[i];
+            View r = segRow(main, c[1], catColor(c[2]), c[3], c[4], i, CATS.length, new View.OnClickListener() {
+                @Override public void onClick(View v) { go(catIntent(c[0])); }
+            });
+            r.setTag("km_cat_" + c[0]);
+        }
 
         TextView foot = Ui.text(this, "Klid Board · Milad", 12, variant, false);
         foot.setGravity(Gravity.CENTER);
-        foot.setPadding(0, dp(20), 0, 0);
+        foot.setPadding(0, dp(22), 0, 0);
         root.addView(foot);
     }
 
-    private void row(LinearLayout g, String icon, int color, String title, String sub, final Intent i) {
-        Ios.row(g, icon, color, Lang.t(title), Lang.t(sub), null, new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                if (i == null) uiStyleDialog();
-                else go(i);
-            }
-        });
+    /**
+     * Mi Cloner (M3 Expressive) segmented list row: one connected group with large outer corners (28dp), tight inner ones
+     * (8dp), 3dp apart; a 52dp soft tile; title, two-line subtitle and a chevron; shrinks a little while pressed.
+     */
+    private View segRow(LinearLayout parent, String icon, int color, String title, String sub, int index, int count, View.OnClickListener click) {
+        float outer = dp(28), inner = dp(8);
+        float top = index == 0 ? outer : inner, bottom = index == count - 1 ? outer : inner;
+        LinearLayout r = new LinearLayout(this);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setMinimumHeight(dp(78));
+        r.setPadding(dp(14), dp(12), dp(14), dp(12));
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setColor(Ios.card(this));
+        bg.setCornerRadii(new float[]{top, top, top, top, bottom, bottom, bottom, bottom});
+        r.setBackground(click == null ? bg : Ui.ripple(bg, Ui.alpha(Ios.fg(this), 0x14)));
+        r.setClipToOutline(true);
+        View tile = Ui.squircleIcon(this, icon, color, 52);
+        r.addView(tile);
+        LinearLayout tx = new LinearLayout(this);
+        tx.setOrientation(LinearLayout.VERTICAL);
+        tx.setPadding(dp(16), 0, dp(8), 0);
+        tx.addView(Ui.text(this, Lang.t(title), 17, Ios.fg(this), true));
+        if (sub != null) {
+            TextView st = Ui.text(this, Lang.t(sub), 13, variant, false);
+            st.setMaxLines(2);
+            st.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            st.setPadding(0, dp(3), 0, 0);
+            tx.addView(st);
+        }
+        r.addView(tx, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        if (click != null) {
+            ImageView ch = new ImageView(this);
+            ch.setImageDrawable(Ui.tinted(this, "km_s_chevron_left", variant));
+            if (Lang.en(this)) ch.setRotation(180);
+            r.addView(ch, new LinearLayout.LayoutParams(dp(24), dp(24)));
+            r.setOnClickListener(click);
+            pressScale(r);
+        }
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        if (index > 0) lp.topMargin = dp(3);
+        parent.addView(r, lp);
+        return r;
     }
 
-    private void uiStyleDialog() {
-        final String[] keys = {"glass:dark", "glass:light", "classic:"};
-        String[] names = {Lang.t("شیشه‌ای شب"), Lang.t("شیشه‌ای روز"), Lang.t("کلاسیک")};
-        android.content.SharedPreferences sp = android.preference.PreferenceManager.getDefaultSharedPreferences(this);
-        int cur = "classic".equals(sp.getString("km_ui_style", "glass")) ? 2 : "light".equals(sp.getString("km_ui_mode", "dark")) ? 1 : 0;
-        Ui.show(new android.app.AlertDialog.Builder(this).setTitle(Lang.t("ظاهر برنامه")).setSingleChoiceItems(names, cur, new android.content.DialogInterface.OnClickListener() {
-            @Override public void onClick(android.content.DialogInterface d, int w) {
-                String[] k = keys[w].split(":", -1);
-                android.content.SharedPreferences.Editor e = android.preference.PreferenceManager.getDefaultSharedPreferences(Perf.this).edit();
-                e.putString("km_ui_style", k[0]);
-                if (k[1].length() > 0) e.putString("km_ui_mode", k[1]);
-                e.apply();
-                d.dismiss();
-                recreate();
-            }
-        }));
+    /** The springy 0.97 press of Mi Cloner's rows. */
+    static void pressScale(View v) {
+        if (android.os.Build.VERSION.SDK_INT < 21) return;
+        android.animation.StateListAnimator sla = new android.animation.StateListAnimator();
+        android.animation.AnimatorSet down = new android.animation.AnimatorSet();
+        down.playTogether(android.animation.ObjectAnimator.ofFloat(v, "scaleX", 0.97f), android.animation.ObjectAnimator.ofFloat(v, "scaleY", 0.97f));
+        down.setDuration(110);
+        android.animation.AnimatorSet up = new android.animation.AnimatorSet();
+        up.playTogether(android.animation.ObjectAnimator.ofFloat(v, "scaleX", 1f), android.animation.ObjectAnimator.ofFloat(v, "scaleY", 1f));
+        up.setDuration(260);
+        up.setInterpolator(new android.view.animation.OvershootInterpolator(2.2f));
+        sla.addState(new int[]{android.R.attr.state_pressed}, down);
+        sla.addState(new int[]{}, up);
+        v.setStateListAnimator(sla);
     }
 
     /** Search index: icon, colour, title, description, where it opens. */
     private java.util.List<Object[]> index() {
         java.util.List<Object[]> l = new java.util.ArrayList<Object[]>();
         String M = "com.milad.klidboard.modern.";
-        l.add(new Object[]{"km_s_palette", Ios.BLUE, "پوسته‌ها", "تم رنگ کیبورد", cls(M + "ThemePicker")});
+        l.add(new Object[]{"km_s_palette", Ios.PURPLE, "پوسته‌ها", "تم رنگ کیبورد چرم چوب نئون", cls(M + "ThemePicker")});
         l.add(new Object[]{"km_s_wallpaper", Ios.TEAL, "پس‌زمینه", "عکس گالری رنگ گرادیان", cls(M + "BgStudio")});
-        l.add(new Object[]{"km_s_text_fields", Ios.PURPLE, "فونت کلیدها", "فونت و اندازه‌ی حروف", cls(M + "FontPicker")});
-        l.add(new Object[]{"km_s_format_size", Ios.ORANGE, "اندازه و فاصله کلیدها", "ارتفاع کیبورد", cls(M + "SizeActivity")});
+        l.add(new Object[]{"km_s_text_fields", Ios.PURPLE, "فونت و متن کلیدها", "فونت اندازه‌ی حروف", cls(M + "KeysActivity")});
+        l.add(new Object[]{"km_s_format_size", Ios.ORANGE, "اندازه و فاصله", "ارتفاع کیبورد فاصله کلیدها", cls(M + "SizeActivity")});
         l.add(new Object[]{"km_s_smart_button", Ios.PINK, "شکل کلیدها", "کلاسیک جی‌بورد گرد تخت", PrefPage.open(this, "look")});
         l.add(new Object[]{"km_s_grid_view", Ios.INDIGO, "چیدمان حروف", "سامسونگ گوگل استاندارد", PrefPage.open(this, "look")});
         l.add(new Object[]{"km_s_space_bar", Ios.PURPLE, "ردیف آخر کیبورد", "فاصله نماد اینتر نقطه زبان", cls(M + "BottomRowActivity")});
-        l.add(new Object[]{"km_s_pin", Ios.BLUE, "ردیف اعداد", "اعداد بالای کیبورد", PrefPage.open(this, "look")});
+        l.add(new Object[]{"km_s_dark_mode", Ios.INDIGO, "حالت شب برنامه", "تیره روشن سیستم", PrefPage.open(this, "look")});
         l.add(new Object[]{"km_s_badge", Ios.SKY, "اطلاعات سریع", "ایمیل رمز کارت شبا کد ملی کریپتو", cls(M + "QuickFillActivity")});
-        l.add(new Object[]{"km_s_lock", Ios.RED, "قفل و امنیت", "پین رمز الگو اثر انگشت", cls(M + "LockSettings")});
-        l.add(new Object[]{"km_s_toolbar", Ios.INDIGO, "نوار هوشمند", "دکمه‌ها آیکون‌ها پیشنهاد کلمه", PrefPage.open(this, "bar")});
-        l.add(new Object[]{"km_s_dashboard_customize", Ios.TEAL, "چیدمان دکمه‌های نوار", "ماشین‌حساب برگرد انتخاب کلمه", cls(M + "BarOrderActivity")});
-        l.add(new Object[]{"km_s_brush", Ios.PURPLE, "پک آیکون نوار", "آیکون‌های نوار هوشمند", cls(M + "IconPackPicker")});
-        l.add(new Object[]{"km_s_swipe", Ios.GREEN, "تایپ و سوییپ", "کشیدن دوضربه‌ای حرف بزرگ", PrefPage.open(this, "typing")});
-        l.add(new Object[]{"km_s_volume_up", Ios.RED, "صدا و لرزش", "صدای کلید لرزش", PrefPage.open(this, "hw")});
-        l.add(new Object[]{"km_s_auto_awesome", Ios.ORANGE, "امکانات تازه", "ترجمه متن فانتزی تاریخ یک‌دست ناشناس", PrefPage.open(this, "new")});
+        l.add(new Object[]{"km_s_lock", Ios.BLUE, "قفل برنامه", "پین رمز الگو اثر انگشت", cls(M + "LockSettings")});
+        l.add(new Object[]{"km_s_toolbar", Ios.AMBER, "نوار هوشمند", "دکمه‌ها آیکون‌ها پیشنهاد کلمه", PrefPage.open(this, "bar")});
+        l.add(new Object[]{"km_s_dashboard_customize", Ios.AMBER, "دکمه‌ها و ترتیب نوار", "ماشین‌حساب برگرد انتخاب کلمه", cls(M + "BarOrderActivity")});
+        l.add(new Object[]{"km_s_brush", Ios.PINK, "پک آیکون نوار", "سبک و رنگ آیکون‌های نوار هوشمند", cls(M + "IconPackPicker")});
+        l.add(new Object[]{"km_s_swipe", Ios.GREEN, "سوییپ و تایپ", "کشیدن دوضربه‌ای حرف بزرگ", PrefPage.open(this, "typing")});
         l.add(new Object[]{"km_s_bolt", Ios.PINK, "میان‌برهای متنی", "جایگزینی متن کلمه کوتاه جمله", cls(M + "ShortcutsActivity")});
-        l.add(new Object[]{"km_s_backup", Ios.TEAL, "پشتیبان‌گیری", "ذخیره برگردوندن", PrefPage.open(this, "backup")});
-        l.add(new Object[]{"km_s_help", Ios.BLUE, "راهنما", "ترفندها", cls(M + "HelpActivity")});
-        l.add(new Object[]{"km_s_info", Ios.GRAY, "درباره و به‌روزرسانی", "نسخه سازنده", cls(M + "AboutActivity")});
+        l.add(new Object[]{"km_s_volume_up", Ios.ORANGE, "صدا و لرزش", "صدای کلید لرزش", PrefPage.open(this, "hw")});
+        l.add(new Object[]{"km_s_auto_awesome", Ios.TEAL, "امکانات کیبورد", "ترجمه متن فانتزی تاریخ یک‌دست", PrefPage.open(this, "new")});
+        l.add(new Object[]{"km_s_backup", Ios.INDIGO, "پشتیبان‌گیری", "ذخیره برگردوندن", PrefPage.open(this, "backup")});
+        l.add(new Object[]{"km_s_help", Ios.TEAL, "راهنما", "ترفندها", cls(M + "HelpActivity")});
+        l.add(new Object[]{"km_s_info", Ios.RED, "درباره و به‌روزرسانی", "نسخه سازنده", cls(M + "AboutActivity")});
+        l.add(new Object[]{"km_s_translate", Ios.PURPLE, "زبان برنامه", "فارسی English", PrefPage.open(this, "look")});
         return l;
     }
 
@@ -201,86 +289,11 @@ public class Perf extends Activity {
         return new Intent().setClassName(this, name);
     }
 
-    private Intent page(String xml, String title) {
-        return new Intent().setClassName(this, "com.milad.klidboard.modern.PrefPage").putExtra("xml", xml).putExtra("title", title);
-    }
-
     private void go(Intent i) {
         try {
             startActivity(i);
         } catch (Throwable ignored) {
         }
-    }
-
-    private static int heroSafe(int c) {
-        for (int i = 0; i <= 20; i++) {
-            int d = com.milad.klidboard.modern.Contrast.mix(c, 0xFF000000, i / 20f);
-            if (com.milad.klidboard.modern.Contrast.ratio(0xFFFFFFFF, com.milad.klidboard.modern.Contrast.over(0x33FFFFFF, d)) >= 4.6) return d;
-        }
-        return 0xFF000000;
-    }
-
-    private View hero() {
-        LinearLayout h = new LinearLayout(this);
-        h.setOrientation(LinearLayout.VERTICAL);
-        h.setPadding(dp(20), dp(20), dp(20), dp(18));
-        // white text on the 20% glass pills must reach 4.5:1 over every stop of the gradient
-        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{heroSafe(0xFF2E4AA8), heroSafe(0xFF1F7FA6), heroSafe(0xFF14A39A)});
-        g.setCornerRadius(dp(32));
-        h.setBackground(g);
-        LinearLayout top = new LinearLayout(this);
-        top.setGravity(Gravity.CENTER_VERTICAL);
-        ImageView logo = new ImageView(this);
-        logo.setImageDrawable(getApplicationInfo().loadIcon(getPackageManager()));
-        top.addView(logo, new LinearLayout.LayoutParams(dp(56), dp(56)));
-        LinearLayout t = new LinearLayout(this);
-        t.setOrientation(LinearLayout.VERTICAL);
-        t.setPadding(dp(14), 0, 0, 0);
-        t.addView(Ui.text(this, "Klid Board", 24, 0xFFFFFFFF, true));
-        top.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        h.addView(top);
-
-        boolean on = enabled(), def = isDefault();
-        TextView status = Ui.text(this, on && def ? "✓  فعال و آماده" : (on ? "فعاله، ولی کیبورد پیش‌فرض نیست — بزن تا انتخابش کنی" : "هنوز فعال نشده — بزن تا فعالش کنی"), 13.5f, 0xFFFFFFFF, true);
-        status.setPadding(dp(14), dp(10), dp(14), dp(10));
-        status.setBackground(Ui.ripple(Ui.round(0x33FFFFFF, dp(20)), 0x44FFFFFF));
-        final boolean fOn = on;
-        status.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                if (!fOn) go(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS));
-                else {
-                    try {
-                        ((InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE)).showInputMethodPicker();
-                    } catch (Throwable ignored) {
-                    }
-                }
-            }
-        });
-        LinearLayout chips = new LinearLayout(this);
-        chips.setGravity(Gravity.CENTER_VERTICAL);
-        status.setGravity(Gravity.CENTER);
-        status.setSingleLine(true);
-        status.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        if (on) {
-            // two equal glass pills that fill the card's width
-            chips.addView(status, new LinearLayout.LayoutParams(0, dp(44), 1f));
-            TextView test = Ui.text(this, "⌨  تست کیبورد", 13.5f, 0xFFFFFFFF, true);
-            test.setGravity(Gravity.CENTER);
-            test.setSingleLine(true);
-            test.setBackground(Ui.ripple(Ui.round(0x33FFFFFF, dp(20)), 0x44FFFFFF));
-            test.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) { testDialog(); }
-            });
-            LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(0, dp(44), 1f);
-            tl.setMarginStart(dp(10));
-            chips.addView(test, tl);
-        } else {
-            chips.addView(status, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        }
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.topMargin = dp(14);
-        h.addView(chips, lp);
-        return h;
     }
 
     /** فارسی / English. Applies at once: the page is recreated in the new language. */

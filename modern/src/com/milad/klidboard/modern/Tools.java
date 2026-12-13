@@ -42,7 +42,8 @@ public final class Tools {
         } catch (Throwable ignored) {
         }
         try {
-            if (code == 32 && Shortcuts.expand(ims)) return true;
+            // 3.11.1: shortcuts never replace text by themselves; after each key a chip offers the phrase
+            Shortcuts.scheduleCheck(ims);
         } catch (Throwable ignored) {
         }
         return false;

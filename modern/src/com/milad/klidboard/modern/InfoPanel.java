@@ -173,14 +173,9 @@ final class InfoPanel extends LinearLayout {
             pills();
             return;
         }
-        int cols = 5;
-        LinearLayout row = null;
         java.util.List<QuickFill.Cat> cats = QuickFill.ordered(getContext(), false);
+        java.util.List<View> tiles = new java.util.ArrayList<View>();
         for (int i = 0; i < cats.size(); i++) {
-            if (i % cols == 0) {
-                row = new LinearLayout(getContext());
-                body.addView(row, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-            }
             final QuickFill.Cat c = cats.get(i);
             int n = QuickFill.items(getContext(), c.id).size();
             LinearLayout tile = new LinearLayout(getContext());
@@ -203,10 +198,9 @@ final class InfoPanel extends LinearLayout {
                     showCat(c);
                 }
             });
-            LayoutParams lp = new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-            lp.setMargins(dp(3), dp(3), dp(3), dp(3));
-            row.addView(tile, lp);
+            tiles.add(tile);
         }
+        body.addView(Ui.fixedGrid(getContext(), tiles, 5, 80), new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
     }
 
     /** 3.11: the birth date in every calendar and style, one tap each. */

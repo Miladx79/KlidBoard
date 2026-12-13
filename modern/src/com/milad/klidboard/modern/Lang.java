@@ -78,7 +78,11 @@ public final class Lang {
                 @Override public void onActivityStarted(Activity a) {}
                 @Override public void onActivityResumed(final Activity a) {
                     try {
-                        ThemeGuard.watchScreen(a.getWindow().getDecorView());
+                        // 3.12: the new pages are drawn with checked colours; watching them re-walked the whole tree
+                        // after every scroll (the lag while scrolling the settings)
+                        String cn = a.getClass().getName();
+                        if (!(cn.startsWith("com.milad.klidboard.modern.") || cn.endsWith("customize.Perf")))
+                            ThemeGuard.watchScreen(a.getWindow().getDecorView());
                     } catch (Throwable ignored) {
                     }
                     try {

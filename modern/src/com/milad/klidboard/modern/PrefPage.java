@@ -58,19 +58,23 @@ public class PrefPage extends Activity {
         else if ("hw".equals(page)) hw();
         else if ("new".equals(page)) news();
         else if ("backup".equals(page)) backup();
+        else if ("privacy".equals(page)) privacy();
         else look();
     }
 
-    // ------------------------------------------------------------------ pages
+    // ------------------------------------------------------------------ pages (3.12: one page per home category)
+    static final String M = "com.milad.klidboard.modern.";
+
     private void look() {
-        LinearLayout col = Ios.page(this, "ظاهر کیبورد", true);
-        LinearLayout g;
+        LinearLayout col = Ios.page(this, Lang.t("ظاهر"), true, "km_s_palette", Ios.PURPLE);
+        LinearLayout g = Ios.section(col, "پوسته و پس‌زمینه", null);
+        link(g, "km_s_palette", Ios.PURPLE, "پوسته‌ها", "چرمی، چوبی، جین، نئون، پاستیلی و کلاسیک", cls(M + "ThemePicker"));
+        link(g, "km_s_wallpaper", Ios.TEAL, "پس‌زمینه", "عکس از گالری، رنگ یا گرادیان دلخواه", cls(M + "BgStudio"));
         g = Ios.section(col, "کلیدها", null);
-        link(g, "km_s_format_size", Ios.ORANGE, "اندازه و فاصله", null, cls("com.milad.klidboard.modern.SizeActivity"));
-        link(g, "km_s_text_fields", Ios.PURPLE, "فونت و متن کلیدها", null, cls("com.milad.klidboard.modern.KeysActivity"));
-        link(g, "km_s_space_bar", Ios.PINK, "ردیف آخر کیبورد", "پهنا و جای نماد، زبان، فاصله، نقطه و اینتر", cls("com.milad.klidboard.modern.BottomRowActivity"));
+        link(g, "km_s_format_size", Ios.ORANGE, "اندازه و فاصله", "ارتفاع کیبورد و فاصله‌ی کلیدها", cls(M + "SizeActivity"));
+        link(g, "km_s_text_fields", Ios.PURPLE, "فونت و متن کلیدها", null, cls(M + "KeysActivity"));
         list(g, "km_s_smart_button", Ios.PINK, "شکل کلیدها", "km_key_style", "km_keystyle", "km_keystyleval", "classic", null);
-        list(g, "km_s_dashboard_customize", Ios.TEAL, "ظاهر منوی امکانات", "km_tools_style", "km_toolsstyle", "km_toolsstyleval", "grid", null);
+        link(g, "km_s_space_bar", Ios.BLUE, "ردیف آخر کیبورد", "پهنا و جای نماد، زبان، فاصله، نقطه و اینتر", cls(M + "BottomRowActivity"));
         list(g, "km_s_grid_view", Ios.INDIGO, "چیدمان حروف", "order", "ordertype", "ordertypeval", "1", "km_lo_order_");
         list(g, "km_s_space_bar", Ios.SKY, "ردیف پایین و تعویض زبان", "downrow", "downrow", "downrowval", "1", "km_lo_downrow_");
         g = Ios.section(col, "نمایش", null);
@@ -81,41 +85,88 @@ public class PrefPage extends Activity {
         sw(g, "km_s_superscript", Ios.ORANGE, "نمایش حرف دوم کلیدها", null, "mshows", true);
         sw(g, "km_s_alternate_email", Ios.PURPLE, "کلید @ و .com در ایمیل و آدرس وب", null, "mdomain", true);
         sw(g, "km_s_mood", Ios.PINK, "شکلک‌های پیش‌فرض گوشی", "روی بعضی گوشی‌ها ممکنه نمایش داده نشن", "defEmoji", false);
+        g = Ios.section(col, "برنامه", null);
+        String m = Glass.mode(this);
+        String ml = "dark".equals(m) ? "تیره" : "light".equals(m) ? "روشن" : "مثل گوشی";
+        Ios.row(g, "km_s_dark_mode", Ios.INDIGO, Lang.t("حالت شب برنامه"), null, Lang.keep(Ios.value(this, Lang.t(ml))), new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                final String[] keys = {"system", "light", "dark"};
+                String[] names = {Lang.t("مثل گوشی"), Lang.t("روشن"), Lang.t("تیره")};
+                int cur = java.util.Arrays.asList(keys).indexOf(Glass.mode(PrefPage.this));
+                Ui.show(new android.app.AlertDialog.Builder(PrefPage.this).setTitle(Lang.t("حالت شب برنامه"))
+                        .setSingleChoiceItems(names, Math.max(0, cur), new android.content.DialogInterface.OnClickListener() {
+                            @Override public void onClick(android.content.DialogInterface d, int w) {
+                                d.dismiss();
+                                Glass.setMode(PrefPage.this, keys[w]);
+                            }
+                        }));
+            }
+        }).setTag("km_row_mode");
+        final boolean en = Lang.en(this);
+        Ios.row(g, "km_s_translate", Ios.PURPLE, en ? "App language" : "زبان برنامه / App language", null, Lang.keep(Ios.value(this, en ? "English" : "فارسی")), new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                Ui.show(new android.app.AlertDialog.Builder(PrefPage.this).setTitle("زبان برنامه / App language")
+                        .setSingleChoiceItems(new String[]{"فارسی", "English"}, en ? 1 : 0, new android.content.DialogInterface.OnClickListener() {
+                            @Override public void onClick(android.content.DialogInterface d, int w) {
+                                d.dismiss();
+                                String nl = w == 1 ? "en" : "fa";
+                                if (!nl.equals(Lang.get(PrefPage.this))) {
+                                    Lang.set(PrefPage.this, nl);
+                                    recreate();
+                                }
+                            }
+                        }));
+            }
+        });
     }
 
     private void bar() {
-        LinearLayout col = Ios.page(this, "نوار هوشمند", true);
-        LinearLayout g = Ios.section(col, null, "نوار هوشمند بالای کیبورد، کلمات پیشنهادی و دکمه‌های سریع رو نشون می‌ده.");
-        sw(g, "km_s_toolbar", Ios.BLUE, "نوار هوشمند", null, "sbarenable", true);
-        sw(g, "km_s_format_paint", Ios.TEAL, "هم‌رنگ با کیبورد", null, "sbarkbtheme", true);
+        LinearLayout col = Ios.page(this, Lang.t("نوار هوشمند"), true, "km_s_toolbar", Ios.AMBER);
+        LinearLayout g = Ios.section(col, null, "نوار بالای کیبورد: کلمات پیشنهادی و دکمه‌های سریع.");
+        sw(g, "km_s_toolbar", Ios.AMBER, "نوار هوشمند", null, "sbarenable", true);
+        sw(g, "km_s_format_paint", Ios.TEAL, "پس‌زمینه‌ی نوار هم‌رنگ کیبورد", null, "sbarkbtheme", true);
         sw(g, "km_s_auto_awesome", Ios.ORANGE, "تکمیل خودکار با فاصله", null, "sbarautocomp", false);
-        sw(g, "km_s_content_paste", Ios.GREEN, "پیشنهاد چسباندن متن کپی‌شده", "تا یه دقیقه بعد از کپی، متن (و لینک، شماره یا کد داخلش) بالای کیبورد میاد", "km_clip_chip", true);
         g = Ios.section(col, "شخصی‌سازی", null);
-        link(g, "km_s_drag_handle", Ios.PURPLE, "چیدمان و دکمه‌ها", "ترتیب، پک آیکون و اندازه‌ی آیکون‌ها", cls("com.milad.klidboard.modern.BarOrderActivity"));
+        link(g, "km_s_drag_handle", Ios.PURPLE, "دکمه‌ها و ترتیب", "کدوم دکمه‌ها باشن و به چه ترتیبی", cls(M + "BarOrderActivity"));
+        link(g, "km_s_brush", Ios.PINK, "پک و رنگ آیکون‌ها", IconPack.name(this) + " · " + Lang.t(IconPack.colorName(this)), cls(M + "IconPackPicker"));
         g = Ios.section(col, null, null);
         link(g, "km_s_delete_forever", Ios.RED, "پاک کردن کلمات یادگرفته", null, cls("com.milad.klidboard.database.WordDBDelete"));
     }
 
     private void typing() {
-        LinearLayout col = Ios.page(this, "تایپ و سوییپ", true);
-        LinearLayout g = Ios.section(col, "سوییپ روی کیبورد", "با کشیدن انگشت روی کیبورد به هر سمت، کاری که انتخاب کردی انجام می‌شه.");
-        list(g, "km_s_swipe_up", Ios.BLUE, "کشیدن به بالا", "swipup", "swips", "swipsval", "1", null);
-        list(g, "km_s_swipe_down", Ios.TEAL, "کشیدن به پایین", "swipdown", "swips", "swipsval", "1", null);
-        list(g, "km_s_swipe_left", Ios.ORANGE, "کشیدن به چپ", "swipleft", "swips", "swipsval", "1", null);
-        list(g, "km_s_swipe_right", Ios.PURPLE, "کشیدن به راست", "swipright", "swips", "swipsval", "1", null);
-        g = Ios.section(col, "تایپ", null);
+        LinearLayout col = Ios.page(this, Lang.t("تایپ و حرکات"), true, "km_s_swipe", Ios.GREEN);
+        LinearLayout g = Ios.section(col, "تایپ", null);
         sw(g, "km_s_touch_app", Ios.PINK, "کلیدهای دو ضربه‌ای", "دو ضربه = حرف دوم کلید", "twotap", true);
         list(g, "km_s_timer", Ios.GRAY, "سرعت دو ضربه", "time", "time", "timeval", "300", null);
         sw(g, "km_s_match_case", Ios.BLUE, "حرف بزرگ اول کلمه", null, "mcapsing", true);
         sw(g, "km_s_shuffle", Ios.ORANGE, "تایپ مختلط انگلیسی", null, "mcapsr", false);
         sw(g, "km_s_keyboard_return", Ios.TEAL, "برگشت خودکار از صفحه‌ی نمادها", null, "mssym", true);
+        sw(g, "km_s_space_bar", Ios.BLUE, "نیم‌فاصله با شیفت + فاصله", null, "km_zwnj_shift", true);
         list(g, "km_s_translate", Ios.SKY, "زبان پیش‌فرض", "langset", "langset", "langsetval", "3", null);
-        g = Ios.section(col, null, null);
+        g = Ios.section(col, "متن", null);
+        link(g, "km_s_bolt", Ios.PINK, "میان‌برهای متنی", "کلمه‌ی کوتاه بنویس، جمله‌ی کامل بالای کیبورد پیشنهاد می‌شه", cls(M + "ShortcutsActivity"));
         link(g, "km_s_keyboard", Ios.INDIGO, "کلیدهای دلخواه", null, cls("com.milad.klidboard.customize.CustomKeys"));
+        g = Ios.section(col, "حرکت روی کیبورد", "با کشیدن انگشت روی کیبورد به هر سمت، کاری که انتخاب کردی انجام می‌شه.");
+        list(g, "km_s_swipe_up", Ios.BLUE, "کشیدن به بالا", "swipup", "swips", "swipsval", "1", null);
+        list(g, "km_s_swipe_down", Ios.TEAL, "کشیدن به پایین", "swipdown", "swips", "swipsval", "1", null);
+        list(g, "km_s_swipe_left", Ios.ORANGE, "کشیدن به چپ", "swipleft", "swips", "swipsval", "1", null);
+        list(g, "km_s_swipe_right", Ios.PURPLE, "کشیدن به راست", "swipright", "swips", "swipsval", "1", null);
+        sw(g, "km_s_backspace", Ios.RED, "حذف کلمه‌ای با کشیدن پاک‌کن", null, "km_swipe_delete", true);
+        sw(g, "km_s_arrow_range", Ios.TEAL, "جابه‌جایی مکان‌نما با کشیدن فاصله", null, "km_space_cursor", false);
+    }
+
+    private void privacy() {
+        LinearLayout col = Ios.page(this, Lang.t("قفل و حریم خصوصی"), true, "km_s_shield", Ios.BLUE);
+        LinearLayout g = Ios.section(col, null, null);
+        link(g, "km_s_lock", Ios.BLUE, "قفل برنامه و اطلاعات سریع", "پین، رمز، الگو یا اثر انگشت", cls(M + "LockSettings"));
+        g = Ios.section(col, "حالت ناشناس", null);
+        sw(g, "km_s_visibility_off", Ios.GRAY, "حالت ناشناس خودکار", "تو فیلدهای رمز و تب ناشناس چیزی یاد گرفته نمی‌شه", "km_incognito", true);
+        g = Ios.section(col, "کلیپ‌بورد", null);
+        sw(g, "km_s_content_paste", Ios.GREEN, "پیشنهاد چسباندن متن کپی‌شده", "تا یه دقیقه بعد از کپی، متن (و لینک، شماره یا کد داخلش) بالای کیبورد میاد", "km_clip_chip", true);
     }
 
     private void hw() {
-        LinearLayout col = Ios.page(this, "صدا و لرزش", true);
+        LinearLayout col = Ios.page(this, Lang.t("صدا و لرزش"), true, "km_s_volume_up", Ios.ORANGE);
         LinearLayout g = Ios.section(col, null, null);
         sw(g, "km_s_volume_up", Ios.BLUE, "صدای کلید", null, "sound", false);
         link(g, "km_s_vibration", Ios.PURPLE, "شدت لرزش", null, cls("com.milad.klidboard.modern.VibrateActivity"));
@@ -155,19 +206,18 @@ public class PrefPage extends Activity {
     }
 
     private void news() {
-        LinearLayout col = Ios.page(this, "امکانات تازه", true);
+        LinearLayout col = Ios.page(this, Lang.t("امکانات کیبورد"), true, "km_s_auto_awesome", 0xFF14B8A6);
         LinearLayout g = Ios.section(col, null, null);
+        link(g, "km_s_badge", Ios.SKY, "اطلاعات سریع", "ایمیل، رمز، کارت، کد ملی و کد دومرحله‌ای", cls(M + "QuickFillActivity"));
+        list(g, "km_s_dashboard_customize", Ios.TEAL, "ظاهر منوی امکانات", "km_tools_style", "km_toolsstyle", "km_toolsstyleval", "grid", null);
+        g = Ios.section(col, "ایموجی", null);
         sw(g, "km_s_mood", Ios.ORANGE, "ایموجی سبک تلگرام", null, "km_tg_emoji", true);
-        sw(g, "km_s_space_bar", Ios.BLUE, "نیم‌فاصله با شیفت + فاصله", null, "km_zwnj_shift", true);
-        sw(g, "km_s_backspace", Ios.RED, "حذف کلمه‌ای با کشیدن پاک‌کن", null, "km_swipe_delete", true);
-        sw(g, "km_s_arrow_range", Ios.TEAL, "جابه‌جایی مکان‌نما با کشیدن فاصله", null, "km_space_cursor", false);
-        sw(g, "km_s_visibility_off", Ios.GRAY, "حالت ناشناس خودکار", "تو فیلدهای رمز و تب ناشناس چیزی یاد گرفته نمی‌شه", "km_incognito", true);
         g = Ios.section(col, null, null);
-        link(g, "km_s_bug_report", Ios.PINK, "گزارش آخرین خطا", null, cls("com.milad.klidboard.modern.CrashLogActivity"));
+        link(g, "km_s_bug_report", Ios.PINK, "گزارش آخرین خطا", null, cls(M + "CrashLogActivity"));
     }
 
     private void backup() {
-        LinearLayout col = Ios.page(this, "پشتیبان‌گیری", true);
+        LinearLayout col = Ios.page(this, Lang.t("پشتیبان‌گیری"), true, "km_s_backup", Ios.INDIGO);
         LinearLayout g = Ios.section(col, "تنظیمات", null);
         link(g, "km_s_backup", Ios.BLUE, "پشتیبان از تنظیمات", null, cls("com.milad.klidboard.backup.BackSet"));
         link(g, "km_s_settings_backup_restore", Ios.TEAL, "بازیابی تنظیمات", null, cls("com.milad.klidboard.backup.ResSet"));

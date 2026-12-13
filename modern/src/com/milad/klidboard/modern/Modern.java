@@ -341,6 +341,10 @@ public final class Modern {
             AppLock.onWindowHidden(ims);
         } catch (Throwable ignored) {
         }
+        try {
+            Shortcuts.closeChip();
+        } catch (Throwable ignored) {
+        }
     }
 
     public static void setBarShown(InputMethodService ims, boolean shown) {

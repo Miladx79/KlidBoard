@@ -303,14 +303,9 @@ public final class ToolsPanel extends LinearLayout {
         header("امکانات بیشتر", "km_ic_close", closeL, "km_ic_settings", new OnClickListener() {
             @Override public void onClick(View v) { run("settings"); }
         });
-        int cols = 5;
-        LinearLayout row = null;
         int style = FancyText.style(getContext());
+        java.util.List<View> tiles = new java.util.ArrayList<View>();
         for (int i = 0; i < TOOLS.length; i++) {
-            if (i % cols == 0) {
-                row = new LinearLayout(getContext());
-                body.addView(row, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-            }
             final Tool t = TOOLS[i];
             LinearLayout tile = new LinearLayout(getContext());
             tile.setOrientation(VERTICAL);
@@ -337,10 +332,9 @@ public final class ToolsPanel extends LinearLayout {
                     run(t.key);
                 }
             });
-            LayoutParams lp = new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-            lp.setMargins(dp(3), dp(3), dp(3), dp(3));
-            row.addView(tile, lp);
+            tiles.add(tile);
         }
+        body.addView(Ui.fixedGrid(getContext(), tiles, 5, 80), new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         Lang.apply(this);
     }
 

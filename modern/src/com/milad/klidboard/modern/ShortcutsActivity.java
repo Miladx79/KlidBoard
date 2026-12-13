@@ -22,7 +22,7 @@ public class ShortcutsActivity extends Activity {
 
     private void build() {
         LinearLayout col = Ios.page(this, Lang.t("میان‌برهای متنی"), true);
-        LinearLayout top = Ios.section(col, null, Lang.t("یه کلمه‌ی کوتاه بنویس و فاصله بزن تا جمله‌ی کامل جاش بشینه؛ مثلاً «مچکر» ← «خیلی ممنونم، لطف کردی 🙏»."));
+        LinearLayout top = Ios.section(col, null, Lang.t("کلمه‌ی کوتاه رو بنویس؛ جمله‌ی کاملش بالای کیبورد پیشنهاد می‌شه و فقط اگه روش بزنی جایگزین می‌شه. فاصله مثل همیشه فقط فاصله‌ست."));
         android.widget.Switch sw = Ios.toggle(this, Shortcuts.on(this), new CompoundButton.OnCheckedChangeListener() {
             @Override public void onCheckedChanged(CompoundButton c, boolean on) {
                 android.preference.PreferenceManager.getDefaultSharedPreferences(ShortcutsActivity.this).edit().putBoolean(Shortcuts.ON, on).apply();

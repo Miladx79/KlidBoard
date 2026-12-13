@@ -175,19 +175,56 @@ public final class Ui {
 
     public static View squircleIcon(Context c, String icon, int color, int sizeDp) {
         FrameLayout f = new FrameLayout(c);
-        color = glyphSafe(color);
-        if (Glass.on(c)) f.setBackground(Glass.tile(Glass.vivid(color), dp(c, sizeDp)));
+        boolean soft = Glass.on(c);
+        if (!soft) color = glyphSafe(color);
+        if (soft) f.setBackground(Glass.tile(c, color, dp(c, sizeDp)));
         else f.setBackground(squircle(color, dp(c, sizeDp)));
         ImageView ic = new ImageView(c);
         String glyph = icon;
         if (glyph.startsWith("km_ic_") && res(c, "km_s_" + glyph.substring(6), "drawable") != 0) glyph = "km_s_" + glyph.substring(6);
-        ic.setImageDrawable(tinted(c, glyph, 0xFFFFFFFF));
-        int s = dp(c, sizeDp * 0.6f);
+        ic.setImageDrawable(tinted(c, glyph, soft ? Glass.glyph(c, color) : 0xFFFFFFFF));
+        int s = dp(c, sizeDp * (soft ? 0.56f : 0.6f));
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(s, s);
         lp.gravity = Gravity.CENTER;
         f.addView(ic, lp);
         f.setLayoutParams(new LinearLayout.LayoutParams(dp(c, sizeDp), dp(c, sizeDp)));
         return f;
+    }
+
+    /**
+     * 3.12: a grid whose tiles keep one size however many there are (an unfinished last row keeps empty cells), and
+     * scrolls when the rows don't fit – the panels over the keyboard used to stretch the last tiles across the row.
+     */
+    public static android.widget.ScrollView fixedGrid(Context c, java.util.List<View> tiles, int cols, int rowDp) {
+        android.widget.ScrollView sv = new android.widget.ScrollView(c);
+        sv.setVerticalScrollBarEnabled(false);
+        sv.setOverScrollMode(View.OVER_SCROLL_IF_CONTENT_SCROLLS);
+        LinearLayout grid = new LinearLayout(c);
+        grid.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout row = null;
+        for (int i = 0; i < tiles.size(); i++) {
+            if (i % cols == 0) {
+                row = new LinearLayout(c);
+                grid.addView(row, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(c, rowDp)));
+            }
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+            lp.setMargins(dp(c, 3), dp(c, 3), dp(c, 3), dp(c, 3));
+            row.addView(tiles.get(i), lp);
+        }
+        if (row != null) for (int k = tiles.size() % cols; k > 0 && k < cols; k++) {
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, 1, 1f);
+            lp.setMargins(dp(c, 3), 0, dp(c, 3), 0);
+            row.addView(new View(c), lp);
+        }
+        sv.addView(grid);
+        return sv;
+    }
+
+    public static GradientDrawable oval(int color) {
+        GradientDrawable g = new GradientDrawable();
+        g.setShape(GradientDrawable.OVAL);
+        g.setColor(color);
+        return g;
     }
 
     public static int mix(int a, int b, int pctB) {

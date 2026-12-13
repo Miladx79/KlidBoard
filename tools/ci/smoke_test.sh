@@ -59,7 +59,7 @@ for x in 0.08 0.2 0.5 0.8 0.92; do
   adb shell input keyevent KEYCODE_BACK; sleep 1
   adb shell input tap $FX $FY; sleep 1
 done
-for X in look bar typing hw new backup; do
+for X in look bar typing privacy hw new backup; do
   adb shell am start -W -n $PKG/.modern.PrefPage --es page $X
   sleep 3; shot "act_page_$X"; adb shell input keyevent KEYCODE_BACK
 done
@@ -422,14 +422,15 @@ for A in .customize.Perf .modern.AboutActivity .modern.QuickFillActivity .modern
   adb shell input keyevent KEYCODE_BACK
   sleep 1
 done
-for X in look bar typing hw new backup; do
+for X in look bar typing privacy hw new backup; do
   adb shell am start -W -n $PKG/.modern.PrefPage --es page $X
   sleep 3; shot "act_page_${X}_en"
   adb shell uiautomator dump /data/local/tmp/en.xml >/dev/null 2>&1; adb shell cat /data/local/tmp/en.xml > "$OUT/en/page_$X.xml"
   adb shell input keyevent KEYCODE_BACK
 done
-# language row -> picker dialog
-adb shell am start -W -n $PKG/.customize.Perf; sleep 3
+# language row -> picker dialog (3.12: on the Appearance page)
+adb shell am start -W -n $PKG/.modern.PrefPage --es page look; sleep 3
+adb shell input swipe $(px 0.5 0.85) $(px 0.5 0.1) 300; sleep 1; adb shell input swipe $(px 0.5 0.85) $(px 0.5 0.1) 300; sleep 1
 adb shell uiautomator dump /data/local/tmp/en.xml >/dev/null 2>&1; adb shell cat /data/local/tmp/en.xml > /tmp/perf_en.xml
 LB=$(python3 -c "
 import re;s=open('/tmp/perf_en.xml',encoding='utf-8').read()
@@ -621,8 +622,14 @@ tb0 quick 3; shot v311_kb_pins; tb0 quick:national 3; shot v311_kb_national; tb0
 adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input tap $FX $FY; sleep 2; shot v311_bar_extra
 tb0 "type:۱۲×۳+۵" 1; tb0 barrun:calc 1; tb0 fieldtext 1; shot v311_calc
 tb0 barrun:selword 1; sleep 1; shot v311_selword; tb0 barrun:delword 1; tb0 fieldtext 1
-tb0 shortcut 1; tb0 fieldtext 1; shot v311_shortcut
-for IP in m b h n c; do tb0 "pref:km_icon_pack=$IP" 1; adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input tap $FX $FY; sleep 2; shot v311_ip_$IP; done; tb0 "pref:km_icon_pack=r" 1
+tb0 shortcut 1; shot v311_shortcut; tb0 shortcutapply 1; tb0 fieldtext 1
+for IP in e u j l d m b h n c; do tb0 "pref:km_icon_pack=$IP" 1; adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input tap $FX $FY; sleep 2; shot v311_ip_$IP; done
+# 3.12 icon colours: keyboard colour, one swatch, rainbow on a mono pack
+for IC in "r:kb" "r:rainbow" "c:#FFE5487F" "e:#FF14A39A" "j:#FFF0A43A"; do P=${IC%%:*}; C=${IC#*:}; tb0 "pref:km_icon_pack=$P" 1; tb0 "pref:km_icon_color=$C" 1; adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input tap $FX $FY; sleep 2; shot "v312_ic_${P}_$(echo $C | tr -d '#')"; done
+tb0 "pref:km_icon_pack=r" 1; tb0 "pref:km_icon_color=auto" 1
+# 3.12 fixed-size panels over the keyboard
+tb0 tools 2; shot v312_tools_grid; tb0 close 2
+tb0 quick 2; shot v312_quick_grid; tb0 close 2
 tb0 "type: 2026/12/13" 1; tb0 barrun:digits 1; tb0 fieldtext 1
 tb0 "type: https://github.com/Miladx79/KlidBoard" 1; tb0 barrun:qr 2; shot v311_qr; tb0 close 1
 tb0 barx: 1
@@ -634,7 +641,13 @@ tb0 kb:1 2; shot v311_br_after_en; tb0 kb:0 1
 tb0 "brset:shift=150,del=150" 1; adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input tap $FX $FY; sleep 2; shot v311_br_row4
 adb logcat -d -s KBTEST:I | grep -E "qfnat|qfotp|barrun|fieldtext|shortcut|brstate" > "$V311" || true
 adb shell input keyevent KEYCODE_HOME; sleep 1
-# ---- 3.11: glass pages, night and day ----
+# ---- 3.12: Mi Cloner style pages, night and day ----
+for M in dark light; do
+  tb0 uimode:$M 1
+  for X in look bar typing privacy new hw; do adb shell am start -W -f 0x10008000 -n $PKG/.modern.PrefPage --es page $X >/dev/null; sleep 3; shot v312_${M}_page_$X; done
+  adb shell am start -W -f 0x10008000 -n $PKG/.modern.IconPackPicker >/dev/null; sleep 3; shot v312_${M}_iconpack
+  adb shell input swipe $(px 0.5 0.85) $(px 0.5 0.15) 300; sleep 1; shot v312_${M}_iconpack_2
+done
 for M in dark light; do
   tb0 uimode:$M 1
   adb shell am start -W -f 0x10008000 -n $PKG/.customize.Perf >/dev/null; sleep 3; shot v311_g_${M}_perf

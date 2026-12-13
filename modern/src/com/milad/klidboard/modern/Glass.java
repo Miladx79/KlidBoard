@@ -21,82 +21,102 @@ public final class Glass {
         return PreferenceManager.getDefaultSharedPreferences(c.getApplicationContext());
     }
 
-    /** Glass is on for app pages unless the user picked the classic look. */
+    /** 3.12: one design for every app page (Mi Cloner style); the old classic look is gone. */
     public static boolean on(Context c) {
-        if (!(c instanceof Activity)) return false;
+        return c instanceof Activity;
+    }
+
+    /** km_ui_mode: system (default) / light / dark. */
+    public static String mode(Context c) {
         try {
-            return !"classic".equals(sp(c).getString(STYLE, "glass"));
+            return sp(c).getString(MODE, "system");
+        } catch (Throwable t) {
+            return "system";
+        }
+    }
+
+    public static boolean dark(Context c) {
+        String m = mode(c);
+        if ("dark".equals(m)) return true;
+        if ("light".equals(m)) return false;
+        try {
+            return (c.getApplicationContext().getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
+                    == android.content.res.Configuration.UI_MODE_NIGHT_YES;
         } catch (Throwable t) {
             return false;
         }
     }
 
-    public static boolean dark(Context c) {
-        try {
-            return !"light".equals(sp(c).getString(MODE, "dark"));
-        } catch (Throwable t) {
-            return true;
-        }
-    }
-
-    public static void toggleMode(Activity a) {
-        sp(a).edit().putString(MODE, dark(a) ? "light" : "dark").apply();
+    public static void setMode(Activity a, String m) {
+        sp(a).edit().putString(MODE, m).apply();
         a.recreate();
     }
 
-    /** The colour resources the pages ask for, in the Glass palette. */
+    public static void toggleMode(Activity a) {
+        setMode(a, dark(a) ? "light" : "dark");
+    }
+
+    // Material 3 tokens from the lapis seed (#2E4AA8), as in Mi Cloner
+    static final int L_BG = 0xFFF7F8FC, L_SURF = 0xFFEEF1F9, L_SURF2 = 0xFFE3E7F2, L_ON = 0xFF15171D, L_ON2 = 0xFF596072,
+            L_PRI = 0xFF2E4AA8, L_PC = 0xFFDCE2FF, L_ONPC = 0xFF0E1C57, L_GLOW = 0xFFE1E5F2;
+    static final int D_BG = 0xFF111318, D_SURF = 0xFF1C1F27, D_SURF2 = 0xFF272B35, D_ON = 0xFFE5E7EF, D_ON2 = 0xFFA6ACBB,
+            D_PRI = 0xFFB5C4FF, D_PC = 0xFF2B3D84, D_ONPC = 0xFFDCE2FF, D_GLOW = 0xFF1F2538;
+
+    /** The colour resources the pages ask for, in the new palette. */
     static Integer color(Context c, String name) {
         boolean d = dark(c);
-        if ("km_background".equals(name)) return d ? 0xFF14132A : 0xFFF3F2FB;
-        if ("km_surface".equals(name)) return d ? 0xFF221F42 : 0xFFFFFFFF;
-        if ("km_surface_variant".equals(name)) return d ? 0xFF2C2952 : 0xFFEDEBFA;
-        if ("km_on_surface".equals(name)) return d ? 0xFFEEEDFB : 0xFF1C1A33;
-        if ("km_on_surface_variant".equals(name)) return d ? 0xFFA3A0C8 : 0xFF66638A;
-        if ("km_primary".equals(name)) return d ? 0xFF9483FF : 0xFF5A48D8;
-        if ("km_on_primary".equals(name)) return 0xFFFFFFFF;
-        if ("km_primary_container".equals(name)) return d ? 0xFF3A3170 : 0xFFE4DEFF;
-        if ("km_on_primary_container".equals(name)) return d ? 0xFFE4DEFF : 0xFF22185E;
-        if ("km_outline".equals(name)) return d ? 0x33FFFFFF : 0x22000000;
+        if ("km_background".equals(name)) return d ? D_BG : L_BG;
+        if ("km_surface".equals(name)) return d ? D_SURF : L_SURF;
+        if ("km_surface_variant".equals(name)) return d ? D_SURF2 : L_SURF2;
+        if ("km_on_surface".equals(name)) return d ? D_ON : L_ON;
+        if ("km_on_surface_variant".equals(name)) return d ? D_ON2 : L_ON2;
+        if ("km_primary".equals(name)) return d ? D_PRI : L_PRI;
+        if ("km_on_primary".equals(name)) return d ? 0xFF0E1C57 : 0xFFFFFFFF;
+        if ("km_primary_container".equals(name)) return d ? D_PC : L_PC;
+        if ("km_on_primary_container".equals(name)) return d ? D_ONPC : L_ONPC;
+        if ("km_outline".equals(name)) return d ? 0x29FFFFFF : 0x1F000000;
         return null;
     }
 
-    /** Page background: a soft vertical glow. */
+    /** Page background: a soft glow at the top fading into the page colour (35%). */
     public static Drawable pageBg(Context c) {
         boolean d = dark(c);
-        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                d ? new int[]{0xFF231E4A, 0xFF17153A, 0xFF100F24} : new int[]{0xFFF7F5FF, 0xFFF0EEFB, 0xFFE9E7F8});
-        return g;
+        int glow = d ? D_GLOW : L_GLOW, bg = d ? D_BG : L_BG;
+        return new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{glow, Ui.mix(glow, bg, 60), bg, bg});
     }
 
-    /** Card: translucent white over the glow, with a hairline edge. */
+    /** Card: a flat tonal surface. */
     public static Drawable card(Context c, float radius) {
-        boolean d = dark(c);
-        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                d ? new int[]{0xFF2A2650, 0xFF221F44} : new int[]{0xFFFFFFFF, 0xFFFBFAFF});
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(dark(c) ? D_SURF : L_SURF);
         g.setCornerRadius(radius);
-        g.setStroke(Math.max(1, Ui.dp(c, 0.8f)), d ? 0x1FFFFFFF : 0x14000000);
         return g;
     }
 
-    /** Gradient icon tile (the colour plus a lighter, hue-shifted top corner). */
+    /** Soft icon tile: the colour at 16% over the card, the glyph in the colour itself. */
+    public static Drawable tile(Context c, int color, float size) {
+        boolean d = dark(c);
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(Ui.mix(d ? D_SURF : L_SURF, color, d ? 24 : 17));
+        g.setCornerRadius(size * 0.34f);
+        return g;
+    }
+
+    /** The glyph colour on a soft tile (lighter on the night page). */
+    public static int glyph(Context c, int color) {
+        return dark(c) ? Ui.mix(color, 0xFFFFFFFF, 30) : color;
+    }
+
+    /** Kept for old callers. */
     public static Drawable tile(int color, float size) {
-        float[] hsv = new float[3];
-        android.graphics.Color.colorToHSV(color, hsv);
-        float[] h2 = {(hsv[0] + 18) % 360, Math.max(0, hsv[1] - 0.12f), Math.min(1, hsv[2] + 0.18f)};
-        float[] h3 = {(hsv[0] + 340) % 360, Math.min(1, hsv[1] + 0.05f), Math.max(0, hsv[2] - 0.06f)};
-        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                new int[]{android.graphics.Color.HSVToColor(h2), color, android.graphics.Color.HSVToColor(h3)});
-        g.setCornerRadius(size * 0.3f);
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(color);
+        g.setCornerRadius(size * 0.34f);
         return g;
     }
 
-    /** Vivid version of a palette colour for the tiles (the Ios colours are a bit muted for a night page). */
     public static int vivid(int color) {
-        float[] hsv = new float[3];
-        android.graphics.Color.colorToHSV(color, hsv);
-        hsv[1] = Math.min(1f, hsv[1] * 1.08f + 0.06f);
-        hsv[2] = Math.min(1f, hsv[2] * 1.1f + 0.04f);
-        return android.graphics.Color.HSVToColor(hsv);
+        return color;
     }
 
     /**
@@ -113,15 +133,15 @@ public final class Glass {
         boolean d = dark(a);
         try {
             a.getWindow().setBackgroundDrawable(pageBg(a));
-            a.getWindow().setStatusBarColor(d ? 0xFF231E4A : 0xFFF7F5FF);
-            a.getWindow().setNavigationBarColor(d ? 0xFF100F24 : 0xFFE9E7F8);
+            a.getWindow().setStatusBarColor(d ? D_GLOW : L_GLOW);
+            a.getWindow().setNavigationBarColor(d ? D_BG : L_BG);
             if (android.os.Build.VERSION.SDK_INT >= 23) {
                 View dv = a.getWindow().getDecorView();
                 int f = dv.getSystemUiVisibility();
                 f = d ? f & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR : f | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
                 dv.setSystemUiVisibility(f);
             }
-            if (a.getActionBar() != null) a.getActionBar().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(d ? 0xFF231E4A : 0xFFF7F5FF));
+            if (a.getActionBar() != null) a.getActionBar().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(d ? D_GLOW : L_GLOW));
         } catch (Throwable ignored) {
         }
         walk(a, root, d, 0);
@@ -150,8 +170,8 @@ public final class Glass {
             if (!onPill) {
                 int col = t.getCurrentTextColor();
                 boolean isLight = light(col);
-                if (d && !isLight) t.setTextColor(isAccent(col) ? 0xFFB4A6FF : 0xFFEEEDFB);
-                else if (!d && isLight) t.setTextColor(0xFF1C1A33);
+                if (d && !isLight) t.setTextColor(isAccent(col) ? D_PRI : D_ON);
+                else if (!d && isLight) t.setTextColor(L_ON);
             }
         }
         if (v instanceof android.view.ViewGroup) {

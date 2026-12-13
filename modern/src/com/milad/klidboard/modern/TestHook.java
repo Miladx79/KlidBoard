@@ -240,8 +240,8 @@ final class TestHook {
             } else android.util.Log.i("KBTEST", "brstate no view");
         } else if (w.startsWith("uimode:")) {
             String m = w.substring(7);
-            android.preference.PreferenceManager.getDefaultSharedPreferences(c).edit().putString("km_ui_style", "classic".equals(m) ? "classic" : "glass")
-                    .putString("km_ui_mode", "light".equals(m) ? "light" : "dark").apply();
+            android.preference.PreferenceManager.getDefaultSharedPreferences(c).edit()
+                    .putString("km_ui_mode", "light".equals(m) ? "light" : "system".equals(m) ? "system" : "dark").apply();
         } else if (w.startsWith("pref:")) {
             // pref:<key>=<string value>  (debug builds only, like every TestHook command)
             String kv = w.substring(5);
@@ -290,7 +290,14 @@ final class TestHook {
         } else if ("shortcut".equals(w)) {
             if (ims != null && ims.getCurrentInputConnection() != null) {
                 ims.getCurrentInputConnection().commitText(" brb", 1);
-                android.util.Log.i("KBTEST", "shortcut expanded=" + Shortcuts.expand(ims));
+                Shortcuts.check(ims);
+                android.util.Log.i("KBTEST", "shortcut chip=" + (Modern.sKbFrame != null && Modern.sKbFrame.get() != null && Modern.sKbFrame.get().getRootView().findViewWithTag("shortcut_chip") != null));
+            }
+        } else if ("shortcutapply".equals(w)) {
+            if (ims != null) {
+                android.view.View ch = Modern.sKbFrame == null || Modern.sKbFrame.get() == null ? null : Modern.sKbFrame.get().getRootView().findViewWithTag("shortcut_chip");
+                if (ch != null) ch.performClick();
+                android.util.Log.i("KBTEST", "shortcut applied=" + (ch != null));
             }
         } else if ("fieldtext".equals(w)) {
             if (ims != null && ims.getCurrentInputConnection() != null) {

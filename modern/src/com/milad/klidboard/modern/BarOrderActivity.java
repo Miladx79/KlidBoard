@@ -100,7 +100,7 @@ public class BarOrderActivity extends Activity {
         sz.addView(sb);
 
         LinearLayout more = Ios.section(col, null, null);
-        Ios.row(more, "km_s_brush", Ios.PURPLE, "پک آیکون", null, Ios.value(this, IconPack.NAMES[java.util.Arrays.asList(IconPack.PACKS).indexOf(IconPack.pack(this))]), new View.OnClickListener() {
+        Ios.row(more, "km_s_brush", Ios.PURPLE, "پک آیکون", null, Ios.value(this, IconPack.name(this)), new View.OnClickListener() {
             @Override public void onClick(View v) {
                 startActivity(new Intent(BarOrderActivity.this, IconPackPicker.class));
             }
