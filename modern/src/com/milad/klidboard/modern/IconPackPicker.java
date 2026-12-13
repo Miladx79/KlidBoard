@@ -91,10 +91,10 @@ public class IconPackPicker extends Activity {
         chips.setPadding(dp(14), dp(4), dp(14), dp(6));
         for (final String[] n : named) {
             boolean sel = n[0].equals(cur);
-            TextView t = Ui.text(this, Lang.t(n[1]), 13.5f, sel ? Ui.color(this, "km_on_primary_container", 0xFF0E1C57) : Ios.fg(this), sel);
+            TextView t = Ui.text(this, Lang.t(n[1]), 12.5f, sel ? Ui.color(this, "km_on_primary_container", 0xFF0E1C57) : Ios.fg(this), sel);
             t.setGravity(Gravity.CENTER);
             t.setSingleLine(true);
-            t.setPadding(dp(8), 0, dp(8), 0);
+            t.setPadding(dp(4), 0, dp(4), 0);
             t.setTag("ipc_" + n[0]);
             t.setBackground(Ui.ripple(Ui.round(sel ? Ui.color(this, "km_primary_container", 0xFFDCE2FF) : Ui.color(this, "km_surface_variant", 0xFFE3E7F2), dp(18)), Ui.alpha(Ios.accent(this), 0x33)));
             t.setOnClickListener(new View.OnClickListener() {

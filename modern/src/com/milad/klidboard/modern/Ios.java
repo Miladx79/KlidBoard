@@ -62,6 +62,8 @@ public final class Ios {
         outer.setBackground(Glass.pageBg(a));
         LinearLayout bar = new LinearLayout(a);
         bar.setGravity(Gravity.CENTER_VERTICAL);
+        // Mi Cloner order: back button at the start edge (the right in Persian), then the tile, then the title
+        bar.setLayoutDirection(Lang.en(a) ? View.LAYOUT_DIRECTION_LTR : View.LAYOUT_DIRECTION_RTL);
         bar.setPadding(dp(a, 14), dp(a, 10), dp(a, 14), dp(a, 6));
         if (back) {
             ImageView b = new ImageView(a);
@@ -106,6 +108,11 @@ public final class Ios {
     /** Pages about the keyboard's look and typing get the «try it» field at the top. */
     static boolean testField(Activity a) {
         String n = a.getClass().getSimpleName();
+        if (n.equals("Perf")) return false;
+        if (n.equals("PrefPage")) {
+            String pg = a.getIntent() == null ? null : a.getIntent().getStringExtra("page");
+            return pg == null || pg.equals("look") || pg.equals("bar") || pg.equals("typing");
+        }
         return !(n.equals("LockSettings") || n.equals("AboutActivity") || n.equals("HelpActivity") || n.equals("CrashLogActivity")
                 || n.equals("QuickFillActivity") || n.equals("LockActivity"));
     }
