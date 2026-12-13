@@ -118,12 +118,19 @@ public final class BottomRow {
         if (row.size() > 1) {
             final List<String> ord = order(c);
             final List<Keyboard.Key> base = new ArrayList<Keyboard.Key>(row);
+            // rank: keys with a role follow the user's order; others stay glued after the key before them
+            final Map<Keyboard.Key, Integer> rank = new java.util.HashMap<Keyboard.Key, Integer>();
+            int prev = -1;
+            for (Keyboard.Key k : base) {
+                String r = roles.get(k);
+                int rk = r != null && ord.indexOf(r) >= 0 ? ord.indexOf(r) * 100 : prev + 1;
+                rank.put(k, rk);
+                prev = rk;
+            }
             Collections.sort(row, new Comparator<Keyboard.Key>() {
                 @Override public int compare(Keyboard.Key a, Keyboard.Key b) {
-                    String ra = roles.get(a), rb = roles.get(b);
-                    if (ra == null || rb == null) return base.indexOf(a) - base.indexOf(b);
-                    int ia = ord.indexOf(ra), ib = ord.indexOf(rb);
-                    return ia != ib ? ia - ib : base.indexOf(a) - base.indexOf(b);
+                    int d = rank.get(a) - rank.get(b);
+                    return d != 0 ? d : base.indexOf(a) - base.indexOf(b);
                 }
             });
             changed |= layout(row, roles, c, base);
@@ -194,7 +201,8 @@ public final class BottomRow {
             Keyboard.Key k = row.get(i);
             int w = Math.round(want[i] * scale);
             if (want[i] <= 0) w = 0;
-            int nx = Math.round(x);
+            // hidden (zero-width) keys go off screen so their icons never draw over a neighbour
+            int nx = w == 0 ? -10000 : Math.round(x);
             if (k.x != nx || k.width != w) changed = true;
             k.x = nx;
             k.width = w;

@@ -635,21 +635,21 @@ adb shell input keyevent KEYCODE_HOME; sleep 1
 # ---- 3.11: glass pages, night and day ----
 for M in dark light; do
   tb0 uimode:$M 1
-  adb shell am start -W -n $PKG/.customize.Perf >/dev/null; sleep 3; shot v311_g_${M}_perf
+  adb shell am start -W -f 0x10008000 -n $PKG/.customize.Perf >/dev/null; sleep 3; shot v311_g_${M}_perf
   adb shell input swipe $(px 0.5 0.8) $(px 0.5 0.25) 300; sleep 1; shot v311_g_${M}_perf_2
-  adb shell am start -W -n $PKG/.modern.BottomRowActivity >/dev/null; sleep 3; shot v311_g_${M}_bottomrow
-  adb shell am start -W -n $PKG/.modern.PrefPage --es page look >/dev/null; sleep 3; shot v311_g_${M}_look
-  adb shell am start -W -n $PKG/.modern.ThemePicker >/dev/null; sleep 3; shot v311_g_${M}_themes
-  adb shell am start -W -n $PKG/.modern.QuickFillActivity >/dev/null; sleep 3; shot v311_g_${M}_qf
-  adb shell am start -W -n $PKG/.modern.LockSettings >/dev/null; sleep 3; shot v311_g_${M}_lock
-  adb shell am start -W -n $PKG/.modern.ShortcutsActivity >/dev/null; sleep 3; shot v311_g_${M}_shortcuts
+  adb shell am start -W -f 0x10008000 -n $PKG/.modern.BottomRowActivity >/dev/null; sleep 3; shot v311_g_${M}_bottomrow
+  adb shell am start -W -f 0x10008000 -n $PKG/.modern.PrefPage --es page look >/dev/null; sleep 3; shot v311_g_${M}_look
+  adb shell am start -W -f 0x10008000 -n $PKG/.modern.ThemePicker >/dev/null; sleep 3; shot v311_g_${M}_themes
+  adb shell am start -W -f 0x10008000 -n $PKG/.modern.QuickFillActivity >/dev/null; sleep 3; shot v311_g_${M}_qf
+  adb shell am start -W -f 0x10008000 -n $PKG/.modern.LockSettings >/dev/null; sleep 3; shot v311_g_${M}_lock
+  adb shell am start -W -f 0x10008000 -n $PKG/.modern.ShortcutsActivity >/dev/null; sleep 3; shot v311_g_${M}_shortcuts
   adb exec-out run-as $PKG cat $PREFS > /tmp/cur.xml 2>/dev/null || true
   python3 tools/ci/setpref.py /tmp/cur.xml /tmp/new.xml man_size=boolean:true man_gap=boolean:true
   adb push /tmp/new.xml /data/local/tmp/kp.xml >/dev/null; adb shell "cat /data/local/tmp/kp.xml | run-as $PKG sh -c 'cat > $PREFS'"; adb shell am force-stop $PKG
-  adb shell am start -W -n $PKG/.modern.SizeActivity >/dev/null; sleep 3; shot v311_g_${M}_size
-  adb shell am start -W -n $PKG/.modern.KeysActivity >/dev/null; sleep 3; shot v311_g_${M}_keys
-  adb shell am start -W -n $PKG/.modern.VibrateActivity >/dev/null; sleep 3; shot v311_g_${M}_vib
-  adb shell input swipe $(px 0.5 0.85) $(px 0.5 0.2) 300; sleep 1; adb shell am start -W -n $PKG/.modern.ThemePicker >/dev/null; sleep 2; adb shell input swipe $(px 0.5 0.8) $(px 0.5 0.2) 300; sleep 1; shot v311_g_${M}_themes_2
+  adb shell am start -W -f 0x10008000 -n $PKG/.modern.SizeActivity >/dev/null; sleep 3; shot v311_g_${M}_size
+  adb shell am start -W -f 0x10008000 -n $PKG/.modern.KeysActivity >/dev/null; sleep 3; shot v311_g_${M}_keys
+  adb shell am start -W -f 0x10008000 -n $PKG/.modern.VibrateActivity >/dev/null; sleep 3; shot v311_g_${M}_vib
+  adb shell input swipe $(px 0.5 0.85) $(px 0.5 0.2) 300; sleep 1; adb shell am start -W -f 0x10008000 -n $PKG/.modern.ThemePicker >/dev/null; sleep 2; adb shell input swipe $(px 0.5 0.8) $(px 0.5 0.2) 300; sleep 1; shot v311_g_${M}_themes_2
 done
 tb0 uimode:dark 1; tb0 brset:reset 1
 adb shell am start -W -n $PKG/.customize.Perf >/dev/null; sleep 2

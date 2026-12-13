@@ -241,6 +241,58 @@ public final class Ui {
             }
         } catch (Throwable ignored) {
         }
+        try {
+            glassDialog(d);
+        } catch (Throwable ignored) {
+        }
         Lang.dialog(d);
+    }
+
+    static android.app.Activity activityOf(Context c) {
+        while (c instanceof android.content.ContextWrapper) {
+            if (c instanceof android.app.Activity) return (android.app.Activity) c;
+            c = ((android.content.ContextWrapper) c).getBaseContext();
+        }
+        return null;
+    }
+
+    /** 3.11: dialogs follow the glass night look of the page that opened them. */
+    static void glassDialog(android.app.AlertDialog d) {
+        android.app.Activity a = activityOf(d.getContext());
+        if (a == null || !Glass.on(a) || !Glass.dark(a) || d.getWindow() == null) return;
+        Context c = d.getContext();
+        d.getWindow().setBackgroundDrawable(Glass.card(a, dp(c, 26)));
+        tintTree(d.getWindow().getDecorView(), c);
+        int[] which = {android.app.AlertDialog.BUTTON_POSITIVE, android.app.AlertDialog.BUTTON_NEGATIVE, android.app.AlertDialog.BUTTON_NEUTRAL};
+        for (int w : which) {
+            android.widget.Button bt = d.getButton(w);
+            if (bt != null) bt.setTextColor(w == android.app.AlertDialog.BUTTON_POSITIVE ? 0xFFB4A6FF : 0xFFA3A0C8);
+        }
+    }
+
+    private static void tintTree(android.view.View v, Context c) {
+        if (v == null || "km_badge".equals(v.getTag())) return;
+        if (v instanceof android.widget.EditText) {
+            android.widget.EditText e = (android.widget.EditText) v;
+            e.setTextColor(0xFFEEEDFB);
+            e.setHintTextColor(0x99A3A0C8);
+            if (e.getBackground() instanceof android.graphics.drawable.GradientDrawable) e.setBackground(round(0xFF2C2952, dp(c, 16)));
+        } else if (v instanceof android.widget.TextView && !(v instanceof android.widget.Button)) {
+            android.widget.TextView t = (android.widget.TextView) v;
+            int col = t.getCurrentTextColor();
+            int r = (col >> 16) & 255, g = (col >> 8) & 255, b = col & 255;
+            boolean onOwnBg = t.getBackground() != null && !(t.getBackground() instanceof android.graphics.drawable.RippleDrawable);
+            if (!onOwnBg && (r * 299 + g * 587 + b * 114) / 1000 < 140) {
+                float[] hsv = new float[3];
+                android.graphics.Color.colorToHSV(col, hsv);
+                t.setTextColor(hsv[1] > 0.35f ? 0xFFB4A6FF : 0xFFEEEDFB);
+            }
+        }
+        if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            if (v.getBackground() instanceof android.graphics.drawable.GradientDrawable && !(v instanceof android.widget.ScrollView) && g.getChildCount() > 0 && !v.isClickable())
+                v.setBackground(round(0xFF2C2952, dp(c, 16)));
+            for (int i = 0; i < g.getChildCount(); i++) tintTree(g.getChildAt(i), c);
+        }
     }
 }

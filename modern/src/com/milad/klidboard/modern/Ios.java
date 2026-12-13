@@ -209,6 +209,17 @@ public final class Ios {
             tx.addView(s);
         }
         r.addView(tx, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        // 3.11: a long current value goes under the title (it squeezed the title into three lines before)
+        if (trailing instanceof TextView && "km_value".equals(trailing.getTag()) && ((TextView) trailing).getText().length() > 11
+                && (sub == null || sub.length() == 0)) {
+            TextView v = (TextView) trailing;
+            v.setMaxWidth(Integer.MAX_VALUE);
+            v.setTextSize(12.5f);
+            v.setTextColor(accent(c));
+            v.setPadding(0, dp(c, 2), 0, 0);
+            tx.addView(v);
+            trailing = null;
+        }
         if (trailing != null) r.addView(trailing);
         else if (click != null) {
             ImageView ch = new ImageView(c);
@@ -234,6 +245,7 @@ public final class Ios {
         v.setSingleLine(true);
         v.setEllipsize(TextUtils.TruncateAt.END);
         v.setMaxWidth(dp(c, 150));
+        v.setTag("km_value");
         return v;
     }
 

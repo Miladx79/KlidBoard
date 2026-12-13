@@ -76,9 +76,18 @@ public final class Lang {
                     }
                 }
                 @Override public void onActivityStarted(Activity a) {}
-                @Override public void onActivityResumed(Activity a) {
+                @Override public void onActivityResumed(final Activity a) {
                     try {
                         ThemeGuard.watchScreen(a.getWindow().getDecorView());
+                    } catch (Throwable ignored) {
+                    }
+                    try {
+                        // 3.11: glass look for the old XML screens (after the first layout, so sizes are known)
+                        a.getWindow().getDecorView().post(new Runnable() {
+                            @Override public void run() {
+                                Glass.legacy(a);
+                            }
+                        });
                     } catch (Throwable ignored) {
                     }
                     if (!en()) return;

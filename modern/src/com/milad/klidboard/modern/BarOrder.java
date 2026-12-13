@@ -114,6 +114,9 @@ public final class BarOrder {
                     lp.height = Math.round(40 * d);
                     v.setLayoutParams(lp);
                 }
+                // keep the icon itself readable (≈20dp) when the cell gets narrow
+                int pad = Math.round(Math.max(3, Math.min(9, (cell - 20) / 2f)) * d);
+                v.setPadding(pad, Math.round(9 * d), pad, Math.round(9 * d));
             }
         } catch (Throwable ignored) {
         }
