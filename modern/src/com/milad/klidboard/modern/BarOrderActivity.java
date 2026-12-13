@@ -20,8 +20,8 @@ import java.util.List;
 /** Smart bar arrangement: live preview + drag-to-reorder list with on/off switches. */
 public class BarOrderActivity extends Activity {
     static final String[] ICONS = {"km_s_mood", "km_s_dashboard_customize", "km_s_translate", "km_s_chevron_left", "km_s_chevron_left", "km_s_select_all",
-            "km_s_badge", "km_s_more_horiz", "km_s_content_cut", "km_s_content_copy", "km_s_content_paste", "km_s_assignment"};
-    static final int[] COLORS = {Ios.ORANGE, Ios.TEAL, Ios.SKY, Ios.PURPLE, Ios.PINK, Ios.INDIGO, Ios.PINK, Ios.GRAY, Ios.RED, Ios.BLUE, Ios.GREEN, Ios.TEAL};
+            "km_s_badge", "km_s_more_horiz", "km_s_content_cut", "km_s_content_copy", "km_s_content_paste", "km_s_assignment", "km_s_more_horiz", "km_s_more_horiz", "km_s_more_horiz", "km_s_more_horiz", "km_s_more_horiz", "km_s_more_horiz", "km_s_more_horiz", "km_s_more_horiz", "km_s_more_horiz", "km_s_more_horiz", "km_s_more_horiz", "km_s_more_horiz", "km_s_more_horiz", "km_s_more_horiz", "km_s_more_horiz", "km_s_more_horiz", "km_s_more_horiz", "km_s_more_horiz", "km_s_more_horiz", "km_s_more_horiz", "km_s_more_horiz"};
+    static final int[] COLORS = {Ios.ORANGE, Ios.TEAL, Ios.SKY, Ios.PURPLE, Ios.PINK, Ios.INDIGO, Ios.PINK, Ios.GRAY, Ios.RED, Ios.BLUE, Ios.GREEN, Ios.TEAL, Ios.BLUE, Ios.TEAL, Ios.PURPLE, Ios.ORANGE, Ios.PINK, Ios.INDIGO, Ios.SKY, Ios.GREEN, Ios.BLUE, Ios.TEAL, Ios.PURPLE, Ios.ORANGE, Ios.PINK, Ios.INDIGO, Ios.SKY, Ios.GREEN, Ios.BLUE, Ios.TEAL, Ios.PURPLE, Ios.ORANGE, Ios.PINK};
 
     private SharedPreferences sp;
     private LinearLayout strip;

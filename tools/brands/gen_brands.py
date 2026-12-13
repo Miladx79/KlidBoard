@@ -6,7 +6,7 @@ import cairosvg
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 sys.path.insert(0, os.path.dirname(__file__))
 from brands import BANKS, NETS, COINS, SI_COIN, LETTER_COIN, SPOT_ALIAS
-from brands_more import MAIL, APP, EX, NEW_COINS, SYM
+from brands_more import MAIL, APP, EX, NEW_COINS, SYM, OP
 import json, urllib.request
 
 EXT, REPO = sys.argv[1], sys.argv[2]
@@ -117,7 +117,7 @@ def logo_badge0(slug, col):
     logo = fit(svg_png(si(slug), 512, 512, recolor=c), int(S * 0.56))
     return paste_center(disc((255, 255, 255), hexc(c), 4), logo)
 
-LOGO_ALIAS = {"gemini": "geminiex"}
+LOGO_ALIAS = {"gemini": "geminiex", "op_irancell": "myirancell", "op_mci": "mci", "op_rightel": "rightel", "op_shatelmobile": "shatel"}
 
 def logo_file(key):
     p = os.path.join(EXT, "logo", LOGO_ALIAS.get(key, key) + ".png")
@@ -231,6 +231,10 @@ for key, fa, en, slug, col, txt in EX:
 for key, fa, en, slug, col, txt in APP:
     save("km_br_app_" + key, any_badge(key, slug, col, txt) if not slug else logo_badge(slug, col), small=True)
     rows.append(("app", key, fa, en, col, "", ""))
+for key, fa, en, slug, col, txt in OP:
+    lk = "op_" + key if ("op_" + key) in LOGO_ALIAS else key
+    save("km_br_op_" + key, any_badge(lk, slug, col, txt), small=True)
+    rows.append(("op", key, fa, en, col, "", ""))
 for key, fa, en, sym, col, cats in SYM:
     save("km_br_sym_" + key, glyph_badge(sym, col), small=True)
     rows.append(("sym", key, fa, en, col, "", "", cats))

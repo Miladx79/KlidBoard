@@ -598,6 +598,32 @@ kb_up
 tb0 quick:email 3; shot ic_kb_email; tb0 quick:password 3; shot ic_kb_password; tb0 quick:crypto 3; shot ic_kb_crypto; tb0 quick:address 3; shot ic_kb_address; tb0 close 1
 adb shell input keyevent KEYCODE_HOME; sleep 1
 
+# ---- 3.11: help page, sticky add, edit mode + pins, national ID, operators, extra smart bar buttons ----
+V311="$OUT/v311.txt"; adb logcat -c
+adb shell am start -W -n $PKG/.modern.HelpActivity >/dev/null; sleep 3; shot v311_help
+adb shell input swipe $(px 0.5 0.8) $(px 0.5 0.25) 300; sleep 1; shot v311_help_2
+adb shell am start -W -n $PKG/.activities.LMain >/dev/null; sleep 3; shot v311_main_logo
+tb0 qfseed 1; tb0 qfnat 1
+adb shell am start -W -n $PKG/.modern.QuickFillActivity --es cat password --ez auto false >/dev/null; sleep 3; shot v311_pw_list
+adb shell am start -W -n $PKG/.modern.QuickFillActivity --es cat email --ez auto false >/dev/null; sleep 3; shot v311_email_pinned
+adb shell am start -W -n $PKG/.modern.QuickFillActivity --es cat email --ez auto false --ez edit true >/dev/null; sleep 3; shot v311_email_edit
+adb shell am start -W -n $PKG/.modern.QuickFillActivity --es cat phone --ez auto false >/dev/null; sleep 3; shot v311_phone_ops
+tb0 qfpick:phone 3; shot v311_pick_ops; adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell am start -W -n $PKG/.modern.QuickFillActivity --es cat national --ez auto false >/dev/null; sleep 3; shot v311_national
+tb0 "qfaddv:national:0013542419" 2; shot v311_national_add; adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell am start -W -n $PKG/.modern.QuickFillActivity --es cat password --ez auto false >/dev/null; sleep 2
+tb0 qfpick:password 3; tb0 qfkind:app 2; adb shell input swipe $(px 0.5 0.8) $(px 0.5 0.3) 200; sleep 1; shot v311_pick_apps_more; adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell input keyevent KEYCODE_HOME; sleep 1
+tb0 barx:undo,redo,calc,selword,delword,zwnj,translate,hide 1
+kb_up
+tb0 quick 3; shot v311_kb_pins; tb0 quick:national 3; shot v311_kb_national; tb0 quick:phone 3; shot v311_kb_phone; tb0 close 1
+adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input tap $FX $FY; sleep 2; shot v311_bar_extra
+tb0 "type:۱۲×۳+۵" 1; tb0 barrun:calc 1; tb0 fieldtext 1; shot v311_calc
+tb0 barrun:selword 1; sleep 1; shot v311_selword; tb0 barrun:delword 1; tb0 fieldtext 1
+tb0 barx: 1
+adb logcat -d -s KBTEST:I | grep -E "qfnat|barrun|fieldtext" > "$V311" || true
+adb shell input keyevent KEYCODE_HOME; sleep 1
+
 adb exec-out run-as $PKG cat $PREFS > "$OUT/prefs_after.xml" 2>/dev/null || true
 adb exec-out run-as $PKG cat files/last_crash.txt > "$OUT/last_crash.txt" 2>/dev/null || true
 

@@ -252,9 +252,12 @@ public final class Brands {
             Brand b = mail(c, it.value);
             return b != null ? b : byLabel(c, it.label, "mail", "app");
         }
-        if ("phone".equals(cat)) return byLabel(c, it.label, "app");
+        if ("phone".equals(cat)) {
+            Brand b = byLabel(c, it.label, "op", "app");
+            return b != null ? b : operator(c, it.value);
+        }
         if ("password".equals(cat)) {
-            Brand b = byLabel(c, it.label, "app", "mail", "ex", "bank");
+            Brand b = byLabel(c, it.label, "app", "op", "mail", "ex", "bank");
             if (b == null) b = mail(c, it.label);
             if (b == null) b = card(c, it.value);
             return b;
@@ -262,7 +265,7 @@ public final class Brands {
         if ("other".equals(cat)) {
             Brand b = card(c, it.value);
             if (b == null && it.value != null && it.value.toUpperCase(Locale.US).startsWith("IR")) b = sheba(c, it.value);
-            if (b == null) b = byLabel(c, it.label, "app", "ex", "mail", "bank");
+            if (b == null) b = byLabel(c, it.label, "app", "op", "ex", "mail", "bank");
             return b;
         }
         return null;
@@ -285,11 +288,35 @@ public final class Brands {
         if ("sheba".equals(cat)) return new String[]{"bank", "sym"};
         if ("crypto".equals(cat)) return new String[]{"coin", "ex", "net", "sym"};
         if ("email".equals(cat)) return new String[]{"mail", "app", "sym"};
-        if ("password".equals(cat)) return new String[]{"app", "mail", "ex", "sym", "bank", "net", "coin"};
-        if ("phone".equals(cat)) return new String[]{"sym", "app"};
+        if ("password".equals(cat)) return new String[]{"app", "op", "mail", "ex", "sym", "bank", "net", "coin"};
+        if ("phone".equals(cat)) return new String[]{"op", "sym", "app"};
+        if ("national".equals(cat)) return new String[]{"sym"};
         if ("address".equals(cat) || "postal".equals(cat)) return new String[]{"sym"};
         if ("name".equals(cat)) return new String[]{"sym", "app"};
-        return new String[]{"sym", "app", "mail", "ex", "bank", "net", "coin"};
+        return new String[]{"sym", "app", "op", "mail", "ex", "bank", "net", "coin"};
+    }
+
+    /** Iranian mobile number → its operator, by prefix. */
+    public static Brand operator(Context c, String v) {
+        if (v == null) return null;
+        StringBuilder d = new StringBuilder();
+        for (char ch : v.toCharArray()) {
+            if (ch >= '۰' && ch <= '۹') d.append((char) ('0' + (ch - '۰')));
+            else if (ch >= '٠' && ch <= '٩') d.append((char) ('0' + (ch - '٠')));
+            else if (ch >= '0' && ch <= '9') d.append(ch);
+        }
+        String n = d.toString();
+        if (n.startsWith("0098")) n = "0" + n.substring(4);
+        else if (n.startsWith("98") && n.length() == 12) n = "0" + n.substring(2);
+        else if (n.startsWith("9") && n.length() == 10) n = "0" + n;
+        if (n.length() < 4 || !n.startsWith("09")) return null;
+        String key = null;
+        if (n.startsWith("09981") || n.startsWith("09982")) key = "shatelmobile";
+        else if (n.startsWith("0999")) key = "samantel";
+        else if (n.startsWith("091") || n.startsWith("0990") || n.startsWith("0991") || n.startsWith("0992") || n.startsWith("0993") || n.startsWith("0994")) key = "mci";
+        else if (n.startsWith("090") || n.startsWith("093") || n.startsWith("0941")) key = "irancell";
+        else if (n.startsWith("092")) key = "rightel";
+        return key == null ? null : byId(c, "op:" + key);
     }
 
     public static String kindTitle(String k) {
@@ -299,6 +326,7 @@ public final class Brands {
         if ("ex".equals(k)) return "صرافی‌ها و ولت‌ها";
         if ("mail".equals(k)) return "ایمیل‌ها";
         if ("app".equals(k)) return "برنامه‌ها و سایت‌ها";
+        if ("op".equals(k)) return "اپراتورها و اینترنت";
         return "نمادها";
     }
 }

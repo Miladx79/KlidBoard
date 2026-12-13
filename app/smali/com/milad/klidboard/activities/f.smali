@@ -32,7 +32,7 @@
 
     iget-object v2, p0, Lcom/milad/klidboard/activities/f;->a:Lcom/milad/klidboard/activities/LMain;
 
-    const-class v3, Lcom/milad/klidboard/activities/Quick;
+    const-class v3, Lcom/milad/klidboard/modern/HelpActivity;
 
     invoke-direct {v1, v2, v3}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 

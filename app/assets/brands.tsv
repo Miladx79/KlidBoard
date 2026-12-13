@@ -742,6 +742,43 @@ app	namava	نماوا	Namava	#E1173F
 app	myirancell	ایرانسل	Irancell	#FFCB05		
 app	mci	همراه اول	Hamrah-e Aval	#00A6E0		
 app	rightel	رایتل	RighTel	#8E2C88		
+app	snappfood	اسنپ‌فود	SnappFood	#FF00A6		
+app	tapsi	تپسی	Tapsi	#111111		
+app	alibaba	علی‌بابا	Alibaba.ir	#FDB713		
+app	snapptrip	اسنپ‌تریپ	SnappTrip	#FF2153		
+app	basalam	باسلام	Basalam	#FF6B4A		
+app	sheypoor	شیپور	Sheypoor	#1F6CFF		
+app	bama	باما	Bama	#B4FF00		
+app	cafebazaar	کافه‌بازار	Cafe Bazaar	#3DB54A		
+app	myket	مایکت	Myket	#1E88E5		
+app	taaghche	طاقچه	Taaghche	#00A0B0		
+app	fidibo	فیدیبو	Fidibo	#222222		
+app	balad	بلد	Balad	#5B47FB		
+app	neshan	نشان	Neshan	#2EAE84		
+app	okala	اُکالا	Okala	#F0213F		
+app	mygov	دولت من	My Gov	#0F6E3E		
+app	tamin	تأمین اجتماعی	Tamin	#1A4F9C		
+app	adliran	ثنا / عدل ایران	Adliran (Sana)	#1F8E3D		
+app	sejam	سجام	Sejam	#0B5394		
+app	shad	شاد	Shad	#00A7E1		
+op	irancell	ایرانسل	Irancell	#FFCB05		
+op	mci	همراه اول	Hamrah-e Aval	#00A6E0		
+op	rightel	رایتل	RighTel	#8E2C88		
+op	shatel	شاتل	Shatel	#0F3C7A		
+op	shatelmobile	شاتل موبایل	Shatel Mobile	#0F3C7A		
+op	samantel	سامانتل	Samantel	#E21E26		
+op	aptel	آپتل	Aptel	#E2462C		
+op	mobinnet	مبین‌نت	MobinNet	#7CC242		
+op	asiatech	آسیاتک	Asiatech	#E8173A		
+op	parsonline	پارس‌آنلاین	ParsOnline	#D71920		
+op	afranet	افرانت	Afranet	#E31E24		
+op	hiweb	های‌وب	HiWEB	#E31E2D		
+op	sabanet	صبانت	Sabanet	#D7262B		
+op	pishgaman	پیشگامان	Pishgaman	#D52B1E		
+op	fanava	فن‌آوا	Fanava	#0A3FA8		
+op	respina	رسپینا	Respina	#1FA9A4		
+op	zitel	زیتل	Zi-Tel	#00A3A0		
+op	tci	مخابرات	TCI	#0067B1		
 sym	home	خانه	Home	#2E7D32			address,phone,postal,email,password,name,other
 sym	work	محل کار	Work	#1565C0			address,phone,postal,email,password,name,other
 sym	apartment	آپارتمان	Apartment	#5E35B1			address,postal

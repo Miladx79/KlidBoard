@@ -59,6 +59,7 @@ public final class QuickFill {
             new Cat("address", "آدرس", "km_ic_home", Ui.SAFFRON, "km_shape_soft", "آدرس کامل", false),
             new Cat("postal", "کد پستی", "km_ic_postal", Ui.ROSE, "km_shape_clover", "۱۰ رقم", false),
             new Cat("name", "نام", "km_ic_person", Ui.VIOLET, "km_shape_circle", "نام و نام خانوادگی", false),
+            new Cat("national", "کد ملی", "km_s_badge", Ui.ROSE, "km_shape_arch", "۱۰ رقم کد ملی", false),
             new Cat("other", "سایر", "km_ic_more", Ui.SLATE, "km_shape_wave", "هر متنی", false),
     };
 
@@ -91,6 +92,10 @@ public final class QuickFill {
         public String label, value;
         /** 3.9.0: brand badge "bank:melli" / "net:visa" / "coin:btc"; "" = detect from the value, "-" = category icon */
         public String icon = "";
+        /** 3.11: pinned items come first, in the app and on the keyboard */
+        public boolean pin;
+        /** 3.11: extra data; for "national" the birth date as yyyy-mm-dd (Gregorian) */
+        public String extra = "";
 
         public Item(String l, String v) {
             label = l;
@@ -163,9 +168,32 @@ public final class QuickFill {
             JSONArray a = new JSONArray(raw);
             for (int i = 0; i < a.length(); i++) {
                 JSONObject o = a.getJSONObject(i);
-                out.add(new Item(o.optString("l"), o.optString("v"), o.optString("i")));
+                Item it = new Item(o.optString("l"), o.optString("v"), o.optString("i"));
+                it.pin = o.optBoolean("p", false);
+                it.extra = o.optString("x", "");
+                out.add(it);
             }
         } catch (Throwable ignored) {
+        }
+        pinFirst(out);
+        return out;
+    }
+
+    /** Stable: pinned items first, each group keeps the user's order. */
+    public static void pinFirst(List<Item> list) {
+        List<Item> p = new ArrayList<Item>(), r = new ArrayList<Item>();
+        for (Item it : list) (it.pin ? p : r).add(it);
+        list.clear();
+        list.addAll(p);
+        list.addAll(r);
+    }
+
+    /** Pinned items of every category the keyboard may show without asking for the lock. */
+    public static List<Object[]> pinned(Context c) {
+        List<Object[]> out = new ArrayList<Object[]>();
+        for (Cat cat : ordered(c, false)) {
+            if (AppLock.qiNeedsUnlock(c, cat.id)) continue;
+            for (Item it : items(c, cat.id)) if (it.pin) out.add(new Object[]{cat, it});
         }
         return out;
     }
@@ -179,6 +207,8 @@ public final class QuickFill {
                 o.put("l", it.label == null ? "" : it.label);
                 o.put("v", it.value);
                 if (it.icon != null && it.icon.length() > 0) o.put("i", it.icon);
+                if (it.pin) o.put("p", true);
+                if (it.extra != null && it.extra.length() > 0) o.put("x", it.extra);
                 a.put(o);
             }
             put(c, "cat_" + cat, a.length() == 0 ? "" : a.toString());
@@ -221,7 +251,10 @@ public final class QuickFill {
             JSONArray a = new JSONArray(raw);
             for (int i = 0; i < a.length(); i++) {
                 JSONObject o = a.getJSONObject(i);
-                out.add(new Item(o.optString("l"), o.optString("v"), o.optString("i")));
+                Item it = new Item(o.optString("l"), o.optString("v"), o.optString("i"));
+                it.pin = o.optBoolean("p", false);
+                it.extra = o.optString("x", "");
+                out.add(it);
             }
         } catch (Throwable ignored) {
         }
@@ -234,6 +267,8 @@ public final class QuickFill {
         if (cat.secret) return "••••••••";
         if ("card".equals(cat.id) && v.length() > 4) return "•••• " + v.substring(v.length() - 4);
         if ("sheba".equals(cat.id) && v.length() > 8) return v.substring(0, 4) + "…" + v.substring(v.length() - 4);
+        if ("national".equals(cat.id) && it.extra != null && it.extra.length() == 10)
+            return v + " · " + NationalId.dateJalali(it.extra);
         if ("crypto".equals(cat.id) && v.length() > 14) return v.substring(0, 6) + "…" + v.substring(v.length() - 6);
         if (v.length() > 34) return v.substring(0, 34) + "…";
         return v;

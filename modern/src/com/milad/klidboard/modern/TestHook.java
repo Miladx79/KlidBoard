@@ -220,6 +220,47 @@ final class TestHook {
             ad.add(new QuickFill.Item("محل کار", "تهران، ونک، برج ۲", "sym:work"));
             QuickFill.save(a, "address", ad);
             android.util.Log.i("KBTEST", "qfseed ok");
+        } else if ("qfnat".equals(w)) {
+            // 3.11: national ID with a birth date, and a couple of pins
+            Context a = c.getApplicationContext();
+            java.util.List<QuickFill.Item> nat = new java.util.ArrayList<QuickFill.Item>();
+            QuickFill.Item n1 = new QuickFill.Item("کد ملی خودم", "0013542419");
+            n1.extra = "1991-04-04";
+            nat.add(n1);
+            QuickFill.save(a, "national", nat);
+            java.util.List<QuickFill.Item> em = QuickFill.items(a, "email");
+            if (em.size() > 1) em.get(1).pin = true;
+            QuickFill.pinFirst(em);
+            QuickFill.save(a, "email", em);
+            java.util.List<QuickFill.Item> ph = new java.util.ArrayList<QuickFill.Item>();
+            ph.add(new QuickFill.Item("خودم", "09121234567"));
+            ph.add(new QuickFill.Item("کار", "09351234567"));
+            ph.add(new QuickFill.Item("", "09201234567"));
+            ph.add(new QuickFill.Item("", "09991234567"));
+            QuickFill.Item ph5 = new QuickFill.Item("اینترنت خونه", "02112345678", "op:mobinnet");
+            ph5.pin = true;
+            ph.add(ph5);
+            QuickFill.pinFirst(ph);
+            QuickFill.save(a, "phone", ph);
+            android.util.Log.i("KBTEST", "qfnat ok nid=" + NationalId.valid("0013542419") + " formats=" + NationalId.formats("1991-04-04"));
+        } else if (w.startsWith("barx:")) {
+            android.content.SharedPreferences.Editor e = android.preference.PreferenceManager.getDefaultSharedPreferences(c).edit();
+            for (String k : BarOrder.DEFAULT) if (k.startsWith("x_")) e.putBoolean("km_bar_" + k, false);
+            for (String k : w.substring(5).split(",")) if (k.length() > 0) e.putBoolean("km_bar_x_" + k, true);
+            e.apply();
+        } else if (w.startsWith("barrun:")) {
+            if (ims != null) {
+                View b = Modern.sKbFrame == null || Modern.sKbFrame.get() == null ? null : Modern.sKbFrame.get().getRootView().findViewWithTag("x_" + w.substring(7));
+                if (b != null) BarActions.run(ims, b, w.substring(7));
+                android.util.Log.i("KBTEST", "barrun " + w.substring(7) + " view=" + (b != null));
+            }
+        } else if ("fieldtext".equals(w)) {
+            if (ims != null && ims.getCurrentInputConnection() != null) {
+                CharSequence t = ims.getCurrentInputConnection().getTextBeforeCursor(200, 0);
+                android.util.Log.i("KBTEST", "fieldtext [" + t + "]");
+            }
+        } else if (w.startsWith("type:")) {
+            if (ims != null && ims.getCurrentInputConnection() != null) ims.getCurrentInputConnection().commitText(w.substring(5), 1);
         } else if (w.startsWith("qfaddv:")) {
             android.app.Activity a = sAct.get();
             String[] q = w.substring(7).split(":", 2);

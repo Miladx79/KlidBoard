@@ -963,3 +963,79 @@ Klid Board قفله	Klid Board is locked
 نمادها	Symbols
 آیکون از عکس	Icon from photo
 ⚠️ از آخرین باز کردن، %s بار رمز اشتباه وارد شده (آخرین بار ساعت %s)	⚠️ %s wrong tries since you last unlocked (last at %s)
+شروع	Getting started
+ابزارها	Tools
+فعال کردن کیبورد	Turn on the keyboard
+از صفحه‌ی اول برنامه دو مرحله رو بزن: فعال‌سازی و انتخاب Klid Board به‌عنوان کیبورد.	On the first screen, do both steps: enable and pick Klid Board as your keyboard.
+تنظیمات از روی کیبورد	Settings from the keyboard
+چرخ‌دنده‌ی بالای منوی ابزار، یا نگه داشتن دکمه‌ی کاما، تنظیمات رو باز می‌کنه.	The gear in the tools menu, or a long press on comma, opens settings.
+نیم‌فاصله	Half-space (ZWNJ)
+Shift + فاصله یه نیم‌فاصله می‌زنه.	Shift + space types a half-space.
+حرکت مکان‌نما	Move the cursor
+انگشتت رو روی دکمه‌ی فاصله بکش تا مکان‌نما جابه‌جا بشه.	Slide on the space bar to move the cursor.
+پاک کردن سریع	Fast delete
+از روی دکمه‌ی پاک‌کردن به چپ بکش تا کلمه‌ها با هم پاک بشن.	Swipe left from backspace to delete whole words.
+اعراب و علامت‌ها	Diacritics and symbols
+دکمه‌ها رو نگه دار تا اعراب، عددها و نشانه‌های اضافه بیان.	Hold a key for diacritics, digits and extra symbols.
+شکلک و جستجوی شکلک	Emoji and emoji search
+🔍 توی صفحه‌ی شکلک، شکلک رو با اسم فارسی یا انگلیسی پیدا می‌کنه.	🔍 in the emoji panel finds emoji by Persian or English name.
+متن‌های کپی‌شده می‌مونن؛ چند ثانیه بعد از کپی یه دکمه‌ی چسباندن سریع هم میاد.	Copied texts are kept; right after a copy a quick paste chip appears.
+ایمیل، رمز، کارت، شبا، کد ملی و… رو یه بار ذخیره کن، با یه لمس تایپ می‌شن.	Save emails, passwords, cards, IBANs, national ID… once and type them with one tap.
+چیدمان نوار	Bar layout
+از تنظیمات ← نوار هوشمند دکمه‌ها رو جابه‌جا، خاموش یا روشن کن.	Settings → smart bar: reorder, show or hide buttons.
+متن رو بنویس، ترجمه‌ش همون‌جا بالای کیبورد میاد.	Type, and the translation shows right above the keyboard.
+متن فانتزی و زیباسازی	Fancy text
+حروف انگلیسی رو به ده‌ها سبک خاص تبدیل کن.	Turn English letters into dozens of styles.
+تاریخ	Date
+تاریخ امروز به شمسی، میلادی یا قمری.	Today's date in Jalali, Gregorian or Hijri.
+وقتی روشنه هیچ کلمه، شکلک یا کلیپی ذخیره نمی‌شه.	While on, no words, emoji or clips are saved.
+پین، رمز، الگو یا اثر انگشت برای کل برنامه یا هر دسته‌ی اطلاعات سریع.	PIN, password, pattern or fingerprint for the app or any quick info category.
+پشتیبان	Backup
+از تنظیمات ← پشتیبان، همه‌ی تنظیمات و متن‌ها رو ذخیره یا برگردون.	Settings → backup saves or restores all settings and texts.
+تمام	Done
+ویرایش و چیدمان	Edit & arrange
+≡ رو نگه دار و بکش تا جابه‌جا بشه. 📌 مورد رو بالای لیست و توی منوی اول کیبورد سنجاق می‌کنه.	Hold ≡ and drag to reorder. 📌 pins an item to the top and to the keyboard's first page.
+نه	No
+کد ملی	National ID
+۱۰ رقم کد ملی	10-digit national ID
+✓ کد ملی معتبره	✓ Valid national ID
+⚠ رقم کنترل کد ملی درست نیست؛ یه بار دیگه چک کن	⚠ The check digit is wrong; please check again
+تاریخ تولد (اختیاری)	Birth date (optional)
+روز	Day
+ماه	Month
+سال	Year
+شمسی	Jalali
+میلادی	Gregorian
+شمسی (لاتین)	Jalali (Latin)
+شمسی با ماه	Jalali, month name
+میلادی ISO	Gregorian ISO
+میلادی آمریکایی	Gregorian US
+میلادی اروپایی	Gregorian EU
+میلادی انگلیسی	Gregorian, English
+میلادی فارسی	Gregorian, Persian
+قمری	Hijri
+قمری با ماه	Hijri, month name
+اپراتورها و اینترنت	Operators & ISPs
+اشتراک‌گذاری	Share
+حالت ناشناس روشن شد	Incognito on
+قفل شد 🔒	Locked 🔒
+اول از تنظیمات ← قفل و امنیت یه قفل بذار	Set a lock first in Settings → Lock & security
+متنی برای اشتراک نیست	Nothing to share
+یه عبارت مثل ۱۲×۳+۵ بنویس بعد بزن	Type something like 12×3+5 first
+این عبارت حساب نشد	Couldn't calculate that
+برگرد (Undo)	Undo
+دوباره (Redo)	Redo
+انتخاب کلمه	Select word
+کلمه‌ی قبل	Previous word
+کلمه‌ی بعد	Next word
+اول متن	Start of text
+آخر متن	End of text
+پاک کردن کلمه	Delete word
+چسباندن بدون قالب	Paste as plain text
+ماشین‌حساب (حساب کن)	Calculator
+جستجوی شکلک	Emoji search
+حالت یک‌دست	One-handed
+تم‌ها	Themes
+اشتراک‌گذاری متن	Share text
+بستن کیبورد	Hide keyboard
+قفل فوری اطلاعات سریع	Lock quick info now

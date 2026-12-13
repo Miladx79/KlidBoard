@@ -27,6 +27,9 @@ public class DragList extends LinearLayout {
         public final int color;
         public boolean on;
         public final boolean canHide;
+        /** 3.11 (optional): own leading icon view, a subtitle, and trailing controls */
+        public View lead, trail;
+        public String subtitle;
 
         public Item(String key, String title, String icon, int color, boolean on, boolean canHide) {
             this.key = key;
@@ -83,13 +86,18 @@ public class DragList extends LinearLayout {
         h.setScaleType(ImageView.ScaleType.CENTER);
         h.setPadding(Ui.dp(c, 10), Ui.dp(c, 10), Ui.dp(c, 10), Ui.dp(c, 10));
         r.addView(h, new LayoutParams(Ui.dp(c, 44), Ui.dp(c, 48)));
-        r.addView(Ui.squircleIcon(c, it.icon, it.color, 30));
+        if (it.lead != null) {
+            if (it.lead.getParent() instanceof ViewGroup) ((ViewGroup) it.lead.getParent()).removeView(it.lead);
+            r.addView(it.lead, new LayoutParams(Ui.dp(c, 30), Ui.dp(c, 30)));
+        } else r.addView(Ui.squircleIcon(c, it.icon, it.color, 30));
         LinearLayout tx = new LinearLayout(c);
         tx.setOrientation(VERTICAL);
         tx.setPadding(Ui.dp(c, 12), 0, Ui.dp(c, 8), 0);
         tx.addView(Ui.text(c, it.title, 15.5f, Ios.fg(c), false));
-        final TextView sub = Ui.text(c, "پنهان", 12.5f, Ios.fg2(c), false);
-        sub.setVisibility(it.on ? GONE : VISIBLE);
+        final TextView sub = Ui.text(c, it.subtitle != null ? it.subtitle : "پنهان", 12.5f, Ios.fg2(c), false);
+        sub.setSingleLine(true);
+        sub.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE);
+        sub.setVisibility(it.subtitle != null || !it.on ? VISIBLE : GONE);
         tx.addView(sub);
         r.addView(tx, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         if (it.canHide) {
@@ -106,6 +114,10 @@ public class DragList extends LinearLayout {
                     s.toggle();
                 }
             });
+        }
+        if (it.trail != null) {
+            if (it.trail.getParent() instanceof ViewGroup) ((ViewGroup) it.trail.getParent()).removeView(it.trail);
+            r.addView(it.trail);
         }
         // bottom divider (inset like Telegram)
         h.setOnTouchListener(new OnTouchListener() {

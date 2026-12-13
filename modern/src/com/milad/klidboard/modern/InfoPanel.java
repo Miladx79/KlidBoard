@@ -168,6 +168,7 @@ final class InfoPanel extends LinearLayout {
                 openSettings(null);
             }
         });
+        pinnedStrip();
         if (ToolsPanel.gboardMenu(getContext())) {
             pills();
             return;
@@ -206,6 +207,90 @@ final class InfoPanel extends LinearLayout {
             lp.setMargins(dp(3), dp(3), dp(3), dp(3));
             row.addView(tile, lp);
         }
+    }
+
+    /** 3.11: the birth date in every calendar and style, one tap each. */
+    private View dateChips(String iso) {
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(getContext());
+        hs.setHorizontalScrollBarEnabled(false);
+        hs.setTag("qf_dates");
+        LinearLayout strip = new LinearLayout(getContext());
+        strip.setPadding(dp(4), dp(2), dp(4), dp(6));
+        hs.addView(strip);
+        java.util.List<String> f = NationalId.formats(iso);
+        String[] names = NationalId.formatNames();
+        for (int i = 0; i < f.size(); i++) {
+            final String val = f.get(i);
+            LinearLayout chip = new LinearLayout(getContext());
+            chip.setOrientation(VERTICAL);
+            chip.setGravity(Gravity.CENTER);
+            chip.setPadding(dp(12), dp(3), dp(12), dp(3));
+            chip.setBackground(Ui.ripple(Ui.round(pal.surfaceVariant, dp(14)), pal.ripple));
+            TextView v = Ui.text(getContext(), val, 13, fg, true);
+            v.setSingleLine(true);
+            chip.addView(v);
+            if (i < names.length) chip.addView(Ui.text(getContext(), Lang.t(names[i]), 10, fg2, false));
+            chip.setOnClickListener(new OnClickListener() {
+                @Override public void onClick(View x) {
+                    x.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                    InputConnection ic = ims.getCurrentInputConnection();
+                    if (ic != null) ic.commitText(val, 1);
+                    close();
+                }
+            });
+            LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(46));
+            lp.setMargins(dp(3), 0, dp(3), 0);
+            strip.addView(chip, lp);
+        }
+        return hs;
+    }
+
+    /** 3.11: pinned items of unlocked categories, one tap away on the first page. */
+    private void pinnedStrip() {
+        java.util.List<Object[]> pins;
+        try {
+            pins = QuickFill.pinned(getContext());
+        } catch (Throwable t) {
+            return;
+        }
+        if (pins.isEmpty()) return;
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(getContext());
+        hs.setHorizontalScrollBarEnabled(false);
+        hs.setTag("qf_pins");
+        LinearLayout strip = new LinearLayout(getContext());
+        strip.setGravity(Gravity.CENTER_VERTICAL);
+        strip.setPadding(dp(4), 0, dp(4), 0);
+        hs.addView(strip);
+        for (Object[] p : pins) {
+            final QuickFill.Cat c = (QuickFill.Cat) p[0];
+            final QuickFill.Item it = (QuickFill.Item) p[1];
+            LinearLayout chip = new LinearLayout(getContext());
+            chip.setGravity(Gravity.CENTER_VERTICAL);
+            chip.setPadding(dp(5), 0, dp(12), 0);
+            chip.setBackground(Ui.ripple(Ui.round(pal.surfaceVariant, dp(18)), pal.ripple));
+            View iv = Brands.itemIcon(getContext(), c.id, it, 26);
+            chip.addView(iv != null ? iv : Ui.shapedIcon(getContext(), c.shape, c.icon, c.color, 26, pal.dark), new LayoutParams(dp(26), dp(26)));
+            String label = it.label == null || it.label.length() == 0 ? QuickFill.preview(c, it) : it.label;
+            TextView t = Ui.text(getContext(), label, 13, fg, true);
+            t.setSingleLine(true);
+            t.setMaxWidth(dp(150));
+            t.setEllipsize(TextUtils.TruncateAt.END);
+            t.setPadding(dp(7), 0, 0, 0);
+            chip.addView(t);
+            chip.setOnClickListener(new OnClickListener() {
+                @Override public void onClick(View v) {
+                    v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                    InputConnection ic = ims.getCurrentInputConnection();
+                    if (ic != null) ic.commitText(it.value, 1);
+                    close();
+                }
+            });
+            LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(36));
+            lp.setMargins(dp(3), 0, dp(3), 0);
+            strip.addView(chip, lp);
+        }
+        LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(44));
+        body.addView(hs, lp);
     }
 
     /** Gboard look (same switch as the tools menu): two columns of pill buttons, scrolling when there are many. */
@@ -324,16 +409,21 @@ final class InfoPanel extends LinearLayout {
             boolean gb = ToolsPanel.gboardMenu(getContext());
             row.setBackground(gb ? Ui.ripple(Ui.round(pal.surfaceVariant, dp(29)), pal.ripple) : pal.card(getContext(), 18));
             if (gb) row.setPadding(dp(14), dp(6), dp(18), dp(6));
-            Brands.Brand br = Brands.forItem(getContext(), c.id, it);
             View iv = Brands.itemIcon(getContext(), c.id, it, 40);
             row.addView(iv != null ? iv : Ui.shapedIcon(getContext(), c.shape, c.icon, c.color, 40, pal.dark));
             LinearLayout texts = new LinearLayout(getContext());
             texts.setOrientation(VERTICAL);
             texts.setPadding(dp(12), 0, dp(4), 0);
             String label = it.label == null || it.label.length() == 0 ? Lang.t(c.label) : it.label;
-            texts.addView(Ui.text(getContext(), label, 14, fg, true));
+            TextView lt = Ui.text(getContext(), label, 14, fg, true);
+            if (it.pin) {
+                android.graphics.drawable.Drawable pd = Ui.tinted(getContext(), "km_s_push_pin_fill", fg2);
+                if (pd != null) pd.setBounds(0, 0, dp(14), dp(14));
+                lt.setCompoundDrawablesRelative(null, null, pd, null);
+                lt.setCompoundDrawablePadding(dp(4));
+            }
+            texts.addView(lt);
             String pvs = QuickFill.preview(c, it);
-            if (br != null && (it.label == null || !it.label.contains(br.name()))) pvs = br.name() + " · " + pvs;
             TextView pv = Ui.text(getContext(), pvs, 12.5f, fg2, false);
             pv.setSingleLine(true);
             pv.setEllipsize(TextUtils.TruncateAt.MIDDLE);
@@ -350,6 +440,7 @@ final class InfoPanel extends LinearLayout {
             LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(58));
             lp.setMargins(dp(2), dp(3), dp(2), dp(3));
             list.addView(row, lp);
+            if ("national".equals(c.id) && it.extra != null && it.extra.length() == 10) list.addView(dateChips(it.extra));
         }
         body.addView(sv, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     }

@@ -162,6 +162,8 @@ public final class Tools {
                 OneHand.toggle(v);
             } else if ("quickfill".equals(tag)) {
                 QuickFill.toggle(ims, v);
+            } else if (tag.startsWith("x_")) {
+                BarActions.run(ims, v, tag.substring(2));
             } else if ("undo".equals(tag)) {
                 ctrl(ims, android.view.KeyEvent.KEYCODE_Z, false);
             } else if ("redo".equals(tag)) {

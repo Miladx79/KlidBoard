@@ -17,7 +17,7 @@ public final class IconPack {
     public static final String PREF = "km_icon_pack";
     public static final String[] PACKS = {"r", "f", "o", "s", "c", "q", "g", "t", "p", "k"};
     public static final String[] NAMES = {"گرد", "توپر", "خطی", "تیز", "دایره‌ی رنگی", "مربع رنگی (iOS)", "گرادیان", "ملایم", "پاستلی", "کلاسیک"};
-    static final String[] KEYS = {"emoji", "toolboxl", "google", "ctl", "ctr", "sellall", "cut", "copy", "paste", "cp", "quick"};
+    static final String[] KEYS = {"emoji", "toolboxl", "google", "ctl", "ctr", "sellall", "cut", "copy", "paste", "cp", "quick", "x_undo", "x_redo", "x_selword", "x_wleft", "x_wright", "x_home", "x_end", "x_delword", "x_pasteplain", "x_calc", "x_zwnj", "x_date", "x_translate", "x_esearch", "x_onehand", "x_incognito", "x_theme", "x_settings", "x_share", "x_hide", "x_lockqi"};
     static final int[] CHIP = {0xFF2E4AA8, 0xFF14A39A, 0xFFF0A43A, 0xFF7A5AE0, 0xFFE0567A, 0xFF2F9BE0, 0xFF34A853};
 
     public static String pack(Context c) {
@@ -80,14 +80,21 @@ public final class IconPack {
         if (bar == null) return;
         Context c = bar.getContext();
         String pack = pack(c);
+        int fg = ThemeGuard.barForeground(bar);
         if ("k".equals(pack)) {
+            for (int i = 0; i < KEYS.length; i++) {
+                if (!KEYS[i].startsWith("x_")) continue;
+                View v = bar.findViewWithTag(KEYS[i]);
+                Drawable d = icon(c, "r", KEYS[i], fg, i);
+                if (v instanceof ImageView && d != null) ((ImageView) v).setImageDrawable(d);
+            }
             applySize(c, bar);
             return;
         }
-        int fg = ThemeGuard.barForeground(bar);
         for (int i = 0; i < KEYS.length; i++) {
             View v;
             if ("quick".equals(KEYS[i])) v = bar.findViewWithTag("quickfill");
+            else if (KEYS[i].startsWith("x_")) v = bar.findViewWithTag(KEYS[i]);
             else {
                 int id = res(c, "smartbar_bt_" + KEYS[i], "id");
                 v = id == 0 ? null : bar.findViewById(id);
@@ -118,6 +125,7 @@ public final class IconPack {
         for (int i = 0; i < KEYS.length; i++) {
             View v;
             if ("quick".equals(KEYS[i])) v = bar.findViewWithTag("quickfill");
+            else if (KEYS[i].startsWith("x_")) v = bar.findViewWithTag(KEYS[i]);
             else {
                 int id = res(c, "smartbar_bt_" + KEYS[i], "id");
                 v = id == 0 ? null : bar.findViewById(id);

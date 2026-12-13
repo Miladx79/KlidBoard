@@ -16,6 +16,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /** Manage "My info": category grid → items of a category (add / edit / delete). */
@@ -39,7 +40,11 @@ public class QuickFillActivity extends Activity {
         primary = Ui.color(this, "km_primary", Ui.LAPIS);
         bg = Ui.color(this, "km_background", 0xFFF6F7FB);
         String cat = getIntent().getStringExtra("cat");
-        if (cat != null) showCat(QuickFill.cat(cat));
+        editMode = getIntent().getBooleanExtra("edit", false);
+        if (cat != null) {
+            current = QuickFill.cat(cat);
+            showCat(current);
+        }
         else showGrid();
     }
 
@@ -86,21 +91,48 @@ public class QuickFillActivity extends Activity {
         });
     }
 
+    private boolean editMode;
+
     void showCat(final QuickFill.Cat c) {
+        if (current != c) editMode = false;
         current = c;
         setTitle(c.label);
-        LinearLayout root = Ios.page(this, c.label, true);
-        root.addView(livePreview(c));
+        final List<QuickFill.Item> items = QuickFill.items(this, c.id);
+        LinearLayout root = Ios.page(this, editMode ? Lang.t("ویرایش و چیدمان") : c.label, true);
+        LinearLayout outer = (LinearLayout) root.getParent().getParent();
+        LinearLayout bar = (LinearLayout) outer.getChildAt(0);
+        // 3.11: edit mode button in the header (reorder, pin, delete)
+        if (!items.isEmpty()) {
+            TextView eb = Ui.text(this, Lang.t(editMode ? "تمام" : "ویرایش"), 14, editMode ? Contrast.ensureText(0xFFFFFFFF, primary) : primary, true);
+            eb.setGravity(Gravity.CENTER);
+            eb.setPadding(dp(16), 0, dp(16), 0);
+            eb.setTag("qf_edit");
+            eb.setCompoundDrawablesRelativeWithIntrinsicBounds(Ui.tinted(this, editMode ? "km_s_check" : "km_s_edit", editMode ? Contrast.ensureText(0xFFFFFFFF, primary) : primary), null, null, null);
+            eb.setCompoundDrawablePadding(dp(6));
+            eb.setBackground(Ui.ripple(Ui.round(editMode ? primary : Ui.alpha(primary, dark ? 0x30 : 0x16), dp(20)), Ui.alpha(primary, 0x33)));
+            eb.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    editMode = !editMode;
+                    showCat(c);
+                }
+            });
+            bar.addView(eb, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(40)));
+        }
+        if (!editMode) root.addView(livePreview(c));
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
         head.setPadding(dp(4), dp(6), dp(4), dp(14));
         head.addView(Ui.squircleIcon(this, c.icon, c.color, 48));
-        TextView ht = Ui.text(this, Lang.f("هر چندتا %s که بخوای اضافه کن و براش یه اسم بذار.", c.label), 13.5f, variant, false);
+        TextView ht = Ui.text(this, editMode ? Lang.t("≡ رو نگه دار و بکش تا جابه‌جا بشه. 📌 مورد رو بالای لیست و توی منوی اول کیبورد سنجاق می‌کنه.")
+                : Lang.f("هر چندتا %s که بخوای اضافه کن و براش یه اسم بذار.", c.label), 13.5f, variant, false);
         ht.setPadding(dp(12), 0, 0, 0);
         head.addView(ht, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         root.addView(head);
 
-        final List<QuickFill.Item> items = QuickFill.items(this, c.id);
+        if (editMode) {
+            editList(root, c, items);
+            return;
+        }
         for (int i = 0; i < items.size(); i++) {
             final int idx = i;
             final QuickFill.Item it = items.get(i);
@@ -108,7 +140,6 @@ public class QuickFillActivity extends Activity {
             r.setGravity(Gravity.CENTER_VERTICAL);
             r.setPadding(dp(14), dp(10), dp(6), dp(10));
             r.setBackground(Ui.ripple(Ui.round(surface, dp(22)), Ui.alpha(primary, 0x33)));
-            Brands.Brand br = Brands.forItem(this, c.id, it);
             View ico = Brands.itemIcon(this, c.id, it, 40);
             if (ico == null) ico = Ui.squircleIcon(this, c.icon, c.color, 40);
             LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(dp(40), dp(40));
@@ -116,36 +147,27 @@ public class QuickFillActivity extends Activity {
             r.addView(ico, ilp);
             LinearLayout texts = new LinearLayout(this);
             texts.setOrientation(LinearLayout.VERTICAL);
-            texts.addView(Ui.text(this, it.label == null || it.label.length() == 0 ? c.label + " " + (i + 1) : it.label, 15, onSurface, true));
-            if (br != null) {
-                TextView bn = Ui.text(this, br.name(), 12, variant, false);
-                texts.addView(bn);
+            TextView tt = Ui.text(this, it.label == null || it.label.length() == 0 ? c.label + " " + (i + 1) : it.label, 15, onSurface, true);
+            if (it.pin) {
+                tt.setCompoundDrawablesRelativeWithIntrinsicBounds(null, null, small("km_s_push_pin_fill", primary), null);
+                tt.setCompoundDrawablePadding(dp(5));
             }
+            texts.addView(tt);
             TextView pv = Ui.text(this, QuickFill.preview(c, it), 13, variant, false);
             pv.setSingleLine(true);
             pv.setEllipsize(TextUtils.TruncateAt.MIDDLE);
             texts.addView(pv);
             r.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            ImageView del = new ImageView(this);
-            del.setImageDrawable(Ui.tinted(this, "km_ic_delete", variant));
-            del.setScaleType(ImageView.ScaleType.CENTER);
-            del.setBackground(Ui.ripple(Ui.round(0, dp(22)), Ui.alpha(primary, 0x33)));
-            del.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                    Ui.show(new AlertDialog.Builder(QuickFillActivity.this).setMessage("این مورد پاک بشه؟")
-                            .setPositiveButton("پاک کن", new DialogInterface.OnClickListener() {
-                                @Override public void onClick(DialogInterface d, int w) {
-                                    items.remove(idx);
-                                    QuickFill.save(QuickFillActivity.this, c.id, items);
-                                    showCat(c);
-                                }
-                            }).setNegativeButton("نه", null));
-                }
-            });
-            r.addView(del, new LinearLayout.LayoutParams(dp(44), dp(44)));
             r.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
                     edit(c, items, idx);
+                }
+            });
+            r.setOnLongClickListener(new View.OnLongClickListener() {
+                @Override public boolean onLongClick(View v) {
+                    editMode = true;
+                    showCat(c);
+                    return true;
                 }
             });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -153,21 +175,123 @@ public class QuickFillActivity extends Activity {
             root.addView(r, lp);
         }
 
+        // 3.11: the add button stays at the bottom of the screen, always in reach
         TextView add = Ui.text(this, Lang.f("+  افزودن %s", c.label), 15.5f, Contrast.ensureText(Ui.color(this, "km_on_primary", 0xFFFFFFFF), primary), true);
         add.setGravity(Gravity.CENTER);
+        add.setTag("qf_add");
         add.setBackground(Ui.ripple(Ui.round(primary, dp(28)), 0x44FFFFFF));
+        add.setElevation(dp(4));
         add.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 edit(c, items, -1);
             }
         });
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(54));
-        lp.topMargin = dp(14);
-        root.addView(add, lp);
+        LinearLayout dock = new LinearLayout(this);
+        dock.setPadding(dp(16), dp(8), dp(16), dp(14));
+        dock.setBackgroundColor(Ios.bg(this));
+        dock.addView(add, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(54)));
+        outer.addView(dock, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         if (items.isEmpty() && getIntent().getStringExtra("cat") != null && getIntent().getBooleanExtra("auto", true)) {
             getIntent().putExtra("auto", false);
             edit(c, items, -1);
         }
+    }
+
+    /** The three date fields → Gregorian {y, m, d}, or null when empty / impossible. */
+    static int[] readDate(EditText[] bd, boolean jalali) {
+        try {
+            int y = Integer.parseInt(NationalId.digits(bd[0].getText().toString()));
+            int m = Integer.parseInt(NationalId.digits(bd[1].getText().toString()));
+            int d = Integer.parseInt(NationalId.digits(bd[2].getText().toString()));
+            if (m < 1 || m > 12 || d < 1 || d > 31) return null;
+            if (jalali) {
+                if (y < 100) y += 1300;
+                if (y < 1200 || y > 1500) return null;
+                return NationalId.toGregorian(y, m, d);
+            }
+            if (y < 100) y += 1900;
+            if (y < 1850 || y > 2150) return null;
+            return new int[]{y, m, d};
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private android.graphics.drawable.Drawable small(String icon, int color) {
+        android.graphics.drawable.Drawable d = Ui.tinted(this, icon, color);
+        if (d != null) d.setBounds(0, 0, dp(16), dp(16));
+        return d;
+    }
+
+    /** Edit mode: drag to reorder, pin, delete. Saved at once. */
+    private void editList(LinearLayout root, final QuickFill.Cat c, final List<QuickFill.Item> items) {
+        final DragList dl = new DragList(this);
+        dl.setTag("qf_drag");
+        final java.util.Map<String, QuickFill.Item> byKey = new java.util.HashMap<String, QuickFill.Item>();
+        List<DragList.Item> rows = new ArrayList<DragList.Item>();
+        for (int i = 0; i < items.size(); i++) {
+            final QuickFill.Item it = items.get(i);
+            final String key = String.valueOf(i);
+            byKey.put(key, it);
+            DragList.Item d = new DragList.Item(key, it.label == null || it.label.length() == 0 ? c.label + " " + (i + 1) : it.label, c.icon, c.color, true, false);
+            View ico = Brands.itemIcon(this, c.id, it, 30);
+            d.lead = ico;
+            d.subtitle = QuickFill.preview(c, it);
+            LinearLayout trail = new LinearLayout(this);
+            trail.setGravity(Gravity.CENTER_VERTICAL);
+            final ImageView pin = new ImageView(this);
+            pin.setTag("qf_pin:" + i);
+            pin.setScaleType(ImageView.ScaleType.CENTER);
+            pin.setImageDrawable(Ui.tinted(this, it.pin ? "km_s_push_pin_fill" : "km_s_push_pin", it.pin ? primary : variant));
+            pin.setBackground(Ui.ripple(Ui.round(it.pin ? Ui.alpha(primary, 0x22) : 0, dp(20)), Ui.alpha(primary, 0x33)));
+            pin.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    it.pin = !it.pin;
+                    QuickFill.pinFirst(items);
+                    QuickFill.save(QuickFillActivity.this, c.id, items);
+                    showCat(c);
+                }
+            });
+            trail.addView(pin, new LinearLayout.LayoutParams(dp(40), dp(40)));
+            ImageView del = new ImageView(this);
+            del.setScaleType(ImageView.ScaleType.CENTER);
+            del.setImageDrawable(Ui.tinted(this, "km_ic_delete", 0xFFE5484D));
+            del.setBackground(Ui.ripple(Ui.round(0, dp(20)), 0x33E5484D));
+            del.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    Ui.show(new AlertDialog.Builder(QuickFillActivity.this).setMessage(Lang.t("این مورد پاک بشه؟"))
+                            .setPositiveButton(Lang.t("پاک کن"), new DialogInterface.OnClickListener() {
+                                @Override public void onClick(DialogInterface d, int w) {
+                                    items.remove(it);
+                                    QuickFill.save(QuickFillActivity.this, c.id, items);
+                                    if (items.isEmpty()) editMode = false;
+                                    showCat(c);
+                                }
+                            }).setNegativeButton(Lang.t("نه"), null));
+                }
+            });
+            trail.addView(del, new LinearLayout.LayoutParams(dp(40), dp(40)));
+            d.trail = trail;
+            rows.add(d);
+        }
+        dl.setItems(rows);
+        dl.setListener(new DragList.Listener() {
+            @Override public void onOrder(List<String> keys) {
+                List<QuickFill.Item> n = new ArrayList<QuickFill.Item>();
+                for (String k : keys) n.add(byKey.get(k));
+                QuickFill.pinFirst(n);
+                items.clear();
+                items.addAll(n);
+                QuickFill.save(QuickFillActivity.this, c.id, items);
+                showCat(c);
+            }
+
+            @Override public void onToggle(String key, boolean on) {
+            }
+        });
+        dl.setBackground(Ui.round(surface, dp(22)));
+        dl.setClipToOutline(true);
+        root.addView(dl, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
     private EditText field(String hint, String value, int type) {
@@ -192,13 +316,77 @@ public class QuickFillActivity extends Activity {
         if (c.secret) type |= InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD;
         else if ("email".equals(c.id)) type |= InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS;
         else if ("phone".equals(c.id)) type = InputType.TYPE_CLASS_PHONE;
-        else if ("card".equals(c.id) || "postal".equals(c.id)) type = InputType.TYPE_CLASS_NUMBER;
+        else if ("card".equals(c.id) || "postal".equals(c.id) || "national".equals(c.id)) type = InputType.TYPE_CLASS_NUMBER;
         else if ("address".equals(c.id) || "other".equals(c.id)) type |= InputType.TYPE_TEXT_FLAG_MULTI_LINE;
         final EditText val = field(c.hint, it.value, type);
         box.addView(name);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(10);
         box.addView(val, lp);
+        // 3.11: national code + birth date (typed in Jalali or Gregorian, kept as Gregorian)
+        final EditText[] bd = new EditText[3];
+        final boolean[] jal = {true};
+        if ("national".equals(c.id)) {
+            final TextView chk = Ui.text(this, "", 12.5f, variant, false);
+            chk.setPadding(dp(6), dp(4), dp(6), 0);
+            chk.setTag("qf_nid_check");
+            box.addView(chk);
+            android.text.TextWatcher nw = new android.text.TextWatcher() {
+                @Override public void beforeTextChanged(CharSequence q, int a, int b, int d) {}
+                @Override public void onTextChanged(CharSequence q, int a, int b, int d) {}
+                @Override public void afterTextChanged(android.text.Editable e) {
+                    String d = NationalId.digits(e.toString());
+                    if (d.length() < 10) chk.setText("");
+                    else if (NationalId.valid(d)) { chk.setText(Lang.t("✓ کد ملی معتبره")); chk.setTextColor(0xFF2E9E5B); }
+                    else { chk.setText(Lang.t("⚠ رقم کنترل کد ملی درست نیست؛ یه بار دیگه چک کن")); chk.setTextColor(0xFFE5484D); }
+                }
+            };
+            val.addTextChangedListener(nw);
+            nw.afterTextChanged(val.getText());
+            TextView bl = Ui.text(this, Lang.t("تاریخ تولد (اختیاری)"), 13, onSurface, true);
+            bl.setCompoundDrawablesRelativeWithIntrinsicBounds(small("km_s_cake", primary), null, null, null);
+            bl.setCompoundDrawablePadding(dp(6));
+            bl.setPadding(dp(4), dp(14), 0, dp(6));
+            box.addView(bl);
+            final TextView calBtn = Ui.text(this, "", 13, primary, true);
+            final LinearLayout dr = new LinearLayout(this);
+            dr.setGravity(Gravity.CENTER_VERTICAL);
+            int[] j = null;
+            if (it.extra != null && it.extra.length() == 10) {
+                try {
+                    String[] p = it.extra.split("-");
+                    j = Tools.toJalali(Integer.parseInt(p[0]), Integer.parseInt(p[1]), Integer.parseInt(p[2]));
+                } catch (Throwable ignored) {
+                }
+            }
+            String[] hints = {"روز", "ماه", "سال"};
+            int[] order = {2, 1, 0};
+            for (int k = 0; k < 3; k++) {
+                int f = order[k];
+                bd[f] = field(Lang.t(hints[k]), j == null ? "" : String.valueOf(j[f]), InputType.TYPE_CLASS_NUMBER);
+                bd[f].setGravity(Gravity.CENTER);
+                bd[f].setTag("qf_bd_" + f);
+                LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, f == 0 ? 1.4f : 1f);
+                flp.setMarginEnd(dp(6));
+                dr.addView(bd[f], flp);
+            }
+            calBtn.setPadding(dp(10), dp(10), dp(10), dp(10));
+            calBtn.setBackground(Ui.ripple(Ui.round(Ui.alpha(primary, dark ? 0x30 : 0x16), dp(14)), Ui.alpha(primary, 0x33)));
+            calBtn.setText(Lang.t("شمسی"));
+            calBtn.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    int[] cur = readDate(bd, jal[0]);
+                    jal[0] = !jal[0];
+                    calBtn.setText(Lang.t(jal[0] ? "شمسی" : "میلادی"));
+                    if (cur != null) {
+                        int[] o = jal[0] ? Tools.toJalali(cur[0], cur[1], cur[2]) : cur;
+                        for (int f = 0; f < 3; f++) bd[f].setText(String.valueOf(o[f]));
+                    }
+                }
+            });
+            dr.addView(calBtn);
+            box.addView(dr);
+        }
         // 3.9.0: icon row – detected bank / network / coin, or pick one by hand
         final String[] icon = {it.icon == null ? "" : it.icon};
         final LinearLayout iconRow = new LinearLayout(this);
@@ -247,6 +435,12 @@ public class QuickFillActivity extends Activity {
                         String v = val.getText().toString().trim();
                         if (v.length() == 0) return;
                         QuickFill.Item n = new QuickFill.Item(name.getText().toString().trim(), v, icon[0]);
+                        if (idx >= 0) n.pin = items.get(idx).pin;
+                        if ("national".equals(c.id)) {
+                            n.value = NationalId.digits(v).length() == 10 ? NationalId.digits(v) : v;
+                            int[] g = readDate(bd, jal[0]);
+                            n.extra = g == null ? "" : NationalId.iso(g[0], g[1], g[2]);
+                        }
                         if (idx >= 0) items.set(idx, n);
                         else items.add(n);
                         QuickFill.save(QuickFillActivity.this, c.id, items);
