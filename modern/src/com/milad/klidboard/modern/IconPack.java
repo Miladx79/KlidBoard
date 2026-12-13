@@ -45,8 +45,10 @@ public final class IconPack {
         if ("m".equals(pack)) {
             int col = CHIP[index % CHIP.length];
             int bg = fg == 0 ? 0xFF808080 : Contrast.best(fg);
-            d.setColorFilter(Contrast.ensure(Ui.mix(col, bg == 0xFF000000 ? 0xFFFFFFFF : 0xFF000000, 18), bg, Contrast.ICON), PorterDuff.Mode.SRC_IN);
-            return d;
+            d.setTintList(android.content.res.ColorStateList.valueOf(Contrast.ensure(Ui.mix(col, bg == 0xFF000000 ? 0xFFFFFFFF : 0xFF000000, 18), bg, Contrast.ICON)));
+            d.setTintMode(PorterDuff.Mode.SRC_IN);
+            // a one-layer LayerDrawable: the bar painter leaves «chips» alone, so the colours stay
+            return new LayerDrawable(new Drawable[]{d});
         }
         if ("b".equals(pack) || "h".equals(pack) || "n".equals(pack)) {
             int col = CHIP[index % CHIP.length];

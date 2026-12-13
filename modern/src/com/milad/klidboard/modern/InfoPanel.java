@@ -425,7 +425,7 @@ final class InfoPanel extends LinearLayout {
             }
             texts.addView(lt);
             String pvs = QuickFill.preview(c, it);
-            final TextView pv = Ui.text(getContext(), pvs, "otp".equals(c.id) ? 15 : 12.5f, "otp".equals(c.id) ? Ios.accent(getContext()) : fg2, "otp".equals(c.id));
+            final TextView pv = Ui.text(getContext(), pvs, "otp".equals(c.id) ? 15 : 12.5f, "otp".equals(c.id) ? fg : fg2, "otp".equals(c.id));
             pv.setSingleLine(true);
             pv.setEllipsize(TextUtils.TruncateAt.MIDDLE);
             texts.addView(pv);

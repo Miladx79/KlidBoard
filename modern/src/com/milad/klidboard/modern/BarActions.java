@@ -277,12 +277,27 @@ public final class BarActions {
         }
     }
 
-    /** 3.11: Persian ↔ Latin digits in the selection, or in the text before the cursor (up to 500 chars). */
+    /** 3.11: Persian ↔ Latin digits in the selection, or in the number just before the cursor. */
     static void digits(android.inputmethodservice.InputMethodService ims, android.view.inputmethod.InputConnection ic) {
         if (ic == null) return;
         CharSequence sel = ic.getSelectedText(0);
         boolean hasSel = sel != null && sel.length() > 0;
-        String t = hasSel ? sel.toString() : String.valueOf(ic.getTextBeforeCursor(500, 0));
+        String t;
+        if (hasSel) t = sel.toString();
+        else {
+            // no selection: only the number just before the cursor (digits and / . , : - between them)
+            CharSequence before = ic.getTextBeforeCursor(60, 0);
+            String b0 = before == null ? "" : before.toString();
+            int i = b0.length();
+            while (i > 0) {
+                char ch = b0.charAt(i - 1);
+                boolean dig = (ch >= '0' && ch <= '9') || (ch >= '\u06F0' && ch <= '\u06F9') || (ch >= '\u0660' && ch <= '\u0669');
+                boolean sep = "/.,:-\u066B\u066C".indexOf(ch) >= 0;
+                if (!dig && !sep) break;
+                i--;
+            }
+            t = b0.substring(i);
+        }
         if (t == null || t.length() == 0) return;
         boolean toLatin = false;
         for (int i = 0; i < t.length(); i++) {

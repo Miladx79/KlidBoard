@@ -1189,9 +1189,7 @@
 
     if-nez v1, :cond_0
 
-    check-cast v0, Landroid/graphics/drawable/BitmapDrawable;
-
-    invoke-virtual {v0}, Landroid/graphics/drawable/BitmapDrawable;->getBitmap()Landroid/graphics/Bitmap;
+    invoke-static {v0}, Lcom/milad/klidboard/modern/Skins;->bitmapOf(Landroid/graphics/drawable/Drawable;)Landroid/graphics/Bitmap;
 
     move-result-object v0
 

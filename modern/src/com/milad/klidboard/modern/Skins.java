@@ -407,4 +407,19 @@ public final class Skins {
     static void reset() {
         sCur = null;
     }
+
+    /** 3.11: the smart bar copies the keyboard background as a bitmap; skins use layered backgrounds. */
+    public static Bitmap bitmapOf(Drawable d) {
+        if (d instanceof android.graphics.drawable.BitmapDrawable) return ((android.graphics.drawable.BitmapDrawable) d).getBitmap();
+        int w = d.getIntrinsicWidth() > 0 ? d.getIntrinsicWidth() : 720, h = d.getIntrinsicHeight() > 0 ? d.getIntrinsicHeight() : 480;
+        w = Math.min(w, 1440);
+        h = Math.min(h, 1440);
+        Bitmap b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+        Canvas c = new Canvas(b);
+        Rect old = new Rect(d.getBounds());
+        d.setBounds(0, 0, w, h);
+        d.draw(c);
+        d.setBounds(old);
+        return b;
+    }
 }
