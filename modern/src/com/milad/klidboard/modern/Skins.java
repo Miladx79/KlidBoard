@@ -92,20 +92,20 @@ public final class Skins {
 
         K den = new K().face(0xFF4C5568, 0xFF3C4455).tex("km_tx_denim", 90).r(7).dash(0xCCD7B482);
         K tan = new K().face(0xFFE0BC86, 0xFFC0935C).tex("km_tx_leather_tan", 110).r(7).dash(0xCCFFF2DA);
-        add(new S("denim", 43, den).enter(tan).space(den.copy().patch(0xFFD2AA70)));
+        add(new S("denim", 43, den).enter(tan.copy().face(0xFF6B4A2B, 0xFF4A3020).tex("km_tx_leather_tan", 60)).space(den.copy().patch(0xFFD2AA70)));
 
         K wd = new K().face(0xFFEBA466, 0xFFC8743C).tex("km_tx_wood_light", 140).r(10).depth(3, 0xFF7A3F1C);
         add(new S("wood", 44, wd).func(wd.copy().face(0xFFD98C4E, 0xFFB5642F)));
 
         K no = new K().face(0xFF22232A, 0xFF1A1B20).r(6);
-        add(new S("neonorange", 45, no).func(no.copy().frame(0xFFF2F2F2, 1.4f)).enter(new K().face(0xFFFF8A1F, 0xFFF06A00).r(6)));
+        add(new S("neonorange", 45, no).func(no.copy().frame(0xFFF2F2F2, 1.4f)).enter(no.copy().frame(0xFFFF8A1F, 1.6f).glow(0xAAFF7A00)));
 
         K roy = new K().face(0x0FFFFFFF, 0x05FFFFFF).r(8).ring(0xFFE8C878);
         add(new S("royal", 46, roy).func(new K().face(0x14FFFFFF, 0x08FFFFFF).r(8))
                 .enter(new K().face(0x14FFFFFF, 0x08FFFFFF).r(8).ring(0xFFFF9A3C).glow(0xAAFF8A2A)));
 
         K gw = new K().face(0xCC948A7E, 0xCC7D746A).tex("km_tx_wood_gray", 60).r(6).depth(2, 0xFF4A443E);
-        add(new S("graywood", 47, gw).enter(new K().face(0xFFF4EFE6, 0xFFE3DBCC).r(6).depth(2, 0xFFA59B8A)));
+        add(new S("graywood", 47, gw).enter(new K().face(0xFF4A433C, 0xFF35302A).tex("km_tx_wood_gray", 40).r(6).depth(2, 0xFF221E1A)));
 
         K np = new K().face(0xFF231A44, 0xFF1A1336).r(9).neon(0xFF8F5BFF, 0xFF27D7F5, 1.5f);
         add(new S("neonpurple", 48, np).space(new K().face(0xFFFFB347, 0xFFFF5E62).r(9))
@@ -113,7 +113,7 @@ public final class Skins {
 
         K rb = new K().face(0xFF5D8BF0, 0xFF2F5BD0).r(7).gloss().depth(2, 0xFF1D3C8E);
         add(new S("racing", 49, rb).func(new K().face(0xFFF0484D, 0xFFC92A30).r(7).gloss().depth(2, 0xFF7E161A))
-                .space(new K().face(0xFFF2F4F7, 0xFFB8BDC6).r(7).gloss().depth(2, 0xFF6E747E)));
+                .space(new K().face(0xFF8C95A3, 0xFF5E6672).r(7).gloss().depth(2, 0xFF3A404A)));
 
         K gb = new K().face(0xFF5B5E65, 0xFF2C2E33).r(6).gloss().depth(1.5f, 0xFF141518);
         add(new S("glossblack", 50, gb));
@@ -122,17 +122,17 @@ public final class Skins {
         add(new S("blueglow", 51, bg));
 
         K sf = new K().face(0xFF0F2A30, 0xFF0A1E22).r(4).frame(0xFF2FE0E6, 1.1f).chamfer();
-        add(new S("scifi", 52, sf).enter(new K().face(0xFFF6E65A, 0xFFE2CC2A).r(4).chamfer()));
+        add(new S("scifi", 52, sf).enter(sf.copy().face(0xFF145058, 0xFF0D3A40).frame(0xFFF6E65A, 1.4f).glow(0x88F6E65A)));
 
         K bgd = new K().face(0xFF26272B, 0xFF1C1D20).r(6).bar(0xFFF2C230);
-        add(new S("blackgold", 53, bgd).enter(new K().face(0xFFF6CF45, 0xFFE8B517).r(6)));
+        add(new S("blackgold", 53, bgd).enter(bgd.copy().frame(0xFFF2C230, 1.6f).glow(0x66F2C230)));
 
         K hb = new K().face(0xFF6EB0FF, 0xFF2F72E2).r(8).gloss().depth(2, 0xFF1A4BA8);
-        add(new S("hexblue", 54, hb).enter(new K().face(0xFFC8F1FF, 0xFF8FDCFA).r(8).gloss()));
+        add(new S("hexblue", 54, hb).enter(new K().face(0xFF19B5E8, 0xFF0D86C9).r(8).gloss().depth(2, 0xFF075A8A)));
 
         K cd = new K().face(0xFFFFB347, 0xFFFF8C1A).r(10).gloss().depth(3, 0xFFC25E00);
         add(new S("candy", 55, cd).func(new K().face(0xFFADA0FF, 0xFF8676F2).r(10).gloss().depth(3, 0xFF5747B8))
-                .enter(new K().face(0xFFFFE066, 0xFFFFC61A).r(10).gloss().depth(3, 0xFFB98A00)));
+                .enter(new K().face(0xFFFF6FA8, 0xFFE8437F).r(10).gloss().depth(3, 0xFFA82457)));
 
         K mx = new K().face(0xFF1F2823, 0xFF161D19).r(6).frame(0x6633CC77, 1);
         add(new S("matrix", 56, mx).func(mx.copy().frame(0xCC33CC77, 1.2f)).enter(mx.copy().frame(0xFF33DD77, 1.4f).glow(0x8833DD77)));
@@ -142,7 +142,7 @@ public final class Skins {
                 .enter(new K().face(0xFFF7A15A, 0xFFEE7F2A).r(8).depth(3, 0xFFB85E17)));
 
         K ps = new K().face(0xFFFFFFFF, 0xFFF2F6FB).r(9).gloss().depth(2.5f, 0xFF9FB8D6);
-        add(new S("pastelsky", 58, ps).func(new K().face(0xFF2E5286, 0xFF213E68).r(9).depth(2.5f, 0xFF142844)));
+        add(new S("pastelsky", 58, ps).func(new K().face(0xFFDCE9F8, 0xFFC5D9F1).r(9).gloss().depth(2.5f, 0xFF8FAACB)));
     }
 
     static S get(int theme) {

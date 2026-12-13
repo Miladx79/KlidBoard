@@ -39,6 +39,13 @@ public class ThemePicker extends Activity {
         TextView intro = Ui.text(this, Lang.t("روی هر پوسته بزن تا روی کیبورد اعمال بشه."), 13.5f, variant, false);
         intro.setPadding(dp(10), dp(4), dp(10), dp(4));
         root.addView(intro);
+        // like the reference design: photo background first, then the galleries
+        LinearLayout bgc = Ios.section(root, null, null);
+        Ios.row(bgc, "km_s_image", Ios.PINK, Lang.t("عکس پس‌زمینه از گالری"), Lang.t("هر عکسی رو پشت کلیدها بذار؛ با همه‌ی پوسته‌ها کار می‌کنه."), null, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                startActivity(new android.content.Intent(ThemePicker.this, BgStudio.class));
+            }
+        });
 
         // 3.11: grouped like a gallery – the new drawn skins first, then modern, cute and the classics
         int[][] groups = {{41, 58}, {15, 34}, {35, 40}, {1, 14}};
@@ -57,15 +64,16 @@ public class ThemePicker extends Activity {
             if (idx.isEmpty()) continue;
             sectionTitle(root, Lang.t(titles[gi]));
             LinearLayout row = null;
+            final int cols = gi <= 1 ? 1 : 2; // big single cards for the special and modern skins
             for (int n = 0; n < idx.size(); n++) {
-                if (n % 2 == 0) {
+                if (n % cols == 0) {
                     row = new LinearLayout(this);
                     root.addView(row);
                 }
                 int i = idx.get(n);
-                row.addView(card(sp, names[i], vals[i], vals[i].equals(cur)), cardLp());
+                row.addView(card(sp, names[i], vals[i], vals[i].equals(cur), cols == 1), cardLp());
             }
-            if (idx.size() % 2 == 1) row.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
+            if (cols == 2 && idx.size() % 2 == 1) row.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
         }
     }
 
@@ -90,7 +98,7 @@ public class ThemePicker extends Activity {
         root.addView(hl);
     }
 
-    private View card(final SharedPreferences sp, String name, final String v, boolean sel) {
+    private View card(final SharedPreferences sp, String name, final String v, boolean sel, boolean big) {
         int surface = Ui.color(this, "km_surface", 0xFFFFFFFF);
         int onSurface = Ui.color(this, "km_on_surface", 0xFF171A26);
         int variant = Ui.color(this, "km_on_surface_variant", 0xFF5B6072);
@@ -141,7 +149,7 @@ public class ThemePicker extends Activity {
             prev.setBackground(Ui.round(0xFF2B2F3A, dp(14)));
             mock = prev;
         }
-        card.addView(mock, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(118)));
+        card.addView(mock, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(big ? 150 : 112)));
         if (needs12) {
             card.addView(Ui.text(this, Lang.t("نیاز به اندروید ۱۲ به بالا"), 11.5f, variant, false));
             card.setAlpha(0.55f);
