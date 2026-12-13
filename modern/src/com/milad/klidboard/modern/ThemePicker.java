@@ -232,13 +232,14 @@ public class ThemePicker extends Activity {
                         int[][] pts = {{32, 24}, {14, 24}, {50, 24}, {32, 14}, {32, 34}, {20, 16}, {44, 32}};
                         for (int[] pt : pts) {
                             int face = bm.getPixel(pt[0], pt[1]);
-                            if ((face >>> 24) > 0x60) col = Contrast.ensure(col, face | 0xFF000000, 4.6);
+                            if ((face >>> 24) > 0x60) col = Contrast.ensure(col, face | 0xFF000000, fn ? 7 : 4.6);
                         }
                         bm.recycle();
                     } catch (Throwable ignored) {
                     }
                 }
                 t.setTextColor(col);
+                if (fn) t.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
                 float w = r == 3 ? (k == 1 ? 4.6f : 1.4f) : 1f;
                 row.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, w));
             }
