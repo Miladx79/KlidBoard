@@ -50,6 +50,7 @@ Made by **Milad** ([@Miladx79](https://github.com/Miladx79))
 
 <p align="center"><img src="docs/screenshots/card-detect.png" width="30%"> <img src="docs/screenshots/translate.png" width="30%"> <img src="docs/screenshots/settings.png" width="30%"></p>
 <p align="center"><img src="docs/screenshots/look.png" width="30%"> <img src="docs/screenshots/emoji-search.png" width="30%"></p>
+<p align="center"><img src="docs/screenshots/skins.png" width="92%"></p>
 
 ### Privacy & security
 - **No data leaves the phone**: the internet is used only for translation when you ask for it and for the optional update check against GitHub; no analytics, no reports
