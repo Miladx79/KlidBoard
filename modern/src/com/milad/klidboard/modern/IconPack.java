@@ -109,7 +109,10 @@ public final class IconPack {
                 face.setStroke(Math.max(1, Math.round(0.7f * dens)), darkBar ? 0x22FFFFFF : 0x14000000);
                 int g = own ? Contrast.best(bot) == 0xFF000000 ? 0xFFFFFFFF : 0xFF1B1D24 : Contrast.ensure(fg, bot, Contrast.ICON);
                 if (own) g = Contrast.ratio(0xFFFFFFFF, bot) >= 3 ? 0xFFFFFFFF : 0xFF1B1D24;
-                else g = Contrast.ensure(Contrast.ensure(fg, top, 3.3), bot, 3.3);
+                else {
+                    int mid = Ui.mix(top, bot, 50);
+                    g = Contrast.ratio(0xFFFFFFFF, mid) >= Contrast.ratio(0xFF1B1D24, mid) ? 0xFFF4F5F8 : 0xFF2A2D36;
+                }
                 d.setTintList(android.content.res.ColorStateList.valueOf(g));
                 d.setTintMode(PorterDuff.Mode.SRC_IN);
                 LayerDrawable ld = new LayerDrawable(new Drawable[]{shadow, face, d});

@@ -220,7 +220,7 @@ public class ThemePicker extends Activity {
                 if (spec instanceof Skins.K) {
                     Skins.K kk = (Skins.K) spec;
                     int face = Ui.mix(kk.top | 0xFF000000, kk.bottom | 0xFF000000, 50);
-                    col = Contrast.ensure(Contrast.ensure(tx, kk.top | 0xFF000000, 3.2), face, 3.2);
+                    col = Contrast.ensure(Contrast.ensure(tx, kk.top | 0xFF000000, 4.6), face, 4.6);
                 }
                 t.setTextColor(col);
                 float w = r == 3 ? (k == 1 ? 4.6f : 1.4f) : 1f;
