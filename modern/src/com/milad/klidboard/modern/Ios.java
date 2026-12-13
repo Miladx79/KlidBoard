@@ -181,8 +181,7 @@ public final class Ios {
         Context c = box.getContext();
         LinearLayout r = new LinearLayout(c);
         r.setGravity(Gravity.CENTER_VERTICAL);
-        // 3.12: icon at the start edge (the right in Persian) on every page, like the home list
-        r.setLayoutDirection(Lang.en(c) ? View.LAYOUT_DIRECTION_LTR : View.LAYOUT_DIRECTION_RTL);
+        r.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         boolean hasSub = sub != null && sub.length() > 0;
         r.setMinimumHeight(dp(c, hasSub ? 72 : 62));
         r.setPadding(dp(c, 16), dp(c, 10), dp(c, 16), dp(c, 10));
@@ -226,8 +225,40 @@ public final class Ios {
             r.setBackground(Ui.ripple(null, Ui.alpha(accent(c), 0x22)));
             r.setOnClickListener(click);
         }
+        // 3.12: icon at the right in Persian, like the home list (the pages resolve LTR, so mirror by hand)
+        if (!Lang.en(c)) mirror(r);
         box.addView(r, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return r;
+    }
+
+    static void mirror(LinearLayout r) {
+        int n = r.getChildCount();
+        View[] kids = new View[n];
+        ViewGroup.LayoutParams[] lps = new ViewGroup.LayoutParams[n];
+        for (int i = 0; i < n; i++) {
+            kids[i] = r.getChildAt(i);
+            lps[i] = kids[i].getLayoutParams();
+        }
+        r.removeAllViews();
+        for (int i = n - 1; i >= 0; i--) r.addView(kids[i], lps[i]);
+        for (View k : kids) {
+            if (k instanceof LinearLayout && ((LinearLayout) k).getOrientation() == LinearLayout.VERTICAL) {
+                LinearLayout tx = (LinearLayout) k;
+                tx.setPadding(tx.getPaddingRight(), tx.getPaddingTop(), tx.getPaddingLeft(), tx.getPaddingBottom());
+                tx.setGravity(Gravity.RIGHT);
+                for (int i = 0; i < tx.getChildCount(); i++) if (tx.getChildAt(i) instanceof TextView) {
+                    TextView t = (TextView) tx.getChildAt(i);
+                    t.setGravity(Gravity.RIGHT);
+                    t.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
+                }
+            }
+        }
+    }
+
+    /** Adds a view at the end side of a row (left in Persian). */
+    public static void addTrailing(LinearLayout r, View v) {
+        if (Lang.en(r.getContext())) r.addView(v);
+        else r.addView(v, 0);
     }
 
     static boolean rtl(Context c) {
@@ -278,7 +309,7 @@ public final class Ios {
         final Context c = box.getContext();
         LinearLayout r = row(box, icon, color, title, sub, null, null);
         final TextView val = Ui.text(c, "", 13.5f, accent(c), true);
-        r.addView(val);
+        addTrailing(r, val);
         LinearLayout bar = new LinearLayout(c);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setPadding(dp(c, 14), 0, dp(c, 14), dp(c, 12));
