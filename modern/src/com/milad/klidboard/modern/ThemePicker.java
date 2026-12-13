@@ -229,9 +229,12 @@ public class ThemePicker extends Activity {
                         android.graphics.Bitmap bm = android.graphics.Bitmap.createBitmap(64, 48, android.graphics.Bitmap.Config.ARGB_8888);
                         dd.setBounds(0, 0, 64, 48);
                         dd.draw(new android.graphics.Canvas(bm));
-                        int face = bm.getPixel(32, 24);
+                        int[][] pts = {{32, 24}, {14, 24}, {50, 24}, {32, 14}, {32, 34}, {20, 16}, {44, 32}};
+                        for (int[] pt : pts) {
+                            int face = bm.getPixel(pt[0], pt[1]);
+                            if ((face >>> 24) > 0x60) col = Contrast.ensure(col, face | 0xFF000000, 4.6);
+                        }
                         bm.recycle();
-                        if ((face >>> 24) > 0xC0) col = Contrast.ensure(col, face | 0xFF000000, 4.6);
                     } catch (Throwable ignored) {
                     }
                 }

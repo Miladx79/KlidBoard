@@ -83,7 +83,7 @@ public final class IconPack {
         if ("m".equals(pack)) {
             int col = tone(c, index, fg);
             int bg = fg == 0 ? 0xFF808080 : Contrast.best(fg);
-            d.setTintList(android.content.res.ColorStateList.valueOf(Contrast.ensure(Ui.mix(col, bg == 0xFF000000 ? 0xFFFFFFFF : 0xFF000000, 18), bg, Contrast.ICON)));
+            d.setTintList(android.content.res.ColorStateList.valueOf(Contrast.ensure(Ui.mix(col, Contrast.ratio(bg, 0xFF000000) < Contrast.ratio(bg, 0xFFFFFFFF) ? 0xFFFFFFFF : 0xFF000000, 18), bg, Contrast.ICON)));
             d.setTintMode(PorterDuff.Mode.SRC_IN);
             // a one-layer LayerDrawable: the bar painter leaves «chips» alone, so the colours stay
             return new LayerDrawable(new Drawable[]{d});
@@ -92,7 +92,7 @@ public final class IconPack {
         if ("e".equals(pack) || "u".equals(pack) || "j".equals(pack) || "l".equals(pack) || "d".equals(pack)) {
             int col = tone(c, index, fg);
             int under = fg == 0 ? 0xFF808080 : Contrast.best(fg);
-            boolean darkBar = under == 0xFF000000;
+            boolean darkBar = fg != 0 && Contrast.ratio(fg, 0xFF000000) > Contrast.ratio(fg, 0xFFFFFFFF); // a light glyph = a dark bar
             boolean own = !"auto".equals(colorPref(c)) && !"kb".equals(colorPref(c));
             float rad = 11 * dens;
             if ("e".equals(pack)) {
@@ -125,7 +125,7 @@ public final class IconPack {
             if ("u".equals(pack)) {
                 GradientDrawable bg = new GradientDrawable();
                 bg.setCornerRadius(rad * 1.05f);
-                int tileBg = Ui.mix(under == 0xFF000000 ? 0xFF2A2D36 : 0xFFFFFFFF, col, darkBar ? 30 : 20);
+                int tileBg = Ui.mix(darkBar ? 0xFF2A2D36 : 0xFFFFFFFF, col, darkBar ? 30 : 20);
                 bg.setColor(tileBg);
                 d.setTintList(android.content.res.ColorStateList.valueOf(Contrast.ensure(darkBar ? Ui.mix(col, 0xFFFFFFFF, 25) : col, tileBg, Contrast.ICON)));
                 d.setTintMode(PorterDuff.Mode.SRC_IN);
@@ -177,7 +177,7 @@ public final class IconPack {
         if ("b".equals(pack) || "h".equals(pack) || "n".equals(pack)) {
             int col = tone(c, index, fg);
             int under = fg == 0 ? 0xFF808080 : Contrast.best(fg);
-            boolean darkBar = under == 0xFF000000;
+            boolean darkBar = fg != 0 && Contrast.ratio(fg, 0xFF000000) > Contrast.ratio(fg, 0xFFFFFFFF); // a light glyph = a dark bar
             GradientDrawable ring = new GradientDrawable();
             ring.setShape(GradientDrawable.OVAL);
             int glyph;
