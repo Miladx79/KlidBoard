@@ -63,12 +63,14 @@ public final class Ios {
         LinearLayout bar = new LinearLayout(a);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         // Mi Cloner order: back button at the start edge (the right in Persian), then the tile, then the title
-        bar.setLayoutDirection(Lang.en(a) ? View.LAYOUT_DIRECTION_LTR : View.LAYOUT_DIRECTION_RTL);
+        bar.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        final boolean fa = !Lang.en(a);
         bar.setPadding(dp(a, 14), dp(a, 10), dp(a, 14), dp(a, 6));
+        View backV = null, tileV = null;
         if (back) {
             ImageView b = new ImageView(a);
             b.setImageDrawable(Ui.tinted(a, "km_tb_back", fg(a)));
-            if (Lang.en(a)) b.setRotation(180); // the icon points right (Persian back)
+            if (!fa) b.setRotation(180); // the icon points right (Persian back)
             b.setPadding(dp(a, 12), dp(a, 12), dp(a, 12), dp(a, 12));
             b.setBackground(Ui.ripple(Ui.oval(card(a)), Ui.alpha(accent(a), 0x33)));
             b.setTag("km_back");
@@ -77,19 +79,29 @@ public final class Ios {
                     a.onBackPressed();
                 }
             });
-            bar.addView(b, new LinearLayout.LayoutParams(dp(a, 46), dp(a, 46)));
+            backV = b;
         }
-        if (icon != null) {
-            View tile = Ui.squircleIcon(a, icon, iconColor, 44);
-            LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(dp(a, 44), dp(a, 44));
-            tl.setMarginStart(dp(a, 12));
-            bar.addView(tile, tl);
-        }
+        if (icon != null) tileV = Ui.squircleIcon(a, icon, iconColor, 44);
         TextView t = Ui.text(a, title, 23, fg(a), true);
-        t.setPadding(dp(a, 12), 0, dp(a, 8), 0);
+        t.setPadding(dp(a, 12), 0, dp(a, 12), 0);
         t.setSingleLine(true);
         t.setEllipsize(TextUtils.TruncateAt.END);
-        bar.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        t.setGravity((fa ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL);
+        // Mi Cloner order from the start edge: back, tile, title (in Persian the start edge is the right)
+        View[] order = fa ? new View[]{t, tileV, backV} : new View[]{backV, tileV, t};
+        for (View v : order) {
+            if (v == null) continue;
+            if (v == t) bar.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            else {
+                int sz = v == backV ? 46 : 44;
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(a, sz), dp(a, sz));
+                if (v == tileV && backV != null) {
+                    if (fa) lp.rightMargin = dp(a, 12);
+                    else lp.leftMargin = dp(a, 12);
+                }
+                bar.addView(v, lp);
+            }
+        }
         outer.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         if (testField(a)) outer.addView(tryField(a));
         ScrollView sv = new ScrollView(a);
