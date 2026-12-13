@@ -197,7 +197,7 @@ public final class Ios {
         if (trailing != null) r.addView(trailing);
         else if (click != null) {
             ImageView ch = new ImageView(c);
-            ch.setImageDrawable(Ui.tinted(c, "km_s_chevron_left", Contrast.ensureIcon(Contrast.over(Ui.alpha(fg2(c), 0x99), card(c)), card(c))));
+            ch.setImageDrawable(Ui.tinted(c, "km_s_chevron_left", fg2(c)));
             if (Lang.en(c) || (r.getLayoutDirection() == View.LAYOUT_DIRECTION_LTR && !rtl(c))) ch.setRotation(180);
             r.addView(ch, new LinearLayout.LayoutParams(dp(c, 22), dp(c, 22)));
         }

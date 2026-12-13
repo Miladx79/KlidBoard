@@ -104,7 +104,10 @@ public final class Glass {
 
     /** The glyph colour on a soft tile (lighter on the night page). */
     public static int glyph(Context c, int color) {
-        return dark(c) ? Ui.mix(color, 0xFFFFFFFF, 30) : color;
+        boolean d = dark(c);
+        int tileBg = Ui.mix(d ? D_SURF : L_SURF, color, d ? 24 : 17);
+        // 3:1 on its own tile (the vivid colours alone reach only ~2:1 on the 17% tint)
+        return Contrast.ensure(d ? Ui.mix(color, 0xFFFFFFFF, 30) : Ui.mix(color, 0xFF000000, 12), tileBg, 3.3);
     }
 
     /** Kept for old callers. */

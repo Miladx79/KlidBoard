@@ -82,7 +82,7 @@ public class DragList extends LinearLayout {
         r.setPadding(Ui.dp(c, 6), 0, Ui.dp(c, 14), 0);
         r.setBackgroundColor(Ios.card(c));
         ImageView h = new ImageView(c);
-        h.setImageDrawable(Ui.tinted(c, "km_s_drag_handle", Ui.alpha(Ios.fg2(c), 0xAA)));
+        h.setImageDrawable(Ui.tinted(c, "km_s_drag_handle", Ios.fg2(c)));
         h.setScaleType(ImageView.ScaleType.CENTER);
         h.setPadding(Ui.dp(c, 10), Ui.dp(c, 10), Ui.dp(c, 10), Ui.dp(c, 10));
         r.addView(h, new LayoutParams(Ui.dp(c, 44), Ui.dp(c, 48)));
