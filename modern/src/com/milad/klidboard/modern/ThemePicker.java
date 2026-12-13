@@ -222,6 +222,19 @@ public class ThemePicker extends Activity {
                     int face = Ui.mix(kk.top | 0xFF000000, kk.bottom | 0xFF000000, 50);
                     col = Contrast.ensure(Contrast.ensure(tx, kk.top | 0xFF000000, 4.6), face, 4.6);
                 }
+                if (fn || spec instanceof Skins.K) {
+                    // the function key drawable of a classic theme may be another colour than the letter keys
+                    try {
+                        android.graphics.drawable.Drawable dd = spec instanceof Skins.K ? Skins.drawable(a, (Skins.K) spec) : a.getResources().getDrawable((Integer) spec);
+                        android.graphics.Bitmap bm = android.graphics.Bitmap.createBitmap(64, 48, android.graphics.Bitmap.Config.ARGB_8888);
+                        dd.setBounds(0, 0, 64, 48);
+                        dd.draw(new android.graphics.Canvas(bm));
+                        int face = bm.getPixel(32, 24);
+                        bm.recycle();
+                        if ((face >>> 24) > 0xC0) col = Contrast.ensure(col, face | 0xFF000000, 4.6);
+                    } catch (Throwable ignored) {
+                    }
+                }
                 t.setTextColor(col);
                 float w = r == 3 ? (k == 1 ? 4.6f : 1.4f) : 1f;
                 row.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, w));

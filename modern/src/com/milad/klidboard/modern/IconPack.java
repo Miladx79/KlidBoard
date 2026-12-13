@@ -138,7 +138,8 @@ public final class IconPack {
                 bg.setShape(GradientDrawable.OVAL);
                 int tileBg = Contrast.over(Ui.alpha(tint, 0x2E), darkBar ? 0xFF202124 : 0xFFF1F3F4);
                 bg.setColor(Ui.alpha(tint, 0x2E));
-                int jg = darkBar ? Ui.mix(tint, 0xFFFFFFFF, 40) : Ui.mix(tint, 0xFF000000, 20);
+                int jg = own ? (darkBar ? Ui.mix(tint, 0xFFFFFFFF, 40) : Ui.mix(tint, 0xFF000000, 20))
+                        : (darkBar ? Ui.mix(0xFFFFFFFF, tint, 15) : Ui.mix(0xFF1B1D24, tint, 20));
                 jg = Contrast.ensure(jg, tileBg, 3.3);
                 if (darkBar) jg = Contrast.ensure(jg, Contrast.over(Ui.alpha(tint, 0x2E), 0xFF434853), 3.3);
                 d.setTintList(android.content.res.ColorStateList.valueOf(jg));
