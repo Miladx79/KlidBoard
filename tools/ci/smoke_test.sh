@@ -621,7 +621,27 @@ adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input tap $FX $FY; sle
 tb0 "type:۱۲×۳+۵" 1; tb0 barrun:calc 1; tb0 fieldtext 1; shot v311_calc
 tb0 barrun:selword 1; sleep 1; shot v311_selword; tb0 barrun:delword 1; tb0 fieldtext 1
 tb0 barx: 1
+# ---- 3.11: bottom row editor (widths + order) ----
+tb0 brstate 1; shot v311_br_before
+tb0 "brset:space=60,enter=160,sym=130;order=enter,sym,lang,left,space,right,dot" 1
+adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input tap $FX $FY; sleep 2; tb0 brstate 1; shot v311_br_after
+tb0 kb:1 2; shot v311_br_after_en; tb0 kb:0 1
+tb0 "brset:shift=150,del=150" 1; adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input tap $FX $FY; sleep 2; shot v311_br_row4
 adb logcat -d -s KBTEST:I | grep -E "qfnat|barrun|fieldtext" > "$V311" || true
+adb shell input keyevent KEYCODE_HOME; sleep 1
+# ---- 3.11: glass pages, night and day ----
+for M in dark light; do
+  tb0 uimode:$M 1
+  adb shell am start -W -n $PKG/.customize.Perf >/dev/null; sleep 3; shot v311_g_${M}_perf
+  adb shell input swipe $(px 0.5 0.8) $(px 0.5 0.25) 300; sleep 1; shot v311_g_${M}_perf_2
+  adb shell am start -W -n $PKG/.modern.BottomRowActivity >/dev/null; sleep 3; shot v311_g_${M}_bottomrow
+  adb shell am start -W -n $PKG/.modern.PrefPage --es page look >/dev/null; sleep 3; shot v311_g_${M}_look
+  adb shell am start -W -n $PKG/.modern.ThemePicker >/dev/null; sleep 3; shot v311_g_${M}_themes
+  adb shell am start -W -n $PKG/.modern.QuickFillActivity >/dev/null; sleep 3; shot v311_g_${M}_qf
+  adb shell am start -W -n $PKG/.modern.LockSettings >/dev/null; sleep 3; shot v311_g_${M}_lock
+done
+tb0 uimode:dark 1; tb0 brset:reset 1
+adb shell am start -W -n $PKG/.customize.Perf >/dev/null; sleep 2
 adb shell input keyevent KEYCODE_HOME; sleep 1
 
 adb exec-out run-as $PKG cat $PREFS > "$OUT/prefs_after.xml" 2>/dev/null || true

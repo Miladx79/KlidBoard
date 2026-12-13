@@ -74,23 +74,67 @@ public class Perf extends Activity {
             @Override public void onClick(View v) { langDialog(); }
         });
 
-        g = Ios.section(root, null, null);
-        row(g, "km_s_palette", Ios.BLUE, "پوسته‌ها", cls("com.milad.klidboard.modern.ThemePicker"));
-        row(g, "km_s_wallpaper", Ios.TEAL, "پس‌زمینه", cls("com.milad.klidboard.modern.BgStudio"));
-        row(g, "km_s_keyboard", Ios.ORANGE, "ظاهر کیبورد", PrefPage.open(this, "look"));
+        // 3.11: search across the settings
+        final LinearLayout results = new LinearLayout(this);
+        results.setOrientation(LinearLayout.VERTICAL);
+        final android.widget.EditText search = new android.widget.EditText(this);
+        search.setTag("km_search");
+        search.setHint(Lang.t("🔍 جستجو در تنظیمات"));
+        search.setSingleLine(true);
+        search.setTextSize(14);
+        search.setTextColor(Ios.fg(this));
+        search.setHintTextColor(variant);
+        search.setPadding(dp(16), dp(12), dp(16), dp(12));
+        search.setBackground(com.milad.klidboard.modern.Glass.on(this) ? com.milad.klidboard.modern.Glass.card(this, dp(22)) : Ui.round(Ui.color(this, "km_surface", 0xFFFFFFFF), dp(22)));
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        slp.topMargin = dp(14);
+        root.addView(search, slp);
+        root.addView(results);
+        final LinearLayout main = new LinearLayout(this);
+        main.setOrientation(LinearLayout.VERTICAL);
+        root.addView(main);
+        search.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence q, int a, int b, int d) {}
+            @Override public void onTextChanged(CharSequence q, int a, int b, int d) {}
+            @Override public void afterTextChanged(android.text.Editable e) {
+                String q = e.toString().trim();
+                results.removeAllViews();
+                main.setVisibility(q.length() == 0 ? View.VISIBLE : View.GONE);
+                if (q.length() == 0) return;
+                LinearLayout rg = Ios.section(results, Lang.t("نتیجه‌ها"), null);
+                int n = 0;
+                for (final Object[] it : index()) {
+                    String t = Lang.t((String) it[2]), sub = Lang.t((String) it[3]);
+                    if (!(t.toLowerCase().contains(q.toLowerCase()) || sub.toLowerCase().contains(q.toLowerCase()) || ((String) it[2]).contains(q) || ((String) it[3]).contains(q))) continue;
+                    Ios.row(rg, (String) it[0], (Integer) it[1], t, sub, null, new View.OnClickListener() {
+                        @Override public void onClick(View v) { go((Intent) it[4]); }
+                    });
+                    n++;
+                }
+                if (n == 0) Ios.row(rg, "km_s_info", Ios.GRAY, Lang.t("چیزی پیدا نشد"), null, null, null);
+            }
+        });
 
-        g = Ios.section(root, null, null);
-        row(g, "km_s_badge", Ios.SKY, "اطلاعات سریع", cls("com.milad.klidboard.modern.QuickFillActivity"));
-        row(g, "km_s_lock", Ios.RED, "قفل و امنیت", cls("com.milad.klidboard.modern.LockSettings"));
-        row(g, "km_s_toolbar", Ios.INDIGO, "نوار هوشمند", PrefPage.open(this, "bar"));
-        row(g, "km_s_swipe", Ios.GREEN, "تایپ و سوییپ", PrefPage.open(this, "typing"));
-        row(g, "km_s_volume_up", Ios.RED, "صدا و لرزش", PrefPage.open(this, "hw"));
-        row(g, "km_s_auto_awesome", Ios.ORANGE, "امکانات تازه", PrefPage.open(this, "new"));
+        g = Ios.section(main, Lang.t("ظاهر"), null);
+        row(g, "km_s_palette", Ios.BLUE, "پوسته‌ها", "ده‌ها پوسته‌ی رنگی، چرمی، چوبی، نئونی و…", cls("com.milad.klidboard.modern.ThemePicker"));
+        row(g, "km_s_wallpaper", Ios.TEAL, "پس‌زمینه", "عکس از گالری، رنگ یا گرادیان دلخواه", cls("com.milad.klidboard.modern.BgStudio"));
+        row(g, "km_s_keyboard", Ios.ORANGE, "ظاهر کیبورد", "اندازه، فونت، شکل کلیدها، ردیف اعداد", PrefPage.open(this, "look"));
+        row(g, "km_s_space_bar", Ios.PURPLE, "ردیف آخر کیبورد", "پهنای نماد، زبان، فاصله، نقطه و اینتر؛ جابه‌جایی‌شون", cls("com.milad.klidboard.modern.BottomRowActivity"));
+        row(g, "km_s_brush", Ios.PINK, "ظاهر برنامه", "طرح شیشه‌ای شب و روز یا طرح کلاسیک", null);
 
-        g = Ios.section(root, null, null);
-        row(g, "km_s_backup", Ios.TEAL, "پشتیبان‌گیری", PrefPage.open(this, "backup"));
-        row(g, "km_s_help", Ios.BLUE, "راهنما", cls("com.milad.klidboard.activities.Quick"));
-        row(g, "km_s_info", Ios.GRAY, "درباره و به‌روزرسانی", cls("com.milad.klidboard.modern.AboutActivity"));
+        g = Ios.section(main, Lang.t("امکانات"), null);
+        row(g, "km_s_badge", Ios.SKY, "اطلاعات سریع", "ایمیل، رمز، کارت، کد ملی… با یه لمس", cls("com.milad.klidboard.modern.QuickFillActivity"));
+        row(g, "km_s_lock", Ios.RED, "قفل و امنیت", "پین، رمز، الگو یا اثر انگشت", cls("com.milad.klidboard.modern.LockSettings"));
+        row(g, "km_s_toolbar", Ios.INDIGO, "نوار هوشمند", "دکمه‌ها، آیکون‌ها و کلمات پیشنهادی", PrefPage.open(this, "bar"));
+        row(g, "km_s_swipe", Ios.GREEN, "تایپ و سوییپ", "کشیدن روی کیبورد، دوضربه‌ای، حرف بزرگ", PrefPage.open(this, "typing"));
+        row(g, "km_s_volume_up", Ios.RED, "صدا و لرزش", "صدای کلیدها و شدت لرزش", PrefPage.open(this, "hw"));
+        row(g, "km_s_auto_awesome", Ios.ORANGE, "امکانات تازه", "ترجمه، متن فانتزی، تاریخ، یک‌دست", PrefPage.open(this, "new"));
+
+        g = Ios.section(main, Lang.t("بیشتر"), null);
+        row(g, "km_s_backup", Ios.TEAL, "پشتیبان‌گیری", "ذخیره و برگردوندن همه‌ی تنظیمات", PrefPage.open(this, "backup"));
+        row(g, "km_s_help", Ios.BLUE, "راهنما", "ترفندها و امکانات کیبورد", cls("com.milad.klidboard.modern.HelpActivity"));
+        row(g, "km_s_info", Ios.GRAY, "درباره و به‌روزرسانی", "سازنده، نسخه و به‌روزرسانی", cls("com.milad.klidboard.modern.AboutActivity"));
+        root = main;
 
         TextView foot = Ui.text(this, "Klid Board · Milad", 12, variant, false);
         foot.setGravity(Gravity.CENTER);
@@ -98,12 +142,57 @@ public class Perf extends Activity {
         root.addView(foot);
     }
 
-    private void row(LinearLayout g, String icon, int color, String title, final Intent i) {
-        Ios.row(g, icon, color, title, null, null, new View.OnClickListener() {
+    private void row(LinearLayout g, String icon, int color, String title, String sub, final Intent i) {
+        Ios.row(g, icon, color, Lang.t(title), Lang.t(sub), null, new View.OnClickListener() {
             @Override public void onClick(View v) {
-                go(i);
+                if (i == null) uiStyleDialog();
+                else go(i);
             }
         });
+    }
+
+    private void uiStyleDialog() {
+        final String[] keys = {"glass:dark", "glass:light", "classic:"};
+        String[] names = {Lang.t("شیشه‌ای شب"), Lang.t("شیشه‌ای روز"), Lang.t("کلاسیک")};
+        android.content.SharedPreferences sp = android.preference.PreferenceManager.getDefaultSharedPreferences(this);
+        int cur = "classic".equals(sp.getString("km_ui_style", "glass")) ? 2 : "light".equals(sp.getString("km_ui_mode", "dark")) ? 1 : 0;
+        Ui.show(new android.app.AlertDialog.Builder(this).setTitle(Lang.t("ظاهر برنامه")).setSingleChoiceItems(names, cur, new android.content.DialogInterface.OnClickListener() {
+            @Override public void onClick(android.content.DialogInterface d, int w) {
+                String[] k = keys[w].split(":", -1);
+                android.content.SharedPreferences.Editor e = android.preference.PreferenceManager.getDefaultSharedPreferences(Perf.this).edit();
+                e.putString("km_ui_style", k[0]);
+                if (k[1].length() > 0) e.putString("km_ui_mode", k[1]);
+                e.apply();
+                d.dismiss();
+                recreate();
+            }
+        }));
+    }
+
+    /** Search index: icon, colour, title, description, where it opens. */
+    private java.util.List<Object[]> index() {
+        java.util.List<Object[]> l = new java.util.ArrayList<Object[]>();
+        String M = "com.milad.klidboard.modern.";
+        l.add(new Object[]{"km_s_palette", Ios.BLUE, "پوسته‌ها", "تم رنگ کیبورد", cls(M + "ThemePicker")});
+        l.add(new Object[]{"km_s_wallpaper", Ios.TEAL, "پس‌زمینه", "عکس گالری رنگ گرادیان", cls(M + "BgStudio")});
+        l.add(new Object[]{"km_s_text_fields", Ios.PURPLE, "فونت کلیدها", "فونت و اندازه‌ی حروف", cls(M + "FontPicker")});
+        l.add(new Object[]{"km_s_format_size", Ios.ORANGE, "اندازه و فاصله کلیدها", "ارتفاع کیبورد", cls("com.milad.klidboard.customize.SizeChanger")});
+        l.add(new Object[]{"km_s_smart_button", Ios.PINK, "شکل کلیدها", "کلاسیک جی‌بورد گرد تخت", PrefPage.open(this, "look")});
+        l.add(new Object[]{"km_s_grid_view", Ios.INDIGO, "چیدمان حروف", "سامسونگ گوگل استاندارد", PrefPage.open(this, "look")});
+        l.add(new Object[]{"km_s_space_bar", Ios.PURPLE, "ردیف آخر کیبورد", "فاصله نماد اینتر نقطه زبان", cls(M + "BottomRowActivity")});
+        l.add(new Object[]{"km_s_pin", Ios.BLUE, "ردیف اعداد", "اعداد بالای کیبورد", PrefPage.open(this, "look")});
+        l.add(new Object[]{"km_s_badge", Ios.SKY, "اطلاعات سریع", "ایمیل رمز کارت شبا کد ملی کریپتو", cls(M + "QuickFillActivity")});
+        l.add(new Object[]{"km_s_lock", Ios.RED, "قفل و امنیت", "پین رمز الگو اثر انگشت", cls(M + "LockSettings")});
+        l.add(new Object[]{"km_s_toolbar", Ios.INDIGO, "نوار هوشمند", "دکمه‌ها آیکون‌ها پیشنهاد کلمه", PrefPage.open(this, "bar")});
+        l.add(new Object[]{"km_s_dashboard_customize", Ios.TEAL, "چیدمان دکمه‌های نوار", "ماشین‌حساب برگرد انتخاب کلمه", cls(M + "BarOrderActivity")});
+        l.add(new Object[]{"km_s_brush", Ios.PURPLE, "پک آیکون نوار", "آیکون‌های نوار هوشمند", cls(M + "IconPackPicker")});
+        l.add(new Object[]{"km_s_swipe", Ios.GREEN, "تایپ و سوییپ", "کشیدن دوضربه‌ای حرف بزرگ", PrefPage.open(this, "typing")});
+        l.add(new Object[]{"km_s_volume_up", Ios.RED, "صدا و لرزش", "صدای کلید لرزش", PrefPage.open(this, "hw")});
+        l.add(new Object[]{"km_s_auto_awesome", Ios.ORANGE, "امکانات تازه", "ترجمه متن فانتزی تاریخ یک‌دست ناشناس", PrefPage.open(this, "new")});
+        l.add(new Object[]{"km_s_backup", Ios.TEAL, "پشتیبان‌گیری", "ذخیره برگردوندن", PrefPage.open(this, "backup")});
+        l.add(new Object[]{"km_s_help", Ios.BLUE, "راهنما", "ترفندها", cls(M + "HelpActivity")});
+        l.add(new Object[]{"km_s_info", Ios.GRAY, "درباره و به‌روزرسانی", "نسخه سازنده", cls(M + "AboutActivity")});
+        return l;
     }
 
     private Intent cls(String name) {

@@ -49,7 +49,9 @@ public final class Ios {
         }
         LinearLayout outer = new LinearLayout(a);
         outer.setOrientation(LinearLayout.VERTICAL);
-        outer.setBackgroundColor(bg);
+        boolean glass = Glass.on(a);
+        if (glass) outer.setBackground(Glass.pageBg(a));
+        else outer.setBackgroundColor(bg);
         LinearLayout bar = new LinearLayout(a);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setPadding(dp(a, 8), dp(a, 6), dp(a, 8), dp(a, 6));
@@ -58,7 +60,7 @@ public final class Ios {
             b.setImageDrawable(Ui.tinted(a, "km_tb_back", fg(a)));
             if (Lang.en(a)) b.setRotation(180); // the icon points right (Persian back)
             b.setPadding(dp(a, 11), dp(a, 11), dp(a, 11), dp(a, 11));
-            b.setBackground(Ui.ripple(Ui.round(card(a), dp(a, 22)), Ui.alpha(accent(a), 0x33)));
+            b.setBackground(Ui.ripple(glass ? Glass.card(a, dp(a, 22)) : Ui.round(card(a), dp(a, 22)), Ui.alpha(accent(a), 0x33)));
             b.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
                     a.onBackPressed();
@@ -66,12 +68,29 @@ public final class Ios {
             });
             bar.addView(b, new LinearLayout.LayoutParams(dp(a, 44), dp(a, 44)));
         }
-        TextView t = Ui.text(a, title, 19, fg(a), true);
+        TextView t = Ui.text(a, title, glass ? 20 : 19, fg(a), true);
         t.setPadding(dp(a, 12), 0, dp(a, 12), 0);
         t.setSingleLine(true);
         t.setEllipsize(TextUtils.TruncateAt.END);
         bar.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        if (glass) {
+            // day / night switch for the pages (the sun of the reference design)
+            ImageView sun = new ImageView(a);
+            sun.setTag("km_ui_mode");
+            sun.setImageDrawable(Ui.tinted(a, Glass.dark(a) ? "km_s_light_mode" : "km_s_dark_mode", Glass.dark(a) ? 0xFFFFD27A : 0xFF5A48D8));
+            sun.setPadding(dp(a, 11), dp(a, 11), dp(a, 11), dp(a, 11));
+            sun.setBackground(Ui.ripple(Glass.card(a, dp(a, 22)), Ui.alpha(accent(a), 0x33)));
+            sun.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    Glass.toggleMode(a);
+                }
+            });
+            LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(dp(a, 44), dp(a, 44));
+            slp.setMarginEnd(dp(a, 4));
+            bar.addView(sun, slp);
+        }
         outer.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(a, 60)));
+        if (glass && testField(a)) outer.addView(tryField(a));
         ScrollView sv = new ScrollView(a);
         sv.setFillViewport(true);
         LinearLayout col = new LinearLayout(a);
@@ -83,6 +102,30 @@ public final class Ios {
         return col;
     }
 
+    /** Pages about the keyboard's look and typing get the «try it» field at the top. */
+    static boolean testField(Activity a) {
+        String n = a.getClass().getSimpleName();
+        return !(n.equals("LockSettings") || n.equals("AboutActivity") || n.equals("HelpActivity") || n.equals("CrashLogActivity")
+                || n.equals("QuickFillActivity") || n.equals("LockActivity"));
+    }
+
+    static View tryField(Activity a) {
+        android.widget.EditText e = new android.widget.EditText(a);
+        e.setTag("km_try");
+        e.setHint(Lang.t("✏️ آزمایش: برای نمایش کیبورد، این قسمت را لمس کنید"));
+        e.setTextSize(13.5f);
+        e.setTextColor(fg(a));
+        e.setHintTextColor(fg2(a));
+        e.setSingleLine(false);
+        e.setMaxLines(3);
+        e.setPadding(dp(a, 16), dp(a, 11), dp(a, 16), dp(a, 11));
+        e.setBackground(Glass.card(a, dp(a, 20)));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(dp(a, 14), dp(a, 2), dp(a, 14), dp(a, 8));
+        e.setLayoutParams(lp);
+        return e;
+    }
+
     static int dp(Context c, float v) {
         return Ui.dp(c, v);
     }
@@ -90,7 +133,21 @@ public final class Ios {
     /** A rounded group. header/footer may be null. */
     public static LinearLayout section(LinearLayout col, String header, String footer) {
         Context c = col.getContext();
-        if (header != null) {
+        boolean glass = Glass.on(c);
+        if (header != null && glass) {
+            LinearLayout hl = new LinearLayout(c);
+            hl.setGravity(Gravity.CENTER_VERTICAL);
+            hl.setPadding(dp(c, 8), dp(c, 20), dp(c, 8), dp(c, 9));
+            View barv = new View(c);
+            GradientDrawable bd = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xFFB4A6FF, accent(c)});
+            bd.setCornerRadius(dp(c, 2));
+            barv.setBackground(bd);
+            hl.addView(barv, new LinearLayout.LayoutParams(dp(c, 4), dp(c, 18)));
+            TextView h = Ui.text(c, header, 15, fg(c), true);
+            h.setPadding(dp(c, 9), 0, 0, 0);
+            hl.addView(h);
+            col.addView(hl);
+        } else if (header != null) {
             TextView h = Ui.text(c, header, 13.5f, accent(c), true);
             h.setPadding(dp(c, 16), dp(c, 18), dp(c, 16), dp(c, 7));
             col.addView(h);
@@ -100,10 +157,13 @@ public final class Ios {
         }
         LinearLayout box = new LinearLayout(c);
         box.setOrientation(LinearLayout.VERTICAL);
-        GradientDrawable g = new GradientDrawable();
-        g.setColor(card(c));
-        g.setCornerRadius(dp(c, 18));
-        box.setBackground(g);
+        if (glass) box.setBackground(Glass.card(c, dp(c, 24)));
+        else {
+            GradientDrawable g = new GradientDrawable();
+            g.setColor(card(c));
+            g.setCornerRadius(dp(c, 18));
+            box.setBackground(g);
+        }
         box.setClipToOutline(true);
         col.addView(box, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         if (footer != null) {
@@ -118,25 +178,27 @@ public final class Ios {
     /** Adds a row. icon may be null. trailing may be null (then a chevron is shown when click != null). */
     public static LinearLayout row(LinearLayout box, String icon, int color, String title, String sub, View trailing, View.OnClickListener click) {
         Context c = box.getContext();
+        boolean glass = Glass.on(c);
         if (box.getChildCount() > 0) {
             View div = new View(c);
             div.setBackgroundColor(Ui.alpha(fg2(c), 0x22));
             LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, dp(c, 0.6f)));
-            dl.setMarginStart(icon != null ? dp(c, 62) : dp(c, 16));
+            dl.setMarginStart(icon != null ? dp(c, glass ? 70 : 62) : dp(c, 16));
+            if (glass) dl.setMarginEnd(dp(c, 16));
             box.addView(div, dl);
         }
         LinearLayout r = new LinearLayout(c);
         r.setGravity(Gravity.CENTER_VERTICAL);
-        r.setMinimumHeight(dp(c, 56));
-        r.setPadding(dp(c, 14), dp(c, 9), dp(c, 14), dp(c, 9));
+        r.setMinimumHeight(dp(c, glass ? 64 : 56));
+        r.setPadding(dp(c, 14), dp(c, glass ? 11 : 9), dp(c, 14), dp(c, glass ? 11 : 9));
         if (icon != null) {
-            View ic = Ui.squircleIcon(c, icon, color, 32);
+            View ic = Ui.squircleIcon(c, icon, color, glass ? 40 : 32);
             r.addView(ic);
         }
         LinearLayout tx = new LinearLayout(c);
         tx.setOrientation(LinearLayout.VERTICAL);
         tx.setPadding(icon != null ? dp(c, 14) : dp(c, 2), 0, dp(c, 8), 0);
-        TextView t = Ui.text(c, title, 15.5f, fg(c), false);
+        TextView t = Ui.text(c, title, glass ? 15 : 15.5f, fg(c), glass);
         tx.addView(t);
         if (sub != null && sub.length() > 0) {
             TextView s = Ui.text(c, sub, 12.5f, fg2(c), false);
@@ -181,7 +243,7 @@ public final class Ios {
         if (Build.VERSION.SDK_INT >= 23) {
             int[][] st = {{android.R.attr.state_checked}, {}};
             s.setThumbTintList(new ColorStateList(st, new int[]{0xFFFFFFFF, 0xFFFFFFFF}));
-            s.setTrackTintList(new ColorStateList(st, new int[]{TEAL, Ui.alpha(fg2(c), 0x66)}));
+            s.setTrackTintList(new ColorStateList(st, new int[]{Glass.on(c) ? accent(c) : TEAL, Ui.alpha(fg2(c), 0x66)}));
             s.setTrackTintMode(android.graphics.PorterDuff.Mode.SRC);
         }
         s.setOnCheckedChangeListener(l);

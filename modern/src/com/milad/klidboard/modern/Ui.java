@@ -30,6 +30,7 @@ public final class Ui {
     }
 
     public static boolean night(Context c) {
+        if (Glass.on(c)) return Glass.dark(c);
         return (c.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
     }
 
@@ -38,6 +39,10 @@ public final class Ui {
     }
 
     public static int color(Context c, String name, int def) {
+        if (Glass.on(c)) {
+            Integer g = Glass.color(c, name);
+            if (g != null) return g;
+        }
         int id = res(c, name, "color");
         try {
             return id != 0 ? c.getResources().getColor(id) : def;
@@ -171,7 +176,8 @@ public final class Ui {
     public static View squircleIcon(Context c, String icon, int color, int sizeDp) {
         FrameLayout f = new FrameLayout(c);
         color = glyphSafe(color);
-        f.setBackground(squircle(color, dp(c, sizeDp)));
+        if (Glass.on(c)) f.setBackground(Glass.tile(Glass.vivid(color), dp(c, sizeDp)));
+        else f.setBackground(squircle(color, dp(c, sizeDp)));
         ImageView ic = new ImageView(c);
         String glyph = icon;
         if (glyph.startsWith("km_ic_") && res(c, "km_s_" + glyph.substring(6), "drawable") != 0) glyph = "km_s_" + glyph.substring(6);

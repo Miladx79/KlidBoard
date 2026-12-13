@@ -72,6 +72,11 @@ public final class KeyStyle {
         } catch (Throwable ignored) {
         }
         try {
+            BottomRow.apply(kb, Gestures.keyboard(kb));
+        } catch (Throwable t) {
+            sLastError = String.valueOf(t);
+        }
+        try {
             numberHints(kb);
         } catch (Throwable t) {
             sLastError = String.valueOf(t);
@@ -102,6 +107,7 @@ public final class KeyStyle {
         if (kb == null) return;
         try {
             sKb = new WeakReference<View>(kb);
+            BottomRow.apply(kb, Gestures.keyboard(kb));
             numberHints(kb);
         } catch (Throwable t) {
             sLastError = String.valueOf(t);

@@ -220,6 +220,28 @@ final class TestHook {
             ad.add(new QuickFill.Item("محل کار", "تهران، ونک، برج ۲", "sym:work"));
             QuickFill.save(a, "address", ad);
             android.util.Log.i("KBTEST", "qfseed ok");
+        } else if (w.startsWith("brset:")) {
+            // brset:space=70,enter=140,shift=130;order=enter,sym,lang,left,space,right,dot   (brset:reset clears)
+            String v = w.substring(6);
+            if ("reset".equals(v)) BottomRow.reset(c);
+            else {
+                String[] parts = v.split(";");
+                for (String kv : parts[0].split(",")) {
+                    String[] q = kv.split("=");
+                    if (q.length == 2) BottomRow.setWidth(c, q[0], Integer.parseInt(q[1]));
+                }
+                if (parts.length > 1 && parts[1].startsWith("order=")) BottomRow.setOrder(c, java.util.Arrays.asList(parts[1].substring(6).split(",")));
+            }
+        } else if ("brstate".equals(w)) {
+            View kbv = Modern.sKbFrame == null || Modern.sKbFrame.get() == null ? null : findKbView(Modern.sKbFrame.get());
+            if (kbv != null) {
+                BottomRow.apply(kbv, Gestures.keyboard(kbv));
+                android.util.Log.i("KBTEST", "brstate " + BottomRow.debug(Gestures.keyboard(kbv)));
+            } else android.util.Log.i("KBTEST", "brstate no view");
+        } else if (w.startsWith("uimode:")) {
+            String m = w.substring(7);
+            android.preference.PreferenceManager.getDefaultSharedPreferences(c).edit().putString("km_ui_style", "classic".equals(m) ? "classic" : "glass")
+                    .putString("km_ui_mode", "light".equals(m) ? "light" : "dark").apply();
         } else if ("qfnat".equals(w)) {
             // 3.11: national ID with a birth date, and a couple of pins
             Context a = c.getApplicationContext();
@@ -679,5 +701,18 @@ final class TestHook {
             o.close();
         } catch (Throwable ignored) {
         }
+    }
+
+    static View findKbView(View v) {
+        if (v == null) return null;
+        if (Gestures.keyboard(v) != null) return v;
+        if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                View r = findKbView(g.getChildAt(i));
+                if (r != null) return r;
+            }
+        }
+        return null;
     }
 }
