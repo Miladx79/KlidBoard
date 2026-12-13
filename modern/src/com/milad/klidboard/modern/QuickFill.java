@@ -268,7 +268,10 @@ public final class QuickFill {
         if (cat.secret) return "••••••••";
         if ("otp".equals(cat.id)) {
             String code = Totp.code(v);
-            return code == null ? Lang.t("کلید نامعتبر") : Totp.pretty(code) + "  ·  " + Lang.f("%s ثانیه", String.valueOf(Totp.left(v)));
+            String sec = String.valueOf(Totp.left(v));
+            if (!Lang.en()) sec = Tools.faDigits(sec);
+            // isolate the digits so a right-to-left line never shows «774 491» for 491774
+            return code == null ? Lang.t("کلید نامعتبر") : "\u2066" + Totp.pretty(code) + "\u2069  ·  " + Lang.f("%s ثانیه", sec);
         }
         if ("card".equals(cat.id) && v.length() > 4) return "•••• " + v.substring(v.length() - 4);
         if ("sheba".equals(cat.id) && v.length() > 8) return v.substring(0, 4) + "…" + v.substring(v.length() - 4);

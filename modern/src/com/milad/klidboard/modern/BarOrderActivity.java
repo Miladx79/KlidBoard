@@ -45,7 +45,8 @@ public class BarOrderActivity extends Activity {
 
     private String iconFor(String k) {
         if (Ui.res(this, "km_ip_f_" + k, "drawable") != 0) return "km_ip_f_" + k;
-        String n = ICONS[BarOrder.index(k)];
+        int ix = BarOrder.index(k);
+        String n = ix >= 0 && ix < ICONS.length ? ICONS[ix] : "km_s_more_horiz";
         return Ui.res(this, n, "drawable") != 0 ? n : "km_s_more_horiz";
     }
 
@@ -66,7 +67,7 @@ public class BarOrderActivity extends Activity {
         List<DragList.Item> items = new ArrayList<DragList.Item>();
         for (String k : BarOrder.order(this)) {
             int i = BarOrder.index(k);
-            items.add(new DragList.Item(k, BarOrder.NAMES[i], iconFor(k), COLORS[i], visible(k), true));
+            items.add(new DragList.Item(k, BarOrder.NAMES[i], iconFor(k), COLORS[Math.max(0, i) % COLORS.length], visible(k), true));
         }
         dl.setItems(items);
         dl.setListener(new DragList.Listener() {

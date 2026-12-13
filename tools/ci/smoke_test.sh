@@ -71,7 +71,7 @@ shot kb_after_monkey
 PREFS=shared_prefs/${PKG}_preferences.xml
 for T in 1 2 3 4 5 6 7 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 8; do
   adb exec-out run-as $PKG cat $PREFS > /tmp/cur.xml 2>/dev/null || true
-  python3 tools/ci/setpref.py /tmp/cur.xml /tmp/new.xml theme=string:$T
+  python3 tools/ci/setpref.py /tmp/cur.xml /tmp/new.xml theme=string:$T sbarenable=boolean:true
   adb push /tmp/new.xml /data/local/tmp/kp.xml >/dev/null
   adb shell "cat /data/local/tmp/kp.xml | run-as $PKG sh -c 'mkdir -p shared_prefs; cat > $PREFS'"
   adb shell am force-stop $PKG
@@ -155,7 +155,7 @@ n8_num() {
 for T in gboard:1 gboard:8 gboard:21 gboard:23 gboard:24 gboard:16 gboard:35 gboard:40 round:8 round:36 flat:2 flat:22 classic:8; do
   S=${T%%:*}; TH=${T##*:}
   adb exec-out run-as $PKG cat $PREFS > /tmp/cur.xml 2>/dev/null || true
-  python3 tools/ci/setpref.py /tmp/cur.xml /tmp/new.xml theme=string:$TH km_key_style=string:$S hidenumber=boolean:false km_tools_style=string:gboard
+  python3 tools/ci/setpref.py /tmp/cur.xml /tmp/new.xml theme=string:$TH sbarenable=boolean:true km_key_style=string:$S hidenumber=boolean:false km_tools_style=string:gboard
   adb push /tmp/new.xml /data/local/tmp/kp.xml >/dev/null
   adb shell "cat /data/local/tmp/kp.xml | run-as $PKG sh -c 'mkdir -p shared_prefs; cat > $PREFS'"
   adb shell am force-stop $PKG
@@ -255,7 +255,7 @@ adb shell input keyevent KEYCODE_BACK; sleep 1
 tb() { adb shell am broadcast --receiver-foreground -a com.milad.klidboard.TEST -p $PKG --es do "$1" >/dev/null; sleep ${2:-2}; }
 for T in 1 8 15 21 35 40; do
   adb exec-out run-as $PKG cat $PREFS > /tmp/cur.xml 2>/dev/null || true
-  python3 tools/ci/setpref.py /tmp/cur.xml /tmp/new.xml theme=string:$T km_app_lang=string:fa
+  python3 tools/ci/setpref.py /tmp/cur.xml /tmp/new.xml theme=string:$T sbarenable=boolean:true km_app_lang=string:fa
   adb push /tmp/new.xml /data/local/tmp/kp.xml >/dev/null
   adb shell "cat /data/local/tmp/kp.xml | run-as $PKG sh -c 'mkdir -p shared_prefs; cat > $PREFS'"
   adb shell am force-stop $PKG
