@@ -181,6 +181,8 @@ public final class Ios {
         Context c = box.getContext();
         LinearLayout r = new LinearLayout(c);
         r.setGravity(Gravity.CENTER_VERTICAL);
+        // 3.12: icon at the start edge (the right in Persian) on every page, like the home list
+        r.setLayoutDirection(Lang.en(c) ? View.LAYOUT_DIRECTION_LTR : View.LAYOUT_DIRECTION_RTL);
         boolean hasSub = sub != null && sub.length() > 0;
         r.setMinimumHeight(dp(c, hasSub ? 72 : 62));
         r.setPadding(dp(c, 16), dp(c, 10), dp(c, 16), dp(c, 10));
@@ -217,7 +219,7 @@ public final class Ios {
         else if (click != null) {
             ImageView ch = new ImageView(c);
             ch.setImageDrawable(Ui.tinted(c, "km_s_chevron_left", fg2(c)));
-            if (Lang.en(c) || (r.getLayoutDirection() == View.LAYOUT_DIRECTION_LTR && !rtl(c))) ch.setRotation(180);
+            if (Lang.en(c)) ch.setRotation(180);
             r.addView(ch, new LinearLayout.LayoutParams(dp(c, 22), dp(c, 22)));
         }
         if (click != null) {
