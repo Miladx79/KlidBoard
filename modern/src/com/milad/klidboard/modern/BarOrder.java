@@ -14,10 +14,18 @@ public final class BarOrder {
     private BarOrder() {}
 
     public static final String PREF = "km_bar_order";
-    public static final String[] DEFAULT = {"emoji", "toolboxl", "google", "ctl", "ctr", "sellall", "quick", "guess", "cut", "copy", "paste", "cp", "x_undo", "x_redo", "x_selword", "x_wleft", "x_wright", "x_home", "x_end", "x_delword", "x_pasteplain", "x_calc", "x_digits", "x_zwnj", "x_date", "x_translate", "x_esearch", "x_onehand", "x_incognito", "x_theme", "x_settings", "x_share", "x_hide", "x_lockqi"};
-    public static final String[] NAMES = {"شکلک", "جعبه‌ابزار", "جستجوی گوگل", "مکان‌نما به چپ", "مکان‌نما به راست", "انتخاب همه", "اطلاعات سریع", "کلمات پیشنهادی", "برش", "کپی", "چسباندن", "کلیپ‌بورد", "برگرد (Undo)", "دوباره (Redo)", "انتخاب کلمه", "کلمه‌ی قبل", "کلمه‌ی بعد", "اول متن", "آخر متن", "پاک کردن کلمه", "چسباندن بدون قالب", "ماشین‌حساب (حساب کن)", "تبدیل اعداد فارسی/انگلیسی", "نیم‌فاصله", "تاریخ امروز", "ترجمه", "جستجوی شکلک", "حالت یک‌دست", "حالت ناشناس", "تم‌ها", "تنظیمات", "اشتراک‌گذاری متن", "بستن کیبورد", "قفل فوری اطلاعات سریع"};
-    public static final String[] VIS = {"sbar_ch_emoji", "sbar_ch_tool", "sbar_ch_google", "sbar_ch_ctl", "sbar_ch_ctr", "sbar_ch_alls", "km_bar_quick", "sbar_ch_guesslay", "sbar_ch_cut", "sbar_ch_copy", "sbar_ch_paste", "sbar_ch_cp", "km_bar_x_undo", "km_bar_x_redo", "km_bar_x_selword", "km_bar_x_wleft", "km_bar_x_wright", "km_bar_x_home", "km_bar_x_end", "km_bar_x_delword", "km_bar_x_pasteplain", "km_bar_x_calc", "km_bar_x_digits", "km_bar_x_zwnj", "km_bar_x_date", "km_bar_x_translate", "km_bar_x_esearch", "km_bar_x_onehand", "km_bar_x_incognito", "km_bar_x_theme", "km_bar_x_settings", "km_bar_x_share", "km_bar_x_hide", "km_bar_x_lockqi"};
-    public static final boolean[] VIS_DEF = {true, true, false, false, false, true, true, true, false, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false};
+    public static final String[] DEFAULT = {"emoji", "toolboxl", "google", "ctl", "ctr", "sellall", "quick", "guess", "cut", "copy", "paste", "cp", "x_undo", "x_redo", "x_selword", "x_wleft", "x_wright", "x_home", "x_end", "x_delword", "x_pasteplain", "x_calc", "x_digits", "x_qr", "x_zwnj", "x_date", "x_translate", "x_esearch", "x_onehand", "x_incognito", "x_theme", "x_settings", "x_share", "x_hide", "x_lockqi"};
+    public static final String[] NAMES = {"شکلک", "جعبه‌ابزار", "جستجوی گوگل", "مکان‌نما به چپ", "مکان‌نما به راست", "انتخاب همه", "اطلاعات سریع", "کلمات پیشنهادی", "برش", "کپی", "چسباندن", "کلیپ‌بورد", "برگرد (Undo)", "دوباره (Redo)", "انتخاب کلمه", "کلمه‌ی قبل", "کلمه‌ی بعد", "اول متن", "آخر متن", "پاک کردن کلمه", "چسباندن بدون قالب", "ماشین‌حساب (حساب کن)", "تبدیل اعداد فارسی/انگلیسی", "کد QR از متن", "نیم‌فاصله", "تاریخ امروز", "ترجمه", "جستجوی شکلک", "حالت یک‌دست", "حالت ناشناس", "تم‌ها", "تنظیمات", "اشتراک‌گذاری متن", "بستن کیبورد", "قفل فوری اطلاعات سریع"};
+    public static final String[] VIS = {"sbar_ch_emoji", "sbar_ch_tool", "sbar_ch_google", "sbar_ch_ctl", "sbar_ch_ctr", "sbar_ch_alls", "km_bar_quick", "sbar_ch_guesslay", "sbar_ch_cut", "sbar_ch_copy", "sbar_ch_paste", "sbar_ch_cp", "km_bar_x_undo", "km_bar_x_redo", "km_bar_x_selword", "km_bar_x_wleft", "km_bar_x_wright", "km_bar_x_home", "km_bar_x_end", "km_bar_x_delword", "km_bar_x_pasteplain", "km_bar_x_calc", "km_bar_x_digits", "km_bar_x_qr", "km_bar_x_zwnj", "km_bar_x_date", "km_bar_x_translate", "km_bar_x_esearch", "km_bar_x_onehand", "km_bar_x_incognito", "km_bar_x_theme", "km_bar_x_settings", "km_bar_x_share", "km_bar_x_hide", "km_bar_x_lockqi"};
+    public static final boolean[] VIS_DEF = visDefaults();
+
+    /** The first 12 are the classic buttons; every 3.11 «x_» button starts off. */
+    private static boolean[] visDefaults() {
+        boolean[] classic = {true, true, false, false, false, true, true, true, false, true, true, true};
+        boolean[] out = new boolean[DEFAULT.length];
+        for (int i = 0; i < out.length; i++) out[i] = i < classic.length && !DEFAULT[i].startsWith("x_") && classic[i];
+        return out;
+    }
 
     public static List<String> order(Context c) {
         List<String> out = new ArrayList<String>();

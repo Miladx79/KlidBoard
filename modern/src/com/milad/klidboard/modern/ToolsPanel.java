@@ -166,6 +166,7 @@ public final class ToolsPanel extends LinearLayout {
             new Tool("quick", "اطلاعات سریع", "km_s_badge", 0xFF34A853),
             new Tool("emoji", "جستجوی ایموجی", "km_ic_search", 0xFFF4B400),
             new Tool("incognito", "حالت ناشناس", "km_s_visibility_off", 0xFF455A64),
+            new Tool("qr", "کد QR از متن", "km_s_qr_code_2", 0xFF00897B),
     };
 
     private int gPage;
@@ -355,6 +356,7 @@ public final class ToolsPanel extends LinearLayout {
         if ("quick".equals(key)) return "Quick info";
         if ("emoji".equals(key)) return "Emoji search";
         if ("incognito".equals(key)) return "Incognito";
+        if ("qr".equals(key)) return "QR code";
         return Lang.t(fa);
     }
 
@@ -389,6 +391,8 @@ public final class ToolsPanel extends LinearLayout {
                 Modern.setManualIncognito(ims, on);
                 Lang.toast(ims, on ? "حالت ناشناس روشن شد: کلمه‌ها، ایموجی‌های اخیر و کلیپ‌بورد ذخیره نمی‌شن" : "حالت ناشناس خاموش شد", Toast.LENGTH_SHORT).show();
                 showGrid();
+            } else if ("qr".equals(key)) {
+                showQr();
             } else if ("settings".equals(key)) {
                 close();
                 Intent i = new Intent().setClassName(ims, "com.milad.klidboard.customize.Perf").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -564,6 +568,54 @@ public final class ToolsPanel extends LinearLayout {
                 close();
             }
         });
+        Lang.apply(this);
+    }
+
+    /** 3.11: QR code of the selected text (or the whole text box) for someone to scan off the screen. */
+    void showQr() {
+        page = "qr";
+        body.removeAllViews();
+        header("کد QR از متن", "km_ic_back", gridL, "km_ic_close", closeL);
+        InputConnection ic = ims.getCurrentInputConnection();
+        String text = null;
+        if (ic != null) {
+            CharSequence sel = ic.getSelectedText(0);
+            if (sel != null && sel.length() > 0) text = sel.toString();
+            else {
+                CharSequence a = ic.getTextBeforeCursor(1500, 0), b = ic.getTextAfterCursor(1500, 0);
+                text = (a == null ? "" : a.toString()) + (b == null ? "" : b.toString());
+            }
+        }
+        if (text == null || text.trim().length() == 0) {
+            body.addView(hint("اول یه متن یا لینک بنویس (یا انتخابش کن)، بعد اینجا رو بزن."));
+            Lang.apply(this);
+            return;
+        }
+        text = text.trim();
+        body.addView(hint(text.length() > 60 ? text.substring(0, 60) + "…" : text));
+        try {
+            io.nayuki.qrcodegen.QrCode q = io.nayuki.qrcodegen.QrCode.encodeText(text, io.nayuki.qrcodegen.QrCode.Ecc.MEDIUM);
+            int n = q.size, border = 2, sz = n + border * 2;
+            android.graphics.Bitmap bm = android.graphics.Bitmap.createBitmap(sz, sz, android.graphics.Bitmap.Config.ARGB_8888);
+            for (int y = 0; y < sz; y++)
+                for (int x = 0; x < sz; x++)
+                    bm.setPixel(x, y, q.getModule(x - border, y - border) ? 0xFF000000 : 0xFFFFFFFF);
+            android.widget.ImageView iv = new android.widget.ImageView(getContext());
+            android.graphics.drawable.BitmapDrawable bd = new android.graphics.drawable.BitmapDrawable(getResources(), bm);
+            bd.setFilterBitmap(false);
+            iv.setImageDrawable(bd);
+            iv.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
+            iv.setBackground(Ui.round(0xFFFFFFFF, dp(14)));
+            iv.setPadding(dp(6), dp(6), dp(6), dp(6));
+            iv.setTag("km_qr");
+            LinearLayout box = new LinearLayout(getContext());
+            box.setGravity(Gravity.CENTER);
+            box.addView(iv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            iv.setAdjustViewBounds(true);
+            body.addView(box, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        } catch (Throwable t) {
+            body.addView(hint("این متن برای کد QR خیلی بلنده."));
+        }
         Lang.apply(this);
     }
 

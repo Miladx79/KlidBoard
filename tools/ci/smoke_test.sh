@@ -615,7 +615,7 @@ tb0 "qfaddv:national:0013542419" 2; shot v311_national_add; adb shell input keye
 adb shell am start -W -n $PKG/.modern.QuickFillActivity --es cat password --ez auto false >/dev/null; sleep 2
 tb0 qfpick:password 3; tb0 qfkind:app 2; adb shell input swipe $(px 0.5 0.8) $(px 0.5 0.3) 200; sleep 1; shot v311_pick_apps_more; adb shell input keyevent KEYCODE_BACK; sleep 1
 adb shell input keyevent KEYCODE_HOME; sleep 1
-tb0 barx:undo,redo,calc,digits,selword,delword,zwnj,translate,hide 1
+tb0 barx:undo,redo,calc,digits,qr,selword,delword,zwnj,translate,hide 1
 kb_up
 tb0 quick 3; shot v311_kb_pins; tb0 quick:national 3; shot v311_kb_national; tb0 quick:otp 3; shot v311_kb_otp; tb0 close 1; tb0 quick:phone 3; shot v311_kb_phone; tb0 close 1
 adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input tap $FX $FY; sleep 2; shot v311_bar_extra
@@ -624,6 +624,7 @@ tb0 barrun:selword 1; sleep 1; shot v311_selword; tb0 barrun:delword 1; tb0 fiel
 tb0 shortcut 1; tb0 fieldtext 1; shot v311_shortcut
 for IP in m b h n c; do tb0 "pref:km_icon_pack=$IP" 1; adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input tap $FX $FY; sleep 2; shot v311_ip_$IP; done; tb0 "pref:km_icon_pack=r" 1
 tb0 "type: 2026/12/13" 1; tb0 barrun:digits 1; tb0 fieldtext 1
+tb0 "type: https://github.com/Miladx79/KlidBoard" 1; tb0 barrun:qr 2; shot v311_qr; tb0 close 1
 tb0 barx: 1
 # ---- 3.11: bottom row editor (widths + order) ----
 tb0 brstate 1; shot v311_br_before

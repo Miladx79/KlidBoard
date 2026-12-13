@@ -32,6 +32,7 @@ public final class BarActions {
         else if ("pasteplain".equals(key)) pastePlain(ims, ic);
         else if ("calc".equals(key)) calc(ims, ic);
         else if ("digits".equals(key)) digits(ims, ic);
+        else if ("qr".equals(key)) ToolsPanel.openPage("qr");
         else if ("zwnj".equals(key)) {
             if (ic != null) ic.commitText("\u200C", 1);
         } else if ("date".equals(key)) {
