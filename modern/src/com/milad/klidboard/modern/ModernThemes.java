@@ -22,6 +22,7 @@ public final class ModernThemes {
     }
 
     public static HashMap map(Context ctx, int theme) {
+        if (Skins.isSkin(theme)) return Skins.map(ctx, theme);
         int idx = theme - 15;
         if (ctx == null || idx < 0 || idx >= NAMES.length) return null;
         Resources r = ctx.getResources();

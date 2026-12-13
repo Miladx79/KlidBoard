@@ -260,6 +260,74 @@ public final class Ios {
         });
     }
 
+    public interface IntListener {
+        void onValue(int v);
+    }
+
+    /** 3.11 slider card row: title, value, round − / + buttons around a bar (like the reference design). */
+    public static LinearLayout slider(LinearLayout box, String icon, int color, String title, String sub, final int min, final int max, int value,
+                                      final String unit, final IntListener l) {
+        final Context c = box.getContext();
+        LinearLayout r = row(box, icon, color, title, sub, null, null);
+        final TextView val = Ui.text(c, "", 13.5f, accent(c), true);
+        r.addView(val);
+        LinearLayout bar = new LinearLayout(c);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setPadding(dp(c, 14), 0, dp(c, 14), dp(c, 12));
+        final android.widget.SeekBar sb = new android.widget.SeekBar(c);
+        sb.setMax(max - min);
+        sb.setProgress(Math.max(0, Math.min(max - min, value - min)));
+        if (Build.VERSION.SDK_INT >= 21) {
+            sb.setProgressTintList(ColorStateList.valueOf(accent(c)));
+            sb.setThumbTintList(ColorStateList.valueOf(accent(c)));
+        }
+        final Runnable show = new Runnable() {
+            @Override public void run() {
+                int v = sb.getProgress() + min;
+                val.setText(Lang.en() ? v + unit : Tools.faDigits(String.valueOf(v)) + unit);
+            }
+        };
+        show.run();
+        TextView minus = roundBtn(c, "−"), plus = roundBtn(c, "+");
+        minus.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                sb.setProgress(Math.max(0, sb.getProgress() - 1));
+                show.run();
+                l.onValue(sb.getProgress() + min);
+            }
+        });
+        plus.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                sb.setProgress(Math.min(max - min, sb.getProgress() + 1));
+                show.run();
+                l.onValue(sb.getProgress() + min);
+            }
+        });
+        sb.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(android.widget.SeekBar s, int p, boolean user) {
+                show.run();
+                if (user) l.onValue(p + min);
+            }
+            @Override public void onStartTrackingTouch(android.widget.SeekBar s) {}
+            @Override public void onStopTrackingTouch(android.widget.SeekBar s) {}
+        });
+        bar.addView(minus, new LinearLayout.LayoutParams(dp(c, 36), dp(c, 36)));
+        bar.addView(sb, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        bar.addView(plus, new LinearLayout.LayoutParams(dp(c, 36), dp(c, 36)));
+        box.addView(bar);
+        return bar;
+    }
+
+    static TextView roundBtn(Context c, String s) {
+        TextView t = Ui.text(c, s, 18, 0xFFFFFFFF, true);
+        t.setGravity(Gravity.CENTER);
+        t.setIncludeFontPadding(false);
+        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{0xFFB4A6FF, accent(c)});
+        g.setShape(GradientDrawable.OVAL);
+        t.setBackground(Ui.ripple(g, 0x44FFFFFF));
+        return t;
+    }
+
     public static TextView bold(TextView t) {
         t.setTypeface(Typeface.create(t.getTypeface(), Typeface.BOLD));
         return t;

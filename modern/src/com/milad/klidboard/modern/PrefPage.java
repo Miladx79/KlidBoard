@@ -66,8 +66,9 @@ public class PrefPage extends Activity {
         LinearLayout col = Ios.page(this, "ظاهر کیبورد", true);
         LinearLayout g;
         g = Ios.section(col, "کلیدها", null);
-        link(g, "km_s_format_size", Ios.ORANGE, "اندازه و فاصله", null, cls("com.milad.klidboard.customize.SizeChanger"));
-        link(g, "km_s_text_fields", Ios.PURPLE, "فونت و متن کلیدها", null, cls("com.milad.klidboard.customize.KeyOptim"));
+        link(g, "km_s_format_size", Ios.ORANGE, "اندازه و فاصله", null, cls("com.milad.klidboard.modern.SizeActivity"));
+        link(g, "km_s_text_fields", Ios.PURPLE, "فونت و متن کلیدها", null, cls("com.milad.klidboard.modern.KeysActivity"));
+        link(g, "km_s_space_bar", Ios.PINK, "ردیف آخر کیبورد", "پهنا و جای نماد، زبان، فاصله، نقطه و اینتر", cls("com.milad.klidboard.modern.BottomRowActivity"));
         list(g, "km_s_smart_button", Ios.PINK, "شکل کلیدها", "km_key_style", "km_keystyle", "km_keystyleval", "classic", null);
         list(g, "km_s_dashboard_customize", Ios.TEAL, "ظاهر منوی امکانات", "km_tools_style", "km_toolsstyle", "km_toolsstyleval", "grid", null);
         list(g, "km_s_grid_view", Ios.INDIGO, "چیدمان حروف", "order", "ordertype", "ordertypeval", "1", "km_lo_order_");
@@ -117,7 +118,7 @@ public class PrefPage extends Activity {
         LinearLayout col = Ios.page(this, "صدا و لرزش", true);
         LinearLayout g = Ios.section(col, null, null);
         sw(g, "km_s_volume_up", Ios.BLUE, "صدای کلید", null, "sound", false);
-        link(g, "km_s_vibration", Ios.PURPLE, "شدت لرزش", null, cls("com.milad.klidboard.customize.Vibrator"));
+        link(g, "km_s_vibration", Ios.PURPLE, "شدت لرزش", null, cls("com.milad.klidboard.modern.VibrateActivity"));
         g = Ios.section(col, "مدل صدا", "روی هر مدل بزن تا بشنوی‌ش. صدای کلید باید روشن باشه.");
         String curPack = KeySound.pack(this);
         for (int i = 0; i < KeySound.PACKS.length; i++) {

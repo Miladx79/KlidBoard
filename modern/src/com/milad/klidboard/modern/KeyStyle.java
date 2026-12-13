@@ -127,6 +127,19 @@ public final class KeyStyle {
         if (!ours) ORIG.put(kb, new Drawable[] {n, f});
         Drawable[] orig = ORIG.get(kb);
         if (orig == null) return;
+        // 3.11: skins draw their own keys (whatever key style is picked)
+        Drawable[] skin = Skins.keys(c);
+        if (skin != null) {
+            String sig = "skin|" + Skins.currentTheme(c) + "|" + System.identityHashCode(orig[0]);
+            sStyle = "skin";
+            if (ours && sig.equals(mine[2])) return;
+            ContrastProbe.set(kb, "aR", Boolean.TRUE);
+            ContrastProbe.set(kb, "az", skin[0]);
+            ContrastProbe.set(kb, "aN", skin[1]);
+            MINE.put(kb, new Object[] {skin[0], skin[1], sig});
+            ContrastProbe.redraw(kb);
+            return;
+        }
         if ("classic".equals(st) || !("gboard".equals(st) || "round".equals(st) || "flat".equals(st))) {
             sStyle = "classic";
             if (ours) {
@@ -221,7 +234,11 @@ public final class KeyStyle {
     public static void drawKey(Drawable d, Canvas c, Keyboard.Key k) {
         boolean done = false;
         try {
-            if ("gboard".equals(sStyle) && k != null && k.codes != null && k.codes.length > 0 && k.codes[0] == 10 && sFunc != 0) {
+            if ("skin".equals(sStyle)) done = Skins.drawSpecial(c, d, k);
+        } catch (Throwable ignored) {
+        }
+        try {
+            if (!done && "gboard".equals(sStyle) && k != null && k.codes != null && k.codes.length > 0 && k.codes[0] == 10 && sFunc != 0) {
                 Rect b = d.getBounds();
                 View kb = sKb.get();
                 float dn = kb == null ? 3 : kb.getResources().getDisplayMetrics().density;

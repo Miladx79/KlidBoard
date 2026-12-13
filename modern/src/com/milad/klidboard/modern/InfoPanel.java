@@ -281,7 +281,8 @@ final class InfoPanel extends LinearLayout {
                 @Override public void onClick(View v) {
                     v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                     InputConnection ic = ims.getCurrentInputConnection();
-                    if (ic != null) ic.commitText(it.value, 1);
+                    String out = "otp".equals(c.id) ? Totp.code(it.value) : it.value;
+                    if (ic != null && out != null) ic.commitText(out, 1);
                     close();
                 }
             });
@@ -424,16 +425,28 @@ final class InfoPanel extends LinearLayout {
             }
             texts.addView(lt);
             String pvs = QuickFill.preview(c, it);
-            TextView pv = Ui.text(getContext(), pvs, 12.5f, fg2, false);
+            final TextView pv = Ui.text(getContext(), pvs, "otp".equals(c.id) ? 15 : 12.5f, "otp".equals(c.id) ? Ios.accent(getContext()) : fg2, "otp".equals(c.id));
             pv.setSingleLine(true);
             pv.setEllipsize(TextUtils.TruncateAt.MIDDLE);
             texts.addView(pv);
+            if ("otp".equals(c.id)) {
+                // live code: refresh every second while the panel is open
+                pv.setTag("qi_otp");
+                pv.postDelayed(new Runnable() {
+                    @Override public void run() {
+                        if (!pv.isAttachedToWindow()) return;
+                        pv.setText(QuickFill.preview(c, it));
+                        pv.postDelayed(this, 1000);
+                    }
+                }, 1000);
+            }
             row.addView(texts, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             row.setOnClickListener(new OnClickListener() {
                 @Override public void onClick(View v) {
                     v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                     InputConnection ic = ims.getCurrentInputConnection();
-                    if (ic != null) ic.commitText(it.value, 1);
+                    String out = "otp".equals(c.id) ? Totp.code(it.value) : it.value;
+                    if (ic != null && out != null) ic.commitText(out, 1);
                     close();
                 }
             });

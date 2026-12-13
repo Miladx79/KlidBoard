@@ -69,7 +69,7 @@ shot kb_after_monkey
 
 # ---- Theme gallery (needs the debuggable test build) ----
 PREFS=shared_prefs/${PKG}_preferences.xml
-for T in 1 2 3 4 5 6 7 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 8; do
+for T in 1 2 3 4 5 6 7 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 8; do
   adb exec-out run-as $PKG cat $PREFS > /tmp/cur.xml 2>/dev/null || true
   python3 tools/ci/setpref.py /tmp/cur.xml /tmp/new.xml theme=string:$T
   adb push /tmp/new.xml /data/local/tmp/kp.xml >/dev/null
@@ -603,7 +603,8 @@ V311="$OUT/v311.txt"; adb logcat -c
 adb shell am start -W -n $PKG/.modern.HelpActivity >/dev/null; sleep 3; shot v311_help
 adb shell input swipe $(px 0.5 0.8) $(px 0.5 0.25) 300; sleep 1; shot v311_help_2
 adb shell am start -W -n $PKG/.activities.LMain >/dev/null; sleep 3; shot v311_main_logo
-tb0 qfseed 1; tb0 qfnat 1
+tb0 qfseed 1; tb0 qfnat 1; tb0 qfotp 1
+adb shell am start -W -n $PKG/.modern.QuickFillActivity --es cat otp --ez auto false >/dev/null; sleep 3; shot v311_otp_list
 adb shell am start -W -n $PKG/.modern.QuickFillActivity --es cat password --ez auto false >/dev/null; sleep 3; shot v311_pw_list
 adb shell am start -W -n $PKG/.modern.QuickFillActivity --es cat email --ez auto false >/dev/null; sleep 3; shot v311_email_pinned
 adb shell am start -W -n $PKG/.modern.QuickFillActivity --es cat email --ez auto false --ez edit true >/dev/null; sleep 3; shot v311_email_edit
@@ -614,12 +615,14 @@ tb0 "qfaddv:national:0013542419" 2; shot v311_national_add; adb shell input keye
 adb shell am start -W -n $PKG/.modern.QuickFillActivity --es cat password --ez auto false >/dev/null; sleep 2
 tb0 qfpick:password 3; tb0 qfkind:app 2; adb shell input swipe $(px 0.5 0.8) $(px 0.5 0.3) 200; sleep 1; shot v311_pick_apps_more; adb shell input keyevent KEYCODE_BACK; sleep 1
 adb shell input keyevent KEYCODE_HOME; sleep 1
-tb0 barx:undo,redo,calc,selword,delword,zwnj,translate,hide 1
+tb0 barx:undo,redo,calc,digits,selword,delword,zwnj,translate,hide 1
 kb_up
-tb0 quick 3; shot v311_kb_pins; tb0 quick:national 3; shot v311_kb_national; tb0 quick:phone 3; shot v311_kb_phone; tb0 close 1
+tb0 quick 3; shot v311_kb_pins; tb0 quick:national 3; shot v311_kb_national; tb0 quick:otp 3; shot v311_kb_otp; tb0 close 1; tb0 quick:phone 3; shot v311_kb_phone; tb0 close 1
 adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input tap $FX $FY; sleep 2; shot v311_bar_extra
 tb0 "type:۱۲×۳+۵" 1; tb0 barrun:calc 1; tb0 fieldtext 1; shot v311_calc
 tb0 barrun:selword 1; sleep 1; shot v311_selword; tb0 barrun:delword 1; tb0 fieldtext 1
+tb0 shortcut 1; tb0 fieldtext 1; shot v311_shortcut
+tb0 "type: 2026/12/13" 1; tb0 barrun:digits 1; tb0 fieldtext 1
 tb0 barx: 1
 # ---- 3.11: bottom row editor (widths + order) ----
 tb0 brstate 1; shot v311_br_before
@@ -627,7 +630,7 @@ tb0 "brset:space=60,enter=160,sym=130;order=enter,sym,lang,left,space,right,dot"
 adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input tap $FX $FY; sleep 2; tb0 brstate 1; shot v311_br_after
 tb0 kb:1 2; shot v311_br_after_en; tb0 kb:0 1
 tb0 "brset:shift=150,del=150" 1; adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input tap $FX $FY; sleep 2; shot v311_br_row4
-adb logcat -d -s KBTEST:I | grep -E "qfnat|barrun|fieldtext" > "$V311" || true
+adb logcat -d -s KBTEST:I | grep -E "qfnat|qfotp|barrun|fieldtext|shortcut|brstate" > "$V311" || true
 adb shell input keyevent KEYCODE_HOME; sleep 1
 # ---- 3.11: glass pages, night and day ----
 for M in dark light; do
@@ -639,6 +642,14 @@ for M in dark light; do
   adb shell am start -W -n $PKG/.modern.ThemePicker >/dev/null; sleep 3; shot v311_g_${M}_themes
   adb shell am start -W -n $PKG/.modern.QuickFillActivity >/dev/null; sleep 3; shot v311_g_${M}_qf
   adb shell am start -W -n $PKG/.modern.LockSettings >/dev/null; sleep 3; shot v311_g_${M}_lock
+  adb shell am start -W -n $PKG/.modern.ShortcutsActivity >/dev/null; sleep 3; shot v311_g_${M}_shortcuts
+  adb exec-out run-as $PKG cat $PREFS > /tmp/cur.xml 2>/dev/null || true
+  python3 tools/ci/setpref.py /tmp/cur.xml /tmp/new.xml man_size=boolean:true man_gap=boolean:true
+  adb push /tmp/new.xml /data/local/tmp/kp.xml >/dev/null; adb shell "cat /data/local/tmp/kp.xml | run-as $PKG sh -c 'cat > $PREFS'"; adb shell am force-stop $PKG
+  adb shell am start -W -n $PKG/.modern.SizeActivity >/dev/null; sleep 3; shot v311_g_${M}_size
+  adb shell am start -W -n $PKG/.modern.KeysActivity >/dev/null; sleep 3; shot v311_g_${M}_keys
+  adb shell am start -W -n $PKG/.modern.VibrateActivity >/dev/null; sleep 3; shot v311_g_${M}_vib
+  adb shell input swipe $(px 0.5 0.85) $(px 0.5 0.2) 300; sleep 1; adb shell am start -W -n $PKG/.modern.ThemePicker >/dev/null; sleep 2; adb shell input swipe $(px 0.5 0.8) $(px 0.5 0.2) 300; sleep 1; shot v311_g_${M}_themes_2
 done
 tb0 uimode:dark 1; tb0 brset:reset 1
 adb shell am start -W -n $PKG/.customize.Perf >/dev/null; sleep 2

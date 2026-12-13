@@ -129,6 +129,7 @@ public class Perf extends Activity {
         row(g, "km_s_swipe", Ios.GREEN, "تایپ و سوییپ", "کشیدن روی کیبورد، دوضربه‌ای، حرف بزرگ", PrefPage.open(this, "typing"));
         row(g, "km_s_volume_up", Ios.RED, "صدا و لرزش", "صدای کلیدها و شدت لرزش", PrefPage.open(this, "hw"));
         row(g, "km_s_auto_awesome", Ios.ORANGE, "امکانات تازه", "ترجمه، متن فانتزی، تاریخ، یک‌دست", PrefPage.open(this, "new"));
+        row(g, "km_s_bolt", Ios.PINK, "میان‌برهای متنی", "«مچکر» + فاصله ← «خیلی ممنونم، لطف کردی»", cls("com.milad.klidboard.modern.ShortcutsActivity"));
 
         g = Ios.section(main, Lang.t("بیشتر"), null);
         row(g, "km_s_backup", Ios.TEAL, "پشتیبان‌گیری", "ذخیره و برگردوندن همه‌ی تنظیمات", PrefPage.open(this, "backup"));
@@ -176,7 +177,7 @@ public class Perf extends Activity {
         l.add(new Object[]{"km_s_palette", Ios.BLUE, "پوسته‌ها", "تم رنگ کیبورد", cls(M + "ThemePicker")});
         l.add(new Object[]{"km_s_wallpaper", Ios.TEAL, "پس‌زمینه", "عکس گالری رنگ گرادیان", cls(M + "BgStudio")});
         l.add(new Object[]{"km_s_text_fields", Ios.PURPLE, "فونت کلیدها", "فونت و اندازه‌ی حروف", cls(M + "FontPicker")});
-        l.add(new Object[]{"km_s_format_size", Ios.ORANGE, "اندازه و فاصله کلیدها", "ارتفاع کیبورد", cls("com.milad.klidboard.customize.SizeChanger")});
+        l.add(new Object[]{"km_s_format_size", Ios.ORANGE, "اندازه و فاصله کلیدها", "ارتفاع کیبورد", cls(M + "SizeActivity")});
         l.add(new Object[]{"km_s_smart_button", Ios.PINK, "شکل کلیدها", "کلاسیک جی‌بورد گرد تخت", PrefPage.open(this, "look")});
         l.add(new Object[]{"km_s_grid_view", Ios.INDIGO, "چیدمان حروف", "سامسونگ گوگل استاندارد", PrefPage.open(this, "look")});
         l.add(new Object[]{"km_s_space_bar", Ios.PURPLE, "ردیف آخر کیبورد", "فاصله نماد اینتر نقطه زبان", cls(M + "BottomRowActivity")});
@@ -189,6 +190,7 @@ public class Perf extends Activity {
         l.add(new Object[]{"km_s_swipe", Ios.GREEN, "تایپ و سوییپ", "کشیدن دوضربه‌ای حرف بزرگ", PrefPage.open(this, "typing")});
         l.add(new Object[]{"km_s_volume_up", Ios.RED, "صدا و لرزش", "صدای کلید لرزش", PrefPage.open(this, "hw")});
         l.add(new Object[]{"km_s_auto_awesome", Ios.ORANGE, "امکانات تازه", "ترجمه متن فانتزی تاریخ یک‌دست ناشناس", PrefPage.open(this, "new")});
+        l.add(new Object[]{"km_s_bolt", Ios.PINK, "میان‌برهای متنی", "جایگزینی متن کلمه کوتاه جمله", cls(M + "ShortcutsActivity")});
         l.add(new Object[]{"km_s_backup", Ios.TEAL, "پشتیبان‌گیری", "ذخیره برگردوندن", PrefPage.open(this, "backup")});
         l.add(new Object[]{"km_s_help", Ios.BLUE, "راهنما", "ترفندها", cls(M + "HelpActivity")});
         l.add(new Object[]{"km_s_info", Ios.GRAY, "درباره و به‌روزرسانی", "نسخه سازنده", cls(M + "AboutActivity")});

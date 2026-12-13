@@ -318,7 +318,8 @@ public class QuickFillActivity extends Activity {
         else if ("phone".equals(c.id)) type = InputType.TYPE_CLASS_PHONE;
         else if ("card".equals(c.id) || "postal".equals(c.id) || "national".equals(c.id)) type = InputType.TYPE_CLASS_NUMBER;
         else if ("address".equals(c.id) || "other".equals(c.id)) type |= InputType.TYPE_TEXT_FLAG_MULTI_LINE;
-        final EditText val = field(c.hint, it.value, type);
+        else if ("otp".equals(c.id)) type |= InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS;
+        final EditText val = field(Lang.t(c.hint), it.value, type);
         box.addView(name);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(10);
@@ -436,6 +437,14 @@ public class QuickFillActivity extends Activity {
                         if (v.length() == 0) return;
                         QuickFill.Item n = new QuickFill.Item(name.getText().toString().trim(), v, icon[0]);
                         if (idx >= 0) n.pin = items.get(idx).pin;
+                        if ("otp".equals(c.id)) {
+                            Totp.Spec sp = Totp.parse(v);
+                            if (sp == null) {
+                                android.widget.Toast.makeText(QuickFillActivity.this, Lang.t("این کلید درست نیست؛ کلید راه‌اندازی (حروف A تا Z و عدد ۲ تا ۷) یا لینک otpauth:// رو بذار."), android.widget.Toast.LENGTH_LONG).show();
+                                return;
+                            }
+                            if (n.label.length() == 0) n.label = sp.issuer.length() > 0 ? sp.issuer : sp.account;
+                        }
                         if ("national".equals(c.id)) {
                             n.value = NationalId.digits(v).length() == 10 ? NationalId.digits(v) : v;
                             int[] g = readDate(bd, jal[0]);

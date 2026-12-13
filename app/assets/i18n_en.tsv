@@ -1073,3 +1073,41 @@ Shift + فاصله یه نیم‌فاصله می‌زنه.	Shift + space types a
 ذخیره و برگردوندن همه‌ی تنظیمات	Save and restore all settings
 ترفندها و امکانات کیبورد	Tips and features
 سازنده، نسخه و به‌روزرسانی	Developer, version and updates
+✨ پوسته‌های ویژه	✨ Special skins
+مدرن	Modern
+کیوت و پاستلی	Cute & pastel
+فعال ✓	Active ✓
+میان‌برهای متنی	Text shortcuts
+یه کلمه‌ی کوتاه بنویس و فاصله بزن تا جمله‌ی کامل جاش بشینه؛ مثلاً «مچکر» ← «خیلی ممنونم، لطف کردی 🙏».	Type a short word and a space and the full phrase replaces it, e.g. «brb» → «be right back».
+میان‌برها روشن باشن	Shortcuts on
+میان‌برها	Shortcuts
+افزودن میان‌بر	Add shortcut
+ویرایش میان‌بر	Edit shortcut
+میان‌بر (مثلاً مچکر)	Shortcut (e.g. brb)
+متن کامل	Full text
+«مچکر» + فاصله ← «خیلی ممنونم، لطف کردی»	«brb» + space → «be right back»
+اندازه و فاصله کلیدها	Key size & spacing
+ارتفاع کیبورد	Keyboard height
+درصدی از ارتفاع صفحه‌ی گوشی.	A share of the screen height.
+تنظیم دستی ارتفاع	Set the height by hand
+حالت عمودی	Portrait
+حالت افقی	Landscape
+فاصله‌ی کلیدها	Key spacing
+تنظیم دستی حاشیه و فاصله	Set margins and gaps by hand
+فاصله‌ی ردیف‌ها	Row gap
+فاصله‌ی افقی کلیدها	Horizontal gap
+ردیف آخر	Bottom row
+پهنا و ترتیب دکمه‌های ردیف آخر	Widths and order of the bottom row
+رنگ دوگانه‌ی کلیدها	Two-colour keys
+کلیدهای عدد و عملیاتی (شیفت، حذف، اینتر) با رنگ جدا.	Number and action keys (shift, delete, enter) in their own colour.
+رنگ جدا برای کلیدهای عددی	Own colour for number keys
+رنگ جدا برای کلیدهای عملگر	Own colour for action keys
+هر بار که عوض کنی، گوشی یه بار با همون شدت می‌لرزه.	Each change vibrates once at that strength.
+پهنا و جای نماد، زبان، فاصله، نقطه و اینتر	Width and place of symbols, language, space, period and enter
+کد دومرحله‌ای	2-step codes
+کلید راه‌اندازی یا لینک otpauth://	Setup key or otpauth:// link
+کلید نامعتبر	Invalid key
+%s ثانیه	%ss
+این کلید درست نیست؛ کلید راه‌اندازی (حروف A تا Z و عدد ۲ تا ۷) یا لینک otpauth:// رو بذار.	That key isn't valid. Paste the setup key (letters A–Z, digits 2–7) or an otpauth:// link.
+تبدیل اعداد فارسی/انگلیسی	Persian/English digits
+اعداد	Digits

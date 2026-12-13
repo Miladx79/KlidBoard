@@ -60,6 +60,7 @@ public final class QuickFill {
             new Cat("postal", "کد پستی", "km_ic_postal", Ui.ROSE, "km_shape_clover", "۱۰ رقم", false),
             new Cat("name", "نام", "km_ic_person", Ui.VIOLET, "km_shape_circle", "نام و نام خانوادگی", false),
             new Cat("national", "کد ملی", "km_s_badge", Ui.ROSE, "km_shape_arch", "۱۰ رقم کد ملی", false),
+            new Cat("otp", "کد دومرحله‌ای", "km_s_shield_lock", Ui.FIROUZEH, "km_shape_soft", "کلید راه‌اندازی یا لینک otpauth://", false),
             new Cat("other", "سایر", "km_ic_more", Ui.SLATE, "km_shape_wave", "هر متنی", false),
     };
 
@@ -265,6 +266,10 @@ public final class QuickFill {
     public static String preview(Cat cat, Item it) {
         String v = it.value;
         if (cat.secret) return "••••••••";
+        if ("otp".equals(cat.id)) {
+            String code = Totp.code(v);
+            return code == null ? Lang.t("کلید نامعتبر") : Totp.pretty(code) + "  ·  " + Lang.f("%s ثانیه", String.valueOf(Totp.left(v)));
+        }
         if ("card".equals(cat.id) && v.length() > 4) return "•••• " + v.substring(v.length() - 4);
         if ("sheba".equals(cat.id) && v.length() > 8) return v.substring(0, 4) + "…" + v.substring(v.length() - 4);
         if ("national".equals(cat.id) && it.extra != null && it.extra.length() == 10)

@@ -103,6 +103,24 @@
         <item>🍓 شیر توت‌فرنگی</item>
         <item>🩵 آبی نوزادی</item>
         <item>🌙 صورتی شب</item>
+        <item>✨ قاب طلایی</item><!-- skin -->
+        <item>✨ چرم دوخت‌دار</item><!-- skin -->
+        <item>✨ جین</item><!-- skin -->
+        <item>✨ چوب گرم</item><!-- skin -->
+        <item>✨ نئون نارنجی</item><!-- skin -->
+        <item>✨ شب سلطنتی</item><!-- skin -->
+        <item>✨ چوب خاکستری</item><!-- skin -->
+        <item>✨ نئون بنفش</item><!-- skin -->
+        <item>✨ قرمز و آبی</item><!-- skin -->
+        <item>✨ مشکی براق</item><!-- skin -->
+        <item>✨ آبی درخشان</item><!-- skin -->
+        <item>✨ علمی‌تخیلی</item><!-- skin -->
+        <item>✨ طلایی شب</item><!-- skin -->
+        <item>✨ شش‌ضلعی آبی</item><!-- skin -->
+        <item>✨ آب‌نبات</item><!-- skin -->
+        <item>✨ سبز ماتریکس</item><!-- skin -->
+        <item>✨ کرمی سه‌بعدی</item><!-- skin -->
+        <item>✨ آسمان پاستلی</item><!-- skin -->
     </string-array>
     <string-array name="themeval">
         <item>1</item>
@@ -145,6 +163,24 @@
         <item>38</item>
         <item>39</item>
         <item>40</item>
+        <item>41</item><!-- skin -->
+        <item>42</item><!-- skin -->
+        <item>43</item><!-- skin -->
+        <item>44</item><!-- skin -->
+        <item>45</item><!-- skin -->
+        <item>46</item><!-- skin -->
+        <item>47</item><!-- skin -->
+        <item>48</item><!-- skin -->
+        <item>49</item><!-- skin -->
+        <item>50</item><!-- skin -->
+        <item>51</item><!-- skin -->
+        <item>52</item><!-- skin -->
+        <item>53</item><!-- skin -->
+        <item>54</item><!-- skin -->
+        <item>55</item><!-- skin -->
+        <item>56</item><!-- skin -->
+        <item>57</item><!-- skin -->
+        <item>58</item><!-- skin -->
     </string-array>
     <string-array name="time">
         <item>0.1 ثانیه</item>

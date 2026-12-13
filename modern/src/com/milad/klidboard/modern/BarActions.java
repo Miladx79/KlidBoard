@@ -31,6 +31,7 @@ public final class BarActions {
         else if ("delword".equals(key)) deleteWord(ic);
         else if ("pasteplain".equals(key)) pastePlain(ims, ic);
         else if ("calc".equals(key)) calc(ims, ic);
+        else if ("digits".equals(key)) digits(ims, ic);
         else if ("zwnj".equals(key)) {
             if (ic != null) ic.commitText("\u200C", 1);
         } else if ("date".equals(key)) {
@@ -273,5 +274,39 @@ public final class BarActions {
             if (p < s.length() && s.charAt(p) == '%') { p++; v /= 100; }
             return v;
         }
+    }
+
+    /** 3.11: Persian ↔ Latin digits in the selection, or in the text before the cursor (up to 500 chars). */
+    static void digits(android.inputmethodservice.InputMethodService ims, android.view.inputmethod.InputConnection ic) {
+        if (ic == null) return;
+        CharSequence sel = ic.getSelectedText(0);
+        boolean hasSel = sel != null && sel.length() > 0;
+        String t = hasSel ? sel.toString() : String.valueOf(ic.getTextBeforeCursor(500, 0));
+        if (t == null || t.length() == 0) return;
+        boolean toLatin = false;
+        for (int i = 0; i < t.length(); i++) {
+            char ch = t.charAt(i);
+            if ((ch >= '\u06F0' && ch <= '\u06F9') || (ch >= '\u0660' && ch <= '\u0669')) { toLatin = true; break; }
+            if (ch >= '0' && ch <= '9') break;
+        }
+        StringBuilder b = new StringBuilder(t.length());
+        boolean changed = false;
+        for (int i = 0; i < t.length(); i++) {
+            char ch = t.charAt(i), o = ch;
+            if (toLatin) {
+                if (ch >= '\u06F0' && ch <= '\u06F9') o = (char) ('0' + ch - '\u06F0');
+                else if (ch >= '\u0660' && ch <= '\u0669') o = (char) ('0' + ch - '\u0660');
+            } else if (ch >= '0' && ch <= '9') o = (char) ('\u06F0' + ch - '0');
+            if (o != ch) changed = true;
+            b.append(o);
+        }
+        if (!changed) return;
+        ic.beginBatchEdit();
+        if (hasSel) ic.commitText(b.toString(), 1);
+        else {
+            ic.deleteSurroundingText(t.length(), 0);
+            ic.commitText(b.toString(), 1);
+        }
+        ic.endBatchEdit();
     }
 }

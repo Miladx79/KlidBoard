@@ -17,7 +17,7 @@ public final class IconPack {
     public static final String PREF = "km_icon_pack";
     public static final String[] PACKS = {"r", "f", "o", "s", "c", "q", "g", "t", "p", "k"};
     public static final String[] NAMES = {"گرد", "توپر", "خطی", "تیز", "دایره‌ی رنگی", "مربع رنگی (iOS)", "گرادیان", "ملایم", "پاستلی", "کلاسیک"};
-    static final String[] KEYS = {"emoji", "toolboxl", "google", "ctl", "ctr", "sellall", "cut", "copy", "paste", "cp", "quick", "x_undo", "x_redo", "x_selword", "x_wleft", "x_wright", "x_home", "x_end", "x_delword", "x_pasteplain", "x_calc", "x_zwnj", "x_date", "x_translate", "x_esearch", "x_onehand", "x_incognito", "x_theme", "x_settings", "x_share", "x_hide", "x_lockqi"};
+    static final String[] KEYS = {"emoji", "toolboxl", "google", "ctl", "ctr", "sellall", "cut", "copy", "paste", "cp", "quick", "x_undo", "x_redo", "x_selword", "x_wleft", "x_wright", "x_home", "x_end", "x_delword", "x_pasteplain", "x_calc", "x_digits", "x_zwnj", "x_date", "x_translate", "x_esearch", "x_onehand", "x_incognito", "x_theme", "x_settings", "x_share", "x_hide", "x_lockqi"};
     static final int[] CHIP = {0xFF2E4AA8, 0xFF14A39A, 0xFFF0A43A, 0xFF7A5AE0, 0xFFE0567A, 0xFF2F9BE0, 0xFF34A853};
 
     public static String pack(Context c) {

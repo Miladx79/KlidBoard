@@ -242,6 +242,12 @@ final class TestHook {
             String m = w.substring(7);
             android.preference.PreferenceManager.getDefaultSharedPreferences(c).edit().putString("km_ui_style", "classic".equals(m) ? "classic" : "glass")
                     .putString("km_ui_mode", "light".equals(m) ? "light" : "dark").apply();
+        } else if ("qfotp".equals(w)) {
+            java.util.List<QuickFill.Item> o = new java.util.ArrayList<QuickFill.Item>();
+            o.add(new QuickFill.Item("GitHub", "JBSWY3DPEHPK3PXP"));
+            o.add(new QuickFill.Item("", "otpauth://totp/Binance:milad@example.com?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=Binance"));
+            QuickFill.save(c.getApplicationContext(), "otp", o);
+            android.util.Log.i("KBTEST", "qfotp code=" + Totp.code("JBSWY3DPEHPK3PXP") + " uri=" + Totp.code(o.get(1).value));
         } else if ("qfnat".equals(w)) {
             // 3.11: national ID with a birth date, and a couple of pins
             Context a = c.getApplicationContext();
@@ -275,6 +281,11 @@ final class TestHook {
                 View b = Modern.sKbFrame == null || Modern.sKbFrame.get() == null ? null : Modern.sKbFrame.get().getRootView().findViewWithTag("x_" + w.substring(7));
                 if (b != null) BarActions.run(ims, b, w.substring(7));
                 android.util.Log.i("KBTEST", "barrun " + w.substring(7) + " view=" + (b != null));
+            }
+        } else if ("shortcut".equals(w)) {
+            if (ims != null && ims.getCurrentInputConnection() != null) {
+                ims.getCurrentInputConnection().commitText(" brb", 1);
+                android.util.Log.i("KBTEST", "shortcut expanded=" + Shortcuts.expand(ims));
             }
         } else if ("fieldtext".equals(w)) {
             if (ims != null && ims.getCurrentInputConnection() != null) {

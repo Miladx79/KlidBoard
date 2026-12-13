@@ -41,6 +41,10 @@ public final class Tools {
             }
         } catch (Throwable ignored) {
         }
+        try {
+            if (code == 32 && Shortcuts.expand(ims)) return true;
+        } catch (Throwable ignored) {
+        }
         return false;
     }
 

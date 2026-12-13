@@ -1,0 +1,19 @@
+# id	theme_no	fa	en	dark	text	bg_top	bg_bottom	texture(tile|fill:name|-)
+goldframe	41	قاب طلایی	Gold frame	1	#F3E6C4	#14120E	#0B0A08	tile:km_tx_diamond_black
+leather	42	چرم دوخت‌دار	Stitched leather	1	#4A3020	#3A2416	#24160D	tile:km_tx_leather_dark
+denim	43	جین	Denim	1	#EEF1F6	#3A4250	#2C3340	tile:km_tx_denim
+wood	44	چوب گرم	Warm wood	1	#4A2410	#4A2A17	#2E190C	tile:km_tx_wood_dark
+neonorange	45	نئون نارنجی	Neon orange	1	#FF8A1F	#17181B	#0E0F11	-
+royal	46	شب سلطنتی	Royal night	1	#F1EAD0	#1B1B4B	#0E0E2E	tile:km_tx_stars_indigo
+graywood	47	چوب خاکستری	Gray wood	1	#F7F3EC	#6E655B	#5A524A	tile:km_tx_wood_gray
+neonpurple	48	نئون بنفش	Neon purple	1	#FFFFFF	#1F1440	#0E0A22	tile:km_tx_stars_purple
+racing	49	قرمز و آبی	Red & blue	1	#FFFFFF	#C8343A	#A82830	-
+glossblack	50	مشکی براق	Glossy black	1	#FFFFFF	#2B2D31	#1A1B1E	-
+blueglow	51	آبی درخشان	Blue glow	1	#EAF2FF	#081020	#04070F	fill:km_tx_swoosh_blue
+scifi	52	علمی‌تخیلی	Sci-fi	1	#DFFCFF	#06171B	#041013	tile:km_tx_hex_teal
+blackgold	53	طلایی شب	Night gold	1	#FFFFFF	#121212	#2A2208	-
+hexblue	54	شش‌ضلعی آبی	Blue hexagons	1	#FFFFFF	#1A4DB8	#123A8E	tile:km_tx_hex_blue
+candy	55	آب‌نبات	Candy	1	#FFFFFF	#3A2F9F	#2A2276	-
+matrix	56	سبز ماتریکس	Matrix green	1	#E8F5EC	#0E1A12	#08100B	-
+cream	57	کرمی سه‌بعدی	Cream 3D	0	#22201C	#DADDE6	#CDD1DB	tile:km_tx_grid_light
+pastelsky	58	آسمان پاستلی	Pastel sky	0	#2B4A7A	#C9E0F8	#B3D2F2	-
