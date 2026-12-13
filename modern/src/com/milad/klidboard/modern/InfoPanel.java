@@ -178,20 +178,16 @@ final class InfoPanel extends LinearLayout {
         for (int i = 0; i < cats.size(); i++) {
             final QuickFill.Cat c = cats.get(i);
             int n = QuickFill.items(getContext(), c.id).size();
-            LinearLayout tile = new LinearLayout(getContext());
-            tile.setOrientation(VERTICAL);
-            tile.setGravity(Gravity.CENTER);
-            tile.setBackground(pal.card(getContext(), 20));
-            tile.addView(Ui.shapedIcon(getContext(), c.shape, c.icon, c.color, 44, pal.dark));
-            TextView l = Ui.text(getContext(), Lang.t(c.label), 11.5f, n > 0 ? fg : fg2, n > 0);
-            l.setSingleLine(true);
-            l.setEllipsize(TextUtils.TruncateAt.END);
-            l.setGravity(Gravity.CENTER);
+            String ms = Ui.menuStyle(getContext());
+            View icv = Ui.shapedIcon(getContext(), c.shape, c.icon, c.color, 44, pal.dark);
+            View tile = Ui.menuTile(getContext(), pal, ms, icv, c.icon.startsWith("km_") ? c.icon : null, c.color, Lang.t(c.label), false, n > 0);
             if (AppLock.qiNeedsUnlock(getContext(), c.id)) {
-                l.setCompoundDrawablesRelative(lockMark(n > 0 ? fg : fg2), null, null, null);
-                l.setCompoundDrawablePadding(dp(3));
+                TextView l = findLabel(tile);
+                if (l != null) {
+                    l.setCompoundDrawablesRelative(lockMark(n > 0 ? fg : fg2), null, null, null);
+                    l.setCompoundDrawablePadding(dp(3));
+                }
             }
-            tile.addView(l);
             tile.setOnClickListener(new OnClickListener() {
                 @Override public void onClick(View v) {
                     v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
@@ -200,7 +196,17 @@ final class InfoPanel extends LinearLayout {
             });
             tiles.add(tile);
         }
-        body.addView(Ui.fixedGrid(getContext(), tiles, 5, 80), new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        String ms0 = Ui.menuStyle(getContext());
+        body.addView(Ui.fixedGrid(getContext(), tiles, Ui.menuCols(ms0), Ui.menuRowDp(ms0)), new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+    }
+
+    private static TextView findLabel(View v) {
+        if (v instanceof TextView) return (TextView) v;
+        if (v instanceof ViewGroup) for (int i = ((ViewGroup) v).getChildCount() - 1; i >= 0; i--) {
+            TextView t = findLabel(((ViewGroup) v).getChildAt(i));
+            if (t != null) return t;
+        }
+        return null;
     }
 
     /** 3.11: the birth date in every calendar and style, one tap each. */
@@ -310,7 +316,7 @@ final class InfoPanel extends LinearLayout {
             pill.setBackground(Ui.ripple(Ui.round(pal.surfaceVariant, dp(26)), pal.ripple));
             int col = n > 0 ? fg : fg2;
             android.widget.ImageView ic = new android.widget.ImageView(getContext());
-            ic.setImageDrawable(Ui.tinted(getContext(), c.icon, col));
+            ic.setImageDrawable(Ui.tinted(getContext(), c.icon.startsWith("img:") ? c.defIcon : c.icon, col));
             pill.addView(ic, new LayoutParams(dp(22), dp(22)));
             TextView l = Ui.text(getContext(), Lang.t(c.label), 14, col, n > 0);
             l.setSingleLine(true);

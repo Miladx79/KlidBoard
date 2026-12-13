@@ -160,6 +160,8 @@ public final class Shortcuts {
         bar.setTag(CHIP_TAG);
         bar.setGravity(android.view.Gravity.CENTER_VERTICAL);
         bar.setPadding(Ui.dp(ims, 8), 0, Ui.dp(ims, 4), 0);
+        // 3.12: an opaque strip in the keyboard's colour (it showed the app behind it, and the × got lost)
+        bar.setBackgroundColor(pal.surface);
         android.widget.LinearLayout chip = new android.widget.LinearLayout(ims);
         chip.setGravity(android.view.Gravity.CENTER_VERTICAL);
         chip.setPadding(Ui.dp(ims, 12), 0, Ui.dp(ims, 14), 0);
@@ -187,15 +189,18 @@ public final class Shortcuts {
         clp.setMargins(Ui.dp(ims, 2), 0, Ui.dp(ims, 4), 0);
         bar.addView(chip, clp);
         android.widget.ImageView x = new android.widget.ImageView(ims);
-        x.setImageDrawable(Ui.tinted(ims, "km_ic_close", pal.onSurfaceVariant));
+        x.setImageDrawable(Ui.tinted(ims, "km_ic_close", Contrast.ensure(pal.onSurface, Contrast.over(pal.surfaceVariant, pal.surface), 4.5)));
         x.setScaleType(android.widget.ImageView.ScaleType.CENTER);
-        x.setBackground(Ui.ripple(null, pal.ripple));
+        x.setTag("shortcut_close");
+        x.setBackground(Ui.ripple(Ui.oval(pal.surfaceVariant | 0xFF000000), pal.ripple));
         x.setOnClickListener(new android.view.View.OnClickListener() {
             @Override public void onClick(android.view.View v) {
                 closeChip();
             }
         });
-        bar.addView(x, new android.widget.LinearLayout.LayoutParams(Ui.dp(ims, 38), Ui.dp(ims, 38)));
+        android.widget.LinearLayout.LayoutParams xl = new android.widget.LinearLayout.LayoutParams(Ui.dp(ims, 32), Ui.dp(ims, 32));
+        xl.setMargins(Ui.dp(ims, 2), 0, Ui.dp(ims, 4), 0);
+        bar.addView(x, xl);
         android.widget.LinearLayout root = (android.widget.LinearLayout) rp;
         root.addView(bar, root.indexOfChild(frame), new android.widget.LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(ims, 46)));
         sChip = new java.lang.ref.WeakReference<android.view.View>(bar);

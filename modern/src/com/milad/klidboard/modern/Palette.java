@@ -130,6 +130,24 @@ public final class Palette {
     /**
      * Average colour of a drawable and whether it is non-uniform. Returns {avg, nonUniform(0/1), darkest, lightest}.
      */
+    /** True when d covers everything under it (sampled on black and on white). */
+    static boolean opaque(Drawable d) {
+        try {
+            if (d instanceof ColorDrawable) return (((ColorDrawable) d).getColor() >>> 24) == 0xFF;
+            Bitmap b = Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888);
+            Canvas cv = new Canvas(b);
+            android.graphics.Rect old = new android.graphics.Rect(d.getBounds());
+            d.setBounds(0, 0, 16, 16);
+            d.draw(cv);
+            d.setBounds(old);
+            int p = b.getPixel(8, 8);
+            b.recycle();
+            return (p >>> 24) == 0xFF;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     static int[] sample(Drawable d, int w, int h) {
         if (d == null) return null;
         try {

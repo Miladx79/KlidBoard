@@ -215,9 +215,19 @@
     <string-array name="km_toolsstyle">
         <item>کاشی‌های رنگی</item>
         <item>دکمه‌های کپسولی مثل Gboard</item>
+        <item>دایره‌ای بدون قاب</item>
+        <item>مینیمال (فقط آیکون)</item>
+        <item>کاشی با حاشیه</item>
+        <item>فهرست دوستونه</item>
+        <item>کاشی‌های کوچک (۶ ستونه)</item>
     </string-array>
     <string-array name="km_toolsstyleval">
         <item>grid</item>
         <item>gboard</item>
+        <item>circle</item>
+        <item>minimal</item>
+        <item>outline</item>
+        <item>list</item>
+        <item>compact</item>
     </string-array>
 </resources>

@@ -81,8 +81,8 @@ public final class Ui {
     }
 
     /** 3.9.0: Quick Info icon styles (pref km_qi_icon_style). */
-    public static final String[] ICON_STYLES = {"squircle", "circle", "shape", "soft", "outline", "sunset", "mono"};
-    public static final String[] ICON_STYLE_NAMES = {"گوشه‌گرد", "دایره", "شکل‌دار", "پاستلی", "خطی", "غروب", "ساده"};
+    public static final String[] ICON_STYLES = {"squircle", "circle", "shape", "tonal", "soft", "gradient", "glass", "ring", "duotone", "neon", "outline", "sunset", "plain", "mono"};
+    public static final String[] ICON_STYLE_NAMES = {"گوشه‌گرد", "دایره", "شکل‌دار", "تونال", "پاستلی", "گرادیان", "شیشه‌ای", "حلقه", "دوتون", "نئون", "خطی", "غروب", "فقط نماد رنگی", "ساده"};
 
     public static String iconStyle(Context c) {
         return android.preference.PreferenceManager.getDefaultSharedPreferences(c).getString("km_qi_icon_style", "squircle");
@@ -94,6 +94,11 @@ public final class Ui {
     }
 
     public static View styledIcon(Context c, String style, String shape, String icon, int color, int sizeDp, boolean darkBg) {
+        if (icon != null && icon.startsWith("img:")) {
+            View v = CustomIcons.view(c, icon, sizeDp);
+            if (v != null) return v;
+            icon = "km_s_image";
+        }
         if ("squircle".equals(style) || style == null) return squircleIcon(c, icon, color, sizeDp);
         FrameLayout f = new FrameLayout(c);
         int px = dp(c, sizeDp);
@@ -133,6 +138,54 @@ public final class Ui {
             GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{glyphSafe(color), b});
             g.setCornerRadius(px * 0.5f);
             f.setBackground(g);
+        } else if ("tonal".equals(style)) {
+            int bg = mix(darkBg ? 0xFF262A33 : 0xFFF1F3F8, color, darkBg ? 26 : 18);
+            fg = Contrast.ensure(darkBg ? mix(color, 0xFFFFFFFF, 30) : mix(color, 0xFF000000, 10), bg, 3.3);
+            f.setBackground(round(bg, px * 0.34f));
+            glyphK = 0.56f;
+        } else if ("gradient".equals(style)) {
+            float[] hsv = new float[3];
+            android.graphics.Color.colorToHSV(color, hsv);
+            float[] h2 = {(hsv[0] + 330) % 360, Math.min(1, hsv[1] + 0.1f), Math.min(1, hsv[2] + 0.1f)};
+            GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.BL_TR, new int[]{glyphSafe(color), glyphSafe(android.graphics.Color.HSVToColor(h2))});
+            g.setCornerRadius(px * 0.3f);
+            f.setBackground(g);
+        } else if ("glass".equals(style)) {
+            GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                    darkBg ? new int[]{0x40FFFFFF, 0x1AFFFFFF} : new int[]{0xFFFFFFFF, 0xFFEFF1F6});
+            g.setCornerRadius(px * 0.32f);
+            g.setStroke(Math.max(1, dp(c, 1)), darkBg ? 0x40FFFFFF : 0x1F000000);
+            f.setBackground(g);
+            fg = Contrast.ensure(darkBg ? mix(color, 0xFFFFFFFF, 35) : color, darkBg ? 0xFF3A3D46 : 0xFFF6F7FA, 3.3);
+            glyphK = 0.56f;
+        } else if ("ring".equals(style)) {
+            fg = Contrast.ensure(darkBg ? mix(color, 0xFFFFFFFF, 30) : color, darkBg ? 0xFF2A2D35 : 0xFFFFFFFF, 3.3);
+            GradientDrawable g = new GradientDrawable();
+            g.setShape(GradientDrawable.OVAL);
+            g.setColor(alpha(fg, 0x1A));
+            g.setStroke(Math.max(2, dp(c, 2)), fg);
+            f.setBackground(g);
+            glyphK = 0.5f;
+        } else if ("duotone".equals(style)) {
+            GradientDrawable disc = new GradientDrawable();
+            disc.setShape(GradientDrawable.OVAL);
+            disc.setColor(alpha(color, darkBg ? 0x66 : 0x47));
+            android.graphics.drawable.InsetDrawable in = new android.graphics.drawable.InsetDrawable(disc, (int) (px * 0.22f), (int) (px * 0.08f), (int) (px * 0.02f), (int) (px * 0.2f));
+            f.setBackground(in);
+            fg = Contrast.ensure(darkBg ? mix(color, 0xFFFFFFFF, 35) : mix(color, 0xFF000000, 15), darkBg ? 0xFF2A2D35 : 0xFFFFFFFF, 3.3);
+            glyphK = 0.62f;
+        } else if ("neon".equals(style)) {
+            int neon = mix(color, 0xFFFFFFFF, 30);
+            GradientDrawable g = new GradientDrawable();
+            g.setCornerRadius(px * 0.32f);
+            g.setColor(0xFF15171D);
+            g.setStroke(Math.max(2, dp(c, 1.6f)), neon);
+            f.setBackground(g);
+            fg = Contrast.ensure(neon, 0xFF15171D, 4.5);
+            glyphK = 0.54f;
+        } else if ("plain".equals(style)) {
+            fg = Contrast.ensure(darkBg ? mix(color, 0xFFFFFFFF, 30) : color, darkBg ? 0xFF2A2D35 : 0xFFFFFFFF, 3.3);
+            glyphK = 0.74f;
         } else { // mono
             fg = darkBg ? 0xFFE8EAF0 : 0xFF3A3D45;
             glyphK = 0.72f;
@@ -174,6 +227,11 @@ public final class Ui {
     }
 
     public static View squircleIcon(Context c, String icon, int color, int sizeDp) {
+        if (icon != null && icon.startsWith("img:")) {
+            View v = CustomIcons.view(c, icon, sizeDp);
+            if (v != null) return v;
+            icon = "km_s_image";
+        }
         FrameLayout f = new FrameLayout(c);
         boolean soft = Glass.on(c);
         if (!soft) color = glyphSafe(color);
@@ -218,6 +276,77 @@ public final class Ui {
         }
         sv.addView(grid);
         return sv;
+    }
+
+    /** km_tools_style: grid (default), gboard, circle, minimal, outline, list, compact. */
+    public static String menuStyle(Context c) {
+        try {
+            return android.preference.PreferenceManager.getDefaultSharedPreferences(c).getString("km_tools_style", "grid");
+        } catch (Throwable t) {
+            return "grid";
+        }
+    }
+
+    public static int menuCols(String style) {
+        return "list".equals(style) ? 2 : "compact".equals(style) ? 6 : 5;
+    }
+
+    public static int menuRowDp(String style) {
+        return "list".equals(style) ? 54 : "compact".equals(style) ? 66 : 80;
+    }
+
+    /**
+     * 3.12: one tile of a menu over the keyboard in the chosen style. icon = the coloured icon view already made by
+     * the caller (squircle / shaped); glyph/color let the minimal style draw just the symbol.
+     */
+    public static View menuTile(Context c, Palette pal, String style, View icon, String glyph, int color, String label, boolean on, boolean strong) {
+        boolean list = "list".equals(style);
+        LinearLayout tile = new LinearLayout(c);
+        tile.setOrientation(list ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+        tile.setGravity(list ? Gravity.CENTER_VERTICAL : Gravity.CENTER);
+        GradientDrawable g = new GradientDrawable();
+        g.setCornerRadius(dp(c, list ? 18 : 20));
+        if ("circle".equals(style) || "minimal".equals(style)) g.setColor(on ? pal.primaryContainer : 0);
+        else if ("outline".equals(style)) {
+            g.setColor(on ? pal.primaryContainer : 0);
+            g.setStroke(Math.max(1, dp(c, 1.3f)), on ? pal.primary : Ui.alpha(pal.onSurface, 0x40));
+        } else {
+            g.setColor(on ? pal.primaryContainer : pal.surfaceVariant);
+            if (on) g.setStroke(dp(c, 2), pal.primary);
+        }
+        tile.setBackground(ripple(g, pal.ripple));
+        View ic = icon;
+        int size = "compact".equals(style) ? 34 : list ? 34 : "circle".equals(style) ? 46 : 44;
+        if ("minimal".equals(style) && glyph != null) {
+            ImageView iv = new ImageView(c);
+            int tint = Contrast.ensure(pal.dark ? mix(color, 0xFFFFFFFF, 30) : color, pal.surface, Contrast.ICON);
+            iv.setImageDrawable(tinted(c, glyph.startsWith("km_ic_") && res(c, "km_s_" + glyph.substring(6), "drawable") != 0 ? "km_s_" + glyph.substring(6) : glyph, tint));
+            ic = iv;
+            size = 30;
+        }
+        if (ic.getParent() instanceof ViewGroup) ((ViewGroup) ic.getParent()).removeView(ic);
+        if ("circle".equals(style) && glyph != null && !(ic instanceof ImageView)) {
+            FrameLayout f = new FrameLayout(c);
+            f.setBackground(oval(Ui.glyphSafe(color)));
+            ImageView iv = new ImageView(c);
+            iv.setImageDrawable(tinted(c, glyph.startsWith("km_ic_") && res(c, "km_s_" + glyph.substring(6), "drawable") != 0 ? "km_s_" + glyph.substring(6) : glyph, 0xFFFFFFFF));
+            int s = dp(c, size * 0.52f);
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(s, s);
+            lp.gravity = Gravity.CENTER;
+            f.addView(iv, lp);
+            ic = f;
+        }
+        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(dp(c, size), dp(c, size));
+        if (list) ilp.setMargins(dp(c, 8), 0, dp(c, 4), 0);
+        tile.addView(ic, ilp);
+        TextView l = text(c, label, list ? 13 : "compact".equals(style) ? 10.5f : 11.5f, on ? pal.onPrimaryContainer : strong ? pal.onSurface : pal.onSurfaceVariant, on || strong && list);
+        l.setSingleLine(true);
+        l.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        l.setGravity(list ? Gravity.START | Gravity.CENTER_VERTICAL : Gravity.CENTER);
+        l.setPadding(dp(c, list ? 6 : 2), list ? 0 : dp(c, 3), dp(c, 2), 0);
+        if (list) tile.addView(l, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        else tile.addView(l);
+        return tile;
     }
 
     public static GradientDrawable oval(int color) {

@@ -307,24 +307,11 @@ public final class ToolsPanel extends LinearLayout {
         java.util.List<View> tiles = new java.util.ArrayList<View>();
         for (int i = 0; i < TOOLS.length; i++) {
             final Tool t = TOOLS[i];
-            LinearLayout tile = new LinearLayout(getContext());
-            tile.setOrientation(VERTICAL);
-            tile.setGravity(Gravity.CENTER);
             boolean on = "style".equals(t.key) && style > 0 || "onehand".equals(t.key) && OneHand.mode(getContext()) != 0 || "incognito".equals(t.key) && Modern.manualIncognito(getContext());
-            android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
-            g.setColor(on ? pal.primaryContainer : pal.surfaceVariant);
-            g.setCornerRadius(dp(20));
-            if (on) g.setStroke(dp(2), pal.primary);
-            tile.setBackground(Ui.ripple(g, pal.ripple));
-            tile.addView(Ui.squircleIcon(getContext(), t.icon, t.color, 44));
             String label = "style".equals(t.key) && style > 0 ? FancyText.NAMES[style] : t.label;
             if (Lang.en() && !("style".equals(t.key) && style > 0)) label = shortEn(t.key, label);
-            TextView l = Ui.text(getContext(), label, 11.5f, on ? pal.onPrimaryContainer : pal.onSurface, on);
-            l.setSingleLine(true);
-            l.setEllipsize(TextUtils.TruncateAt.END);
-            l.setGravity(Gravity.CENTER);
-            l.setPadding(dp(2), dp(3), dp(2), 0);
-            tile.addView(l);
+            String ms = Ui.menuStyle(getContext());
+            View tile = Ui.menuTile(getContext(), pal, ms, Ui.squircleIcon(getContext(), t.icon, t.color, 44), t.icon, t.color, label, on, true);
             tile.setTag("tool:" + t.key);
             tile.setOnClickListener(new OnClickListener() {
                 @Override public void onClick(View v) {
@@ -334,7 +321,8 @@ public final class ToolsPanel extends LinearLayout {
             });
             tiles.add(tile);
         }
-        body.addView(Ui.fixedGrid(getContext(), tiles, 5, 80), new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        String ms0 = Ui.menuStyle(getContext());
+        body.addView(Ui.fixedGrid(getContext(), tiles, Ui.menuCols(ms0), Ui.menuRowDp(ms0)), new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         Lang.apply(this);
     }
 
@@ -607,10 +595,93 @@ public final class ToolsPanel extends LinearLayout {
             box.addView(iv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
             iv.setAdjustViewBounds(true);
             body.addView(box, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+            // 3.12: save the code to the gallery or send it
+            final io.nayuki.qrcodegen.QrCode fq = q;
+            final String label = text;
+            LinearLayout acts = new LinearLayout(getContext());
+            acts.setGravity(Gravity.CENTER);
+            acts.setPadding(dp(8), dp(6), dp(8), dp(4));
+            acts.addView(qrButton("km_s_download", "ذخیره در گالری", "qr_save", new OnClickListener() {
+                @Override public void onClick(View v) {
+                    android.net.Uri u = saveQr(getContext(), fq, label);
+                    android.widget.Toast.makeText(getContext(), Lang.t(u != null ? "تو گالری ذخیره شد (Pictures/KlidBoard)" : "ذخیره نشد"), android.widget.Toast.LENGTH_SHORT).show();
+                }
+            }), new LinearLayout.LayoutParams(0, dp(42), 1f));
+            View gap = new View(getContext());
+            acts.addView(gap, new LinearLayout.LayoutParams(dp(10), 1));
+            acts.addView(qrButton("km_s_share", "ارسال", "qr_share", new OnClickListener() {
+                @Override public void onClick(View v) {
+                    android.net.Uri u = saveQr(getContext(), fq, label);
+                    if (u == null) return;
+                    android.content.Intent send = new android.content.Intent(android.content.Intent.ACTION_SEND).setType("image/png")
+                            .putExtra(android.content.Intent.EXTRA_STREAM, u).addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    android.content.Intent ch = android.content.Intent.createChooser(send, Lang.t("ارسال کد QR"));
+                    ch.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+                    try {
+                        getContext().startActivity(ch);
+                        close();
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }), new LinearLayout.LayoutParams(0, dp(42), 1f));
+            body.addView(acts, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         } catch (Throwable t) {
             body.addView(hint("این متن برای کد QR خیلی بلنده."));
         }
         Lang.apply(this);
+    }
+
+    private View qrButton(String icon, String label, String tag, OnClickListener l) {
+        LinearLayout b = new LinearLayout(getContext());
+        b.setGravity(Gravity.CENTER);
+        b.setTag(tag);
+        b.setBackground(Ui.ripple(Ui.round(pal.primaryContainer, dp(21)), pal.ripple));
+        android.widget.ImageView ic = new android.widget.ImageView(getContext());
+        ic.setImageDrawable(Ui.tinted(getContext(), icon, pal.onPrimaryContainer));
+        b.addView(ic, new LinearLayout.LayoutParams(dp(20), dp(20)));
+        TextView t = Ui.text(getContext(), Lang.t(label), 13.5f, pal.onPrimaryContainer, true);
+        t.setPadding(dp(8), 0, 0, 0);
+        b.addView(t);
+        b.setOnClickListener(l);
+        return b;
+    }
+
+    /** A sharp PNG of the code (12 px a module, white border) in Pictures/KlidBoard. Null when it can't be saved. */
+    static android.net.Uri saveQr(android.content.Context c, io.nayuki.qrcodegen.QrCode q, String label) {
+        try {
+            int scale = 12, border = 4, n = q.size, sz = (n + border * 2) * scale;
+            android.graphics.Bitmap bm = android.graphics.Bitmap.createBitmap(sz, sz, android.graphics.Bitmap.Config.ARGB_8888);
+            android.graphics.Canvas cv = new android.graphics.Canvas(bm);
+            cv.drawColor(0xFFFFFFFF);
+            android.graphics.Paint p = new android.graphics.Paint();
+            p.setColor(0xFF000000);
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                    if (q.getModule(x, y)) cv.drawRect((x + border) * scale, (y + border) * scale, (x + border + 1) * scale, (y + border + 1) * scale, p);
+            String name = "QR_" + new java.text.SimpleDateFormat("yyyyMMdd_HHmmss", java.util.Locale.US).format(new java.util.Date()) + ".png";
+            android.content.ContentValues v = new android.content.ContentValues();
+            v.put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, name);
+            v.put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/png");
+            if (android.os.Build.VERSION.SDK_INT >= 29) {
+                v.put("relative_path", "Pictures/KlidBoard");
+                v.put("is_pending", 1);
+            }
+            android.content.ContentResolver cr = c.getContentResolver();
+            android.net.Uri u = cr.insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
+            if (u == null) return null;
+            java.io.OutputStream os = cr.openOutputStream(u);
+            bm.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, os);
+            os.close();
+            bm.recycle();
+            if (android.os.Build.VERSION.SDK_INT >= 29) {
+                android.content.ContentValues done = new android.content.ContentValues();
+                done.put("is_pending", 0);
+                cr.update(u, done, null, null);
+            }
+            return u;
+        } catch (Throwable t) {
+            return null;
+        }
     }
 
     // ------------------------------------------------------------------ CI hook

@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.13.0
+
+- **Readable keys on any background**: a light custom colour or photo no longer hides the key labels and icons (the contrast check now measures every layer behind the keys).
+- **QR code**: save it to the gallery (Pictures/KlidBoard) or send it straight from the panel.
+- **Emoji panel**: thin outline category icons, Telegram style.
+- **Seven calm key sounds**: Marimba, Kalimba, Soft bell, Piano, Water drop, Velvet and Soft pop.
+- **Five more styles for the Tools and Quick info menus**: circles, minimal, outlined tiles, two-column list and small 6-column tiles.
+- **Seven more Quick info icon styles**: Tonal, Gradient, Glass, Ring, Duotone, Neon and Coloured symbol.
+- **Your own category pictures**: tap a Quick info category's picture to pick another symbol (48 to choose from), another colour, or a photo from the gallery.
+- The text-shortcut suggestion strip is opaque now, and its × is clearly visible.
+
 ## 3.12.0
 
 - **New settings, built from scratch in the Mi Cloner style**: a big «Settings» title over a soft glow, one connected list of ten categories (Appearance, Smart bar, Typing & gestures, Quick info, Keyboard tools, Lock & privacy, Sound & vibration, Backup, Help, About) with large soft-tinted icons and a springy press. Every category opens one tidy page of section cards. The app follows the phone's dark mode (or pick Light / Dark under Appearance).

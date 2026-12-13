@@ -63,10 +63,40 @@ public final class ThemeGuard {
         return out;
     }
 
+    /** The backgrounds of the keyboard view and its parents, drawn outermost first. */
+    static Drawable behind(View kb) {
+        final java.util.List<Drawable> layers = new java.util.ArrayList<Drawable>();
+        View v = kb;
+        for (int i = 0; i < 6 && v != null; i++) {
+            Drawable d = v.getBackground();
+            if (d != null) layers.add(0, d);
+            if (d != null && Palette.opaque(d)) break;
+            v = v.getParent() instanceof View ? (View) v.getParent() : null;
+        }
+        if (layers.isEmpty()) return null;
+        if (layers.size() == 1) return layers.get(0);
+        return new Drawable() {
+            @Override public void draw(Canvas c) {
+                android.graphics.Rect r = getBounds();
+                for (Drawable d : layers) {
+                    android.graphics.Rect old = new android.graphics.Rect(d.getBounds());
+                    d.setBounds(r);
+                    d.draw(c);
+                    d.setBounds(old);
+                }
+            }
+            @Override public void setAlpha(int a) {}
+            @Override public void setColorFilter(android.graphics.ColorFilter f) {}
+            @Override public int getOpacity() { return android.graphics.PixelFormat.TRANSLUCENT; }
+        };
+    }
+
     static void guardKeys(View kb) {
         if (kb == null || !ContrastProbe.isKeyboardView(kb)) return;
         Palette pal = Palette.of(kb.getContext(), kb);
-        int[] st = Palette.sample(kb.getBackground(), kb.getWidth(), kb.getHeight());
+        // 3.12: a custom background colour / photo can sit on a parent of the keyboard view (the keyboard's own
+        // background is then transparent): measure every layer behind the keys, not the keyboard alone
+        int[] st = Palette.sample(behind(kb), kb.getWidth(), kb.getHeight());
         int[] bases = st == null ? new int[] {pal.surface} : st[1] == 0 ? new int[] {st[0]} : new int[] {st[0], st[2], st[3]};
         Drawable normal = (Drawable) ContrastProbe.get(kb, "az");
         Drawable func = (Drawable) ContrastProbe.get(kb, "aN");

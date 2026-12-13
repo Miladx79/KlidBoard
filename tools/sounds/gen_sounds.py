@@ -62,6 +62,72 @@ def mech(f, dur):
         out.append(a * (0.7 * nz[i] + 0.6 * math.sin(2 * math.pi * f * 1.6 * t)))
     return out
 
+# 3.12: calm, pleasant packs (gentle attacks, soft decays, musical notes)
+def partials(f, dur, parts, decay, attack=0.003, vol=1.0):
+    n = int(SR * dur)
+    out = []
+    for i in range(n):
+        t = i / SR
+        a = (t / attack if t < attack else 1.0)
+        v = sum(amp * math.sin(2 * math.pi * f * mul * t) * math.exp(-t / (decay * dk)) for mul, amp, dk in parts)
+        out.append(a * v * vol)
+    # tiny fade-out so it never clicks at the end
+    fade = int(SR * 0.008)
+    for i in range(fade):
+        out[-1 - i] *= i / fade
+    return out
+
+def marimba(f, dur): return partials(f, dur, [(1, 1.0, 1.0), (4.0, 0.25, 0.25), (10.0, 0.05, 0.08)], dur / 3.2, 0.002)
+def kalimba(f, dur): return partials(f, dur, [(1, 1.0, 1.0), (5.4, 0.18, 0.3), (2.0, 0.12, 0.6)], dur / 3.0, 0.0015)
+def bell(f, dur): return partials(f, dur, [(1, 0.8, 1.0), (2.76, 0.35, 0.6), (5.4, 0.18, 0.35), (8.9, 0.06, 0.2)], dur / 3.5, 0.002)
+def piano(f, dur): return partials(f, dur, [(1, 1.0, 1.0), (2, 0.45, 0.7), (3, 0.2, 0.5), (4, 0.08, 0.35)], dur / 3.4, 0.004)
+
+def drop(f, dur):
+    n = int(SR * dur)
+    out, ph = [], 0.0
+    for i in range(n):
+        t = i / SR
+        fr = f * (0.55 + 1.1 * (t / dur) ** 0.6)
+        ph += 2 * math.pi * fr / SR
+        out.append(env(t, 0.002, dur / 3.5) * math.sin(ph))
+    return out
+
+def velvet(f, dur):
+    # a muffled, low thump: low-passed noise + a soft low sine
+    n = int(SR * dur)
+    nz, lp, out = noise_hp(n), 0.0, []
+    for i in range(n):
+        t = i / SR
+        lp += 0.08 * (nz[i] - lp)
+        out.append(env(t, 0.0015, dur / 6) * (1.6 * lp + 0.5 * math.sin(2 * math.pi * f * 0.12 * t)))
+    return out
+
+def popsoft(f, dur):
+    n = int(SR * dur)
+    out, ph = [], 0.0
+    for i in range(n):
+        t = i / SR
+        fr = f * 0.45 * math.exp(-t / 0.02) + f * 0.18
+        ph += 2 * math.pi * fr / SR
+        out.append(env(t, 0.0015, dur / 4) * math.sin(ph))
+    return out
+
+CALM = {
+    # name: (fn, key, del, ret, space) frequencies – pentatonic so any mix sounds nice
+    'marimba': (marimba, 1046.5, 784.0, 523.25, 659.25, 0.16),
+    'kalimba': (kalimba, 1174.7, 880.0, 587.3, 740.0, 0.18),
+    'bell': (bell, 1568.0, 1174.7, 784.0, 987.8, 0.2),
+    'piano': (piano, 880.0, 659.25, 440.0, 554.4, 0.16),
+    'drop': (drop, 1400, 1100, 800, 950, 0.08),
+    'velvet': (velvet, 900, 800, 650, 700, 0.06),
+    'popsoft': (popsoft, 1300, 1050, 800, 900, 0.07),
+}
+for name, (fn, fk, fd, fr, fs, dur) in CALM.items():
+    write(f'km_snd_{name}_key', [x * 0.85 for x in fn(fk, dur)])
+    write(f'km_snd_{name}_del', fn(fd, dur))
+    write(f'km_snd_{name}_ret', fn(fr, dur * 1.25))
+    write(f'km_snd_{name}_space', fn(fs, dur * 1.05))
+
 PACKS = {'soft': (soft, 1900), 'click': (click, 2600), 'typewriter': (typewriter, 1500), 'bubble': (bubble, 1700), 'wood': (wood, 1500), 'mech': (mech, 2100)}
 for name, (fn, f) in PACKS.items():
     write(f'km_snd_{name}_key', fn(f, 0.06))

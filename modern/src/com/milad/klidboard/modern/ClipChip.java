@@ -172,7 +172,7 @@ public final class ClipChip extends LinearLayout {
         addView(hs, new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
         ImageView x = new ImageView(ims);
         x.setScaleType(ImageView.ScaleType.CENTER);
-        x.setImageDrawable(Ui.tinted(ims, "km_ic_close", pal.onSurfaceVariant));
+        x.setImageDrawable(Ui.tinted(ims, "km_ic_close", Contrast.ensure(pal.onSurface, pal.surface, 4.5)));
         x.setBackground(pal.clear(ims, 18));
         x.setTag("clipchip_close");
         x.setOnClickListener(new OnClickListener() {

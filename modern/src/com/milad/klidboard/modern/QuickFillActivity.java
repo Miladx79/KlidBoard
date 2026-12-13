@@ -12,6 +12,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -122,7 +123,21 @@ public class QuickFillActivity extends Activity {
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
         head.setPadding(dp(4), dp(6), dp(4), dp(14));
-        head.addView(Ui.squircleIcon(this, c.icon, c.color, 48));
+        // 3.12: tap the category picture to change it (another symbol, colour, or a photo)
+        FrameLayout pic = new FrameLayout(this);
+        pic.addView(Ui.shapedIcon(this, c.shape, c.icon, c.color, 48, dark), new FrameLayout.LayoutParams(dp(48), dp(48)));
+        ImageView pen = new ImageView(this);
+        pen.setImageDrawable(Ui.tinted(this, "km_s_edit", 0xFFFFFFFF));
+        pen.setPadding(dp(3), dp(3), dp(3), dp(3));
+        pen.setBackground(Ui.oval(primary));
+        FrameLayout.LayoutParams pl = new FrameLayout.LayoutParams(dp(20), dp(20));
+        pl.gravity = Gravity.BOTTOM | Gravity.END;
+        pic.addView(pen, pl);
+        pic.setTag("qf_cat_pic");
+        pic.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { pickCatPicture(c); }
+        });
+        head.addView(pic, new LinearLayout.LayoutParams(dp(52), dp(52)));
         TextView ht = Ui.text(this, editMode ? Lang.t("≡ رو نگه دار و بکش تا جابه‌جا بشه. 📌 مورد رو بالای لیست و توی منوی اول کیبورد سنجاق می‌کنه.")
                 : Lang.f("هر چندتا %s که بخوای اضافه کن و براش یه اسم بذار.", c.label), 13.5f, variant, false);
         ht.setPadding(dp(12), 0, 0, 0);
@@ -466,6 +481,141 @@ public class QuickFillActivity extends Activity {
      * 3.10.0 icon picker: search box, one tab per kind (apps, mail providers, exchanges, coins, banks, symbols…),
      * a lazy grid, and «from gallery» to cut a round icon out of your own photo.
      */
+    static final String[] CAT_GLYPHS = {"km_ic_mail", "km_s_alternate_email", "km_s_inbox", "km_s_contact_mail", "km_s_forward_to_inbox", "km_s_send",
+            "km_ic_password", "km_s_key", "km_s_password", "km_s_vpn_key", "km_s_lock", "km_s_fingerprint", "km_s_shield", "km_s_shield_lock",
+            "km_ic_card", "km_s_credit_card", "km_s_wallet", "km_s_payments", "km_s_savings", "km_s_attach_money", "km_s_account_balance",
+            "km_s_currency_bitcoin", "km_s_token", "km_s_diamond", "km_ic_call", "km_s_smartphone", "km_s_contact_phone",
+            "km_ic_home", "km_s_apartment", "km_s_location_on", "km_s_local_post_office", "km_s_markunread_mailbox",
+            "km_ic_person", "km_s_face", "km_s_account_circle", "km_s_badge", "km_s_id_card", "km_s_work", "km_s_school",
+            "km_s_star", "km_s_favorite", "km_s_pets", "km_s_language", "km_s_link", "km_s_note", "km_s_rocket", "km_s_bolt", "km_s_more_horiz"};
+    static final int[] CAT_COLORS = {0xFF2E4AA8, 0xFF2F80ED, 0xFF0EA5E9, 0xFF14A39A, 0xFF00B686, 0xFF7CB342, 0xFFF0A43A, 0xFFFF6D3A,
+            0xFFE5484D, 0xFFE5487F, 0xFF7C4DFF, 0xFF9C27B0, 0xFF795548, 0xFF64748B, 0xFF263238};
+
+    /** 3.12: the category's picture – a symbol from a set, its colour, a photo from the gallery, or back to default. */
+    void pickCatPicture(final QuickFill.Cat c) {
+        final android.content.SharedPreferences sp = android.preference.PreferenceManager.getDefaultSharedPreferences(this);
+        final android.app.Dialog d = new android.app.Dialog(this);
+        d.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(16), dp(18), dp(16), dp(14));
+        box.setBackground(Ui.round(Ios.bg(this), dp(28)));
+        box.setTag("qf_cat_picker");
+        box.addView(Ui.text(this, Lang.f("تصویر «%s»", c.label), 18, onSurface, true));
+        // actions: gallery / default
+        LinearLayout acts = new LinearLayout(this);
+        acts.setPadding(0, dp(12), 0, dp(6));
+        String[][] a = {{"img", "از گالری", "km_s_photo_library"}, {"def", "پیش‌فرض", "km_s_restore"}};
+        for (final String[] x : a) {
+            TextView t = Ui.text(this, Lang.t(x[1]), 14, Ui.color(this, "km_on_primary_container", 0xFF0E1C57), true);
+            t.setGravity(Gravity.CENTER);
+            t.setCompoundDrawablesRelativeWithIntrinsicBounds(Ui.tinted(this, x[2], Ui.color(this, "km_on_primary_container", 0xFF0E1C57)), null, null, null);
+            t.setCompoundDrawablePadding(dp(6));
+            t.setPadding(dp(14), 0, dp(14), 0);
+            t.setTag("qf_catpic:" + x[0]);
+            t.setBackground(Ui.ripple(Ui.round(Ui.color(this, "km_primary_container", 0xFFDCE2FF), dp(20)), Ui.alpha(primary, 0x33)));
+            t.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    d.dismiss();
+                    if ("img".equals(x[0])) {
+                        pickImage(new Brands.Pick() {
+                            @Override public void picked(String id) {
+                                sp.edit().putString("km_qcat_icon_" + c.id, id).apply();
+                                QuickFill.overrides(QuickFillActivity.this);
+                                showCat(c);
+                            }
+                        });
+                    } else {
+                        sp.edit().remove("km_qcat_icon_" + c.id).remove("km_qcat_color_" + c.id).apply();
+                        QuickFill.overrides(QuickFillActivity.this);
+                        showCat(c);
+                    }
+                }
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(42), 1f);
+            lp.setMargins(dp(3), 0, dp(3), 0);
+            acts.addView(t, lp);
+        }
+        box.addView(acts);
+        // colours
+        TextView ct = Ui.text(this, Lang.t("رنگ"), 14, onSurface, true);
+        ct.setPadding(dp(4), dp(8), dp(4), dp(4));
+        box.addView(ct);
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        LinearLayout sw = new LinearLayout(this);
+        sw.setPadding(0, dp(4), 0, dp(6));
+        for (final int col : CAT_COLORS) {
+            FrameLayout f = new FrameLayout(this);
+            f.setBackground(Ui.oval(col));
+            if ((col | 0xFF000000) == (c.color | 0xFF000000)) {
+                ImageView ck = new ImageView(this);
+                ck.setImageDrawable(Ui.tinted(this, "km_s_check", 0xFFFFFFFF));
+                f.addView(ck, Ios.center(dp(20), dp(20)));
+            }
+            f.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    sp.edit().putInt("km_qcat_color_" + c.id, col).apply();
+                    QuickFill.overrides(QuickFillActivity.this);
+                    d.dismiss();
+                    showCat(c);
+                    pickCatPicture(c);
+                }
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(36), dp(36));
+            lp.setMargins(dp(4), 0, dp(4), 0);
+            sw.addView(f, lp);
+        }
+        hs.addView(sw);
+        box.addView(hs);
+        // symbols in the current icon style
+        TextView gt = Ui.text(this, Lang.t("نماد"), 14, onSurface, true);
+        gt.setPadding(dp(4), dp(8), dp(4), dp(4));
+        box.addView(gt);
+        android.widget.GridView grid = new android.widget.GridView(this);
+        grid.setNumColumns(6);
+        grid.setVerticalSpacing(dp(6));
+        grid.setSelector(new android.graphics.drawable.ColorDrawable(0));
+        grid.setTag("qf_cat_glyphs");
+        final String style = Ui.iconStyle(this);
+        grid.setAdapter(new android.widget.BaseAdapter() {
+            @Override public int getCount() { return CAT_GLYPHS.length; }
+            @Override public Object getItem(int i) { return CAT_GLYPHS[i]; }
+            @Override public long getItemId(int i) { return i; }
+            @Override public View getView(int i, View cv, ViewGroup parent) {
+                FrameLayout cell = new FrameLayout(QuickFillActivity.this);
+                cell.setPadding(dp(3), dp(3), dp(3), dp(3));
+                boolean sel = CAT_GLYPHS[i].equals(c.icon);
+                cell.setBackground(Ui.round(sel ? Ui.alpha(primary, 0x33) : 0, dp(14)));
+                View ic = Ui.styledIcon(QuickFillActivity.this, style, c.shape, CAT_GLYPHS[i], c.color, 40, dark);
+                cell.addView(ic, Ios.center(dp(40), dp(40)));
+                cell.setLayoutParams(new android.widget.AbsListView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(50)));
+                return cell;
+            }
+        });
+        grid.setOnItemClickListener(new android.widget.AdapterView.OnItemClickListener() {
+            @Override public void onItemClick(android.widget.AdapterView<?> p, View v, int i, long id) {
+                sp.edit().putString("km_qcat_icon_" + c.id, CAT_GLYPHS[i]).apply();
+                QuickFill.overrides(QuickFillActivity.this);
+                d.dismiss();
+                showCat(c);
+            }
+        });
+        box.addView(grid, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(230)));
+        d.setContentView(box);
+        android.view.Window w = d.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
+            w.getDecorView().setPadding(dp(16), 0, dp(16), 0);
+            w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
+        d.show();
+        Lang.dialog(d);
+        sCatPicker = new java.lang.ref.WeakReference<android.app.Dialog>(d);
+    }
+
+    static java.lang.ref.WeakReference<android.app.Dialog> sCatPicker = new java.lang.ref.WeakReference<android.app.Dialog>(null);
+
     void pickIcon(final QuickFill.Cat c, final String current, final Brands.Pick done) {
         final android.app.Dialog[] dlg = new android.app.Dialog[1];
         LinearLayout col = new LinearLayout(this);
@@ -730,7 +880,7 @@ public class QuickFillActivity extends Activity {
             chip.setBackground(g);
             ImageView ic = new ImageView(this);
             int chipBg = on ? Contrast.over(Ui.alpha(c.color, 0x55), 0xFF22252E) : 0xFF30343F;
-            ic.setImageDrawable(Ui.tinted(this, c.icon, on ? 0xFFFFFFFF : Contrast.ensureIcon(c.color, chipBg)));
+            ic.setImageDrawable(Ui.tinted(this, c.icon.startsWith("img:") ? c.defIcon : c.icon, on ? 0xFFFFFFFF : Contrast.ensureIcon(c.color, chipBg)));
             chip.addView(ic, new LinearLayout.LayoutParams(dp(16), dp(16)));
             TextView t = Ui.text(this, c.label, 11.5f, Contrast.ensureText(on ? 0xFFFFFFFF : (empty ? 0x99FFFFFF : 0xE6FFFFFF), chipBg), on);
             t.setSingleLine(true);

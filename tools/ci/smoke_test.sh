@@ -630,6 +630,11 @@ tb0 "pref:km_icon_pack=r" 1; tb0 "pref:km_icon_color=auto" 1
 # 3.12 fixed-size panels over the keyboard
 tb0 tools 2; shot v312_tools_grid; tb0 close 2
 tb0 quick 2; shot v312_quick_grid; tb0 close 2
+for S in circle minimal outline list compact; do tb0 "pref:km_tools_style=$S" 1; tb0 tools 2; shot v312_ts_${S}_tools; tb0 close 1; tb0 quick 2; shot v312_ts_${S}_quick; tb0 close 1; done
+tb0 "pref:km_tools_style=grid" 1
+for QS in tonal gradient glass ring duotone neon plain; do tb0 "pref:km_qi_icon_style=$QS" 1; tb0 quick 2; shot v312_qs_$QS; tb0 close 1; done
+tb0 "pref:km_qi_icon_style=squircle" 1
+tb0 emoji 3; shot v312_emoji_tabs; tb0 close 1
 tb0 "type: 2026/12/13" 1; tb0 barrun:digits 1; tb0 fieldtext 1
 tb0 "type: https://github.com/Miladx79/KlidBoard" 1; tb0 barrun:qr 2; shot v311_qr; tb0 close 1
 tb0 barx: 1
@@ -641,6 +646,15 @@ tb0 kb:1 2; shot v311_br_after_en; tb0 kb:0 1
 tb0 "brset:shift=150,del=150" 1; adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input tap $FX $FY; sleep 2; shot v311_br_row4
 adb logcat -d -s KBTEST:I | grep -E "qfnat|qfotp|barrun|fieldtext|shortcut|brstate" > "$V311" || true
 adb shell input keyevent KEYCODE_HOME; sleep 1
+# ---- 3.12: plain white background colour must keep the keys readable ----
+adb exec-out run-as $PKG cat $PREFS > /tmp/cur.xml 2>/dev/null || true
+python3 tools/ci/setpref.py /tmp/cur.xml /tmp/new.xml bg_type_e=int:3 bg_colorcount=int:1 bg_color_var_0=int:-1 bg_change=boolean:true
+adb push /tmp/new.xml /data/local/tmp/kp.xml >/dev/null; adb shell "cat /data/local/tmp/kp.xml | run-as $PKG sh -c 'cat > $PREFS'"; adb shell am force-stop $PKG
+adb shell am start -W -n $PKG/.modern.BgStudio >/dev/null; sleep 3; adb shell input tap $(px 0.5 0.14); sleep 3; shot v312_bg_white
+adb shell input keyevent KEYCODE_BACK; sleep 1
+adb exec-out run-as $PKG cat $PREFS > /tmp/cur.xml 2>/dev/null || true
+python3 tools/ci/setpref.py /tmp/cur.xml /tmp/new.xml bg_type_e=int:0 bg_change=boolean:true
+adb push /tmp/new.xml /data/local/tmp/kp.xml >/dev/null; adb shell "cat /data/local/tmp/kp.xml | run-as $PKG sh -c 'cat > $PREFS'"; adb shell am force-stop $PKG
 # ---- 3.12: Mi Cloner style pages, night and day ----
 for M in dark light; do
   tb0 uimode:$M 1

@@ -33,8 +33,12 @@ public final class QuickFill {
 
     /** id, label, icon, colour index, shape index, hint for the value, secret */
     public static final class Cat {
-        public final String id, label, icon, hint;
-        public final int color;
+        public final String id, label, hint;
+        /** 3.12: the user can pick another symbol, colour or a photo for a category (prefs km_qcat_icon_/km_qcat_color_). */
+        public String icon;
+        public int color;
+        public final String defIcon;
+        public final int defColor;
         public final String shape;
         public final boolean secret;
 
@@ -43,6 +47,8 @@ public final class QuickFill {
             this.label = label;
             this.icon = icon;
             this.color = color;
+            this.defIcon = icon;
+            this.defColor = color;
             this.shape = shape;
             this.hint = hint;
             this.secret = secret;
@@ -65,7 +71,21 @@ public final class QuickFill {
     };
 
     /** Categories in the user's order; hidden ones only when includeHidden. */
+    /** Applies the user's own symbol / colour / photo for each category. */
+    public static void overrides(Context c) {
+        try {
+            android.content.SharedPreferences sp = android.preference.PreferenceManager.getDefaultSharedPreferences(c);
+            for (Cat x : CATS) {
+                String ic = sp.getString("km_qcat_icon_" + x.id, "");
+                x.icon = ic.length() > 0 ? ic : x.defIcon;
+                x.color = sp.getInt("km_qcat_color_" + x.id, x.defColor);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     public static java.util.List<Cat> ordered(Context c, boolean includeHidden) {
+        overrides(c);
         android.content.SharedPreferences sp = android.preference.PreferenceManager.getDefaultSharedPreferences(c);
         String o = sp.getString("km_qf_order", "");
         java.util.List<String> hidden = java.util.Arrays.asList(sp.getString("km_qf_hidden", "").split(","));

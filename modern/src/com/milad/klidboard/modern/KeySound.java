@@ -14,8 +14,8 @@ public final class KeySound {
     private KeySound() {}
 
     public static final String PREF = "km_sound_pack", VOL = "km_sound_vol";
-    public static final String[] PACKS = {"system", "soft", "click", "typewriter", "bubble", "wood", "mech"};
-    public static final String[] NAMES = {"صدای گوشی", "نرم", "کلیک", "ماشین‌تحریر", "حباب", "چوبی", "مکانیکی"};
+    public static final String[] PACKS = {"system", "marimba", "kalimba", "bell", "piano", "drop", "velvet", "popsoft", "soft", "click", "typewriter", "bubble", "wood", "mech"};
+    public static final String[] NAMES = {"صدای گوشی", "ماریمبا (آروم)", "کالیمبا", "زنگوله‌ی ملایم", "پیانو", "قطره‌ی آب", "مخملی (خفه و نرم)", "پاپ نرم", "نرم", "کلیک", "ماشین‌تحریر", "حباب", "چوبی", "مکانیکی"};
 
     private static SoundPool sPool;
     private static final HashMap<String, Integer> sIds = new HashMap<String, Integer>();
