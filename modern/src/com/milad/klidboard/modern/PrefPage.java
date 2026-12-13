@@ -175,7 +175,7 @@ public class PrefPage extends Activity {
         for (int i = 0; i < KeySound.PACKS.length; i++) {
             final String pk = KeySound.PACKS[i];
             ImageView ck = new ImageView(this);
-            ck.setImageDrawable(pk.equals(curPack) ? Ui.tinted(this, "km_s_check", Ios.TEAL) : null);
+            ck.setImageDrawable(pk.equals(curPack) ? Ui.tinted(this, "km_s_check", Ios.accent(this)) : null);
             ck.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(this, 24), Ui.dp(this, 24)));
             Ios.row(g, null, 0, KeySound.NAMES[i], null, ck, new View.OnClickListener() {
                 @Override public void onClick(View v) {
@@ -349,7 +349,7 @@ public class PrefPage extends Activity {
                     row.addView(card, lp);
                 } else {
                     ImageView ck = new ImageView(a);
-                    ck.setImageDrawable(sel ? Ui.tinted(a, "km_s_check", Ios.TEAL) : null);
+                    ck.setImageDrawable(sel ? Ui.tinted(a, "km_s_check", Ios.accent(a)) : null);
                     Ios.row(box, null, 0, e[i], null, ck, pick);
                     ck.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(a, 24), Ui.dp(a, 24)));
                 }
