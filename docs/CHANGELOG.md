@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.14.0
+
+- **New voice typing page** (the mic key): your words appear live in the text field, a mic that pulses with your voice, 8 languages (Persian first), continuous mode, offline recognition on Android 12+, and a one-tap switch to Google voice typing when the phone has no speech service.
+- **Voice commands** in Persian and English: «نقطه», «ویرگول», «علامت سوال», «خط بعد», «پاک کن» (last phrase), «همه رو پاک کن», «بفرست», «تمام», and emoji by voice («شکلک خنده» → 😂).
+- **New clipboard page** (smart bar clipboard button): cards in two columns, pin items so they stay forever, filters for links and numbers/codes, long-press to pin / copy / delete, «Clear» keeps pinned items, and optional auto-clear after 1 hour, 1 day or 7 days.
+- **Finglish → Persian**: type "salam chetori", get «سلام چطوری» (tools menu, or "Finglish" as the translate source; works offline with a simpler converter).
+- **Translate everywhere**: select text in any app and choose «ترجمه (Klid)» or «فینگلیش به فارسی (Klid)» from the selection menu — translation in a sheet with copy, read aloud and replace.
+- **Translate bar extras**: translate what you copied, read the translation aloud, copy it, and see the other meanings of a single word grouped by part of speech.
+- **Copied a message in another language?** The paste chip now offers «ترجمه» right away.
+- Help page updated with all of the above; both new pages can be switched back to the classic ones in settings.
+
 ## 3.13.0
 
 - **Readable keys on any background**: a light custom colour or photo no longer hides the key labels and icons (the contrast check now measures every layer behind the keys).
