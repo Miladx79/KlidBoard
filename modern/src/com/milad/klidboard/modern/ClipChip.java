@@ -169,6 +169,8 @@ public final class ClipChip extends LinearLayout {
         hs.addView(row);
         row.addView(chip(text, true));
         for (String p : parts(text)) row.addView(chip(p, false));
+        // 3.14: a message in another language (or Finglish) → translate it right here
+        if (foreign(text)) row.addView(translateChip(text));
         addView(hs, new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
         ImageView x = new ImageView(ims);
         x.setScaleType(ImageView.ScaleType.CENTER);
@@ -183,6 +185,49 @@ public final class ClipChip extends LinearLayout {
         addView(x, new LayoutParams(dp(38), dp(38)));
         postDelayed(timeout, WINDOW_MS);
         Lang.apply(this);
+    }
+
+    /** Mostly letters that are not Persian/Arabic script (and more than one word, or a long word). */
+    static boolean foreign(String t) {
+        int latin = 0, fa = 0, other = 0;
+        for (int i = 0; i < t.length(); i++) {
+            char ch = t.charAt(i);
+            if (!Character.isLetter(ch)) continue;
+            if (ch >= 0x0600 && ch <= 0x06FF || ch >= 0xFB50 && ch <= 0xFEFF) fa++;
+            else if (ch < 0x0250) latin++;
+            else other++;
+        }
+        int letters = latin + fa + other;
+        return letters >= 4 && fa * 3 < letters && !t.trim().matches("(?is)(https?://|www\\.)\\S+") && !t.contains("@");
+    }
+
+    private View translateChip(final String value) {
+        LinearLayout c = new LinearLayout(getContext());
+        c.setGravity(Gravity.CENTER_VERTICAL);
+        c.setPadding(dp(10), 0, dp(12), 0);
+        c.setBackground(Ui.ripple(Ui.round(pal.surfaceVariant, dp(17)), pal.ripple));
+        ImageView ic = new ImageView(getContext());
+        ic.setImageDrawable(Ui.tinted(getContext(), "km_s_translate", pal.onSurface));
+        c.addView(ic, new LayoutParams(dp(18), dp(18)));
+        TextView t = Ui.text(getContext(), Lang.t("ترجمه"), 13.5f, pal.onSurface, true);
+        t.setPadding(dp(6), 0, 0, 0);
+        c.addView(t);
+        c.setTag("clipchip_translate");
+        c.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                close(true);
+                TranslateBar tb = TranslateBar.open(ims);
+                if (tb != null) {
+                    if ("fng".equals(tb.from)) tb.from = "auto";
+                    tb.fromClipboard();
+                }
+            }
+        });
+        LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(34));
+        lp.setMargins(dp(3), 0, dp(3), 0);
+        c.setLayoutParams(lp);
+        return c;
     }
 
     private View chip(final String value, boolean main) {

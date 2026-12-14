@@ -1280,3 +1280,9 @@ One UI (سامسونگ)	One UI (Samsung)
 زبان متن: %s	Text language: %s
 جایگزین کن	Replace
 بستن	Close
+متن‌های کپی‌شده به‌صورت کارت میان؛ نگه دار تا سنجاق، کپی یا حذف کنی. لینک‌ها و عددها فیلتر جدا دارن.	Copied texts show as cards; long-press to pin, copy or delete. Links and numbers have their own filters.
+متن رو بنویس، ترجمه‌ش همون‌جا بالای کیبورد میاد. «متن کپی‌شده» پیامی که کپی کردی رو ترجمه می‌کنه، «بخوان» بلند می‌خونه‌ش، یه کلمه هم معنی‌هاش رو نشون می‌ده.	Type the text and its translation shows above the keyboard. “Copied text” translates a message you copied, “Read aloud” speaks it, and a single word shows its meanings.
+salam chetori رو بنویس، «سلام چطوری» تحویل بگیر. از منوی ابزار یا زبان مبدأ «فینگلیش».	Type “salam chetori”, get «سلام چطوری». From the tools menu or the “Finglish” source language.
+ترجمه توی هر برنامه	Translate in any app
+هر متنی رو تو هر برنامه‌ای انتخاب کن، از منوی بالاش «ترجمه (Klid)» یا «فینگلیش به فارسی (Klid)» رو بزن.	Select any text in any app and pick “ترجمه (Klid)” or “فینگلیش به فارسی (Klid)” from its menu.
+دکمه‌ی میکروفون: حرف بزن، متن زنده تایپ می‌شه. بگو «نقطه»، «ویرگول»، «علامت سوال»، «خط بعد»، «پاک کن»، «بفرست»، «تمام» یا «شکلک خنده».	The mic key: speak and the text types live. Say “period”, “comma”, “question mark”, “new line”, “delete”, “send”, “stop” or “laughing emoji”.
