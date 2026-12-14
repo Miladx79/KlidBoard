@@ -36,6 +36,8 @@ final class InfoPanel extends LinearLayout {
         }
         ToolsPanel.closeIfOpen();
         SavedPanel.closeIfOpen();
+        ClipPanel.closeIfOpen();
+        VoicePanel.closeIfOpen();
         InfoPanel p = new InfoPanel(ims, frame, Palette.get(ims));
         p.setTag(TAG);
         frame.addView(p, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));

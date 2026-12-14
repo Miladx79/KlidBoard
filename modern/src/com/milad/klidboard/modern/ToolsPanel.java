@@ -58,6 +58,8 @@ public final class ToolsPanel extends LinearLayout {
     }
 
     private static ToolsPanel show(InputMethodService ims, FrameLayout frame, String page) {
+        ClipPanel.closeIfOpen();
+        VoicePanel.closeIfOpen();
         ToolsPanel p = new ToolsPanel(ims, frame, Palette.get(ims));
         p.setTag(TAG);
         frame.addView(p, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));

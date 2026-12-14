@@ -48,6 +48,8 @@ public final class SavedPanel extends LinearLayout {
         }
         ToolsPanel.closeIfOpen();
         InfoPanel.closeIfOpen();
+        ClipPanel.closeIfOpen();
+        VoicePanel.closeIfOpen();
         SavedPanel p = new SavedPanel(ims, frame, Palette.get(ims));
         p.setTag(TAG);
         frame.addView(p, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));

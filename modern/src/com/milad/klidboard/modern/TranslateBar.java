@@ -108,6 +108,8 @@ public final class TranslateBar extends LinearLayout {
             ToolsPanel.closeIfOpen();
             InfoPanel.closeIfOpen();
             SavedPanel.closeIfOpen();
+            ClipPanel.closeIfOpen();
+            VoicePanel.closeIfOpen();
         } catch (Throwable ignored) {
         }
         // a composing word (multi-tap layouts) is finished in the app before keys are taken over
@@ -421,6 +423,8 @@ public final class TranslateBar extends LinearLayout {
             String s = t.toString();
             if (s.length() > MAX_CHARS) s = s.substring(0, MAX_CHARS);
             if ("fng".equals(from) && !s.matches("(?s).*[A-Za-z].*")) from = "auto";
+            // a message in another language is read in Persian (the user's language)
+            if (!"fng".equals(from) && !Lang.en() && ClipChip.foreign(s)) { to = "fa"; if ("fa".equals(from)) from = "auto"; }
             Editable e = box.getEditableText();
             e.replace(0, e.length(), s);
             Selection.setSelection(e, e.length());

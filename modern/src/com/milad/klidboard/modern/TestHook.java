@@ -603,6 +603,8 @@ final class TestHook {
         TranslateBar.close();
         InfoPanel.closeIfOpen();
         SavedPanel.closeIfOpen();
+        ClipPanel.closeIfOpen();
+        VoicePanel.closeIfOpen();
         if (kb == null) return;
         Class<?> c = kb.getClass();
         while (c != null) {

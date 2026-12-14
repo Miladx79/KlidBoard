@@ -162,6 +162,11 @@ public final class Modern {
     public static void onKeyboardShown(InputMethodService ims, View kb) {
         TestHook.attach(ims, kb);
         try {
+            ClipPanel.closeIfOpen();
+            VoicePanel.closeIfOpen();
+        } catch (Throwable ignored) {
+        }
+        try {
             AppLock.onKeyboardShown(ims);
         } catch (Throwable ignored) {
         }
