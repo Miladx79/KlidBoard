@@ -42,6 +42,10 @@ Made by **Milad** ([@Miladx79](https://github.com/Miladx79))
 - **Bank, card and coin badges**: the bank is detected from the card number or Sheba (37 Iranian banks), Visa / Mastercard / PayPal and other wallets for international users, and 56 Binance coins detected from the wallet address or its name; or pick the icon yourself
 - **Quick Info icon styles**: rounded, circle, shapes, pastel, outline, sunset or plain
 - **Live translation** while you type, inside the keyboard (on demand, the only feature that uses the internet)
+- **Translate in any app**: select text anywhere and pick «ترجمه (Klid)» from the selection menu; translate what you copied, hear it read aloud, see a word's other meanings
+- **Finglish → Persian**: "salam chetori" becomes «سلام چطوری»
+- **Voice typing** with live text, 8 languages, continuous and offline modes, and voice commands (punctuation, delete, send, emoji)
+- **Clipboard page**: pinned items, link and number filters, auto-clear
 - **Today's date** in Solar Hijri, Gregorian or lunar Hijri, long or numeric, with the time
 - **Text styles**: 28 writing styles applied while you type and 38 beautifier styles for selected text, including Persian ones
 - One-handed mode, smart paste chip for codes / links / numbers you just copied, manual incognito
@@ -53,7 +57,7 @@ Made by **Milad** ([@Miladx79](https://github.com/Miladx79))
 <p align="center"><img src="docs/screenshots/skins.png" width="92%"></p>
 
 ### Privacy & security
-- **No data leaves the phone**: the internet is used only for translation when you ask for it and for the optional update check against GitHub; no analytics, no reports
+- **No data leaves the phone**: the internet is used only for translation / Finglish when you ask for it and for the optional update check against GitHub; no analytics, no reports
 - **In-app updates** (Settings → About & updates); an update installs only if its signature matches the official build
 - No ads, no Pushe, no Firebase, no trackers
 - **Automatic incognito** in password fields and private browser tabs, plus a manual switch
