@@ -98,6 +98,13 @@ public class TextActionActivity extends Activity {
             hs.setHorizontalScrollBarEnabled(false);
             targets = new LinearLayout(this);
             hs.addView(targets);
+            final HorizontalScrollView fhs = hs;
+            hs.post(new Runnable() {
+                @Override public void run() {
+                    View sel = targets.findViewWithTag("ta:to:" + to);
+                    if (sel != null) fhs.scrollTo(Math.max(0, sel.getLeft() - (fhs.getWidth() - sel.getWidth()) / 2), 0);
+                }
+            });
             card.addView(hs, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(40)));
             showTargets();
         }
@@ -202,7 +209,8 @@ public class TextActionActivity extends Activity {
                     final String base = tr;
                     ClassicTools.meanings(src, "auto", to, new ClassicTools.Done() {
                         @Override public void ok(String m, String d) {
-                            if (!isFinishing() && base.equals(result)) out.setText(base + "\n\n" + m);
+                            String only = m.replaceAll("(?m)^[^:\\n]*: ", "").trim();
+                            if (!isFinishing() && base.equals(result) && !only.equalsIgnoreCase(base.trim())) out.setText(base + "\n\n" + m);
                         }
 
                         @Override public void fail(String why) {}

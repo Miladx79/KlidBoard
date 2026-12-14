@@ -251,8 +251,21 @@ public final class TranslateBar extends LinearLayout {
         sl.setMargins(dp(2), dp(2), dp(2), dp(2));
         LayoutParams xl = new LayoutParams(dp(40), ViewGroup.LayoutParams.MATCH_PARENT);
         // the app is not RTL-enabled: Persian order (right to left) is laid out by hand
+        ImageView clipBtn = new ImageView(ims);
+        clipBtn.setScaleType(ImageView.ScaleType.CENTER);
+        clipBtn.setBackground(pal.clear(ims, 18));
+        clipBtn.setImageDrawable(Ui.tinted(ims, "km_s_content_paste_go", pal.onSurface));
+        clipBtn.setContentDescription(Lang.t("ترجمه‌ی متن کپی‌شده"));
+        clipBtn.setTag("tr:clip");
+        clipBtn.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                tap(v);
+                fromClipboard();
+            }
+        });
         if (fa) {
             langs.addView(closeBtn, xl);
+            langs.addView(clipBtn, new LayoutParams(xl));
             langs.addView(toChip, cl);
             langs.addView(swap, sl);
             langs.addView(fromChip, new LayoutParams(cl));
@@ -260,6 +273,7 @@ public final class TranslateBar extends LinearLayout {
             langs.addView(fromChip, cl);
             langs.addView(swap, sl);
             langs.addView(toChip, new LayoutParams(cl));
+            langs.addView(clipBtn, new LayoutParams(xl));
             langs.addView(closeBtn, xl);
         }
         addView(langs, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(38)));
@@ -321,36 +335,31 @@ public final class TranslateBar extends LinearLayout {
                 paste();
             }
         });
-        addView(row(rs, paste), new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(56)));
-
-        // 3.14 row 4: translate what you copied · read aloud · copy the translation
-        LinearLayout acts = new LinearLayout(ims);
-        acts.setGravity(Gravity.CENTER_VERTICAL);
-        View clip = smallAction("km_s_content_paste_go", "متن کپی‌شده", "tr:clip", new OnClickListener() {
-            @Override public void onClick(View v) {
-                tap(v);
-                fromClipboard();
-            }
-        });
-        View say = smallAction("km_s_volume_up", "بخوان", "tr:speak", new OnClickListener() {
+        // 3.14: read aloud + copy, small icons at the side of the translation (no extra row: the bar stays short)
+        FrameLayout resBox = new FrameLayout(ims);
+        resBox.addView(rs, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        LinearLayout side = new LinearLayout(ims);
+        side.setOrientation(VERTICAL);
+        side.setGravity(Gravity.CENTER);
+        side.addView(iconAction("km_s_volume_up", "بخوان", "tr:speak", new OnClickListener() {
             @Override public void onClick(View v) {
                 tap(v);
                 speak();
             }
-        });
-        View cp = smallAction("km_s_content_copy", "کپی", "tr:copy", new OnClickListener() {
+        }), new LayoutParams(dp(28), dp(25)));
+        side.addView(iconAction("km_s_content_copy", "کپی", "tr:copy", new OnClickListener() {
             @Override public void onClick(View v) {
                 tap(v);
                 copyResult();
             }
-        });
-        View[] order = fa ? new View[]{cp, say, clip} : new View[]{clip, say, cp};
-        for (View v : order) {
-            LayoutParams al = new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-            al.setMargins(dp(3), dp(2), dp(3), dp(2));
-            acts.addView(v, al);
-        }
-        addView(acts, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(36)));
+        }), new LayoutParams(dp(28), dp(25)));
+        FrameLayout.LayoutParams sdl = new FrameLayout.LayoutParams(dp(30), ViewGroup.LayoutParams.MATCH_PARENT);
+        sdl.gravity = fa ? Gravity.LEFT : Gravity.RIGHT;
+        resBox.addView(side, sdl);
+        if (fa) result.setPadding(dp(32), dp(6), dp(10), dp(6));
+        else result.setPadding(dp(10), dp(6), dp(32), dp(6));
+        addView(row(resBox, paste), new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(56)));
+
         showLangs();
     }
 
@@ -388,17 +397,15 @@ public final class TranslateBar extends LinearLayout {
         return t;
     }
 
-    private View smallAction(String icon, String label, String tag, OnClickListener l) {
-        TextView t = Ui.text(getContext(), Lang.t(label), 12.5f, pal.onSurface, false);
-        t.setGravity(Gravity.CENTER);
-        t.setSingleLine(true);
-        t.setTag(tag);
-        t.setCompoundDrawablesRelativeWithIntrinsicBounds(Ui.tinted(getContext(), icon, pal.onSurface), null, null, null);
-        t.setCompoundDrawablePadding(dp(5));
-        t.setPadding(dp(8), 0, dp(8), 0);
-        t.setBackground(Ui.ripple(Ui.round(pal.surfaceVariant, dp(16)), pal.ripple));
-        t.setOnClickListener(l);
-        return t;
+    private View iconAction(String icon, String label, String tag, OnClickListener l) {
+        ImageView iv = new ImageView(getContext());
+        iv.setScaleType(ImageView.ScaleType.CENTER);
+        iv.setImageDrawable(Ui.tinted(getContext(), icon, pal.onSurfaceVariant));
+        iv.setBackground(pal.clear(getContext(), 12));
+        iv.setContentDescription(Lang.t(label));
+        iv.setTag(tag);
+        iv.setOnClickListener(l);
+        return iv;
     }
 
     /** 3.14: Finglish → Persian mode (from the tools menu). */
@@ -578,6 +585,8 @@ public final class TranslateBar extends LinearLayout {
                     ClassicTools.meanings(text, fc, tc, new ClassicTools.Done() {
                         @Override public void ok(String m, String d) {
                             if (closed || id != requestId || m == null || m.length() == 0) return;
+                            String only = m.replaceAll("(?m)^[^:\\n]*: ", "").trim();
+                            if (only.equalsIgnoreCase(base.trim())) return;
                             result.setText(base + "\n\n" + m);
                         }
 

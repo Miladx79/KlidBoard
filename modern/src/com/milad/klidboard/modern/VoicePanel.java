@@ -165,6 +165,13 @@ public final class VoicePanel extends LinearLayout {
         addView(hs, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(38)));
         langRowHint = null;
         showLangs();
+        final HorizontalScrollView fhs = hs;
+        hs.post(new Runnable() {
+            @Override public void run() {
+                View sel = langRow.findViewWithTag("voice:lang:" + lang);
+                if (sel != null) fhs.scrollTo(Math.max(0, sel.getLeft() - (fhs.getWidth() - sel.getWidth()) / 2), 0);
+            }
+        });
 
         // live text
         live = Ui.text(ims, "", 15, pal.onSurface, false);
@@ -177,7 +184,23 @@ public final class VoicePanel extends LinearLayout {
         addView(live, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         // mic with rings
-        FrameLayout micBox = new FrameLayout(ims);
+        FrameLayout micBox = new FrameLayout(ims) {
+            @Override protected void onSizeChanged(int w, int h, int ow, int oh) {
+                super.onSizeChanged(w, h, ow, oh);
+                // short screens: the mic shrinks to the room it has, always round
+                final int size = Math.max(dp(36), Math.min(dp(72), h - dp(8)));
+                post(new Runnable() {
+                    @Override public void run() {
+                        ViewGroup.LayoutParams lp = mic.getLayoutParams();
+                        if (lp.width != size) {
+                            lp.width = size;
+                            lp.height = size;
+                            mic.setLayoutParams(lp);
+                        }
+                    }
+                });
+            }
+        };
         rings = new Rings(ims, pal.primary);
         micBox.addView(rings, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         mic = new ImageView(ims);
@@ -751,7 +774,7 @@ public final class VoicePanel extends LinearLayout {
 
         @Override protected void onDraw(Canvas c) {
             float cx = getWidth() / 2f, cy = getHeight() / 2f;
-            float base = Ui.dp(getContext(), 36);
+            float base = Math.min(Ui.dp(getContext(), 36), Math.min(cx, cy) - Ui.dp(getContext(), 4));
             float room = Math.min(cx, cy) - base;
             shown += (level - shown) * 0.25f;
             phase += 0.035f;

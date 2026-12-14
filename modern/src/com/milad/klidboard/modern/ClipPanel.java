@@ -319,16 +319,18 @@ public final class ClipPanel extends LinearLayout {
         for (int i = 0; i < shown.size() && i < 80; i++) {
             if (i % 2 == 0) {
                 row = new LinearLayout(getContext());
+                row.setBaselineAligned(false);
                 list.addView(row, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             }
             View card = card(shown.get(i), pins.contains(shown.get(i)));
-            LayoutParams lp = new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+            boolean alone = i == shown.size() - 1 && i % 2 == 0;
+            LayoutParams lp = new LayoutParams(0, alone ? ViewGroup.LayoutParams.WRAP_CONTENT : ViewGroup.LayoutParams.MATCH_PARENT, 1f);
             lp.setMargins(dp(3), dp(3), dp(3), dp(3));
             if (Lang.en()) row.addView(card, lp);
             else row.addView(card, 0, lp);
         }
         if (shown.size() % 2 == 1 && row != null) {
-            LayoutParams lp = new LayoutParams(0, 1, 1f);
+            LayoutParams lp = new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
             lp.setMargins(dp(3), dp(3), dp(3), dp(3));
             if (Lang.en()) row.addView(new View(getContext()), lp);
             else row.addView(new View(getContext()), 0, lp);

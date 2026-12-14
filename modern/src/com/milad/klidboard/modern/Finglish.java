@@ -32,6 +32,7 @@ public final class Finglish {
                     android.util.Log.w("KBTR", "finglish online: " + t);
                 }
                 if (out == null || out.trim().length() == 0) out = offline(text);
+                if (out != null) out = out.replace(", ", "، ").replace(',', '،').replace('?', '؟').replace(';', '؛');
                 final String res = out;
                 final String det = online ? "fng" : "fng-offline";
                 main.post(new Runnable() {

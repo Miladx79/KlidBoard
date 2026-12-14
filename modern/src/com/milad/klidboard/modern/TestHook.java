@@ -140,7 +140,7 @@ final class TestHook {
             if (ims != null) VoicePanel.open(ims);
         } else if (w.startsWith("voicefinal:")) {
             VoicePanel vp = VoicePanel.current();
-            if (vp != null) vp.handleFinal(w.substring(11));
+            if (vp != null) vp.handleFinal(w.substring(11).replace('_', ' '));
             android.util.Log.i("KBTEST", "voicefinal " + (vp != null));
         } else if ("voicestate".equals(w)) {
             VoicePanel vp = VoicePanel.current();
@@ -336,6 +336,8 @@ final class TestHook {
                 CharSequence t = ims.getCurrentInputConnection().getTextBeforeCursor(200, 0);
                 android.util.Log.i("KBTEST", "fieldtext [" + t + "]");
             }
+        } else if (w.startsWith("typeu:")) {
+            if (ims != null && ims.getCurrentInputConnection() != null) ims.getCurrentInputConnection().commitText(w.substring(6).replace('_', ' '), 1);
         } else if (w.startsWith("type:")) {
             if (ims != null && ims.getCurrentInputConnection() != null) ims.getCurrentInputConnection().commitText(w.substring(5), 1);
         } else if (w.startsWith("qfaddv:")) {

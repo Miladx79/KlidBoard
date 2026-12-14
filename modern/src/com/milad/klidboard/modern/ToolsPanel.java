@@ -163,7 +163,7 @@ public final class ToolsPanel extends LinearLayout {
             new Tool("erab", "اعراب‌گذار", "km_s_superscript", 0xFF14A39A),
             new Tool("translate", "ترجمه", "km_s_translate", 0xFF2E7DF6),
             new Tool("voice", "تایپ صوتی", "km_s_mic", 0xFFE5484D),
-            new Tool("finglish", "فینگلیش به فارسی", "km_s_g_translate", 0xFF0EA5E9),
+            new Tool("finglish", "فینگلیش", "km_s_g_translate", 0xFF0EA5E9),
             new Tool("sep", "جداکننده", "km_s_arrow_range", 0xFFE5487D),
             new Tool("date", "تاریخ امروز", "km_s_history", 0xFF2E4AA8),
             new Tool("onehand", "یک‌دستی", "km_s_swipe_left", 0xFF5C6BC0),
@@ -336,6 +336,8 @@ public final class ToolsPanel extends LinearLayout {
         if ("fantezi".equals(key)) return "Beautify";
         if ("erab".equals(key)) return "Diacritics";
         if ("translate".equals(key)) return "Translate";
+        if ("voice".equals(key)) return "Voice";
+        if ("finglish".equals(key)) return "Finglish";
         if ("sep".equals(key)) return "Split";
         if ("date".equals(key)) return "Date";
         if ("onehand".equals(key)) return "One hand";
