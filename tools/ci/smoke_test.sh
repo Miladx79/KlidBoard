@@ -643,6 +643,9 @@ tb0 "voicefinal:پاک کن" 1; tb0 fieldtext 1; tb0 voiceclose 1
 tb0 clipseed 3; tb0 clip 2; shot v314_clip; tb0 clipstate 1; tb0 clipf:link 1; shot v314_clip_links; tb0 clipf:pin 1; shot v314_clip_pins; tb0 clip 1
 tb0 tools 2; shot v314_tools; tb0 close 1
 tb0 tools:finglish 2; tb0 "type:salam chetori" 4; shot v314_finglish; tb0 close 1
+adb shell am start -W -n $PKG/.modern.TextActionActivity -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT "'Good morning, how are you?'" >/dev/null; sleep 6; shot v314_sel_tr; adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell am start -W -n $PKG/.modern.TextActionFinglish -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT "'salam chetori, mamnoon'" >/dev/null; sleep 6; shot v314_sel_fng; adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell input tap $FX $FY; sleep 2
 tb0 "type: 2026/12/13" 1; tb0 barrun:digits 1; tb0 fieldtext 1
 tb0 "type: https://github.com/Miladx79/KlidBoard" 1; tb0 barrun:qr 2; shot v311_qr; tb0 close 1
 tb0 emoji 3; shot v312_emoji_tabs; adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input tap $FX $FY; sleep 2
