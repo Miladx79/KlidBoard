@@ -1201,3 +1201,70 @@ One UI (سامسونگ)	One UI (Samsung)
 پیش‌فرض	Default
 رنگ	Colour
 نماد	Symbol
+تایپ صوتی	Voice typing
+کلید میکروفون صفحه‌ی صوتی جدید رو باز می‌کنه: متن زنده، چند زبان، حالت پیوسته و آفلاین.	The mic key opens the new voice page: live text, several languages, continuous and offline modes.
+دستورهای صوتی	Voice commands
+بگو «نقطه»، «ویرگول»، «علامت سوال»، «خط بعد»، «پاک کن»، «همه رو پاک کن»، «بفرست»، «تمام» یا «شکلک خنده».	Say “period”, “comma”, “question mark”, “new line”, “delete”, “clear all”, “send”, “stop” or “laughing emoji”.
+جدید (مثل Gboard)	New (like Gboard)
+کلاسیک	Classic
+پیوسته	Continuous
+آفلاین	Offline
+پاک کردن جمله	Undo phrase
+کیبورد	Keyboard
+خط بعد	New line
+برای شروع روی میکروفون بزن	Tap the mic to start
+برای ادامه روی میکروفون بزن	Tap the mic to continue
+گوش می‌دم… صحبت کن	Listening… speak now
+در حال نوشتن…	Writing…
+چیزی نشنیدم – دوباره روی میکروفون بزن	Didn't hear anything – tap the mic again
+اینترنت لازمه (یا «آفلاین» رو روشن کن اگه بسته‌ی زبان رو داری)	Needs internet (or turn on “Offline” if you have the language pack)
+اجازه‌ی میکروفون داده نشده	Microphone permission not granted
+سرویس صدا مشغوله، یه لحظه بعد دوباره بزن	The voice service is busy, try again in a moment
+این زبان روی گوشیت پشتیبانی نمی‌شه (برای آفلاین بسته‌ی زبان رو نصب کن)	This language isn't supported on your phone (install the language pack for offline)
+جمله‌ای برای پاک کردن نیست	Nothing to undo
+جمله‌ی آخر پاک شد	Last phrase removed
+جمله‌ی آخر عوض شده، دستی پاکش کن	The last phrase changed, delete it by hand
+اجازه‌ی میکروفون لازمه – تو صفحه‌ای که باز شد «اجازه» رو بزن، بعد دوباره میکروفون رو بزن	Microphone permission needed – tap “Allow” on the screen that opened, then tap the mic again
+میکروفون آزاد شد؛ دوباره روی میکروفون کیبورد بزن	Microphone allowed; tap the keyboard's mic again
+بدون اجازه‌ی میکروفون تایپ صوتی کار نمی‌کنه	Voice typing doesn't work without microphone permission
+سرویس تشخیص گفتار پیدا نشد؛ با دکمه‌ی میکروفون به «تایپ صوتی گوگل» می‌ری	No speech service found; the mic button switches to Google voice typing
+روی گوشیت سرویس تشخیص گفتار نیست؛ برنامه‌ی Google یا «Speech Recognition & Synthesis» رو نصب کن	Your phone has no speech service; install the Google app or “Speech Recognition & Synthesis”
+فینگلیش	Finglish
+فینگلیش به فارسی	Finglish → Persian
+فینگلیش بنویس، مثلاً salam chetori	Type Finglish, e.g. salam chetori
+فینگلیش فقط به فارسی تبدیل می‌شه	Finglish only converts to Persian
+متن کپی‌شده	Copied text
+بخوان	Read aloud
+کپی	Copy
+چیزی کپی نشده	Nothing copied
+کلیپ‌بورد خونده نشد	Couldn't read the clipboard
+ترجمه کپی شد	Translation copied
+صدای «%s» روی گوشیت نصب نیست (تنظیمات گوشی › تبدیل متن به گفتار)	No “%s” voice on your phone (phone settings › text-to-speech)
+موتور تبدیل متن به گفتار روی گوشیت نیست	Your phone has no text-to-speech engine
+تبدیلی پیدا نشد	No conversion found
+کلیپ‌بورد	Clipboard
+دکمه‌ی کلیپ‌بورد صفحه‌ی جدید رو باز می‌کنه: کارت‌ها، سنجاق، فیلتر لینک و عدد.	The clipboard button opens the new page: cards, pins, link and number filters.
+پاک شدن خودکار کلیپ‌بورد	Auto-clear clipboard
+موارد سنجاق‌شده هیچ‌وقت پاک نمی‌شن.	Pinned items are never cleared.
+هیچ‌وقت	Never
+بعد از ۱ ساعت	After 1 hour
+بعد از ۱ روز	After 1 day
+بعد از ۷ روز	After 7 days
+پاک کردن	Clear
+مطمئنی؟ دوباره بزن	Sure? Tap again
+همه	All
+سنجاق‌شده	Pinned
+لینک‌ها	Links
+عدد و کد	Numbers & codes
+هنوز چیزی کپی نکردی. هر متنی کپی کنی اینجا میاد؛ با نگه‌داشتن سنجاقش کن تا همیشه بمونه.	Nothing copied yet. Anything you copy shows up here; long-press to pin it for good.
+چیزی اینجا نیست	Nothing here
+لینک	Link
+عدد	Number
+برداشتن سنجاق	Unpin
+سنجاق	Pin
+حذف	Delete
+کپی شد	Copied
+همین الان	Just now
+%s دقیقه پیش	%s min ago
+%s ساعت پیش	%s h ago
+%s روز پیش	%s d ago

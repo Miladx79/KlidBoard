@@ -358,6 +358,17 @@ public final class Lang {
      * A string with dynamic parts. tpl is the Persian template with %s; in English the template comes from the
      * dictionary. String arguments are translated too (e.g. a category name).
      */
+    /** Persian digits unless the app language is English. */
+    public static String digits(String s) {
+        if (en() || s == null) return s;
+        StringBuilder b = new StringBuilder(s.length());
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            b.append(c >= '0' && c <= '9' ? (char) ('۰' + (c - '0')) : c);
+        }
+        return b.toString();
+    }
+
     public static String f(String tpl, Object... args) {
         boolean e = en();
         Object[] a = args == null ? new Object[0] : args.clone();

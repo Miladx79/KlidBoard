@@ -1,5 +1,7 @@
 package com.milad.klidboard.modern;
 
+import android.content.Context;
+
 import android.content.Intent;
 import android.inputmethodservice.InputMethodService;
 import android.inputmethodservice.Keyboard;
@@ -19,7 +21,33 @@ public final class Tools {
     private static final String[] WEEKDAYS = {"یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"};
 
     /** Called first from the keyboard's onKey. @return true when handled. */
+    private static Integer sMic;
+
+    /** The keyboard's mic key code (Keys_Func_Mic through the key map class «i»; -108 by default). */
+    static int micCode(Context c) {
+        if (sMic == null) {
+            int v = -108;
+            try {
+                int id = c.getResources().getIdentifier("Keys_Func_Mic", "integer", c.getPackageName());
+                Object m = Class.forName("com.milad.klidboard.i").getConstructor(Context.class).newInstance(c);
+                Object r = m.getClass().getMethod("a", int.class).invoke(m, id);
+                if (r instanceof Integer) v = (Integer) r;
+            } catch (Throwable ignored) {
+            }
+            sMic = v;
+        }
+        return sMic;
+    }
+
     public static boolean onKey(InputMethodService ims, int code) {
+        try {
+            // 3.14: the mic key opens the modern voice typing page
+            if (code == micCode(ims) && VoicePanel.enabled(ims)) {
+                VoicePanel.open(ims);
+                return true;
+            }
+        } catch (Throwable ignored) {
+        }
         try {
             if (code == 32 && PreferenceManager.getDefaultSharedPreferences(ims).getBoolean("km_zwnj_shift", true)) {
                 View v = Gestures.sView.get();

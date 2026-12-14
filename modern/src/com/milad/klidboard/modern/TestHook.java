@@ -117,6 +117,38 @@ final class TestHook {
         } else if (w.startsWith("clipchip:")) {
             if (ims != null) ClipChip.show(ims, w.substring(9));
             android.util.Log.i("KBTEST", "clipchip parts " + ClipChip.parts(w.substring(9)));
+        } else if ("clip".equals(w)) {
+            if (ims != null) ClipPanel.open(ims);
+        } else if ("clipseed".equals(w)) {
+            android.content.ClipboardManager cm = (android.content.ClipboardManager) c.getSystemService(Context.CLIPBOARD_SERVICE);
+            String[] seed = {"https://github.com/Miladx79/KlidBoard", "6037991234567890", "سلام! فردا ساعت ۱۰ جلسه داریم، یادت نره 🙏", "Meeting moved to Thursday", "09121234567"};
+            for (String t : seed) {
+                cm.setPrimaryClip(android.content.ClipData.newPlainText("t", t));
+                try { Thread.sleep(150); } catch (Throwable ignored) {}
+            }
+            java.util.List<String> p = ClipPanel.pins(c);
+            if (!p.contains(seed[2])) p.add(seed[2]);
+            ClipPanel.savePins(c, p);
+        } else if (w.startsWith("clipf:")) {
+            ClipPanel cp = ClipPanel.current();
+            View t = cp == null ? null : cp.findViewWithTag("clip:f:" + w.substring(6));
+            if (t != null) t.performClick();
+        } else if ("clipstate".equals(w)) {
+            ClipPanel cp = ClipPanel.current();
+            android.util.Log.i("KBTEST", "clipstate " + (cp == null ? "closed" : cp.state()));
+        } else if ("voice".equals(w)) {
+            if (ims != null) VoicePanel.open(ims);
+        } else if (w.startsWith("voicefinal:")) {
+            VoicePanel vp = VoicePanel.current();
+            if (vp != null) vp.handleFinal(w.substring(11));
+            android.util.Log.i("KBTEST", "voicefinal " + (vp != null));
+        } else if ("voicestate".equals(w)) {
+            VoicePanel vp = VoicePanel.current();
+            android.util.Log.i("KBTEST", "voicestate " + (vp == null ? "closed" : vp.state()));
+        } else if ("voiceclose".equals(w)) {
+            VoicePanel.closeIfOpen();
+        } else if ("voicecmd".equals(w)) {
+            android.util.Log.i("KBTEST", "voicecmd [" + VoicePanel.commands("سلام خوبی علامت سوال شکلک خنده") + "] [" + VoicePanel.commands("I am here comma period") + "]");
         } else if ("esbtn".equals(w)) {
             android.util.Log.i("KBTEST", "esbtn " + ModernEmojiPanel.testSearchButton());
         } else if (w.startsWith("es:")) {

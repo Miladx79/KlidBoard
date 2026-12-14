@@ -197,6 +197,60 @@ final class ClassicTools {
         }
     }
 
+    /** 3.14: the dictionary part of Google Translate for one word: "noun: a، b، c" lines (empty when none). */
+    static void meanings(final String word, final String from, final String to, final Done done) {
+        final Handler main = new Handler(Looper.getMainLooper());
+        new Thread(new Runnable() {
+            @Override public void run() {
+                String out = null;
+                try {
+                    String hl = "fa".equals(to) ? "fa" : "en";
+                    String s = post("https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + from + "&tl=" + to + "&hl=" + hl + "&dt=t&dt=bd&ie=UTF-8&oe=UTF-8",
+                            "q=" + URLEncoder.encode(word, "UTF-8"));
+                    out = parseMeanings(s, "fa".equals(to));
+                } catch (Throwable t) {
+                    android.util.Log.w("KBTR", "meanings: " + t);
+                }
+                final String res = out;
+                main.post(new Runnable() {
+                    @Override public void run() {
+                        if (res == null || res.length() == 0) done.fail("");
+                        else done.ok(res, null);
+                    }
+                });
+            }
+        }, "km-meanings").start();
+    }
+
+    static String parseMeanings(String s, boolean rtl) throws org.json.JSONException {
+        org.json.JSONArray arr = new org.json.JSONArray(s);
+        org.json.JSONArray dict = arr.length() > 1 ? arr.optJSONArray(1) : null;
+        if (dict == null) return "";
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < dict.length() && i < 5; i++) {
+            org.json.JSONArray e = dict.optJSONArray(i);
+            if (e == null) continue;
+            String pos = e.optString(0, "");
+            org.json.JSONArray terms = e.optJSONArray(1);
+            if (terms == null || terms.length() == 0) continue;
+            if (sb.length() > 0) sb.append('\n');
+            if (pos.length() > 0) sb.append(posName(pos)).append(": ");
+            for (int k = 0; k < terms.length() && k < 6; k++) {
+                if (k > 0) sb.append(rtl ? "، " : ", ");
+                sb.append(terms.optString(k));
+            }
+        }
+        return sb.toString();
+    }
+
+    static String posName(String pos) {
+        String[][] m = {{"noun", "اسم"}, {"verb", "فعل"}, {"adjective", "صفت"}, {"adverb", "قید"}, {"pronoun", "ضمیر"},
+                {"preposition", "حرف اضافه"}, {"conjunction", "حرف ربط"}, {"interjection", "صوت"}, {"abbreviation", "مخفف"}, {"phrase", "عبارت"}};
+        if (Lang.en()) return pos;
+        for (String[] x : m) if (x[0].equalsIgnoreCase(pos)) return x[1];
+        return pos;
+    }
+
     /** [[["tr","src",…],…],null,"detected",…] */
     static String[] gtx(String text, String from, String to) throws Exception {
         String s = post("https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + from + "&tl=" + to + "&dt=t&ie=UTF-8&oe=UTF-8",

@@ -634,9 +634,18 @@ for S in circle minimal outline list compact; do tb0 "pref:km_tools_style=$S" 1;
 tb0 "pref:km_tools_style=grid" 1
 for QS in tonal gradient glass ring duotone neon plain; do tb0 "pref:km_qi_icon_style=$QS" 1; tb0 quick 2; shot v312_qs_$QS; tb0 close 1; done
 tb0 "pref:km_qi_icon_style=squircle" 1
-tb0 emoji 3; shot v312_emoji_tabs; tb0 close 1
+# ---- 3.14: voice page, clipboard page, Finglish + translate extras ----
+adb shell pm grant $PKG android.permission.RECORD_AUDIO 2>/dev/null || true
+tb0 voicecmd 1
+tb0 voice 3; shot v314_voice; tb0 voicestate 1
+tb0 "voicefinal:سلام خوبی علامت سوال" 1; tb0 "voicefinal:شکلک خنده" 1; tb0 fieldtext 1; tb0 voicestate 1; shot v314_voice_typed
+tb0 "voicefinal:پاک کن" 1; tb0 fieldtext 1; tb0 voiceclose 1
+tb0 clipseed 3; tb0 clip 2; shot v314_clip; tb0 clipstate 1; tb0 clipf:link 1; shot v314_clip_links; tb0 clipf:pin 1; shot v314_clip_pins; tb0 clip 1
+tb0 tools 2; shot v314_tools; tb0 close 1
+tb0 tools:finglish 2; tb0 "type:salam chetori" 4; shot v314_finglish; tb0 close 1
 tb0 "type: 2026/12/13" 1; tb0 barrun:digits 1; tb0 fieldtext 1
 tb0 "type: https://github.com/Miladx79/KlidBoard" 1; tb0 barrun:qr 2; shot v311_qr; tb0 close 1
+tb0 emoji 3; shot v312_emoji_tabs; adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input tap $FX $FY; sleep 2
 tb0 barx: 1
 # ---- 3.11: bottom row editor (widths + order) ----
 tb0 brstate 1; shot v311_br_before

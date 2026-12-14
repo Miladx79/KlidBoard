@@ -230,4 +230,24 @@
         <item>list</item>
         <item>compact</item>
     </string-array>
+    <string-array name="km_voicestyle">
+        <item>جدید (مثل Gboard)</item>
+        <item>کلاسیک</item>
+    </string-array>
+    <string-array name="km_voicestyleval">
+        <item>modern</item>
+        <item>classic</item>
+    </string-array>
+    <string-array name="km_clipexpire">
+        <item>هیچ‌وقت</item>
+        <item>بعد از ۱ ساعت</item>
+        <item>بعد از ۱ روز</item>
+        <item>بعد از ۷ روز</item>
+    </string-array>
+    <string-array name="km_clipexpireval">
+        <item>never</item>
+        <item>1h</item>
+        <item>1d</item>
+        <item>7d</item>
+    </string-array>
 </resources>

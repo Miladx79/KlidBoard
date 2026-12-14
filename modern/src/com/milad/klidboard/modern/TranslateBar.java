@@ -196,7 +196,7 @@ public final class TranslateBar extends LinearLayout {
         sp = PreferenceManager.getDefaultSharedPreferences(ims);
         from = sp.getString("km_tr_from", "auto");
         to = sp.getString("km_tr_to", Lang.en() ? "fa" : "en");
-        if (!"auto".equals(from) && idx(from) < 0) from = "auto";
+        if (!"auto".equals(from) && !"fng".equals(from) && idx(from) < 0) from = "auto";
         if (idx(to) < 0) to = "en";
         setOrientation(VERTICAL);
         setBackgroundColor(pal.surface);
@@ -320,6 +320,35 @@ public final class TranslateBar extends LinearLayout {
             }
         });
         addView(row(rs, paste), new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(56)));
+
+        // 3.14 row 4: translate what you copied · read aloud · copy the translation
+        LinearLayout acts = new LinearLayout(ims);
+        acts.setGravity(Gravity.CENTER_VERTICAL);
+        View clip = smallAction("km_s_content_paste_go", "متن کپی‌شده", "tr:clip", new OnClickListener() {
+            @Override public void onClick(View v) {
+                tap(v);
+                fromClipboard();
+            }
+        });
+        View say = smallAction("km_s_volume_up", "بخوان", "tr:speak", new OnClickListener() {
+            @Override public void onClick(View v) {
+                tap(v);
+                speak();
+            }
+        });
+        View cp = smallAction("km_s_content_copy", "کپی", "tr:copy", new OnClickListener() {
+            @Override public void onClick(View v) {
+                tap(v);
+                copyResult();
+            }
+        });
+        View[] order = fa ? new View[]{cp, say, clip} : new View[]{clip, say, cp};
+        for (View v : order) {
+            LayoutParams al = new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+            al.setMargins(dp(3), dp(2), dp(3), dp(2));
+            acts.addView(v, al);
+        }
+        addView(acts, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(36)));
         showLangs();
     }
 
@@ -357,6 +386,109 @@ public final class TranslateBar extends LinearLayout {
         return t;
     }
 
+    private View smallAction(String icon, String label, String tag, OnClickListener l) {
+        TextView t = Ui.text(getContext(), Lang.t(label), 12.5f, pal.onSurface, false);
+        t.setGravity(Gravity.CENTER);
+        t.setSingleLine(true);
+        t.setTag(tag);
+        t.setCompoundDrawablesRelativeWithIntrinsicBounds(Ui.tinted(getContext(), icon, pal.onSurface), null, null, null);
+        t.setCompoundDrawablePadding(dp(5));
+        t.setPadding(dp(8), 0, dp(8), 0);
+        t.setBackground(Ui.ripple(Ui.round(pal.surfaceVariant, dp(16)), pal.ripple));
+        t.setOnClickListener(l);
+        return t;
+    }
+
+    /** 3.14: Finglish → Persian mode (from the tools menu). */
+    void useFinglish() {
+        from = "fng";
+        to = "fa";
+        showLangs();
+        box.setHint(Lang.t("فینگلیش بنویس، مثلاً salam chetori"));
+        if (box.length() > 0) translate();
+    }
+
+    /** 3.14: translate the text you copied (a message in another language you want to read). */
+    void fromClipboard() {
+        try {
+            android.content.ClipboardManager cm = (android.content.ClipboardManager) getContext().getSystemService(Context.CLIPBOARD_SERVICE);
+            android.content.ClipData cd = cm == null ? null : cm.getPrimaryClip();
+            CharSequence t = cd == null || cd.getItemCount() == 0 ? null : cd.getItemAt(0).coerceToText(getContext());
+            if (t == null || t.toString().trim().length() == 0) {
+                message("چیزی کپی نشده");
+                return;
+            }
+            String s = t.toString();
+            if (s.length() > MAX_CHARS) s = s.substring(0, MAX_CHARS);
+            if ("fng".equals(from) && !s.matches("(?s).*[A-Za-z].*")) from = "auto";
+            Editable e = box.getEditableText();
+            e.replace(0, e.length(), s);
+            Selection.setSelection(e, e.length());
+            source = SRC_NONE;
+            prefill = null;
+            showLangs();
+            translate();
+        } catch (Throwable t) {
+            message("کلیپ‌بورد خونده نشد");
+        }
+    }
+
+    void copyResult() {
+        if (translated == null || translated.length() == 0) {
+            message("اول «ترجمه» رو بزن");
+            return;
+        }
+        try {
+            android.content.ClipboardManager cm = (android.content.ClipboardManager) getContext().getSystemService(Context.CLIPBOARD_SERVICE);
+            cm.setPrimaryClip(android.content.ClipData.newPlainText("translation", translated));
+            android.widget.Toast.makeText(getContext(), Lang.t("ترجمه کپی شد"), android.widget.Toast.LENGTH_SHORT).show();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static android.speech.tts.TextToSpeech sTts;
+    private static boolean sTtsReady;
+
+    /** 3.14: reads the translation aloud (Android's text-to-speech; no extra permission). */
+    void speak() {
+        final String t = translated != null && translated.length() > 0 ? translated : box.getText().toString().trim();
+        if (t.length() == 0) {
+            message("اول متن رو بنویس یا انتخاب کن");
+            return;
+        }
+        final String code = translated != null && translated.length() > 0 ? to : (detected != null ? detected : "auto".equals(from) || "fng".equals(from) ? "fa" : from);
+        final Context app = getContext().getApplicationContext();
+        Runnable go = new Runnable() {
+            @Override public void run() {
+                try {
+                    java.util.Locale loc = java.util.Locale.forLanguageTag("zh-CN".equals(code) ? "zh-CN" : "iw".equals(code) ? "he" : code);
+                    int r = sTts.setLanguage(loc);
+                    if (r == android.speech.tts.TextToSpeech.LANG_MISSING_DATA || r == android.speech.tts.TextToSpeech.LANG_NOT_SUPPORTED) {
+                        android.widget.Toast.makeText(app, Lang.f("صدای «%s» روی گوشیت نصب نیست (تنظیمات گوشی › تبدیل متن به گفتار)", ClassicTools.langName(code)), android.widget.Toast.LENGTH_LONG).show();
+                        return;
+                    }
+                    sTts.speak(t, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "km_tr");
+                } catch (Throwable ignored) {
+                }
+            }
+        };
+        if (sTts != null && sTtsReady) {
+            go.run();
+            return;
+        }
+        final Runnable fgo = go;
+        try {
+            sTts = new android.speech.tts.TextToSpeech(app, new android.speech.tts.TextToSpeech.OnInitListener() {
+                @Override public void onInit(int status) {
+                    sTtsReady = status == android.speech.tts.TextToSpeech.SUCCESS;
+                    if (sTtsReady) fgo.run();
+                    else android.widget.Toast.makeText(app, Lang.t("موتور تبدیل متن به گفتار روی گوشیت نیست"), android.widget.Toast.LENGTH_LONG).show();
+                }
+            });
+        } catch (Throwable ignored) {
+        }
+    }
+
     static int idx(String code) {
         for (int i = 0; i < ClassicTools.LANG_CODES.length; i++) if (ClassicTools.LANG_CODES[i].equals(code)) return i;
         return -1;
@@ -364,6 +496,7 @@ public final class TranslateBar extends LinearLayout {
 
     private static String name(String code) {
         if ("auto".equals(code)) return Lang.t("تشخیص خودکار");
+        if ("fng".equals(code)) return Lang.t("فینگلیش");
         return ClassicTools.langName(code);
     }
 
@@ -420,7 +553,8 @@ public final class TranslateBar extends LinearLayout {
             result.setText(Lang.t("در حال ترجمه…"));
         }
         android.util.Log.i("KBTR", "translate " + fc + "->" + tc + " (" + text.length() + " chars)");
-        ClassicTools.translate(text.length() > MAX_CHARS ? text.substring(0, MAX_CHARS) : text, fc, tc, new ClassicTools.Done() {
+        final boolean word = !"fng".equals(fc) && text.length() <= 40 && !text.matches("(?s).*\\s.*");
+        ClassicTools.Done cb = new ClassicTools.Done() {
             @Override public void ok(String tr, String det) {
                 if (closed || id != requestId) return;
                 go.setText(Lang.t("ترجمه"));
@@ -434,6 +568,18 @@ public final class TranslateBar extends LinearLayout {
                 result.setTextColor(pal.onSurface);
                 result.setText(tr);
                 android.util.Log.i("KBTR", "ok " + tr.length() + " chars, detected " + det);
+                // 3.14: one word → its other meanings, grouped by part of speech (Google's dictionary)
+                if (word) {
+                    final String base = tr;
+                    ClassicTools.meanings(text, fc, tc, new ClassicTools.Done() {
+                        @Override public void ok(String m, String d) {
+                            if (closed || id != requestId || m == null || m.length() == 0) return;
+                            result.setText(base + "\n\n" + m);
+                        }
+
+                        @Override public void fail(String why) {}
+                    });
+                }
             }
 
             @Override public void fail(String why) {
@@ -444,7 +590,10 @@ public final class TranslateBar extends LinearLayout {
                 message(why);
                 android.util.Log.w("KBTR", "fail " + why);
             }
-        });
+        };
+        String src = text.length() > MAX_CHARS ? text.substring(0, MAX_CHARS) : text;
+        if ("fng".equals(fc)) Finglish.convert(src, cb);
+        else ClassicTools.translate(src, fc, tc, cb);
     }
 
     void paste() {
@@ -475,6 +624,10 @@ public final class TranslateBar extends LinearLayout {
 
     void swap() {
         String f = from;
+        if ("fng".equals(f)) {
+            message("فینگلیش فقط به فارسی تبدیل می‌شه");
+            return;
+        }
         if ("auto".equals(f)) {
             if (detected != null && idx(detected) >= 0) f = detected;
             else {
@@ -534,7 +687,7 @@ public final class TranslateBar extends LinearLayout {
         head.addView(new View(c), new LayoutParams(dp(40), dp(40)));
         p.addView(head, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(42)));
 
-        final int n = ClassicTools.LANG_CODES.length + (isFrom ? 1 : 0);
+        final int n = ClassicTools.LANG_CODES.length + (isFrom ? 2 : 0);
         final String cur = isFrom ? from : to;
         ScrollView sv = new ScrollView(c);
         sv.setVerticalFadingEdgeEnabled(false);
@@ -546,7 +699,7 @@ public final class TranslateBar extends LinearLayout {
         LinearLayout row = null;
         View sel = null;
         for (int i = 0; i < n; i++) {
-            final String code = isFrom ? (i == 0 ? "auto" : ClassicTools.LANG_CODES[i - 1]) : ClassicTools.LANG_CODES[i];
+            final String code = isFrom ? (i == 0 ? "auto" : i == 1 ? "fng" : ClassicTools.LANG_CODES[i - 2]) : ClassicTools.LANG_CODES[i];
             if (i % cols == 0) {
                 row = new LinearLayout(c);
                 list.addView(row, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(40)));
@@ -557,10 +710,14 @@ public final class TranslateBar extends LinearLayout {
             t.setOnClickListener(new OnClickListener() {
                 @Override public void onClick(View v) {
                     tap(v);
-                    if (isFrom) {
-                        if (code.equals(to) && !"auto".equals(from)) to = from;
+                    if (isFrom && "fng".equals(code)) {
+                        from = "fng";
+                        to = "fa";
+                    } else if (isFrom) {
+                        if (code.equals(to) && !"auto".equals(from) && !"fng".equals(from)) to = from;
                         from = code;
                     } else {
+                        if ("fng".equals(from) && !"fa".equals(code)) from = "auto";
                         if (code.equals(from)) from = "auto".equals(to) ? "auto" : to;
                         to = code;
                     }

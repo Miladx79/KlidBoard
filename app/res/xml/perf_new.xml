@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+            <ListPreference android:entries="@array/km_voicestyle" android:title="کلیپ‌بورد" android:key="km_clip_style" android:summary="دکمه‌ی کلیپ‌بورد صفحه‌ی جدید رو باز می‌کنه: کارت‌ها، سنجاق، فیلتر لینک و عدد." android:defaultValue="modern" android:entryValues="@array/km_voicestyleval" />
+            <ListPreference android:entries="@array/km_clipexpire" android:title="پاک شدن خودکار کلیپ‌بورد" android:key="km_clip_expire" android:summary="موارد سنجاق‌شده هیچ‌وقت پاک نمی‌شن." android:defaultValue="never" android:entryValues="@array/km_clipexpireval" />
+            <ListPreference android:entries="@array/km_voicestyle" android:title="تایپ صوتی" android:key="km_voice_style" android:summary="کلید میکروفون صفحه‌ی صوتی جدید رو باز می‌کنه: متن زنده، چند زبان، حالت پیوسته و آفلاین." android:defaultValue="modern" android:entryValues="@array/km_voicestyleval" />
+            <CheckBoxPreference android:title="دستورهای صوتی" android:key="km_voice_commands" android:summary="بگو «نقطه»، «ویرگول»، «علامت سوال»، «خط بعد»، «پاک کن»، «همه رو پاک کن»، «بفرست»، «تمام» یا «شکلک خنده»." android:defaultValue="true" />
             <CheckBoxPreference android:title="ایموجی سبک تلگرام" android:key="km_tg_emoji" android:summary="ایموجی‌ها با طرح و ترتیب تلگرام نمایش داده می‌شوند و در همه برنامه‌ها درست ارسال می‌شوند." android:defaultValue="true" />
             <CheckBoxPreference android:title="نیم‌فاصله با Shift + فاصله" android:key="km_zwnj_shift" android:summary="روی صفحه‌کلید فارسی، شیفت و بعد فاصله رو بزن تا نیم‌فاصله تایپ بشه (مثل «می‌روم»)." android:defaultValue="true" />
             <CheckBoxPreference android:title="حذف کلمه با کشیدن بک‌اسپیس" android:key="km_swipe_delete" android:summary="انگشتت رو روی کلید پاک‌کردن به چپ بکش تا کلمه‌به‌کلمه پاک بشه." android:defaultValue="true" />

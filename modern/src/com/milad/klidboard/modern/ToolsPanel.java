@@ -160,6 +160,8 @@ public final class ToolsPanel extends LinearLayout {
             new Tool("fantezi", "زیباساز متن", "km_s_auto_awesome", 0xFFF0A43A),
             new Tool("erab", "اعراب‌گذار", "km_s_superscript", 0xFF14A39A),
             new Tool("translate", "ترجمه", "km_s_translate", 0xFF2E7DF6),
+            new Tool("voice", "تایپ صوتی", "km_s_mic", 0xFFE5484D),
+            new Tool("finglish", "فینگلیش به فارسی", "km_s_g_translate", 0xFF0EA5E9),
             new Tool("sep", "جداکننده", "km_s_arrow_range", 0xFFE5487D),
             new Tool("date", "تاریخ امروز", "km_s_history", 0xFF2E4AA8),
             new Tool("onehand", "یک‌دستی", "km_s_swipe_left", 0xFF5C6BC0),
@@ -351,6 +353,13 @@ public final class ToolsPanel extends LinearLayout {
                 showFancy();
             } else if ("erab".equals(key)) {
                 showErab();
+            } else if ("voice".equals(key)) {
+                close();
+                VoicePanel.open(ims);
+            } else if ("finglish".equals(key)) {
+                close();
+                TranslateBar tb = TranslateBar.open(ims);
+                if (tb != null) tb.useFinglish();
             } else if ("translate".equals(key)) {
                 // 3.6.2: translate is a bar above the visible keyboard with its own text box (TranslateBar)
                 close();

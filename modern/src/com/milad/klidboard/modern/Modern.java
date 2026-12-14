@@ -152,6 +152,7 @@ public final class Modern {
         }
         while (w <= 100) { ed.putString("cp_" + w, ""); w++; }
         ed.apply();
+        ClipPanel.stamp(app, text);
     }
 
     /**
@@ -345,6 +346,11 @@ public final class Modern {
             Shortcuts.closeChip();
         } catch (Throwable ignored) {
         }
+        try {
+            VoicePanel.closeIfOpen();
+            ClipPanel.closeIfOpen();
+        } catch (Throwable ignored) {
+        }
     }
 
     public static void setBarShown(InputMethodService ims, boolean shown) {
@@ -411,6 +417,15 @@ public final class Modern {
 
     /** Smart bar clipboard-list button (j.smali): same story, it long-presses the number row's 0 key. */
     public static boolean clipFallback(View kbv) {
+        // 3.14: the modern clipboard page
+        try {
+            InputMethodService ims = ims();
+            if (ims != null && ClipPanel.enabled(ims)) {
+                ClipPanel.open(ims);
+                return true;
+            }
+        } catch (Throwable ignored) {
+        }
         return popupFallback(kbv, Integer.MIN_VALUE, "Keys_Key_0", "Keys_Key_0_fa");
     }
 
