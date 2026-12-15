@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><gradient android:angle="270" android:startColor="#1B1C1F" android:endColor="#0F1012"/></shape></item>
+    <item><bitmap android:src="@drawable/km_tx_carbon" android:tileMode="repeat"/></item>
+</layer-list>

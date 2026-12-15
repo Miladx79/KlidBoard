@@ -34,10 +34,7 @@ final class InfoPanel extends LinearLayout {
             AppLock.askFromKeyboard(ims, null);
             return;
         }
-        ToolsPanel.closeIfOpen();
-        SavedPanel.closeIfOpen();
-        ClipPanel.closeIfOpen();
-        VoicePanel.closeIfOpen();
+        Modern.closePanels("info");
         InfoPanel p = new InfoPanel(ims, frame, Palette.get(ims));
         p.setTag(TAG);
         frame.addView(p, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));

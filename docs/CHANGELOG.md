@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.16.0
+
+- **Keys stopped working after translate → clipboard → back – fixed**: opening the clipboard from a long-press popup closed the popup in a way that left the keyboard thinking it was still open, so it ignored every touch. Now the popup is closed the keyboard's own way.
+- **Panels never stack anymore**: opening any page over the keyboard (tools, quick info, saved texts, clipboard, voice, translate, emoji search) first closes every other one, including the emoji panel and an open long-press popup.
+- **Key sounds work on silent phones**: sounds now play on the media volume, a new switch «صدا حتی وقتی گوشی بی‌صداست» (on by default) keeps them when the phone is on silent or vibrate, and choosing a sound turns key sounds on.
+- **12 new skins** in a new «🎨 Colours & shapes» section: soft-UI light and dark (neumorphism), pink bubbles (round keys), mint pills, aurora (outline keys on a gradient), sunset, ocean (round glass keys), carbon fibre, marble, coffee, forest and lavender pills.
+- **Icon picker** is only as tall as its icons (no more half-empty sheet with Cancel far below).
+
 ## 3.15.0
 
 - **Finglish understands English words**: a real English word inside Finglish is translated instead of spelled out ("salam chetori job" → «سلام چطوری کار»), and a line that is mostly English is translated as a sentence (online; uses the public-domain ENABLE word list).

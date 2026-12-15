@@ -742,6 +742,15 @@ public class QuickFillActivity extends Activity {
                     chips.addView(ch, lp);
                 }
                 ad.notifyDataSetChanged();
+                // 3.16: the grid is as tall as its icons (no empty half-dialog for a short list), at most 52%
+                int max = (int) (getResources().getDisplayMetrics().heightPixels * 0.52f);
+                int rows = Math.max(1, (shown.size() + 3) / 4);
+                int want = Math.min(max, rows * dp(94) + dp(6));
+                ViewGroup.LayoutParams glp = grid.getLayoutParams();
+                if (glp != null && glp.height != want) {
+                    glp.height = want;
+                    grid.setLayoutParams(glp);
+                }
             }
         };
         search.addTextChangedListener(new android.text.TextWatcher() {
@@ -755,9 +764,9 @@ public class QuickFillActivity extends Activity {
                 if (dlg[0] != null) dlg[0].dismiss();
             }
         });
-        refresh[0].run();
         int h = (int) (getResources().getDisplayMetrics().heightPixels * 0.52f);
         col.addView(grid, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, h));
+        refresh[0].run();
         dlg[0] = Ui.show(new AlertDialog.Builder(this).setTitle(Lang.t("انتخاب آیکون")).setView(col).setNegativeButton(Lang.t("انصراف"), null));
     }
 

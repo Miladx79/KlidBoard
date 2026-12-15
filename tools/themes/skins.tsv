@@ -17,3 +17,15 @@ candy	55	آب‌نبات	Candy	1	#FFFFFF	#3A2F9F	#2A2276	-
 matrix	56	سبز ماتریکس	Matrix green	1	#E8F5EC	#0E1A12	#08100B	-
 cream	57	کرمی سه‌بعدی	Cream 3D	0	#22201C	#DADDE6	#CDD1DB	tile:km_tx_grid_light
 pastelsky	58	آسمان پاستلی	Pastel sky	0	#2B4A7A	#C9E0F8	#B3D2F2	-
+neulight	59	نرم روشن (سه‌بعدی)	Soft UI light	0	#3A4457	#E9EDF3	#E3E8EF	-
+neudark	60	نرم تیره (سه‌بعدی)	Soft UI dark	1	#E3E7EE	#2B2F36	#24282E	-
+bubblepink	61	حباب صورتی	Pink bubbles	0	#7A2E54	#FFF0F6	#FFE1EE	-
+mintpill	62	قرص نعنایی	Mint pills	0	#1F5F4C	#E8FBF4	#D2F4E8	-
+aurora	63	شفق قطبی	Aurora	1	#FFFFFF	#5B2C83	#1B9AAA	-
+sunset	64	غروب	Sunset	1	#FFFFFF	#FF7E5F	#6A3093	-
+ocean	65	اقیانوس	Ocean	1	#EAFBFF	#0F4C81	#0A2342	-
+carbon	66	فیبر کربن	Carbon fibre	1	#EDEDED	#1B1C1F	#0F1012	tile:km_tx_carbon
+marble	67	مرمر	Marble	0	#3B3632	#EFEBE6	#E2DDD6	-
+coffee	68	قهوه	Coffee	0	#4A3020	#FAF1E4	#EAD7BF	-
+forest	69	جنگل	Forest	1	#EAF6E3	#1D3B2A	#12261B	-
+lavender	70	اسطوخودوس	Lavender	0	#4B3A7A	#FBF8FF	#EFE7FF	-

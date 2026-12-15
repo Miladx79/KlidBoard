@@ -69,7 +69,7 @@ shot kb_after_monkey
 
 # ---- Theme gallery (needs the debuggable test build) ----
 PREFS=shared_prefs/${PKG}_preferences.xml
-for T in 1 2 3 4 5 6 7 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 8; do
+for T in 1 2 3 4 5 6 7 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 8; do
   adb exec-out run-as $PKG cat $PREFS > /tmp/cur.xml 2>/dev/null || true
   python3 tools/ci/setpref.py /tmp/cur.xml /tmp/new.xml theme=string:$T sbarenable=boolean:true
   adb push /tmp/new.xml /data/local/tmp/kp.xml >/dev/null
@@ -653,6 +653,10 @@ tb0 tools:finglish 2; tb0 "typeu:salam_chetori_job" 6; shot v315_finglish_job; t
 tb0 voice 3; shot v315_voice; tb0 voiceclose 1
 tb0 clip 2; shot v315_clip_filters; tb0 cliplong 1; shot v315_clip_actions; tb0 dismiss 1
 tb0 legacyclip 2; shot v315_legacy_clip; tb0 dismiss 1
+# 3.16: translate open → long-press 0 popup → clipboard → close: the keys must still take touches
+tb0 tr:open 2; tb0 popup0 2; shot v316_popup0; tb0 popupflag 1; tb0 legacyclip 2; tb0 popupflag 1; shot v316_legacy_over_tr; tb0 tag:clip:close 1; tb0 tr:close 1
+tb0 fieldtext 1; tb0 tapfirst 2; tb0 fieldtext 1; tb0 popupflag 1; shot v316_keys_alive
+tb0 popup0 2; tb0 legacyclip 2; tb0 tag:clip:close 1; tb0 tapfirst 2; tb0 fieldtext 1; tb0 popupflag 1
 tb0 "qrshare:https://github.com/Miladx79/KlidBoard" 5; shot v315_qr_share; adb shell input keyevent KEYCODE_BACK; sleep 2; adb shell input tap $FX $FY; sleep 2
 adb shell am start -W -n $PKG/.dialog.VolumeMove >/dev/null; sleep 3; shot v315_volume; adb shell input keyevent KEYCODE_BACK; sleep 1
 adb shell am start -W -n $PKG/.cb.EditDialog --es text "'Meeting moved to Thursday'" >/dev/null; sleep 4; shot v315_clip_edit; adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input keyevent KEYCODE_BACK; sleep 1
@@ -669,7 +673,7 @@ adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input tap $FX $FY; sle
 tb0 kb:1 2; shot v311_br_after_en; tb0 kb:0 1
 tb0 "brset:shift=150,del=150" 1; adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input tap $FX $FY; sleep 2; shot v311_br_row4
 adb logcat -d -s KBTEST:I | grep -E "qfnat|qfotp|barrun|fieldtext|shortcut|brstate" > "$V311" || true
-adb logcat -d -s KBTEST:I KBQR:W KBTR:W | grep -E "fngwords|legacyclip|qrstate|cliplong|KBQR|finglish" > "$OUT/v315.txt" || true
+adb logcat -d -s KBTEST:I KBQR:W KBTR:W KBCLIP:W | grep -E "fngwords|legacyclip|qrstate|cliplong|KBQR|finglish|popup0|popupflag|tapfirst|fieldtext|KBCLIP" > "$OUT/v315.txt" || true
 adb shell input keyevent KEYCODE_HOME; sleep 1
 # ---- 3.12: plain white background colour must keep the keys readable ----
 adb exec-out run-as $PKG cat $PREFS > /tmp/cur.xml 2>/dev/null || true

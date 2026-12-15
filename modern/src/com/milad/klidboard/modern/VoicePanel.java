@@ -74,11 +74,7 @@ public final class VoicePanel extends LinearLayout {
     static VoicePanel open(InputMethodService ims) {
         FrameLayout frame = Modern.sKbFrame == null ? null : Modern.sKbFrame.get();
         if (ims == null || frame == null) return null;
-        ToolsPanel.closeIfOpen();
-        InfoPanel.closeIfOpen();
-        TranslateBar.close();
-        EmojiSearch.close();
-        closeIfOpen();
+        Modern.closePanels(null);
         VoicePanel p = new VoicePanel(ims, Palette.get(ims));
         p.setTag(TAG);
         frame.addView(p, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));

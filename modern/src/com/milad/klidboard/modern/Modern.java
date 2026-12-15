@@ -430,27 +430,95 @@ public final class Modern {
      * Telegram's send button. With the modern clipboard on, close that popup and open the clipboard page instead.
      * Called from PopUpControl's runnable (smali u.run); true = handled.
      */
+    /**
+     * 3.16: closes the keyboard's long-press popup the keyboard's own way (view.d.q(): dismiss + clear the "mini
+     * keyboard on screen" flag C). Dismissing the PopupWindow directly left C set, and the keyboard then swallowed
+     * every touch – keys dead after translate → clipboard → back.
+     */
+    /**
+     * 3.16: one place that closes every panel over/above the keyboard except the one being opened, so two never
+     * stack on top of each other (tools, quick info, saved texts, clipboard, voice, translate, emoji search, the
+     * emoji panel and a long-press popup). keep: "tools", "info", "saved", "clip", "voice", "tr", "es" or null.
+     */
+    static void closePanels(String keep) {
+        try { if (!"tools".equals(keep)) ToolsPanel.closeIfOpen(); } catch (Throwable ignored) {}
+        try { if (!"info".equals(keep)) InfoPanel.closeIfOpen(); } catch (Throwable ignored) {}
+        try { if (!"saved".equals(keep)) SavedPanel.closeIfOpen(); } catch (Throwable ignored) {}
+        try { if (!"clip".equals(keep)) ClipPanel.closeIfOpen(); } catch (Throwable ignored) {}
+        try { if (!"voice".equals(keep)) VoicePanel.closeIfOpen(); } catch (Throwable ignored) {}
+        try { if (!"tr".equals(keep)) TranslateBar.close(); } catch (Throwable ignored) {}
+        try { if (!"es".equals(keep)) EmojiSearch.close(); } catch (Throwable ignored) {}
+        try {
+            android.widget.FrameLayout f = sKbFrame == null ? null : sKbFrame.get();
+            if (f != null) {
+                View kb = TestHook.findKbView(f);
+                if (kb != null && popupFlag(kb)) dismissKbPopup(kb);
+                View e = f.getRootView().findViewWithTag("km_emoji_panel");
+                if (e != null && e.isShown()) {
+                    java.lang.reflect.Method m = null;
+                    for (Class<?> c = e.getClass(); c != null && m == null; c = c.getSuperclass()) {
+                        try { m = c.getDeclaredMethod("closePanel"); } catch (Throwable ignored) {}
+                    }
+                    if (m != null) {
+                        m.setAccessible(true);
+                        m.invoke(e);
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    static void dismissKbPopup(View kb) {
+        if (kb == null) return;
+        Class<?> c = kb.getClass();
+        while (c != null && c != View.class) {
+            if (c.getName().endsWith(".view.d")) {
+                try {
+                    java.lang.reflect.Method q = c.getDeclaredMethod("q");
+                    q.setAccessible(true);
+                    q.invoke(kb);
+                } catch (Throwable t) {
+                    android.util.Log.w("KBCLIP", "q: " + t);
+                }
+                try {
+                    java.lang.reflect.Field f = c.getDeclaredField("C");
+                    f.setAccessible(true);
+                    if (f.getType() == boolean.class) f.setBoolean(kb, false);
+                } catch (Throwable t) {
+                    android.util.Log.w("KBCLIP", "C: " + t);
+                }
+                return;
+            }
+            c = c.getSuperclass();
+        }
+    }
+
+    /** CI: true while the keyboard thinks a long-press popup is on screen (it ignores touches then). */
+    static boolean popupFlag(View kb) {
+        Class<?> c = kb == null ? null : kb.getClass();
+        while (c != null && c != View.class) {
+            if (c.getName().endsWith(".view.d")) {
+                try {
+                    java.lang.reflect.Field f = c.getDeclaredField("C");
+                    f.setAccessible(true);
+                    return f.getBoolean(kb);
+                } catch (Throwable t) {
+                    return false;
+                }
+            }
+            c = c.getSuperclass();
+        }
+        return false;
+    }
+
     public static boolean legacyClip() {
         try {
             InputMethodService ims = ims();
             if (ims == null || !ClipPanel.enabled(ims)) return false;
             android.widget.FrameLayout f = sKbFrame == null ? null : sKbFrame.get();
             View kb = f == null ? null : TestHook.findKbView(f);
-            if (kb != null) {
-                Class<?> c = kb.getClass();
-                while (c != null && c != View.class) {
-                    for (java.lang.reflect.Field fd : c.getDeclaredFields()) {
-                        if (!android.widget.PopupWindow.class.isAssignableFrom(fd.getType())) continue;
-                        try {
-                            fd.setAccessible(true);
-                            android.widget.PopupWindow p = (android.widget.PopupWindow) fd.get(kb);
-                            if (p != null && p.isShowing()) p.dismiss();
-                        } catch (Throwable ignored) {
-                        }
-                    }
-                    c = c.getSuperclass();
-                }
-            }
+            dismissKbPopup(kb);
             ClipPanel.open(ims);
             return true;
         } catch (Throwable t) {

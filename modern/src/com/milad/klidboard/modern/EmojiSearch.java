@@ -144,6 +144,8 @@ public final class EmojiSearch extends LinearLayout {
             ToolsPanel.closeIfOpen();
             InfoPanel.closeIfOpen();
             SavedPanel.closeIfOpen();
+            ClipPanel.closeIfOpen();
+            VoicePanel.closeIfOpen();
         } catch (Throwable ignored) {
         }
         LinearLayout root = (LinearLayout) rp;

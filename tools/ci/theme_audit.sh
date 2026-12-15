@@ -167,7 +167,7 @@ else
     T=bgPaleOnDark; setprefs theme=string:16 km_audit_tag=string:$T bg_type_e=int:3 bg_colorcount=int:1 bg_color_var_0=int:-1060 bg_color_e=int:0 bg_liner_e=int:0; surfaces
     T=bgPhotoLight; setprefs theme=string:15 km_audit_tag=string:$T bg_type_e=int:2 bg_path=string:$BGP km_icon_pack=string:p; surfaces
   else
-    for T in $(seq 1 40); do
+    for T in $(seq 1 40) $(seq 59 70); do
       [ $((T % NSH)) -eq "$SHARD" ] || continue
       setprefs theme=string:$T km_app_lang=string:fa
       surfaces

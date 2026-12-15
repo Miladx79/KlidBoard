@@ -4174,6 +4174,11 @@
     move v0, v1
 
     :goto_0
+    # KlidBoard 3.16: phone on silent no longer mutes the chosen key sound (pref km_sound_silent)
+    invoke-static {p0, v0}, Lcom/milad/klidboard/modern/KeySound;->mute(Landroid/content/Context;Z)Z
+
+    move-result v0
+
     iput-boolean v0, p0, Lcom/milad/klidboard/KlidBoardMain;->ae:Z
 
     invoke-static {v3}, Lcom/milad/klidboard/modern/KeySound;->enabled(Landroid/content/SharedPreferences;)Z

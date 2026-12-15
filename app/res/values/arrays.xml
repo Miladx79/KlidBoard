@@ -121,6 +121,18 @@
         <item>✨ سبز ماتریکس</item><!-- skin -->
         <item>✨ کرمی سه‌بعدی</item><!-- skin -->
         <item>✨ آسمان پاستلی</item><!-- skin -->
+        <item>✨ نرم روشن (سه‌بعدی)</item><!-- skin -->
+        <item>✨ نرم تیره (سه‌بعدی)</item><!-- skin -->
+        <item>✨ حباب صورتی</item><!-- skin -->
+        <item>✨ قرص نعنایی</item><!-- skin -->
+        <item>✨ شفق قطبی</item><!-- skin -->
+        <item>✨ غروب</item><!-- skin -->
+        <item>✨ اقیانوس</item><!-- skin -->
+        <item>✨ فیبر کربن</item><!-- skin -->
+        <item>✨ مرمر</item><!-- skin -->
+        <item>✨ قهوه</item><!-- skin -->
+        <item>✨ جنگل</item><!-- skin -->
+        <item>✨ اسطوخودوس</item><!-- skin -->
     </string-array>
     <string-array name="themeval">
         <item>1</item>
@@ -181,6 +193,18 @@
         <item>56</item><!-- skin -->
         <item>57</item><!-- skin -->
         <item>58</item><!-- skin -->
+        <item>59</item><!-- skin -->
+        <item>60</item><!-- skin -->
+        <item>61</item><!-- skin -->
+        <item>62</item><!-- skin -->
+        <item>63</item><!-- skin -->
+        <item>64</item><!-- skin -->
+        <item>65</item><!-- skin -->
+        <item>66</item><!-- skin -->
+        <item>67</item><!-- skin -->
+        <item>68</item><!-- skin -->
+        <item>69</item><!-- skin -->
+        <item>70</item><!-- skin -->
     </string-array>
     <string-array name="time">
         <item>0.1 ثانیه</item>

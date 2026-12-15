@@ -55,10 +55,7 @@ public final class ClipPanel extends LinearLayout {
             frame.removeView(old);
             return null;
         }
-        ToolsPanel.closeIfOpen();
-        InfoPanel.closeIfOpen();
-        SavedPanel.closeIfOpen();
-        VoicePanel.closeIfOpen();
+        Modern.closePanels("clip");
         ClipPanel p = new ClipPanel(ims, Palette.get(ims));
         p.setTag(TAG);
         frame.addView(p, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));

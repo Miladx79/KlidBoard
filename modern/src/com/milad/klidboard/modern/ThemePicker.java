@@ -48,8 +48,8 @@ public class ThemePicker extends Activity {
         });
 
         // 3.11: grouped like a gallery – the new drawn skins first, then modern, cute and the classics
-        int[][] groups = {{41, 58}, {15, 34}, {35, 40}, {1, 14}};
-        String[] titles = {"✨ پوسته‌های ویژه", "مدرن", "کیوت و پاستلی", "کلاسیک"};
+        int[][] groups = {{59, 70}, {41, 58}, {15, 34}, {35, 40}, {1, 14}};
+        String[] titles = {"🎨 رنگی و شکل‌های جدید", "✨ پوسته‌های ویژه", "مدرن", "کیوت و پاستلی", "کلاسیک"};
         for (int gi = 0; gi < groups.length; gi++) {
             java.util.List<Integer> idx = new java.util.ArrayList<Integer>();
             for (int i = 0; i < vals.length; i++) {
@@ -64,7 +64,7 @@ public class ThemePicker extends Activity {
             if (idx.isEmpty()) continue;
             sectionTitle(root, Lang.t(titles[gi]));
             LinearLayout row = null;
-            final int cols = gi <= 1 ? 1 : 2; // big single cards for the special and modern skins
+            final int cols = gi <= 2 ? 1 : 2; // big single cards for the new, special and modern skins
             for (int n = 0; n < idx.size(); n++) {
                 if (n % cols == 0) {
                     row = new LinearLayout(this);

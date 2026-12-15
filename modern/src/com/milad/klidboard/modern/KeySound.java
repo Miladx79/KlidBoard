@@ -13,7 +13,7 @@ import java.util.HashMap;
 public final class KeySound {
     private KeySound() {}
 
-    public static final String PREF = "km_sound_pack", VOL = "km_sound_vol";
+    public static final String PREF = "km_sound_pack", VOL = "km_sound_vol", SILENT = "km_sound_silent";
     public static final String[] PACKS = {"system", "marimba", "kalimba", "bell", "piano", "drop", "velvet", "popsoft", "soft", "click", "typewriter", "bubble", "wood", "mech"};
     public static final String[] NAMES = {"صدای گوشی", "ماریمبا (آروم)", "کالیمبا", "زنگوله‌ی ملایم", "پیانو", "قطره‌ی آب", "مخملی (خفه و نرم)", "پاپ نرم", "نرم", "کلیک", "ماشین‌تحریر", "حباب", "چوبی", "مکانیکی"};
 
@@ -22,6 +22,17 @@ public final class KeySound {
     private static final java.util.HashSet<Integer> sLoaded = new java.util.HashSet<Integer>();
     private static volatile int sPending;
     private static volatile float sPendingVol;
+
+    /** 3.16: the IME's "phone is silent → no key sound" flag; kept only when the user turned that off. */
+    public static boolean mute(Context c, boolean silentPhone) {
+        try {
+            if (!silentPhone) return false;
+            if ("system".equals(pack(c))) return true;
+            return !PreferenceManager.getDefaultSharedPreferences(c).getBoolean(SILENT, true);
+        } catch (Throwable t) {
+            return silentPhone;
+        }
+    }
 
     /** Used by the IME in place of prefs.getBoolean("sound", true). */
     public static boolean enabled(SharedPreferences sp) {
@@ -39,7 +50,9 @@ public final class KeySound {
     private static synchronized SoundPool pool() {
         if (sPool == null) {
             sPool = new SoundPool.Builder().setMaxStreams(4).setAudioAttributes(new AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                    // 3.16: the media stream – the "sonification" stream is muted on silent/vibrate (and on many
+                    // phones follows the system volume, often 0), so every pack sounded dead
+                    .setUsage(AudioAttributes.USAGE_GAME)
                     .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()).build();
             sPool.setOnLoadCompleteListener(new SoundPool.OnLoadCompleteListener() {
                 @Override public void onLoadComplete(SoundPool p, int sid, int status) {
@@ -75,6 +88,10 @@ public final class KeySound {
         try {
             String pack = pack(c);
             float vol = volume(c);
+            // phone on silent / vibrate: only when "sound even on silent" is on (default)
+            AudioManager amr = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
+            if (amr != null && amr.getRingerMode() != AudioManager.RINGER_MODE_NORMAL
+                    && !PreferenceManager.getDefaultSharedPreferences(c).getBoolean(SILENT, true)) return;
             if ("system".equals(pack)) {
                 AudioManager am = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
                 am.playSoundEffect(effect, Math.max(0.05f, vol));

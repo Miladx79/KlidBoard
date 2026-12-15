@@ -170,7 +170,8 @@ public class PrefPage extends Activity {
         LinearLayout g = Ios.section(col, null, null);
         sw(g, "km_s_volume_up", Ios.BLUE, "صدای کلید", null, "sound", false);
         link(g, "km_s_vibration", Ios.PURPLE, "شدت لرزش", null, cls("com.milad.klidboard.modern.VibrateActivity"));
-        g = Ios.section(col, "مدل صدا", "روی هر مدل بزن تا بشنوی‌ش. صدای کلید باید روشن باشه.");
+        sw(g, "km_s_volume_up", Ios.TEAL, "صدا حتی وقتی گوشی بی‌صداست", "با صدای رسانه‌ی گوشی پخش می‌شه", KeySound.SILENT, true);
+        g = Ios.section(col, "مدل صدا", "روی هر مدل بزن تا بشنوی‌ش؛ صدای کلید خودش روشن می‌شه. اگه چیزی نشنیدی صدای رسانه‌ی گوشی رو زیاد کن.");
         String curPack = KeySound.pack(this);
         for (int i = 0; i < KeySound.PACKS.length; i++) {
             final String pk = KeySound.PACKS[i];
@@ -179,7 +180,8 @@ public class PrefPage extends Activity {
             ck.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(this, 24), Ui.dp(this, 24)));
             Ios.row(g, null, 0, KeySound.NAMES[i], null, ck, new View.OnClickListener() {
                 @Override public void onClick(View v) {
-                    sp.edit().putString(KeySound.PREF, pk).apply();
+                    // 3.16: choosing a sound turns key sounds on (it was easy to pick one and hear nothing)
+                    sp.edit().putString(KeySound.PREF, pk).putBoolean("sound", true).apply();
                     KeySound.play(PrefPage.this, 5);
                     build();
                 }

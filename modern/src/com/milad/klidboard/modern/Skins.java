@@ -45,6 +45,9 @@ public final class Skins {
         int bottomBar;              // coloured underline
         boolean chamfer;            // cut corners (sci-fi)
         int patch;                  // small leather patch in the middle (space)
+        boolean circle;             // 3.16: round key (a circle in the key's cell)
+        int neuLight, neuDark;      // 3.16: soft-UI (neumorphism) light and dark shadows
+        boolean outlineOnly;        // 3.16: no face, only the frame
 
         K face(int t, int b) { top = t; bottom = b; return this; }
         K tex(String t, int a) { tex = t; texAlpha = a; return this; }
@@ -60,11 +63,15 @@ public final class Skins {
         K bar(int c) { bottomBar = c; return this; }
         K chamfer() { chamfer = true; return this; }
         K patch(int c) { patch = c; return this; }
+        K circle() { circle = true; return this; }
+        K neu(int light, int dark) { neuLight = light; neuDark = dark; return this; }
+        K outline() { outlineOnly = true; return this; }
         K copy() {
             K k = new K();
             k.top = top; k.bottom = bottom; k.tex = tex; k.texAlpha = texAlpha; k.radius = radius; k.stroke = stroke; k.strokeW = strokeW;
             k.stroke2 = stroke2; k.strokeTop = strokeTop; k.dash = dash; k.depth = depth; k.depthColor = depthColor; k.gloss = gloss;
             k.glow = glow; k.ring = ring; k.bottomBar = bottomBar; k.chamfer = chamfer; k.patch = patch;
+            k.circle = circle; k.neuLight = neuLight; k.neuDark = neuDark; k.outlineOnly = outlineOnly;
             return k;
         }
     }
@@ -143,6 +150,34 @@ public final class Skins {
 
         K ps = new K().face(0xFFFFFFFF, 0xFFF2F6FB).r(9).gloss().depth(2.5f, 0xFF9FB8D6);
         add(new S("pastelsky", 58, ps).func(new K().face(0xFFDCE9F8, 0xFFC5D9F1).r(9).gloss().depth(2.5f, 0xFF8FAACB)));
+
+        // ---- 3.16: colour and shape skins ----
+        K nl = new K().face(0xFFE9EDF3, 0xFFE3E8EF).r(12).neu(0xFFFFFFFF, 0x66A3B1C6);
+        add(new S("neulight", 59, nl).enter(nl.copy().face(0xFF7C9CFF, 0xFF5B7CF0)));
+        K nd = new K().face(0xFF2B2F36, 0xFF262A30).r(12).neu(0x33FFFFFF, 0xCC0F1114);
+        add(new S("neudark", 60, nd).enter(nd.copy().face(0xFF14A39A, 0xFF0E857E)));
+        K bub = new K().face(0xFFFFD6E7, 0xFFFFB8D5).circle().gloss().depth(2, 0xFFE58AB0);
+        add(new S("bubblepink", 61, bub).func(bub.copy().face(0xFFD9CCFF, 0xFFBFAEFF).depth(2, 0xFF9883E6))
+                .enter(bub.copy().face(0xFFFF8FB8, 0xFFFF6A9F).depth(2, 0xFFD14B7E)));
+        K mp = new K().face(0xFFFFFFFF, 0xFFF5FFFB).r(40).depth(2, 0xFF9ED9C5);
+        add(new S("mintpill", 62, mp).func(mp.copy().face(0xFFC8F2E4, 0xFFAEE8D5)).enter(mp.copy().face(0xFF34C79B, 0xFF22A880).depth(2, 0xFF178A68)));
+        K ol = new K().r(10).frame(0xCCFFFFFF, 1.3f).outline();
+        add(new S("aurora", 63, ol).func(ol.copy().frame(0x99FFFFFF, 1.1f)).enter(new K().face(0xEEFFFFFF, 0xDDFFFFFF).r(10)));
+        K sun = new K().face(0x33FFFFFF, 0x1AFFFFFF).r(9).frame(0x55FFFFFF, 1);
+        add(new S("sunset", 64, sun).enter(new K().face(0xFFFFE08A, 0xFFFFC94D).r(9)));
+        K oc = new K().face(0x26FFFFFF, 0x14FFFFFF).circle().frame(0x66BFF4FF, 1.1f);
+        add(new S("ocean", 65, oc).func(oc.copy().face(0x40FFFFFF, 0x26FFFFFF)).enter(new K().face(0xFF3FE0D0, 0xFF1FB8C9).circle()));
+        K cf = new K().face(0xFF2A2C30, 0xFF1C1D20).tex("km_tx_carbon", 120).r(5).depth(2, 0xFF0A0B0C).frame(0x33FFFFFF, 0.8f);
+        add(new S("carbon", 66, cf).enter(cf.copy().face(0xFFE63946, 0xFFB81F2C).tex(null, 0).depth(2, 0xFF7A0F18).frame(0, 1)));
+        K mb = new K().face(0xFFFFFFFF, 0xFFF4F2EF).tex("km_tx_marble", 150).r(8).depth(2, 0xFFCFC8BD);
+        add(new S("marble", 67, mb).enter(mb.copy().face(0xFFD4AF6A, 0xFFB98F45).tex(null, 0).depth(2, 0xFF8A6628)));
+        K cof = new K().face(0xFFF3E3CE, 0xFFE6CFB0).r(10).depth(2.5f, 0xFFB08A62);
+        add(new S("coffee", 68, cof).func(cof.copy().face(0xFFC69C72, 0xFFAD8258).depth(2.5f, 0xFF7A5536))
+                .enter(cof.copy().face(0xFF6F4E37, 0xFF5A3D2A).depth(2.5f, 0xFF3A2619)));
+        K fo = new K().face(0xFF2F5E44, 0xFF234A35).r(7).bar(0xFFA7D88B);
+        add(new S("forest", 69, fo).enter(fo.copy().face(0xFFA7D88B, 0xFF86C26A).bar(0)));
+        K lv = new K().face(0xFFF6F0FF, 0xFFEDE3FF).r(40).frame(0x55A58BF0, 1);
+        add(new S("lavender", 70, lv).func(lv.copy().face(0xFFE2D4FF, 0xFFD4C1FF)).enter(lv.copy().face(0xFFA58BF0, 0xFF8C6FE6).frame(0, 1)));
     }
 
     static S get(int theme) {
@@ -163,7 +198,7 @@ public final class Skins {
         int text = r.getIdentifier("km_sk_" + s.id + "_text", "color", pkg);
         int key = r.getIdentifier("km_sk_" + s.id + "_key", "drawable", pkg);
         int func = r.getIdentifier("km_sk_" + s.id + "_func", "drawable", pkg);
-        boolean dark = !"cream".equals(s.id) && !"pastelsky".equals(s.id);
+        boolean dark = !",cream,pastelsky,neulight,bubblepink,mintpill,marble,coffee,lavender,".contains("," + s.id + ",");
         int preview = r.getIdentifier(dark ? "key_pr_dark" : "key_pr_light", "layout", pkg);
         if (bg == 0 || text == 0 || key == 0 || func == 0) return null;
         HashMap<com.milad.klidboard.b.c, Integer> m = new HashMap<com.milad.klidboard.b.c, Integer>();
@@ -255,7 +290,15 @@ public final class Skins {
         float ih = 2.5f * d, iv = 3.5f * d;
         float l = b.left + ih, t = b.top + iv, r = b.right - ih, bot = b.bottom - iv;
         if (r - l < 4 || bot - t < 4) return;
-        float rad = Math.min(k.radius * d, Math.min(r - l, bot - t) / 2);
+        if (k.circle) {
+            // a circle centred in the cell (wide keys – space, enter – stay pills)
+            float w = r - l, h = bot - t;
+            if (w < h * 1.6f) {
+                float side = Math.min(w, h), cx = (l + r) / 2, cy = (t + bot) / 2;
+                l = cx - side / 2; r = cx + side / 2; t = cy - side / 2; bot = cy + side / 2;
+            }
+        }
+        float rad = k.circle ? Math.min(r - l, bot - t) / 2 : Math.min(k.radius * d, Math.min(r - l, bot - t) / 2);
         float depth = k.depth * d;
         float press = pressed && depth > 0 ? depth * 0.7f : 0;
         p.reset();
@@ -284,13 +327,36 @@ public final class Skins {
         }
         rf.set(l, t, r, bot);
         shape(path, rf, rad, k.chamfer);
+        // soft UI: a dark shadow down-right and a light one up-left (pressed: flatter)
+        if (k.neuDark != 0 && !pressed) {
+            p.setStyle(Paint.Style.FILL);
+            p.setMaskFilter(new BlurMaskFilter(3.5f * d, BlurMaskFilter.Blur.NORMAL));
+            c.save();
+            c.translate(1.8f * d, 2.2f * d);
+            p.setColor(k.neuDark);
+            c.drawPath(path, p);
+            c.restore();
+            c.save();
+            c.translate(-1.6f * d, -1.8f * d);
+            p.setColor(k.neuLight);
+            c.drawPath(path, p);
+            c.restore();
+            p.setMaskFilter(null);
+        }
         // face
         p.setStyle(Paint.Style.FILL);
+        if (k.outlineOnly) {
+            if (pressed) {
+                p.setColor(k.stroke != 0 ? (k.stroke & 0x00FFFFFF) | 0x33000000 : 0x22FFFFFF);
+                c.drawPath(path, p);
+            }
+        } else {
         int top = pressed ? dim(k.top, depth > 0 ? 0.94f : 0.82f) : k.top, bt = pressed ? dim(k.bottom, depth > 0 ? 0.94f : 0.82f) : k.bottom;
         if (pressed && (k.top >>> 24) < 0x40) { top = 0x33FFFFFF; bt = 0x22FFFFFF; }
         p.setShader(new LinearGradient(0, t, 0, bot, top, bt, Shader.TileMode.CLAMP));
         c.drawPath(path, p);
         p.setShader(null);
+        }
         if (tex != null && k.texAlpha > 0) {
             BitmapShader bs = new BitmapShader(tex, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT);
             p.setShader(bs);

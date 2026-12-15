@@ -123,6 +123,30 @@ grid("#D9DCE4", "#CCD0DA", "km_tx_grid_light")
 stars("#15154A", "#0E0E2E", "km_tx_stars_indigo")
 stars("#1D1240", "#0C0820", "km_tx_stars_purple", 60)
 swoosh("km_tx_swoosh_blue")
+
+# 3.16
+def carbon(name, n=128):
+    """2x2 twill carbon-fibre weave, seamless."""
+    y, x = np.mgrid[0:n, 0:n]
+    cell = 16
+    u, v = (x % cell) / cell, (y % cell) / cell
+    a = ((x // cell + y // cell) % 2 == 0)
+    shade = np.where(a, 0.55 + 0.45 * np.sin(np.pi * u), 0.55 + 0.45 * np.sin(np.pi * v))
+    shade = shade * (0.85 + 0.15 * norm(noise(4, n)))
+    rgb = colorize(shade, hexc("#141517"), hexc("#3A3D42"))
+    save(name, rgb)
+
+def marble(name, n=256):
+    """White marble with soft grey veins, seamless (periodic noise)."""
+    y, x = np.mgrid[0:n, 0:n] / n
+    t = noise(2.5, n) * 2.2 + noise(8, n) * 0.5
+    v = np.abs(np.sin((x * 3 + y * 2) * 2 * np.pi + t * 3.0))
+    v = norm(v) ** 0.35
+    rgb = colorize(v, hexc("#9C958C"), hexc("#FBFAF8"))
+    save(name, rgb)
+
+carbon("km_tx_carbon")
+marble("km_tx_marble")
 print("textures ok")
 
 # ---------- resources for each skin ----------

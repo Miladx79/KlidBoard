@@ -143,7 +143,48 @@ final class TestHook {
             if (t != null) t.performLongClick();
             android.util.Log.i("KBTEST", "cliplong " + (t != null));
         } else if ("legacyclip".equals(w)) {
-            android.util.Log.i("KBTEST", "legacyclip " + Modern.legacyClip() + " open=" + (ClipPanel.current() != null));
+            android.util.Log.i("KBTEST", "legacyclip " + Modern.legacyClip() + " open=" + (ClipPanel.current() != null) + " popupFlag=" + Modern.popupFlag(kb));
+        } else if ("popup0".equals(w)) {
+            // the long-press popup of the 0 key (where the old clipboard list lives), shown the keyboard's own way
+            try {
+                android.inputmethodservice.Keyboard kbd = Gestures.keyboard(kb);
+                android.inputmethodservice.Keyboard.Key k = new android.inputmethodservice.Keyboard.Key(new android.inputmethodservice.Keyboard.Row(kbd));
+                android.content.res.Resources r = kb.getResources();
+                k.codes = new int[] {r.getInteger(r.getIdentifier("Keys_Key_0", "integer", kb.getContext().getPackageName()))};
+                k.popupResId = r.getIdentifier("popup_fill", "xml", kb.getContext().getPackageName());
+                android.inputmethodservice.Keyboard.Key last = kbd.getKeys().get(0);
+                k.x = last.x; k.y = last.y; k.width = last.width; k.height = last.height;
+                kb.getClass().getMethod("a", android.inputmethodservice.Keyboard.Key.class).invoke(kb, k);
+            } catch (Throwable t) {
+                android.util.Log.w("KBTEST", "popup0 " + t);
+            }
+            android.util.Log.i("KBTEST", "popup0 popupFlag=" + Modern.popupFlag(kb));
+        } else if ("tapfirst".equals(w)) {
+            // a real touch on the first letter key (goes through the keyboard's onTouchEvent)
+            try {
+                android.inputmethodservice.Keyboard kbd = Gestures.keyboard(kb);
+                android.inputmethodservice.Keyboard.Key k = null;
+                for (android.inputmethodservice.Keyboard.Key x : kbd.getKeys()) if (x.codes != null && x.codes.length > 0 && Character.isLetter(x.codes[0])) { k = x; break; }
+                final float x = k.x + k.width / 2f, y = k.y + k.height / 2f;
+                long t0 = android.os.SystemClock.uptimeMillis();
+                android.view.MotionEvent d = android.view.MotionEvent.obtain(t0, t0, android.view.MotionEvent.ACTION_DOWN, x, y, 0);
+                kb.dispatchTouchEvent(d);
+                d.recycle();
+                final View fkb = kb;
+                final long ft0 = t0;
+                kb.postDelayed(new Runnable() {
+                    @Override public void run() {
+                        android.view.MotionEvent u = android.view.MotionEvent.obtain(ft0, android.os.SystemClock.uptimeMillis(), android.view.MotionEvent.ACTION_UP, x, y, 0);
+                        fkb.dispatchTouchEvent(u);
+                        u.recycle();
+                    }
+                }, 60);
+                android.util.Log.i("KBTEST", "tapfirst code=" + k.codes[0]);
+            } catch (Throwable t) {
+                android.util.Log.w("KBTEST", "tapfirst " + t);
+            }
+        } else if ("popupflag".equals(w)) {
+            android.util.Log.i("KBTEST", "popupflag " + Modern.popupFlag(kb));
         } else if (w.startsWith("fngwords:")) {
             StringBuilder sb = new StringBuilder();
             for (String x : w.substring(9).split("_")) sb.append(x).append('=').append(Finglish.isEnglish(x) ? "en" : "fng").append(' ');
