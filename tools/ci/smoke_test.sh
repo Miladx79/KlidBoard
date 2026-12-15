@@ -245,6 +245,7 @@ adb shell input tap $(px 0.10 0.66); sleep 2
 adb shell input tap $(px 0.17 0.70); sleep 1
 adb shell input tap $(px 0.21 0.555); sleep 2
 adb shell input tap $(px 0.70 0.80); sleep 2; shot bar_tools_edit
+tb0 onehandoff 1
 adb shell input keyevent KEYCODE_BACK; sleep 1
 adb shell input tap $FX $FY; sleep 2
 adb shell input tap $(px 0.47 0.555); sleep 2; shot bar_quick
