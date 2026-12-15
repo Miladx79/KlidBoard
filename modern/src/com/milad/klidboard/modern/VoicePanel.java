@@ -166,10 +166,18 @@ public final class VoicePanel extends LinearLayout {
         langRowHint = null;
         showLangs();
         final HorizontalScrollView fhs = hs;
-        hs.post(new Runnable() {
-            @Override public void run() {
+        // 3.15: scroll the chosen language into view once the row is laid out (a post ran before layout)
+        hs.addOnLayoutChangeListener(new OnLayoutChangeListener() {
+            @Override public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob) {
                 View sel = langRow.findViewWithTag("voice:lang:" + lang);
-                if (sel != null) fhs.scrollTo(Math.max(0, sel.getLeft() - (fhs.getWidth() - sel.getWidth()) / 2), 0);
+                if (sel == null || fhs.getWidth() == 0 || sel.getWidth() == 0) return;
+                fhs.removeOnLayoutChangeListener(this);
+                final int x = Math.max(0, sel.getLeft() - (fhs.getWidth() - sel.getWidth()) / 2);
+                fhs.post(new Runnable() {
+                    @Override public void run() {
+                        fhs.scrollTo(x, 0);
+                    }
+                });
             }
         });
 
@@ -229,7 +237,7 @@ public final class VoicePanel extends LinearLayout {
         // actions: undo last phrase · keyboard · new line · send
         LinearLayout acts = new LinearLayout(ims);
         acts.setGravity(Gravity.CENTER);
-        acts.addView(action("km_s_undo", "پاک کردن جمله", "voice:undo", new OnClickListener() {
+        acts.addView(action("km_s_undo", "حذف جمله", "voice:undo", new OnClickListener() {
             @Override public void onClick(View v) {
                 tap(v);
                 undoLast();
@@ -263,14 +271,14 @@ public final class VoicePanel extends LinearLayout {
                 acts.addView(c, i);
             }
         }
-        addView(acts, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52)));
+        addView(acts, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(60)));
         setState(false);
         setStatus("برای شروع روی میکروفون بزن");
     }
 
     private LayoutParams weight() {
         LayoutParams lp = new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-        lp.setMargins(dp(3), dp(4), dp(3), dp(2));
+        lp.setMargins(dp(4), dp(5), dp(4), dp(3));
         return lp;
     }
 
@@ -283,19 +291,33 @@ public final class VoicePanel extends LinearLayout {
         return iv;
     }
 
+    /** 3.15: clean, centred buttons (icon over a one-line label); «ارسال» is the filled one. */
     private View action(String icon, String label, String tag, OnClickListener l) {
+        boolean main = "voice:send".equals(tag);
+        int bg = main ? pal.primaryContainer : pal.surfaceVariant;
+        int fg = main ? pal.onPrimaryContainer : pal.onSurface;
         LinearLayout b = new LinearLayout(getContext());
         b.setOrientation(VERTICAL);
         b.setGravity(Gravity.CENTER);
         b.setTag(tag);
-        b.setBackground(Ui.ripple(Ui.round(pal.surfaceVariant, dp(18)), pal.ripple));
+        b.setPadding(dp(4), dp(4), dp(4), dp(4));
+        b.setBackground(Ui.ripple(Ui.round(bg, dp(20)), pal.ripple));
         ImageView ic = new ImageView(getContext());
-        ic.setImageDrawable(Ui.tinted(getContext(), Ui.res(getContext(), icon, "drawable") != 0 ? icon : "km_ic_close", pal.onSurface));
-        b.addView(ic, new LayoutParams(dp(20), dp(20)));
-        TextView t = Ui.text(getContext(), Lang.t(label), 11, pal.onSurfaceVariant, false);
+        ic.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        ic.setImageDrawable(Ui.tinted(getContext(), Ui.res(getContext(), icon, "drawable") != 0 ? icon : "km_ic_close", fg));
+        LayoutParams il = new LayoutParams(dp(22), dp(22));
+        il.gravity = Gravity.CENTER_HORIZONTAL;
+        b.addView(ic, il);
+        TextView t = Ui.text(getContext(), Lang.t(label), 12, Contrast.ensure(main ? fg : pal.onSurfaceVariant, bg, 4.5), main);
         t.setSingleLine(true);
-        t.setPadding(0, dp(2), 0, 0);
-        b.addView(t);
+        t.setEllipsize(TextUtils.TruncateAt.END);
+        t.setGravity(Gravity.CENTER);
+        t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+        t.setIncludeFontPadding(false);
+        LayoutParams tl = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        tl.topMargin = dp(4);
+        b.addView(t, tl);
+        b.setContentDescription(Lang.t(label));
         b.setOnClickListener(l);
         return b;
     }
@@ -783,7 +805,7 @@ public final class VoicePanel extends LinearLayout {
             if (active) {
                 for (int i = 0; i < 3; i++) {
                     float k = (phase + i / 3f) % 1f;
-                    float r = base + room * (0.25f + 0.75f * k) * (0.45f + 0.55f * shown);
+                    float r = Math.min(Math.min(cx, cy), base + room * (0.25f + 0.75f * k) * (0.45f + 0.55f * shown));
                     p.setColor((color & 0x00FFFFFF) | ((int) (70 * (1f - k)) << 24));
                     c.drawCircle(cx, cy, r, p);
                 }
@@ -792,7 +814,7 @@ public final class VoicePanel extends LinearLayout {
                 postInvalidateOnAnimation();
             } else {
                 p.setColor((color & 0x00FFFFFF) | 0x1A000000);
-                c.drawCircle(cx, cy, base + Ui.dp(getContext(), 10), p);
+                c.drawCircle(cx, cy, Math.min(Math.min(cx, cy), base + Ui.dp(getContext(), 10)), p);
             }
         }
     }

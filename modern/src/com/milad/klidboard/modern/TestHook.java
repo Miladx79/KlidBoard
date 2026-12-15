@@ -137,6 +137,19 @@ final class TestHook {
             ClipPanel cp = ClipPanel.current();
             View t = cp == null ? null : cp.findViewWithTag("clip:f:" + w.substring(6));
             if (t != null) t.performClick();
+        } else if ("cliplong".equals(w)) {
+            ClipPanel cp = ClipPanel.current();
+            View t = cp == null ? null : cp.findViewWithTag("clip:item");
+            if (t != null) t.performLongClick();
+            android.util.Log.i("KBTEST", "cliplong " + (t != null));
+        } else if ("legacyclip".equals(w)) {
+            android.util.Log.i("KBTEST", "legacyclip " + Modern.legacyClip() + " open=" + (ClipPanel.current() != null));
+        } else if (w.startsWith("fngwords:")) {
+            StringBuilder sb = new StringBuilder();
+            for (String x : w.substring(9).split("_")) sb.append(x).append('=').append(Finglish.isEnglish(x) ? "en" : "fng").append(' ');
+            android.util.Log.i("KBTEST", "fngwords " + sb + "mostly=" + Finglish.mostlyEnglish(w.substring(9).replace('_', ' ')));
+        } else if ("qrstate".equals(w)) {
+            android.util.Log.i("KBTEST", "qrstate last=" + ToolsPanel.sLastShare);
         } else if ("clipstate".equals(w)) {
             ClipPanel cp = ClipPanel.current();
             android.util.Log.i("KBTEST", "clipstate " + (cp == null ? "closed" : cp.state()));

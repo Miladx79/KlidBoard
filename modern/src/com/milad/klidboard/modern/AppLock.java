@@ -348,6 +348,9 @@ public final class AppLock {
 
     static boolean guards(Activity a) {
         if (a instanceof LockActivity) return false;
+        // 3.15: small keyboard-side windows (edit a clipboard entry, volume-key cursor, mic permission) are not the app
+        String cn = a.getClass().getName();
+        if (cn.endsWith(".cb.EditDialog") || cn.endsWith(".dialog.VolumeMove") || cn.endsWith(".VoicePermActivity")) return false;
         if (!configured(a)) return false;
         if (a instanceof LockSettings) return true;
         if (appLock(a)) return true;

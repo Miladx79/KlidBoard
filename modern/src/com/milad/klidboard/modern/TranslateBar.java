@@ -427,7 +427,16 @@ public final class TranslateBar extends LinearLayout {
                 message("چیزی کپی نشده");
                 return;
             }
-            String s = t.toString();
+            translateText(t.toString());
+        } catch (Throwable t) {
+            message("کلیپ‌بورد خونده نشد");
+        }
+    }
+
+    /** 3.15: translate a given text (clipboard page «ترجمه», the copied text button). */
+    void translateText(String s) {
+        try {
+            if (s == null || s.trim().length() == 0) return;
             if (s.length() > MAX_CHARS) s = s.substring(0, MAX_CHARS);
             if ("fng".equals(from) && !s.matches("(?s).*[A-Za-z].*")) from = "auto";
             // a message in another language is read in Persian (the user's language)
@@ -440,7 +449,7 @@ public final class TranslateBar extends LinearLayout {
             showLangs();
             translate();
         } catch (Throwable t) {
-            message("کلیپ‌بورد خونده نشد");
+            message("ترجمه نشد");
         }
     }
 

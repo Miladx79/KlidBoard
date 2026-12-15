@@ -19,6 +19,11 @@
 
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
+    # KlidBoard 3.15: modern dialog
+    invoke-static {p0}, Lcom/milad/klidboard/modern/ModernDialogs;->volume(Landroid/app/Activity;)V
+
+    return-void
+
     const v0, 0x7f03000e
 
     invoke-virtual {p0, v0}, Lcom/milad/klidboard/dialog/VolumeMove;->setContentView(I)V

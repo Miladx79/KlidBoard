@@ -129,11 +129,10 @@ public final class ClipPanel extends LinearLayout {
         }
         addView(head, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(44)));
 
-        HorizontalScrollView hs = new HorizontalScrollView(ims);
-        hs.setHorizontalScrollBarEnabled(false);
+        // 3.15: the four filters share the whole row (no empty space beside them)
         filters = new LinearLayout(ims);
-        hs.addView(filters);
-        addView(hs, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(38)));
+        filters.setPadding(0, dp(2), 0, dp(2));
+        addView(filters, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(40)));
 
         ScrollView sv = new ScrollView(ims);
         sv.setVerticalScrollBarEnabled(false);
@@ -230,6 +229,24 @@ public final class ClipPanel extends LinearLayout {
         if (p.remove(text)) savePins(c, p);
     }
 
+    /** 3.15: an edited entry takes the old one's place (history and pins). */
+    static void replace(Context c, String old, String now) {
+        if (now == null || now.trim().length() == 0 || now.equals(old)) return;
+        List<String> h = history(c);
+        int at = h.indexOf(old);
+        if (at >= 0) h.set(at, now);
+        else h.add(0, now);
+        SharedPreferences.Editor e = c.getSharedPreferences(P, 0).edit();
+        for (int i = 1; i <= 100; i++) e.putString("cp_" + i, i <= h.size() ? h.get(i - 1) : "");
+        e.apply();
+        List<String> p = pins(c);
+        int pi = p.indexOf(old);
+        if (pi >= 0) {
+            p.set(pi, now);
+            savePins(c, p);
+        }
+    }
+
     static void clearUnpinned(Context c) {
         SharedPreferences.Editor e = c.getSharedPreferences(P, 0).edit();
         for (int i = 1; i <= 100; i++) e.putString("cp_" + i, "");
@@ -280,9 +297,12 @@ public final class ClipPanel extends LinearLayout {
                 {"link", "لینک‌ها", String.valueOf(nLinks)}, {"code", "عدد و کد", String.valueOf(nCodes)}};
         for (final String[] f : fs) {
             boolean on = f[0].equals(filter);
-            TextView t = Ui.text(getContext(), Lang.t(f[1]) + " " + Lang.digits(f[2]), 12.5f, on ? pal.onPrimaryContainer : pal.onSurface, on);
+            boolean some = !"0".equals(f[2]);
+            TextView t = Ui.text(getContext(), Lang.t(f[1]) + (some ? "  " + Lang.digits(f[2]) : ""), 12.5f, on ? pal.onPrimaryContainer : pal.onSurface, on);
             t.setGravity(Gravity.CENTER);
-            t.setPadding(dp(12), 0, dp(12), 0);
+            t.setSingleLine(true);
+            t.setEllipsize(TextUtils.TruncateAt.END);
+            t.setPadding(dp(4), 0, dp(4), 0);
             t.setTag("clip:f:" + f[0]);
             t.setBackground(Ui.ripple(Ui.round(on ? pal.primaryContainer : pal.surfaceVariant, dp(15)), pal.ripple));
             t.setOnClickListener(new OnClickListener() {
@@ -292,8 +312,8 @@ public final class ClipPanel extends LinearLayout {
                     fill();
                 }
             });
-            LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(30));
-            lp.setMargins(dp(3), dp(4), dp(3), dp(4));
+            LayoutParams lp = new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, "pin".equals(f[0]) ? 1.25f : 1f);
+            lp.setMargins(dp(3), dp(2), dp(3), dp(2));
             if (Lang.en()) filters.addView(t, lp);
             else filters.addView(t, 0, lp);
         }
@@ -393,6 +413,31 @@ public final class ClipPanel extends LinearLayout {
                 } catch (Throwable ignored) {
                 }
                 acts.setVisibility(GONE);
+            }
+        }), actLp());
+        acts.addView(miniAction("km_s_translate", "ترجمه", "clip:tr", new OnClickListener() {
+            @Override public void onClick(View v) {
+                tap(v);
+                closeIfOpen();
+                try {
+                    TranslateBar b = TranslateBar.open(ims);
+                    if (b != null) b.translateText(text);
+                } catch (Throwable ignored) {
+                }
+            }
+        }), actLp());
+        acts.addView(miniAction("km_s_edit", "ویرایش", "clip:edit", new OnClickListener() {
+            @Override public void onClick(View v) {
+                tap(v);
+                try {
+                    android.content.Intent i = new android.content.Intent();
+                    i.setClassName(getContext(), "com.milad.klidboard.cb.EditDialog");
+                    i.putExtra("text", text);
+                    i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+                    getContext().startActivity(i);
+                } catch (Throwable ignored) {
+                }
+                closeIfOpen();
             }
         }), actLp());
         acts.addView(miniAction("km_s_delete_forever", "حذف", "clip:del", new OnClickListener() {

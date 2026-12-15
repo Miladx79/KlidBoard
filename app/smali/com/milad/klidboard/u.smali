@@ -26,6 +26,17 @@
 .method public run()V
     .locals 4
 
+    # KlidBoard 3.15: modern clipboard page instead of the old full-height list
+    invoke-static {}, Lcom/milad/klidboard/modern/Modern;->legacyClip()Z
+
+    move-result v0
+
+    if-eqz v0, :km_legacy_clip
+
+    return-void
+
+    :km_legacy_clip
+
     iget-object v0, p0, Lcom/milad/klidboard/u;->a:Lcom/milad/klidboard/PopUpControl;
 
     iget-object v0, v0, Lcom/milad/klidboard/PopUpControl;->a:Lcom/milad/klidboard/cb/b;

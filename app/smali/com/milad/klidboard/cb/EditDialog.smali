@@ -27,6 +27,11 @@
 
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
+    # KlidBoard 3.15: modern dialog
+    invoke-static {p0}, Lcom/milad/klidboard/modern/ModernDialogs;->clipEdit(Landroid/app/Activity;)V
+
+    return-void
+
     # KlidBoard-modern: opened without data -> just close instead of crashing
     invoke-virtual {p0}, Lcom/milad/klidboard/cb/EditDialog;->getIntent()Landroid/content/Intent;
 

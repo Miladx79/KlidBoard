@@ -33,8 +33,8 @@
         <activity android:name="com.milad.klidboard.voice.RequestPerm"/>
         <service android:label="سرویس کلیپ برد" android:name="com.milad.klidboard.cb.CPActionListener"/>
         <activity android:label="شدت ویبره" android:name="com.milad.klidboard.customize.Vibrator"/>
-        <activity android:label=" ویرایشگر کلیپ بورد " android:name="com.milad.klidboard.cb.EditDialog" android:theme="@android:style/Theme.DeviceDefault.Dialog"/>
-        <activity android:label="جابجایی مکان نما" android:name="com.milad.klidboard.dialog.VolumeMove" android:theme="@android:style/Theme.DeviceDefault.Dialog"/>
+        <activity android:label=" ویرایشگر کلیپ بورد " android:name="com.milad.klidboard.cb.EditDialog" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true" android:windowSoftInputMode="adjustResize|stateAlwaysVisible"/>
+        <activity android:label="جابجایی مکان نما" android:name="com.milad.klidboard.dialog.VolumeMove" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true"/>
         <activity android:label="حذف دیتابیس کلمات" android:name="com.milad.klidboard.database.WordDBDelete"/>
         <activity android:name="com.milad.klidboard.backup.BackST" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
         <activity android:name="com.milad.klidboard.backup.ResST" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
@@ -76,5 +76,6 @@
         <activity android:label="میکروفون" android:name="com.milad.klidboard.modern.VoicePermActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true" android:taskAffinity=""/>
         <activity android:label="آیکون از عکس" android:name="com.milad.klidboard.modern.IconCropActivity" android:theme="@style/KlidTheme.NoActionBar"/>
         <activity android:label="Klid Board" android:name="com.milad.klidboard.modern.LockActivity" android:theme="@style/KlidTheme.NoActionBar" android:taskAffinity="" android:launchMode="singleTop" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|uiMode" android:windowSoftInputMode="adjustResize"/>
+        <provider android:name="com.milad.klidboard.modern.ShareProvider" android:authorities="com.milad.klidboard.share" android:exported="false" android:grantUriPermissions="true"/>
     </application>
 </manifest>

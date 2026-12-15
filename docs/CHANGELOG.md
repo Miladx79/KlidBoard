@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.15.0
+
+- **Finglish understands English words**: a real English word inside Finglish is translated instead of spelled out ("salam chetori job" → «سلام چطوری کار»), and a line that is mostly English is translated as a sentence (online; uses the public-domain ENABLE word list).
+- **Voice page buttons redrawn**: centred icons with clear one-line labels, «ارسال» as the filled button; the mic glow no longer gets cut off and the chosen language scrolls into view.
+- **Clipboard page**: the filters fill the whole row (counts only when there is something), and long-press now offers translate and edit as well as pin, copy and delete.
+- **No more clipboard list over the app**: long-pressing 0 opened the old full-height list on top of the app (e.g. over Telegram's send button); it now opens the clipboard page inside the keyboard.
+- **Old dialogs redrawn**: the clipboard editor and the "volume keys move the cursor" dialog now use the app's Material 3 look.
+- **QR code sending fixed**: the picture is shared through the keyboard's own secure file link, so Telegram and other apps can actually open it.
+
 ## 3.14.0
 
 - **New voice typing page** (the mic key): your words appear live in the text field, a mic that pulses with your voice, 8 languages (Persian first), continuous mode, offline recognition on Android 12+, and a one-tap switch to Google voice typing when the phone has no speech service.

@@ -624,16 +624,26 @@ public final class ToolsPanel extends LinearLayout {
             acts.addView(gap, new LinearLayout.LayoutParams(dp(10), 1));
             acts.addView(qrButton("km_s_share", "ارسال", "qr_share", new OnClickListener() {
                 @Override public void onClick(View v) {
-                    android.net.Uri u = saveQr(getContext(), fq, label);
-                    if (u == null) return;
+                    // 3.15: share a private copy through our own provider with a read grant (ClipData carries it
+                    // through the chooser); the gallery copy needed storage access the other app often didn't have
+                    android.net.Uri u = shareQr(getContext(), fq);
+                    if (u == null) {
+                        android.widget.Toast.makeText(getContext(), Lang.t("ارسال نشد"), android.widget.Toast.LENGTH_SHORT).show();
+                        return;
+                    }
                     android.content.Intent send = new android.content.Intent(android.content.Intent.ACTION_SEND).setType("image/png")
-                            .putExtra(android.content.Intent.EXTRA_STREAM, u).addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                            .putExtra(android.content.Intent.EXTRA_STREAM, u)
+                            .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    send.setClipData(android.content.ClipData.newRawUri("QR", u));
                     android.content.Intent ch = android.content.Intent.createChooser(send, Lang.t("ارسال کد QR"));
-                    ch.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+                    ch.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK | android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
                     try {
+                        sLastShare = u.toString();
                         getContext().startActivity(ch);
                         close();
-                    } catch (Throwable ignored) {
+                    } catch (Throwable t) {
+                        android.util.Log.w("KBQR", "share: " + t);
+                        android.widget.Toast.makeText(getContext(), Lang.t("ارسال نشد"), android.widget.Toast.LENGTH_SHORT).show();
                     }
                 }
             }), new LinearLayout.LayoutParams(0, dp(42), 1f));
@@ -657,6 +667,41 @@ public final class ToolsPanel extends LinearLayout {
         b.addView(t);
         b.setOnClickListener(l);
         return b;
+    }
+
+    /** Debug/CI: the last shared uri. */
+    static volatile String sLastShare;
+
+    static android.graphics.Bitmap qrBitmap(io.nayuki.qrcodegen.QrCode q) {
+        int scale = 12, border = 4, n = q.size, sz = (n + border * 2) * scale;
+        android.graphics.Bitmap bm = android.graphics.Bitmap.createBitmap(sz, sz, android.graphics.Bitmap.Config.ARGB_8888);
+        android.graphics.Canvas cv = new android.graphics.Canvas(bm);
+        cv.drawColor(0xFFFFFFFF);
+        android.graphics.Paint p = new android.graphics.Paint();
+        p.setColor(0xFF000000);
+        for (int y = 0; y < n; y++)
+            for (int x = 0; x < n; x++)
+                if (q.getModule(x, y)) cv.drawRect((x + border) * scale, (y + border) * scale, (x + border + 1) * scale, (y + border + 1) * scale, p);
+        return bm;
+    }
+
+    /** 3.15: the code as cache/share/QR_….png behind ShareProvider (older shares are cleaned up). */
+    static android.net.Uri shareQr(android.content.Context c, io.nayuki.qrcodegen.QrCode q) {
+        try {
+            java.io.File dir = ShareProvider.dir(c);
+            java.io.File[] old = dir.listFiles();
+            if (old != null) for (java.io.File f : old) if (System.currentTimeMillis() - f.lastModified() > 3600000L) f.delete();
+            java.io.File f = new java.io.File(dir, "QR_" + new java.text.SimpleDateFormat("yyyyMMdd_HHmmss", java.util.Locale.US).format(new java.util.Date()) + ".png");
+            android.graphics.Bitmap bm = qrBitmap(q);
+            java.io.FileOutputStream os = new java.io.FileOutputStream(f);
+            bm.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, os);
+            os.close();
+            bm.recycle();
+            return ShareProvider.uri(c, f);
+        } catch (Throwable t) {
+            android.util.Log.w("KBQR", "shareQr: " + t);
+            return null;
+        }
     }
 
     /** A sharp PNG of the code (12 px a module, white border) in Pictures/KlidBoard. Null when it can't be saved. */

@@ -45,23 +45,165 @@ public final class Finglish {
         }, "km-finglish").start();
     }
 
-    /** Converts line by line (keeps new lines); Latin runs only, everything else is kept as is. */
+    /**
+     * Converts line by line (keeps new lines); Latin runs only, everything else is kept as is.
+     * 3.15: real English words inside Finglish ("salam chetori job") are translated instead of spelled out
+     * («سلام چطوری کار»), and a line that is mostly English is translated as a whole.
+     */
     static String online(String text) throws Exception {
         StringBuilder sb = new StringBuilder();
         String[] lines = text.split("\n", -1);
         for (int li = 0; li < lines.length; li++) {
             if (li > 0) sb.append('\n');
             String line = lines[li];
+            if (mostlyEnglish(line)) {
+                try {
+                    String[] r = ClassicTools.gtx(line, "en", "fa");
+                    if (r[0] != null && r[0].trim().length() > 0) {
+                        sb.append(r[0]);
+                        continue;
+                    }
+                } catch (Throwable t) {
+                    android.util.Log.w("KBTR", "finglish en line: " + t);
+                }
+            }
             java.util.regex.Matcher m = java.util.regex.Pattern.compile("[A-Za-z][A-Za-z' ]*[A-Za-z']|[A-Za-z]").matcher(line);
             int last = 0;
             while (m.find()) {
                 sb.append(line, last, m.start());
-                sb.append(request(m.group()));
+                sb.append(run(m.group()));
                 last = m.end();
             }
             sb.append(line.substring(last));
         }
         return sb.toString();
+    }
+
+    /** One Latin run: Finglish words go to the transliterator together, English words are translated one by one. */
+    static String run(String latin) throws Exception {
+        String[] words = latin.split(" ");
+        StringBuilder out = new StringBuilder(), fng = new StringBuilder();
+        for (String w : words) {
+            if (w.length() == 0) continue;
+            if (isEnglish(w)) {
+                String tr = null;
+                try {
+                    tr = ClassicTools.gtx(w.toLowerCase(java.util.Locale.ROOT), "en", "fa")[0];
+                } catch (Throwable t) {
+                    android.util.Log.w("KBTR", "finglish en word: " + t);
+                }
+                if (tr != null && tr.trim().length() > 0 && !tr.trim().equalsIgnoreCase(w)) {
+                    if (fng.length() > 0) {
+                        append(out, request(fng.toString().trim()));
+                        fng.setLength(0);
+                    }
+                    append(out, tr.trim());
+                    continue;
+                }
+            }
+            fng.append(w).append(' ');
+        }
+        if (fng.length() > 0) append(out, request(fng.toString().trim()));
+        return out.toString();
+    }
+
+    private static void append(StringBuilder sb, String s) {
+        if (sb.length() > 0) sb.append(' ');
+        sb.append(s);
+    }
+
+    /** A line of English (4+ words, at least 70% of them English) is translated as a sentence. */
+    static boolean mostlyEnglish(String line) {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("[A-Za-z']+").matcher(line);
+        int all = 0, en = 0;
+        while (m.find()) {
+            all++;
+            String w = m.group().toLowerCase(java.util.Locale.ROOT);
+            if (isEnglish(w) || COMMON_SHORT.contains("," + w + ",")) en++;
+        }
+        return all >= 4 && en * 10 >= all * 7;
+    }
+
+    // Short English words worth translating (the long list only holds 4+ letters, where Finglish rarely collides)
+    private static final String EN3 = ",job,car,cat,dog,red,big,new,old,day,boy,sun,sea,sky,bed,cup,pen,egg,eye,ear,leg,arm,"
+            + "key,box,bag,hat,map,gym,fun,win,run,eat,buy,pay,fly,cry,ask,hot,ice,tea,god,war,law,art,bus,cow,fox,pig,"
+            + "toy,joy,lie,sit,wet,dry,fat,sad,shy,lazy,ugly,";
+    // Everyday Finglish that also happens to be an English word: always spelled, never translated
+    private static final String STOP = ",man,to,too,ma,be,ke,na,ba,in,on,an,un,bad,bar,dar,del,ham,hame,kar,mal,hal,sir,mast,door,"
+            + "name,are,ye,do,se,char,sad,hey,jan,baba,mama,dada,bas,deh,rah,sar,tar,tak,tan,gam,kam,pas,par,dast,nam,nan,naan,"
+            + "pul,pool,sale,sal,rob,pir,tir,sib,bud,hast,chi,ki,key,age,dige,lab,bam,dam,tab,bash,mah,roo,rang,bale,dad,dare,"
+            + "mage,bus,dust,mere,mire,pish,mano,toot,hale,sang,raft,barf,alan,nare,shah,gaz,gol,khar,kos,koon,fan,mod,mode,"
+            + "doost,doust,bad,baad,ast,bood,tah,taht,mard,zan,sag,asb,kare,kari,mani,karam,sare,pare,bara,bare,dari,dore,khob,"
+            + "hamin,hamun,amme,khale,bache,bachi,yar,yare,jat,joon,jun,june,maman,ali,reza,sara,mina,nima,amir,";
+    static final String COMMON_SHORT = ",i,a,the,is,am,are,you,he,she,it,we,they,my,your,of,for,and,or,with,at,from,by,this,that,"
+            + "what,how,who,why,can,will,not,no,yes,have,has,had,was,were,me,him,her,us,them,our,its,all,but,so,if,";
+
+    static boolean isEnglish(String word) {
+        String w = word.toLowerCase(java.util.Locale.ROOT).replace("'", "");
+        if (w.length() < 3 || STOP.contains("," + w + ",")) return false;
+        if (w.length() == 3) return EN3.contains("," + w + ",");
+        return Words.has(w);
+    }
+
+    /** The public-domain ENABLE word list (assets/en_words.txt, 4–14 letters, sorted), binary-searched in place. */
+    static final class Words {
+        private static java.lang.ref.SoftReference<byte[]> sData = new java.lang.ref.SoftReference<byte[]>(null);
+        private static int[] sStarts;
+
+        static synchronized boolean has(String w) {
+            try {
+                byte[] d = sData.get();
+                if (d == null || sStarts == null) {
+                    android.content.Context c = Modern.sApp;
+                    if (c == null) return false;
+                    InputStream in = c.getAssets().open("en_words.txt");
+                    ByteArrayOutputStream bo = new ByteArrayOutputStream(1700000);
+                    byte[] buf = new byte[65536];
+                    int n;
+                    while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+                    in.close();
+                    d = bo.toByteArray();
+                    int cnt = 0;
+                    for (byte b : d) if (b == '\n') cnt++;
+                    int[] st = new int[cnt];
+                    int k = 0, pos = 0;
+                    for (int i = 0; i < d.length && k < cnt; i++) {
+                        if (d[i] == '\n') {
+                            st[k++] = pos;
+                            pos = i + 1;
+                        }
+                    }
+                    sStarts = st;
+                    sData = new java.lang.ref.SoftReference<byte[]>(d);
+                }
+                byte[] key = w.getBytes("US-ASCII");
+                int lo = 0, hi = sStarts.length - 1;
+                while (lo <= hi) {
+                    int mid = (lo + hi) >>> 1;
+                    int c = cmp(d, sStarts[mid], key);
+                    if (c == 0) return true;
+                    if (c < 0) lo = mid + 1;
+                    else hi = mid - 1;
+                }
+            } catch (Throwable t) {
+                android.util.Log.w("KBTR", "words: " + t);
+            }
+            return false;
+        }
+
+        private static int cmp(byte[] d, int at, byte[] key) {
+            int i = 0;
+            while (true) {
+                int a = at + i < d.length ? d[at + i] : '\n';
+                boolean endA = a == '\n', endB = i >= key.length;
+                if (endA && endB) return 0;
+                if (endA) return -1;
+                if (endB) return 1;
+                int b = key[i];
+                if (a != b) return a - b;
+                i++;
+            }
+        }
     }
 
     private static String request(String latin) throws Exception {

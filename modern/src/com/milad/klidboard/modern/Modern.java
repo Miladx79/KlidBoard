@@ -51,7 +51,11 @@ public final class Modern {
     private static ClipboardManager.OnPrimaryClipChangedListener sClipListener;
 
     /** Replaces the old ApplicationLoader logic (native anti-tamper + ACRA + Pushe). */
+    /** 3.15: the application context, for helpers outside the keyboard (Finglish word list). */
+    static volatile Context sApp;
+
     public static void onAppCreate(Application app) {
+        sApp = app;
         installCrashLogger(app);
         try { Lang.init(app); } catch (Throwable ignored) {}
         try { AppLock.init(app); } catch (Throwable ignored) {}
@@ -421,6 +425,39 @@ public final class Modern {
     }
 
     /** Smart bar clipboard-list button (j.smali): same story, it long-presses the number row's 0 key. */
+    /**
+     * 3.15: the old clipboard list (long-press 0 / its popup) drew a full-height window over the app – on top of
+     * Telegram's send button. With the modern clipboard on, close that popup and open the clipboard page instead.
+     * Called from PopUpControl's runnable (smali u.run); true = handled.
+     */
+    public static boolean legacyClip() {
+        try {
+            InputMethodService ims = ims();
+            if (ims == null || !ClipPanel.enabled(ims)) return false;
+            android.widget.FrameLayout f = sKbFrame == null ? null : sKbFrame.get();
+            View kb = f == null ? null : TestHook.findKbView(f);
+            if (kb != null) {
+                Class<?> c = kb.getClass();
+                while (c != null && c != View.class) {
+                    for (java.lang.reflect.Field fd : c.getDeclaredFields()) {
+                        if (!android.widget.PopupWindow.class.isAssignableFrom(fd.getType())) continue;
+                        try {
+                            fd.setAccessible(true);
+                            android.widget.PopupWindow p = (android.widget.PopupWindow) fd.get(kb);
+                            if (p != null && p.isShowing()) p.dismiss();
+                        } catch (Throwable ignored) {
+                        }
+                    }
+                    c = c.getSuperclass();
+                }
+            }
+            ClipPanel.open(ims);
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     public static boolean clipFallback(View kbv) {
         // 3.14: the modern clipboard page
         try {
