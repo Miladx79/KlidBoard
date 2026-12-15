@@ -148,6 +148,22 @@ final class TestHook {
             StringBuilder sb = new StringBuilder();
             for (String x : w.substring(9).split("_")) sb.append(x).append('=').append(Finglish.isEnglish(x) ? "en" : "fng").append(' ');
             android.util.Log.i("KBTEST", "fngwords " + sb + "mostly=" + Finglish.mostlyEnglish(w.substring(9).replace('_', ' ')));
+        } else if (w.startsWith("qrshare:")) {
+            boolean ok = false;
+            long size = -1;
+            try {
+                io.nayuki.qrcodegen.QrCode q = io.nayuki.qrcodegen.QrCode.encodeText(w.substring(8), io.nayuki.qrcodegen.QrCode.Ecc.MEDIUM);
+                ok = ToolsPanel.sendQr(c, q);
+                java.io.InputStream in = c.getContentResolver().openInputStream(android.net.Uri.parse(ToolsPanel.sLastShare));
+                size = 0;
+                byte[] b = new byte[8192];
+                int n;
+                while ((n = in.read(b)) > 0) size += n;
+                in.close();
+            } catch (Throwable t) {
+                android.util.Log.w("KBQR", "qrshare test: " + t);
+            }
+            android.util.Log.i("KBTEST", "qrstate share=" + ok + " bytes=" + size + " type=" + (ToolsPanel.sLastShare == null ? null : c.getContentResolver().getType(android.net.Uri.parse(ToolsPanel.sLastShare))));
         } else if ("qrstate".equals(w)) {
             android.util.Log.i("KBTEST", "qrstate last=" + ToolsPanel.sLastShare);
         } else if ("clipstate".equals(w)) {

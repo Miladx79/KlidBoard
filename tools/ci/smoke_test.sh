@@ -653,12 +653,13 @@ tb0 tools:finglish 2; tb0 "typeu:salam_chetori_job" 6; shot v315_finglish_job; t
 tb0 voice 3; shot v315_voice; tb0 voiceclose 1
 tb0 clip 2; shot v315_clip_filters; tb0 cliplong 1; shot v315_clip_actions; tb0 dismiss 1
 tb0 legacyclip 2; shot v315_legacy_clip; tb0 dismiss 1
+tb0 "qrshare:https://github.com/Miladx79/KlidBoard" 5; shot v315_qr_share; adb shell input keyevent KEYCODE_BACK; sleep 2; adb shell input tap $FX $FY; sleep 2
 adb shell am start -W -n $PKG/.dialog.VolumeMove >/dev/null; sleep 3; shot v315_volume; adb shell input keyevent KEYCODE_BACK; sleep 1
 adb shell am start -W -n $PKG/.cb.EditDialog --es text "'Meeting moved to Thursday'" >/dev/null; sleep 4; shot v315_clip_edit; adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input keyevent KEYCODE_BACK; sleep 1
 adb shell am start -W -n $PKG/.cb.EditDialog --ei number 1 >/dev/null; sleep 4; shot v315_clip_edit_n; adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input keyevent KEYCODE_BACK; sleep 1
 adb shell input tap $FX $FY; sleep 2
 tb0 "type: 2026/12/13" 1; tb0 barrun:digits 1; tb0 fieldtext 1
-tb0 "type: https://github.com/Miladx79/KlidBoard" 1; tb0 barrun:qr 2; shot v311_qr; tb0 tag:qr_share 5; shot v315_qr_share; tb0 qrstate 1; adb shell input keyevent KEYCODE_BACK; sleep 2; adb shell input tap $FX $FY; sleep 2; tb0 close 1
+tb0 "type: https://github.com/Miladx79/KlidBoard" 1; tb0 barrun:qr 2; shot v311_qr; tb0 close 1
 tb0 emoji 3; shot v312_emoji_tabs; adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input tap $FX $FY; sleep 2
 tb0 barx: 1
 # ---- 3.11: bottom row editor (widths + order) ----

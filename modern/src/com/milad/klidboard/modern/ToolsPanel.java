@@ -624,27 +624,8 @@ public final class ToolsPanel extends LinearLayout {
             acts.addView(gap, new LinearLayout.LayoutParams(dp(10), 1));
             acts.addView(qrButton("km_s_share", "ارسال", "qr_share", new OnClickListener() {
                 @Override public void onClick(View v) {
-                    // 3.15: share a private copy through our own provider with a read grant (ClipData carries it
-                    // through the chooser); the gallery copy needed storage access the other app often didn't have
-                    android.net.Uri u = shareQr(getContext(), fq);
-                    if (u == null) {
-                        android.widget.Toast.makeText(getContext(), Lang.t("ارسال نشد"), android.widget.Toast.LENGTH_SHORT).show();
-                        return;
-                    }
-                    android.content.Intent send = new android.content.Intent(android.content.Intent.ACTION_SEND).setType("image/png")
-                            .putExtra(android.content.Intent.EXTRA_STREAM, u)
-                            .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                    send.setClipData(android.content.ClipData.newRawUri("QR", u));
-                    android.content.Intent ch = android.content.Intent.createChooser(send, Lang.t("ارسال کد QR"));
-                    ch.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK | android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                    try {
-                        sLastShare = u.toString();
-                        getContext().startActivity(ch);
-                        close();
-                    } catch (Throwable t) {
-                        android.util.Log.w("KBQR", "share: " + t);
-                        android.widget.Toast.makeText(getContext(), Lang.t("ارسال نشد"), android.widget.Toast.LENGTH_SHORT).show();
-                    }
+                    if (sendQr(getContext(), fq)) close();
+                    else android.widget.Toast.makeText(getContext(), Lang.t("ارسال نشد"), android.widget.Toast.LENGTH_SHORT).show();
                 }
             }), new LinearLayout.LayoutParams(0, dp(42), 1f));
             body.addView(acts, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -667,6 +648,29 @@ public final class ToolsPanel extends LinearLayout {
         b.addView(t);
         b.setOnClickListener(l);
         return b;
+    }
+
+    /**
+     * 3.15: share a private copy through our own provider with a read grant (ClipData carries it through the
+     * chooser); the gallery copy needed storage access the other app often didn't have.
+     */
+    static boolean sendQr(android.content.Context c, io.nayuki.qrcodegen.QrCode q) {
+        android.net.Uri u = shareQr(c, q);
+        if (u == null) return false;
+        android.content.Intent send = new android.content.Intent(android.content.Intent.ACTION_SEND).setType("image/png")
+                .putExtra(android.content.Intent.EXTRA_STREAM, u)
+                .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        send.setClipData(android.content.ClipData.newRawUri("QR", u));
+        android.content.Intent ch = android.content.Intent.createChooser(send, Lang.t("ارسال کد QR"));
+        ch.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK | android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        try {
+            sLastShare = u.toString();
+            c.startActivity(ch);
+            return true;
+        } catch (Throwable t) {
+            android.util.Log.w("KBQR", "share: " + t);
+            return false;
+        }
     }
 
     /** Debug/CI: the last shared uri. */
