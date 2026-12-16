@@ -274,4 +274,12 @@
         <item>1d</item>
         <item>7d</item>
     </string-array>
+    <string-array name="km_cliplayout">
+        <item>سطری (یکی زیر دیگری)</item>
+        <item>کارتی (دو ستون)</item>
+    </string-array>
+    <string-array name="km_cliplayoutval">
+        <item>list</item>
+        <item>grid</item>
+    </string-array>
 </resources>

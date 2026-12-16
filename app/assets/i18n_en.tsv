@@ -1,5 +1,5 @@
 # Klid Board UI strings: Persian<TAB>English. \n = new line, %s = dynamic part, digits are matched as numbers.
-Klid Board © ۲۰۲۶ میلاد. آیکون‌ها از Material Symbols (Apache-2.0)، فونت وزیرمتن (SIL OFL 1.1) و ایموجی‌ها از Noto/Telegram با مجوز خودشون.	Klid Board © 2026 Milad. Icons from Material Symbols (Apache-2.0), Vazirmatn font (SIL OFL 1.1) and emoji from Noto/Telegram under their own licenses.
+کلیدبورد © ۲۰۲۶ میلاد. آیکون‌ها از Material Symbols (Apache-2.0)، فونت وزیرمتن (SIL OFL 1.1) و ایموجی‌ها از Noto/Telegram با مجوز خودشون.	Klid Board © 2026 Milad. Icons from Material Symbols (Apache-2.0), Vazirmatn font (SIL OFL 1.1) and emoji from Noto/Telegram under their own licenses.
 آخرین نسخه رو داری	You have the latest version
 آماده‌ست	is ready
 بررسی خودکار	Check automatically
@@ -9,7 +9,7 @@ Klid Board © ۲۰۲۶ میلاد. آیکون‌ها از Material Symbols (Apac
 در حال بررسی…	Checking…
 درباره	About
 سازنده	Developer
-سازنده‌ی Klid Board	Developer of Klid Board
+سازنده‌ی کلیدبورد	Developer of Klid Board
 مجوز	License
 هر چی تایپ می‌کنی روی گوشی خودت می‌مونه. «اطلاعات سریع» با کلید امن اندروید رمزنگاری می‌شه و توی پشتیبان نمی‌ره. فقط دو کار به اینترنت وصل می‌شن: ترجمه وقتی خودت دکمه‌اش رو بزنی، و بررسی نسخه‌ی تازه که می‌تونی خاموشش کنی.	Everything you type stays on your phone. Quick info is encrypted with the Android secure key and is never included in backups. Only two things go online: translation, when you tap it yourself, and the update check, which you can turn off.
 همه‌ی نسخه‌ها	All releases
@@ -277,14 +277,14 @@ Klid Board © ۲۰۲۶ میلاد. آیکون‌ها از Material Symbols (Apac
 نصب انجام نشد	Install failed
 کلید برد آماده‌ست	Klid Board is ready
 یادداشتی برای این نسخه نیست.	No notes for this version.
-به نظر میرسد برنامه از منبعی به جز کافه بازار دریافت و نصب شده است.\nبا تنها یک بار تهیه از بازار میتوانید تمامی اپدیت ها را به رایگان و برای همیشه دریافت کنید.\n\n\nبرای حل مشکل لطفا مراحل زیر را دنبال کنید:\n1-کلید دانلود نسخه اصلی را لمس کنید.\n2-پنجره ای با عنوان لغو نصب نمایش داده میشود.Klid Board را حذف کنید.\n3-در صفحه بازشده از کافه بازار کلید نصب را لمس کنید و مراحل نصب را طی کنید.	It looks like this app was installed from a source other than Cafe Bazaar.\nBuy it once on Bazaar to get all updates free, forever.\n\n\nTo fix this, please follow these steps:\n1- Tap “Download original version”.\n2- An uninstall window appears. Uninstall Klid Board.\n3- On the Cafe Bazaar page that opens, tap Install and follow the steps.
+به نظر میرسد برنامه از منبعی به جز کافه بازار دریافت و نصب شده است.\nبا تنها یک بار تهیه از بازار میتوانید تمامی اپدیت ها را به رایگان و برای همیشه دریافت کنید.\n\n\nبرای حل مشکل لطفا مراحل زیر را دنبال کنید:\n1-کلید دانلود نسخه اصلی را لمس کنید.\n2-پنجره ای با عنوان لغو نصب نمایش داده میشود.کلیدبورد را حذف کنید.\n3-در صفحه بازشده از کافه بازار کلید نصب را لمس کنید و مراحل نصب را طی کنید.	It looks like this app was installed from a source other than Cafe Bazaar.\nBuy it once on Bazaar to get all updates free, forever.\n\n\nTo fix this, please follow these steps:\n1- Tap “Download original version”.\n2- An uninstall window appears. Uninstall Klid Board.\n3- On the Cafe Bazaar page that opens, tap Install and follow the steps.
 تعویض کیبورد	Switch keyboard
 خطای راه اندازی (کد	Startup error (code
 دانلود نسخه اصلی	Download original version
 لطفا مارکت بازار را نصب کنید.	Please install the Bazaar market.
 سرویس آماده باش کلیپ برد فعال نشد!	Clipboard standby service couldn't start!
-از بخش ظاهری تنظیمات Klid Board گزینه شKlid Board های پیشفرض را غیر فعال کنید	Turn off “Default emoji” in Klid Board settings > Look
-اگر شKlid Board ها سیاه سفید هستند و یا نمایش داده نمی شوند	If emoji are black and white or don't show up
+از بخش ظاهری تنظیمات کلیدبورد گزینه شکلیدبورد های پیشفرض را غیر فعال کنید	Turn off “Default emoji” in Klid Board settings > Look
+اگر شکلیدبورد ها سیاه سفید هستند و یا نمایش داده نمی شوند	If emoji are black and white or don't show up
 سپس چند لحظه صبر کنید تا کلید نصب در اپلیکیشن بازار ظاهر گردد.	Then wait a moment for the Install button to appear in the Bazaar app.
 لطفا برنامه را لغو نصب کنید.	Please uninstall the app.
 12 کلید در پاپ آپ کلید اینتر وجود دارد که شما میتوانید به عنوان مثال شماره کارت بانک و یا هر چیز دیگر را به صورت کاملا دلخواه تنظیم کنید.\n4 کلیدی که در ستون سمت راست قرار دارند نیز به منظور تغییر مکان مکان نما قرار داده شده است.	The Enter key popup has 12 keys you can set to anything you like, e.g. your bank card number.\nThe 4 keys in the right column move the cursor.
@@ -298,8 +298,8 @@ Klid Board © ۲۰۲۶ میلاد. آیکون‌ها از Material Symbols (Apac
 برای ورود به بخش تنظیمات کلید تغییر زبان را فشار دهید و نگه دارید.\nهمچنین از طریق تنظیمات زبان گوشی خود نیز می توانید وارد بخش تنظیمات کیبرد شوید.	To open settings, press and hold the language switch key.\nYou can also open the keyboard settings from your phone's language settings.
 برای ورود به صفحه کلید عددی ماشین حسابی از طریق پاپ آپ کلید عدد 3 اقدام کنید.	To open the calculator-style number pad, use the popup of the 3 key.
 بعدی	Next
-به راهنمای Klid Board خوش آمدید!	Welcome to the Klid Board guide!
-بیش از 1300 شKlid Board یا ایموجی در کیبورد گنجانده شده است.برای استفاده از آنها دکمه نماد یا Sym را زده و نگهدارید.شKlid Boardها در 5 بخش اصلی تقسیم شده اند و کلید های برگشت به کیبورد و حدف در چپ و راست بخشها قرار دارد.	More than 1300 emoji are included. To use them, press and hold the symbols (Sym) key. Emoji are grouped into 5 sections, with keys to go back to the keyboard and to delete on the left and right.
+به راهنمای کلیدبورد خوش آمدید!	Welcome to the Klid Board guide!
+بیش از 1300 شکلیدبورد یا ایموجی در کیبورد گنجانده شده است.برای استفاده از آنها دکمه نماد یا Sym را زده و نگهدارید.شکلیدبوردها در 5 بخش اصلی تقسیم شده اند و کلید های برگشت به کیبورد و حدف در چپ و راست بخشها قرار دارد.	More than 1300 emoji are included. To use them, press and hold the symbols (Sym) key. Emoji are grouped into 5 sections, with keys to go back to the keyboard and to delete on the left and right.
 تایپ صوتی	Voice typing
 تایپ صوتی به شما این امکان را میدهد تا بتوانید با صحبت کردن متن مورد نظر خودتان رو تایپ کنید.برای دسترسی به این قابلیت کلید چند کاره رو در حال میکروفن قرار دهید و از آن به آسانی استفاده کنید.\nهمچنین برای تغییر زبان از کلید های En یا اب میتوانید استفاده کنید.	Voice typing lets you type by speaking. To use it, set the multi-function key to the microphone and use it any time.\nTo change the language, use the En or اب keys.
 تایپ مختلط	Mixed typing
@@ -314,7 +314,7 @@ Klid Board © ۲۰۲۶ میلاد. آیکون‌ها از Material Symbols (Apac
 در این کیبرد کلیپ بردی پیشرفته قرار داده شده است.سه کلید برای استفاده از این قابلیت در این کیبرد وجود دارد.\n1 - پاپ آپ عدد 7 که به منظور انتخاب کل متن استفاده میشود.\n2 - پاپ آپ عدد 8 که به منظور کپی کردن متن انتخاب شده استفاده میشود.\n3 - پاپ آپ عدد 9 که به منظور جایگذاری آخرین متن کپی شده استفاده میشود.\n4 - پاپ آپ عدد 0 که به منظور ورود به بخش کلیپ برد استفاده میشود.در این بخش تمامی متن هایی که توسط کیبرد یا از درون سیستم کپی شده در این بخش ذخیره شده و با تپ کردن روی گزینه های نمایش داده شده میتوانید آنها را وارد کنید.در صورت اینکه متن ها وارد نشده بودند از کلید تازه سازی استفاده کنید.\nهمچنین میتوانید با نگه روی هر گزینه ، گزینه مورد نظر خودتون رو پاک کنید.	This keyboard has an advanced clipboard, used through these keys:\n1 - The 7 key popup selects all text.\n2 - The 8 key popup copies the selected text.\n3 - The 9 key popup pastes the last copied text.\n4 - The 0 key popup opens the clipboard. Everything copied with the keyboard or the system is saved there, and you can tap an item to insert it. If items don't show up, use Refresh.\nYou can also long-press an item to delete it.
 در زیر چند کاراکتر برای تایپ فانتزی تر می بینید.\n\n\nے شکسته مانند : پارسے  -> پاپ آپ (ی)\n\nه مانند : تہران  -> پاپ آپ (ه)\n\nڪ مانند : ڪلید برد  -> پاپ آپ (ک)\n\nکشش انتهای حروف مانند : زبانـ پارسیـ  -> پاپ آپ (نیم فاصله)\n\nبلند کننده حروف پارسی مانند : پارســــــــی  -> پاپ آپ (ت)\n\n\n\n\n\n\nدیگر کاراکتر های فانتزی در بخش (نماد/Sym) وجود دارد.	Here are a few characters for fancier Persian typing.\n\n\nBroken ye, as in: پارسے  -> popup of (ی)\n\nHe, as in: تہران  -> popup of (ه)\n\nKaf, as in: ڪلید برد  -> popup of (ک)\n\nLetter tail, as in: زبانـ پارسیـ  -> popup of (half-space)\n\nPersian letter stretcher, as in: پارســــــــی  -> popup of (ت)\n\n\n\n\n\n\nMore fancy characters are in the symbols (Sym) section.
 ردیف پایین در کیبرد را میتوانید از طریق گزینه های حالت تعویض زبان و حساسیت به ایمیل و... از بخش ظاهری در تنظیمات کیبرد بسته به علاقه خودتون تنظیم و ویرایش کنید.	You can set up the keyboard's bottom row the way you like with the language switch and email-awareness options in Settings > Look.
-شKlid Boardها (Emoji)	Emoji
+شکلیدبوردها (Emoji)	Emoji
 صفحات این راهنما دارای اسکرول اند.	Guide pages can be scrolled.
 صفحه کلید عددی	Number pad
 صفحه کلید فانتزی	Fancy keyboard
@@ -533,13 +533,13 @@ Klid Board © ۲۰۲۶ میلاد. آیکون‌ها از Material Symbols (Apac
 سایز حروف کلید ها	Key letter size
 متمایز بودن رنگ پس زمینه کلیدهای عددی	Distinct number key background
 متمایز بودن رنگ کلید های عملگر	Distinct function key color
-Klid Board رو توی لیست کیبوردها روشن کن، بعد برگرد همین‌جا.	Turn on Klid Board in the keyboard list, then come back here.
+کلیدبورد رو توی لیست کیبوردها روشن کن، بعد برگرد همین‌جا.	Turn on Klid Board in the keyboard list, then come back here.
 انتخاب به‌عنوان پیش‌فرض	Set as default
-عالیه! حالا Klid Board رو کیبورد پیش‌فرض کن.	Great! Now make Klid Board your default keyboard.
+عالیه! حالا کلیدبورد رو کیبورد پیش‌فرض کن.	Great! Now make Klid Board your default keyboard.
 فعال‌سازی	Enable
 مرحله ۱ از ۲	Step 1 of 2
 مرحله ۲ از ۲	Step 2 of 2
-همه‌چی آماده‌ست ✨ Klid Board فعاله و می‌تونی تایپ کنی.	All set ✨ Klid Board is active and you can start typing.
+همه‌چی آماده‌ست ✨ کلیدبورد فعاله و می‌تونی تایپ کنی.	All set ✨ Klid Board is active and you can start typing.
 کیبورد فارسی مدرن	Modern Persian keyboard
 تنظیم دستی اندازه کلید ها	Set key size manually
 تنظیم دستی حاشیه و فاصله کلید ها	Set key margins & spacing manually
@@ -623,7 +623,7 @@ Klid Board رو توی لیست کیبوردها روشن کن، بعد برگر
 شیشه ای برجسته , متن سفید	Raised glass, white text
 شیشه ای برجسته , متن مشکی	Raised glass, black text
 علامت سوال	Question mark
-مشکی (Klid Board)	Black (Klid Board)
+مشکی (کلیدبورد)	Black (Klid Board)
 نقطه	Period
 نمایش کلید تعویض زبان (بزرگتر بودن کلید فاصله)	Show language key (wider space bar)
 نمایش کلید تعویض زبان (بزرگتر بودن کلید فاصله-متمرکز در راست)	Show language key (wider space bar, right-aligned)
@@ -662,7 +662,7 @@ Klid Board رو توی لیست کیبوردها روشن کن، بعد برگر
 🎨 رنگ والپیپر – روشن (Material You)	🎨 Wallpaper colors – light (Material You)
 💗 صورتی کیوت	💗 Cute pink
 🩵 آبی نوزادی	🩵 Baby blue
-Klid Board دچار خطای ناگهانی شد!	Klid Board crashed unexpectedly!
+کلیدبورد دچار خطای ناگهانی شد!	Klid Board crashed unexpectedly!
 ارتقا	Upgrade
 از کمک شما صمیمانه سپاسگزاریم	Thank you so much for your help
 اوه,مثل اینکه یه مشکلی پیش اومده!	Oops, looks like something went wrong!
@@ -679,7 +679,7 @@ Klid Board دچار خطای ناگهانی شد!	Klid Board crashed unexpectedl
 پوشه	Folder
 پوشه جدید	New folder
 گیت‌هاب	GitHub
-Klid Board نسخه 3.3.0	Klid Board version 3.3.0
+کلیدبورد نسخه 3.3.0	Klid Board version 3.3.0
 امکانات مرتبط با سخت افزار را کنترل کنید.	Control hardware-related features.
 انتخاب ورودی پیشفرض	Default input
 انگشتت رو روی کلید پاک‌کردن به چپ بکش تا کلمه‌به‌کلمه پاک بشه.	Swipe left on the backspace key to delete word by word.
@@ -722,7 +722,7 @@ Klid Board نسخه 3.3.0	Klid Board version 3.3.0
 حذف کلمه با کشیدن بک‌اسپیس	Delete words by swiping backspace
 حساسیت به ایمیل و آدرس وب	Email & web address awareness
 در فیلدهای رمز عبور و تب‌های ناشناس مرورگر، کلمات تایپ‌شده یاد گرفته و ذخیره نمی‌شوند.	In password fields and private browser tabs, typed words are not learned or saved.
-درباره Klid Board	About Klid Board
+درباره کلیدبورد	About Klid Board
 راهنمای استفاده از کیبورد و نکات ضروری آن را ببینید.	See how to use the keyboard and its essential tips.
 ردیف اعداد لاتین	Latin number row
 رنگ پس زمینه کیبرد را شخصی سازی کنید.	Customize the keyboard background color.
@@ -782,7 +782,7 @@ Klid Board نسخه 3.3.0	Klid Board version 3.3.0
 رنگ دو‌گانه‌ی کلیدها	Two-tone keys
 فونت و اندازه‌ی حروف	Font & letter size
 هر فونت رو روی یه کیبورد کوچیک ببین و انتخاب کن.	See each font on a mini keyboard and pick one.
-Klid Board نسخه 3.3.1	Klid Board version 3.3.1
+کلیدبورد نسخه 3.3.1	Klid Board version 3.3.1
 زبان برنامه	App language
 زبان برنامه / App language	App language
 فارسی (پیش‌فرض)	Persian (default)
@@ -898,7 +898,7 @@ Klid Board نسخه 3.3.1	Klid Board version 3.3.1
 دوباره همون الگو رو بکش	Draw the same pattern again
 دوباره همون پین رو وارد کن	Enter the same PIN again
 دوباره همون رمز رو وارد کن	Enter the same password again
-Klid Board قفله	Klid Board is locked
+کلیدبورد قفله	Klid Board is locked
 دست‌کم ۴ نقطه رو به هم وصل کن	Connect at least 4 dots
 ۴ تا ۱۲ رقم	4 to 12 digits
 دست‌کم ۴ حرف	At least 4 characters
@@ -915,7 +915,7 @@ Klid Board قفله	Klid Board is locked
 تلاش‌های اشتباه زیاد شد. %s دیگه دوباره امتحان کن	Too many wrong tries. Try again in %s
 انگشتت رو روی حسگر بذار	Put your finger on the sensor
 فراموشی رمز	Forgot your code
-برای امنیت، رمز رو نمی‌شه بازیابی کرد. تنها راه، پاک کردن همه‌ی داده‌های Klid Board است: تنظیمات، اطلاعات سریع و متن‌های ذخیره‌شده. بعدش برنامه از اول شروع می‌شه.	For safety the code can't be recovered. The only way is to erase all Klid Board data: settings, Quick info and saved texts. The app then starts fresh.
+برای امنیت، رمز رو نمی‌شه بازیابی کرد. تنها راه، پاک کردن همه‌ی داده‌های کلیدبورد است: تنظیمات، اطلاعات سریع و متن‌های ذخیره‌شده. بعدش برنامه از اول شروع می‌شه.	For safety the code can't be recovered. The only way is to erase all Klid Board data: settings, Quick info and saved texts. The app then starts fresh.
 پاک کردن همه چیز	Erase everything
 پین (عدد)	PIN (numbers)
 الگو	Pattern
@@ -929,7 +929,7 @@ Klid Board قفله	Klid Board is locked
 اگه اثر انگشت جدیدی به گوشی اضافه بشه، خودش خاموش می‌شه	Turns itself off if a new fingerprint is added to the phone
 چه چیزهایی قفل بشن	What to lock
 بخش‌هایی که قفل ندارن مثل همیشه کار می‌کنن؛ برای بقیه اول باید قفل رو باز کنی.	Unlocked parts work as usual; for the rest you unlock first.
-کل برنامه Klid Board	The whole Klid Board app
+کل برنامه کلیدبورد	The whole Klid Board app
 تنظیمات، پوسته‌ها، پشتیبان‌گیری و همه‌ی صفحه‌ها	Settings, themes, backup and every screen
 کل اطلاعات سریع	All of Quick info
 منوی اطلاعات سریع روی کیبورد و صفحه‌ی ویرایشش	The Quick info menu on the keyboard and its editor
@@ -940,7 +940,7 @@ Klid Board قفله	Klid Board is locked
 با خاموش شدن صفحه‌ی گوشی همیشه فوراً قفل می‌شه.	Always locks right away when the screen turns off.
 بعد از باز کردن	After unlocking
 امنیت	Security
-رمزت هیچ‌جا ذخیره نمی‌شه، فقط اثرش (هش) با نمک تصادفی. بعد از ۵ تلاش اشتباه، قفل ۳۰ ثانیه صبر می‌کنه و هر بار دو برابر می‌شه. صفحه‌های قفل‌شده از اسکرین‌شات و پیش‌نمایش برنامه‌های اخیر پنهان می‌مونن. اگه رمز رو فراموش کنی، فقط می‌شه کل داده‌های Klid Board رو پاک کرد.	Your code is never stored, only a salted hash. After 5 wrong tries the lock waits 30 seconds, doubling each time. Locked screens are hidden from screenshots and the recent-apps preview. If you forget the code, the only way out is erasing all Klid Board data.
+رمزت هیچ‌جا ذخیره نمی‌شه، فقط اثرش (هش) با نمک تصادفی. بعد از ۵ تلاش اشتباه، قفل ۳۰ ثانیه صبر می‌کنه و هر بار دو برابر می‌شه. صفحه‌های قفل‌شده از اسکرین‌شات و پیش‌نمایش برنامه‌های اخیر پنهان می‌مونن. اگه رمز رو فراموش کنی، فقط می‌شه کل داده‌های کلیدبورد رو پاک کرد.	Your code is never stored, only a salted hash. After 5 wrong tries the lock waits 30 seconds, doubling each time. Locked screens are hidden from screenshots and the recent-apps preview. If you forget the code, the only way out is erasing all Klid Board data.
 خاموش کردن قفل	Turn lock off
 قفل و همه‌ی تنظیماتش پاک می‌شه و برنامه و اطلاعات سریع بدون رمز باز می‌شن.	The lock and its settings are removed; the app and Quick info open without a code.
 خاموش کن	Turn off
@@ -966,7 +966,7 @@ Klid Board قفله	Klid Board is locked
 شروع	Getting started
 ابزارها	Tools
 فعال کردن کیبورد	Turn on the keyboard
-از صفحه‌ی اول برنامه دو مرحله رو بزن: فعال‌سازی و انتخاب Klid Board به‌عنوان کیبورد.	On the first screen, do both steps: enable and pick Klid Board as your keyboard.
+از صفحه‌ی اول برنامه دو مرحله رو بزن: فعال‌سازی و انتخاب کلیدبورد به‌عنوان کیبورد.	On the first screen, do both steps: enable and pick Klid Board as your keyboard.
 تنظیمات از روی کیبورد	Settings from the keyboard
 چرخ‌دنده‌ی بالای منوی ابزار، یا نگه داشتن دکمه‌ی کاما، تنظیمات رو باز می‌کنه.	The gear in the tools menu, or a long press on comma, opens settings.
 نیم‌فاصله	Half-space (ZWNJ)
@@ -1136,7 +1136,7 @@ Shift + فاصله یه نیم‌فاصله می‌زنه.	Shift + space types a
 ترفندها و امکانات کیبورد	Tips and keyboard features
 سازنده، نسخه و به‌روزرسانی	Developer, version and updates
 جستجو در تنظیمات	Search settings
-انتخاب Klid Board	Choose Klid Board
+انتخاب کلیدبورد	Choose Klid Board
 فعال کردن کیبورد	Enable the keyboard
 فعاله ولی کیبورد پیش‌فرض نیست؛ بزن تا انتخابش کنی	Enabled but not the default keyboard; tap to choose it
 هنوز فعال نشده؛ بزن تا تو تنظیمات گوشی روشنش کنی	Not enabled yet; tap to turn it on in the phone settings
@@ -1268,7 +1268,7 @@ One UI (سامسونگ)	One UI (Samsung)
 %s دقیقه پیش	%s min ago
 %s ساعت پیش	%s h ago
 %s روز پیش	%s d ago
-ترجمه با Klid Board	Translate with Klid Board
+ترجمه با کلیدبورد	Translate with Klid Board
 انگلیسی	English
 عربی	Arabic
 آلمانی	German
@@ -1394,3 +1394,14 @@ salam chetori رو بنویس، «سلام چطوری» تحویل بگیر. ا�
 ایمیل، رمز، کارت، کد ملی و کریپتو	Email, passwords, cards, national ID and crypto
 کدهای دومرحله‌ای مثل گوگل اتنتیکیتور، با اسکن QR	Two-step codes like Google Authenticator, with QR scan
 کد دومرحله‌ای گوگل اتنتیکیتور توکن 2FA QR	two-step Google Authenticator token 2FA QR
+متن انتخاب‌شده	Selected text
+خواندن آنلاین نشد؛ اینترنت رو چک کن	Couldn't read it online; check the internet
+سطری (یکی زیر دیگری)	Rows (one under another)
+کارتی (دو ستون)	Cards (two columns)
+چیدمان کلیپ‌بورد	Clipboard layout
+سطری: هر مورد یه ردیف کامل و اسکرول عمودی. کارتی: دو ستون کنار هم.	Rows: each item a full row, scroll down. Cards: two columns side by side.
+انتخاب و حذف	Select & delete
+موردها رو انتخاب کن	Choose items
+%s مورد انتخاب شد	%s selected
+انتخاب همه	Select all
+%s مورد حذف شد	%s deleted

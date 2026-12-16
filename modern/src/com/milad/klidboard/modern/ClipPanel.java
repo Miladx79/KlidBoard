@@ -37,6 +37,11 @@ public final class ClipPanel extends LinearLayout {
     private final LinearLayout list;
     private final LinearLayout filters;
     private String filter = "all";
+    private final LinearLayout head;
+    /** 3.17: choose items to delete (the old clipboard could delete a few, not only everything) */
+    private boolean selecting;
+    private final java.util.LinkedHashSet<String> sel = new java.util.LinkedHashSet<String>();
+    private final List<String> shownNow = new ArrayList<String>();
     private String armed;
 
     private int dp(float v) {
@@ -85,46 +90,10 @@ public final class ClipPanel extends LinearLayout {
         setPadding(dp(8), dp(4), dp(8), dp(6));
         expire(ims);
 
-        LinearLayout head = new LinearLayout(ims);
+        head = new LinearLayout(ims);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        ImageView x = icon("km_ic_close", "clip:close");
-        x.setOnClickListener(new OnClickListener() {
-            @Override public void onClick(View v) {
-                tap(v);
-                closeIfOpen();
-            }
-        });
-        TextView title = Ui.text(ims, Lang.t("کلیپ‌بورد"), 16, pal.onSurface, true);
-        title.setGravity(Gravity.CENTER);
-        TextView clear = Ui.text(ims, Lang.t("پاک کردن"), 13, pal.primaryText, true);
-        clear.setTag("clip:clear");
-        clear.setGravity(Gravity.CENTER);
-        clear.setPadding(dp(12), 0, dp(12), 0);
-        clear.setBackground(pal.clear(ims, 16));
-        clear.setOnClickListener(new OnClickListener() {
-            @Override public void onClick(View v) {
-                tap(v);
-                if (!"clear".equals(armed)) {
-                    armed = "clear";
-                    ((TextView) v).setText(Lang.t("مطمئنی؟ دوباره بزن"));
-                    return;
-                }
-                clearUnpinned(getContext());
-                armed = null;
-                ((TextView) v).setText(Lang.t("پاک کردن"));
-                fill();
-            }
-        });
-        if (Lang.en()) {
-            head.addView(clear, new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(34)));
-            head.addView(title, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            head.addView(x, new LayoutParams(dp(42), dp(42)));
-        } else {
-            head.addView(x, new LayoutParams(dp(42), dp(42)));
-            head.addView(title, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            head.addView(clear, new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(34)));
-        }
         addView(head, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(44)));
+        buildHead();
 
         // 3.15: the four filters share the whole row (no empty space beside them)
         filters = new LinearLayout(ims);
@@ -138,6 +107,123 @@ public final class ClipPanel extends LinearLayout {
         sv.addView(list, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         addView(sv, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         fill();
+    }
+
+    static boolean listLayout(Context c) {
+        return !"grid".equals(PreferenceManager.getDefaultSharedPreferences(c).getString("km_clip_layout", "list"));
+    }
+
+    private void addHead(View v, LayoutParams lp) {
+        if (Lang.en()) head.addView(v, lp);
+        else head.addView(v, 0, lp);
+    }
+
+    /** Normal: ✕ · title · layout switch · «انتخاب». Selecting: ✕ cancel · «n انتخاب شد» · all · «حذف». */
+    private void buildHead() {
+        head.removeAllViews();
+        Context c = getContext();
+        if (!selecting) {
+            ImageView x = icon("km_ic_close", "clip:close");
+            x.setOnClickListener(new OnClickListener() {
+                @Override public void onClick(View v) {
+                    tap(v);
+                    closeIfOpen();
+                }
+            });
+            TextView title = Ui.text(c, Lang.t("کلیپ‌بورد"), 16, pal.onSurface, true);
+            title.setGravity(Gravity.CENTER);
+            final boolean list = listLayout(c);
+            ImageView lay = icon(list ? "km_s_grid_view" : "km_s_view_agenda", "clip:layout");
+            lay.setContentDescription(Lang.t(list ? "کارتی (دو ستون)" : "سطری (یکی زیر دیگری)"));
+            lay.setOnClickListener(new OnClickListener() {
+                @Override public void onClick(View v) {
+                    tap(v);
+                    PreferenceManager.getDefaultSharedPreferences(getContext()).edit().putString("km_clip_layout", list ? "grid" : "list").apply();
+                    buildHead();
+                    fill();
+                }
+            });
+            TextView pick = Ui.text(c, Lang.t("انتخاب و حذف"), 13, pal.primaryText, true);
+            pick.setTag("clip:clear");
+            pick.setGravity(Gravity.CENTER);
+            pick.setPadding(dp(12), 0, dp(12), 0);
+            pick.setBackground(pal.clear(c, 16));
+            pick.setOnClickListener(new OnClickListener() {
+                @Override public void onClick(View v) {
+                    tap(v);
+                    selecting = true;
+                    sel.clear();
+                    buildHead();
+                    fill();
+                }
+            });
+            addHead(x, new LayoutParams(dp(42), dp(42)));
+            addHead(title, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            addHead(lay, new LayoutParams(dp(42), dp(42)));
+            addHead(pick, new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(34)));
+            return;
+        }
+        ImageView x = icon("km_ic_close", "clip:selcancel");
+        x.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                tap(v);
+                selecting = false;
+                sel.clear();
+                buildHead();
+                fill();
+            }
+        });
+        TextView title = Ui.text(c, sel.isEmpty() ? Lang.t("موردها رو انتخاب کن") : Lang.f("%s مورد انتخاب شد", Lang.digits(String.valueOf(sel.size()))), 14.5f, pal.onSurface, true);
+        title.setGravity(Gravity.CENTER);
+        title.setSingleLine(true);
+        title.setEllipsize(TextUtils.TruncateAt.END);
+        title.setTag("clip:selcount");
+        ImageView all = icon("km_s_select_all", "clip:selall");
+        all.setContentDescription(Lang.t("انتخاب همه"));
+        all.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                tap(v);
+                // all shown, or none when everything is already chosen; pinned ones only on the pinned filter
+                List<String> pins = pins(getContext());
+                List<String> cand = new ArrayList<String>();
+                for (String s : shownNow) if ("pin".equals(filter) || !pins.contains(s)) cand.add(s);
+                if (sel.containsAll(cand) && !cand.isEmpty()) sel.clear();
+                else sel.addAll(cand);
+                buildHead();
+                fill();
+            }
+        });
+        int danger = Contrast.ensureText(0xFFE5484D, pal.surface);
+        TextView del = Ui.text(c, Lang.t("حذف"), 13.5f, sel.isEmpty() ? pal.onSurfaceVariant : 0xFFFFFFFF, true);
+        del.setTag("clip:seldel");
+        del.setGravity(Gravity.CENTER);
+        del.setPadding(dp(16), 0, dp(16), 0);
+        del.setBackground(Ui.ripple(Ui.round(sel.isEmpty() ? pal.surfaceVariant : Contrast.ensureContainer(0xFFE5484D, 0xFFFFFFFF, Contrast.TEXT), dp(16)), pal.ripple));
+        del.setCompoundDrawablesRelativeWithIntrinsicBounds(Ui.tinted(c, "km_s_delete", sel.isEmpty() ? pal.onSurfaceVariant : 0xFFFFFFFF), null, null, null);
+        del.setCompoundDrawablePadding(dp(4));
+        del.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                if (sel.isEmpty()) return;
+                tap(v);
+                List<String> pins = pins(getContext());
+                boolean pinsChanged = false;
+                for (String s : sel) {
+                    remove(getContext(), s);
+                    if (pins.remove(s)) pinsChanged = true;
+                }
+                if (pinsChanged) savePins(getContext(), pins);
+                int n = sel.size();
+                sel.clear();
+                selecting = false;
+                buildHead();
+                fill();
+                android.widget.Toast.makeText(getContext(), Lang.f("%s مورد حذف شد", Lang.digits(String.valueOf(n))), android.widget.Toast.LENGTH_SHORT).show();
+            }
+        });
+        addHead(x, new LayoutParams(dp(42), dp(42)));
+        addHead(title, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        addHead(all, new LayoutParams(dp(42), dp(42)));
+        addHead(del, new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(34)));
     }
 
     private ImageView icon(String name, String tag) {
@@ -332,6 +418,19 @@ public final class ClipPanel extends LinearLayout {
             list.addView(e, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             return;
         }
+        shownNow.clear();
+        shownNow.addAll(shown);
+        boolean rows = listLayout(getContext());
+        if (rows) {
+            // 3.17: one item per row, scrolling down – like the clipboard people were used to
+            for (int i = 0; i < shown.size() && i < 100; i++) {
+                View card = card(shown.get(i), pins.contains(shown.get(i)));
+                LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                lp.setMargins(dp(3), dp(3), dp(3), dp(3));
+                list.addView(card, lp);
+            }
+            return;
+        }
         LinearLayout row = null;
         for (int i = 0; i < shown.size() && i < 80; i++) {
             if (i % 2 == 0) {
@@ -359,13 +458,27 @@ public final class ClipPanel extends LinearLayout {
         c.setOrientation(VERTICAL);
         c.setPadding(dp(10), dp(8), dp(10), dp(6));
         c.setTag("clip:item");
-        c.setBackground(Ui.ripple(Ui.round(pinned ? pal.primaryContainer : pal.surfaceVariant, dp(16)), pal.ripple));
-        int fg = pinned ? pal.onPrimaryContainer : pal.onSurface;
+        final boolean chosen = selecting && sel.contains(text);
+        c.setBackground(Ui.ripple(Ui.round(chosen ? Ui.mix(pal.surfaceVariant, pal.primary, 28) : pinned ? pal.primaryContainer : pal.surfaceVariant, dp(16)), pal.ripple));
+        int fg = chosen ? Contrast.ensureText(pal.onSurface, Ui.mix(pal.surfaceVariant, pal.primary, 28)) : pinned ? pal.onPrimaryContainer : pal.onSurface;
         TextView t = Ui.text(getContext(), text.trim().replace('\n', ' '), 13.5f, fg, false);
-        t.setMaxLines(3);
+        t.setMaxLines(listLayout(getContext()) ? 2 : 3);
         t.setEllipsize(TextUtils.TruncateAt.END);
         t.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
-        c.addView(t, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        if (selecting) {
+            // a check box in front of the text
+            LinearLayout line = new LinearLayout(getContext());
+            line.setGravity(Gravity.CENTER_VERTICAL);
+            line.setLayoutDirection(Lang.en() ? View.LAYOUT_DIRECTION_LTR : View.LAYOUT_DIRECTION_RTL);
+            ImageView cb = new ImageView(getContext());
+            cb.setImageDrawable(Ui.tinted(getContext(), chosen ? "km_s_check_box" : "km_s_check_box_blank", chosen ? Contrast.ensureIcon(pal.primary, pal.surfaceVariant) : pal.onSurfaceVariant));
+            cb.setTag("clip:check");
+            LayoutParams cl = new LayoutParams(dp(22), dp(22));
+            cl.setMarginEnd(dp(8));
+            line.addView(cb, cl);
+            line.addView(t, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            c.addView(line, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        } else c.addView(t, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         // footer: pin mark · kind · age
         LinearLayout foot = new LinearLayout(getContext());
         foot.setGravity(Gravity.CENTER_VERTICAL);
@@ -447,6 +560,13 @@ public final class ClipPanel extends LinearLayout {
         c.addView(acts);
         c.setOnClickListener(new OnClickListener() {
             @Override public void onClick(View v) {
+                if (selecting) {
+                    tap(v);
+                    if (!sel.remove(text)) sel.add(text);
+                    buildHead();
+                    fill();
+                    return;
+                }
                 if (acts.getVisibility() == VISIBLE) {
                     acts.setVisibility(GONE);
                     return;
@@ -463,6 +583,7 @@ public final class ClipPanel extends LinearLayout {
         c.setOnLongClickListener(new OnLongClickListener() {
             @Override public boolean onLongClick(View v) {
                 v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+                if (selecting) return true;
                 acts.setVisibility(acts.getVisibility() == VISIBLE ? GONE : VISIBLE);
                 return true;
             }

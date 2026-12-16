@@ -120,7 +120,7 @@ final class Bio {
         try {
             if (Build.VERSION.SDK_INT >= 28) {
                 BiometricPrompt bp = new BiometricPrompt.Builder(a)
-                        .setTitle("Klid Board")
+                        .setTitle(Lang.en(a) ? "Klid Board" : "کلیدبورد")
                         .setSubtitle(Lang.t("برای باز کردن قفل، اثر انگشتت رو بزن"))
                         .setNegativeButton(Lang.t("استفاده از رمز"), a.getMainExecutor(), new android.content.DialogInterface.OnClickListener() {
                             @Override public void onClick(android.content.DialogInterface d, int w) {

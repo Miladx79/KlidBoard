@@ -24,6 +24,48 @@ public final class KbFrame extends FrameLayout {
         super(c);
     }
 
+    /**
+     * 3.17: while an opaque full panel (saved texts, clipboard, quick info, tools…) covers the keys, the keyboard
+     * view under it is not drawn – it was redrawn behind the panel on every scroll frame, which made the saved
+     * texts list stutter. It keeps its size (INVISIBLE, not GONE), so the panel height does not change.
+     */
+    @Override public void onViewAdded(View child) {
+        super.onViewAdded(child);
+        post(cover);
+    }
+
+    @Override public void onViewRemoved(View child) {
+        super.onViewRemoved(child);
+        post(cover);
+    }
+
+    private final Runnable cover = new Runnable() {
+        @Override public void run() {
+            updateCover();
+        }
+    };
+
+    void updateCover() {
+        try {
+            int n = getChildCount();
+            if (n == 0) return;
+            View kb = getChildAt(0);
+            boolean covered = false;
+            for (int i = 1; i < n && !covered; i++) {
+                View c = getChildAt(i);
+                if (c.getVisibility() != VISIBLE) continue;
+                ViewGroup.LayoutParams lp = c.getLayoutParams();
+                if (lp == null || lp.height != ViewGroup.LayoutParams.MATCH_PARENT || lp.width != ViewGroup.LayoutParams.MATCH_PARENT) continue;
+                android.graphics.drawable.Drawable bg = c.getBackground();
+                if (bg instanceof android.graphics.drawable.ColorDrawable && ((android.graphics.drawable.ColorDrawable) bg).getAlpha() == 255
+                        && (((android.graphics.drawable.ColorDrawable) bg).getColor() >>> 24) == 0xFF) covered = true;
+            }
+            int want = covered ? INVISIBLE : VISIBLE;
+            if (kb.getVisibility() != GONE && kb.getVisibility() != want) kb.setVisibility(want);
+        } catch (Throwable ignored) {
+        }
+    }
+
     /** Height of the keyboard keys area (px) – the height every in-keyboard panel gets. 0 if not known yet. */
     static int keyboardHeight() {
         FrameLayout f = Modern.sKbFrame == null ? null : Modern.sKbFrame.get();

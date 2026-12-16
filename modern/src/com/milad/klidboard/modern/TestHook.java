@@ -232,6 +232,10 @@ final class TestHook {
             View t = kb == null ? null : kb.getRootView().findViewWithTag(w.substring(4));
             android.util.Log.i("KBTEST", "tag " + w.substring(4) + " " + (t != null));
             if (t != null) t.performClick();
+        } else if ("kbvis".equals(w)) {
+            FrameLayout f = Modern.sKbFrame == null ? null : Modern.sKbFrame.get();
+            View k0 = f == null || f.getChildCount() == 0 ? null : f.getChildAt(0);
+            android.util.Log.i("KBTEST", "kbvis " + (k0 == null ? "-" : k0.getVisibility() == View.VISIBLE ? "visible" : "hidden") + " children=" + (f == null ? 0 : f.getChildCount()));
         } else if ("keystyle".equals(w)) {
             android.util.Log.i("KBTEST", "keystyle " + KeyStyle.debug());
         } else if ("keys".equals(w)) {

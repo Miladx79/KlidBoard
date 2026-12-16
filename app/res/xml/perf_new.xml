@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
             <ListPreference android:entries="@array/km_voicestyle" android:title="کلیپ‌بورد" android:key="km_clip_style" android:summary="دکمه‌ی کلیپ‌بورد صفحه‌ی جدید رو باز می‌کنه: کارت‌ها، سنجاق، فیلتر لینک و عدد." android:defaultValue="modern" android:entryValues="@array/km_voicestyleval" />
+            <ListPreference android:entries="@array/km_cliplayout" android:title="چیدمان کلیپ‌بورد" android:key="km_clip_layout" android:summary="سطری: هر مورد یه ردیف کامل و اسکرول عمودی. کارتی: دو ستون کنار هم." android:defaultValue="list" android:entryValues="@array/km_cliplayoutval" />
             <ListPreference android:entries="@array/km_clipexpire" android:title="پاک شدن خودکار کلیپ‌بورد" android:key="km_clip_expire" android:summary="موارد سنجاق‌شده هیچ‌وقت پاک نمی‌شن." android:defaultValue="never" android:entryValues="@array/km_clipexpireval" />
             <ListPreference android:entries="@array/km_voicestyle" android:title="تایپ صوتی" android:key="km_voice_style" android:summary="کلید میکروفون صفحه‌ی صوتی جدید رو باز می‌کنه: متن زنده، چند زبان، حالت پیوسته و آفلاین." android:defaultValue="modern" android:entryValues="@array/km_voicestyleval" />
             <CheckBoxPreference android:title="دستورهای صوتی" android:key="km_voice_commands" android:summary="بگو «نقطه»، «ویرگول»، «علامت سوال»، «خط بعد»، «پاک کن»، «همه رو پاک کن»، «بفرست»، «تمام» یا «شکلک خنده»." android:defaultValue="true" />
@@ -12,5 +13,5 @@
             <PreferenceScreen android:title="گزارش آخرین خطا" android:summary="اگر کیبورد بسته شد، گزارش خطا اینجاست تا بفرستی و درستش کنیم.">
                 <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.modern.CrashLogActivity" />
             </PreferenceScreen>
-            <Preference android:title="Klid Board نسخه 3.3.1" android:summary="سازگار با اندروید ۵ تا ۱۶ • ایموجی یونیکد ۱۷ • بدون تبلیغ و ردیاب" android:selectable="false" />
+            <Preference android:title="کلیدبورد نسخه 3.3.1" android:summary="سازگار با اندروید ۵ تا ۱۶ • ایموجی یونیکد ۱۷ • بدون تبلیغ و ردیاب" android:selectable="false" />
         </PreferenceScreen>

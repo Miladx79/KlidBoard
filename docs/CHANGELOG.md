@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.18.0
+
+- **Persian name:** in the Persian UI the app is now called «کلیدبورد» (no more mixed Persian/Latin lines like «ترجمه با Klid Board»); English UI keeps "Klid Board". The text-selection menu items are «ترجمه با کلیدبورد» and «فینگلیش با کلیدبورد».
+- **Translate sheet (select text → Translate) redesigned:** header with icon and ✕, the selected text in its own card («متن انتخاب‌شده») with the detected language as a chip, an arrow, then the result card; bigger, easier-to-read text.
+- **Read aloud in Persian:** when the phone has no Persian text-to-speech voice, «بخوان» now reads with Google Translate's online voice (translate sheet and the keyboard's translate bar).
+- **Clipboard layout setting:** rows (one item per line, vertical scroll – the default) or cards (two columns). Switch from Settings → New features → «چیدمان کلیپ‌بورد», or with the layout button in the clipboard header.
+- **Choose what to delete:** «انتخاب و حذف» in the clipboard header turns on check boxes; pick items (or «select all» – pinned ones stay unless you're on the Pinned filter) and delete only those.
+- **Smoother saved texts (and every full panel):** the keyboard under an opaque panel is no longer redrawn on every scroll frame, which made the saved-texts list stutter.
+- Research: docs/RESEARCH-keyboards-2026-12b.md – 74 feature ideas from other keyboards.
+
 ## 3.17.0
 
 - **Authenticator (احراز هویت)** – a full Google Authenticator inside Klid Board, in Quick Info on the keyboard and as its own page in the app (Settings → Authenticator):

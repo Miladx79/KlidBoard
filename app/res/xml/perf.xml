@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen
   xmlns:android="http://schemas.android.com/apk/res/android">
-    <PreferenceScreen android:icon="@drawable/km_pi_info" android:title="درباره Klid Board">
+    <PreferenceScreen android:icon="@drawable/km_pi_info" android:title="درباره کلیدبورد">
         <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.activities.About" />
     </PreferenceScreen>
     <PreferenceScreen android:icon="@drawable/km_pi_help" android:title="راهنما" android:summary="راهنمای استفاده از کیبورد و نکات ضروری آن را ببینید.">
@@ -87,7 +87,7 @@
             <PreferenceScreen android:title="گزارش آخرین خطا" android:summary="اگر کیبورد بسته شد، گزارش خطا اینجاست تا بفرستی و درستش کنیم.">
                 <intent android:targetPackage="com.milad.klidboard" android:action="android.intent.action.MAIN" android:targetClass="com.milad.klidboard.modern.CrashLogActivity" />
             </PreferenceScreen>
-            <Preference android:title="Klid Board نسخه 3.3.0" android:summary="سازگار با اندروید ۵ تا ۱۶ • ایموجی یونیکد ۱۷ • بدون تبلیغ و ردیاب" android:selectable="false" />
+            <Preference android:title="کلیدبورد نسخه 3.3.0" android:summary="سازگار با اندروید ۵ تا ۱۶ • ایموجی یونیکد ۱۷ • بدون تبلیغ و ردیاب" android:selectable="false" />
         </PreferenceScreen>
         <PreferenceScreen android:icon="@drawable/km_pi_backup" android:title="پشتیبان‌گیری و بازیابی" android:summary="پشتیبان را هرجا خواستی ذخیره کن (مثلاً Download یا گوگل درایو) و بعداً برگردان.">
             <PreferenceScreen android:title="بک اپ از متون ذخیره شده">

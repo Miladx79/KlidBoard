@@ -206,7 +206,7 @@ public class LockActivity extends Activity {
             if (first == null) title.setText(Lang.t(PATTERN.equals(type) ? "یه الگوی جدید بکش" : PIN.equals(type) ? "یه پین جدید وارد کن" : "یه رمز عبور جدید وارد کن"));
             else title.setText(Lang.t(PATTERN.equals(type) ? "دوباره همون الگو رو بکش" : PIN.equals(type) ? "دوباره همون پین رو وارد کن" : "دوباره همون رمز رو وارد کن"));
         } else {
-            title.setText(Lang.t("Klid Board قفله"));
+            title.setText(Lang.t("کلیدبورد قفله"));
         }
         if (err != null) {
             msg.setTextColor(RED);
@@ -526,7 +526,7 @@ public class LockActivity extends Activity {
     private void forgot() {
         AlertDialog.Builder b = new AlertDialog.Builder(this)
                 .setTitle(Lang.t("فراموشی رمز"))
-                .setMessage(Lang.t("برای امنیت، رمز رو نمی‌شه بازیابی کرد. تنها راه، پاک کردن همه‌ی داده‌های Klid Board است: تنظیمات، اطلاعات سریع و متن‌های ذخیره‌شده. بعدش برنامه از اول شروع می‌شه."))
+                .setMessage(Lang.t("برای امنیت، رمز رو نمی‌شه بازیابی کرد. تنها راه، پاک کردن همه‌ی داده‌های کلیدبورد است: تنظیمات، اطلاعات سریع و متن‌های ذخیره‌شده. بعدش برنامه از اول شروع می‌شه."))
                 .setNegativeButton(Lang.t("انصراف"), null)
                 .setPositiveButton(Lang.t("پاک کردن همه چیز"), new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface d, int w) {

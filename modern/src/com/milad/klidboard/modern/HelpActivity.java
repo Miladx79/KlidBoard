@@ -11,7 +11,7 @@ public class HelpActivity extends Activity {
         super.onCreate(b);
         LinearLayout col = Ios.page(this, Lang.t("راهنما"), true);
         LinearLayout s = Ios.section(col, Lang.t("شروع"), null);
-        row(s, "km_s_keyboard", Ios.BLUE, "فعال کردن کیبورد", "از صفحه‌ی اول برنامه دو مرحله رو بزن: فعال‌سازی و انتخاب Klid Board به‌عنوان کیبورد.");
+        row(s, "km_s_keyboard", Ios.BLUE, "فعال کردن کیبورد", "از صفحه‌ی اول برنامه دو مرحله رو بزن: فعال‌سازی و انتخاب کلیدبورد به‌عنوان کیبورد.");
         row(s, "km_s_settings", Ios.GRAY, "تنظیمات از روی کیبورد", "چرخ‌دنده‌ی بالای منوی ابزار، یا نگه داشتن دکمه‌ی کاما، تنظیمات رو باز می‌کنه.");
         s = Ios.section(col, Lang.t("تایپ"), null);
         row(s, "km_s_space_bar", Ios.TEAL, "نیم‌فاصله", "Shift + فاصله یه نیم‌فاصله می‌زنه.");

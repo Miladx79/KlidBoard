@@ -484,6 +484,7 @@ public final class TranslateBar extends LinearLayout {
                     java.util.Locale loc = java.util.Locale.forLanguageTag("zh-CN".equals(code) ? "zh-CN" : "iw".equals(code) ? "he" : code);
                     int r = sTts.setLanguage(loc);
                     if (r == android.speech.tts.TextToSpeech.LANG_MISSING_DATA || r == android.speech.tts.TextToSpeech.LANG_NOT_SUPPORTED) {
+                        if (OnlineVoice.speak(app, t, code)) return;
                         android.widget.Toast.makeText(app, Lang.f("صدای «%s» روی گوشیت نصب نیست (تنظیمات گوشی › تبدیل متن به گفتار)", ClassicTools.langName(code)), android.widget.Toast.LENGTH_LONG).show();
                         return;
                     }

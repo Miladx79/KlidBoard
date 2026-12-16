@@ -49,7 +49,7 @@ public class AboutActivity extends Activity {
         int icon = Ui.res(this, "icon", "drawable");
         if (icon != 0) ic.setImageResource(icon);
         hero.addView(ic, new LinearLayout.LayoutParams(dp(88), dp(88)));
-        TextView name = Ui.text(this, "Klid Board", 26, Ios.accent(this), true);
+        TextView name = Ui.text(this, Lang.en(this) ? "Klid Board" : "کلیدبورد", 26, Ios.accent(this), true);
         name.setPadding(0, dp(8), 0, 0);
         hero.addView(name);
         hero.addView(Ui.text(this, Lang.f("نسخه‌ی %s · %s", Updater.myVersion(this), String.valueOf(Updater.myCode(this))), 13, Ios.fg2(this), false));
@@ -72,7 +72,7 @@ public class AboutActivity extends Activity {
         who.setOrientation(LinearLayout.VERTICAL);
         who.setPadding(dp(14), 0, dp(14), 0);
         who.addView(Ui.text(this, "Milad", 21, Ios.fg(this), true));
-        who.addView(Ui.text(this, "سازنده‌ی Klid Board", 13, Ios.fg2(this), false));
+        who.addView(Ui.text(this, "سازنده‌ی کلیدبورد", 13, Ios.fg2(this), false));
         me.addView(who);
         dev.addView(me);
         link(dev, "km_s_code", Ios.GRAY, "GitHub", "github.com/Miladx79", "https://github.com/Miladx79");
@@ -112,7 +112,7 @@ public class AboutActivity extends Activity {
         LinearLayout pr = Ios.section(col, "حریم خصوصی", null);
         note(pr, "km_s_verified_user", Ios.GREEN, "هر چی تایپ می‌کنی روی گوشی خودت می‌مونه. «اطلاعات سریع» با کلید امن اندروید رمزنگاری می‌شه و توی پشتیبان نمی‌ره. فقط دو کار به اینترنت وصل می‌شن: ترجمه وقتی خودت دکمه‌اش رو بزنی، و بررسی نسخه‌ی تازه که می‌تونی خاموشش کنی.");
         LinearLayout li = Ios.section(col, "مجوز", null);
-        note(li, "km_s_gavel", Ios.GRAY, "Klid Board © ۲۰۲۶ میلاد. آیکون‌ها از Material Symbols (Apache-2.0)، فونت وزیرمتن (SIL OFL 1.1) و ایموجی‌ها از Noto/Telegram با مجوز خودشون.");
+        note(li, "km_s_gavel", Ios.GRAY, "کلیدبورد © ۲۰۲۶ میلاد. آیکون‌ها از Material Symbols (Apache-2.0)، فونت وزیرمتن (SIL OFL 1.1) و ایموجی‌ها از Noto/Telegram با مجوز خودشون.");
     }
 
     private String statusText() {

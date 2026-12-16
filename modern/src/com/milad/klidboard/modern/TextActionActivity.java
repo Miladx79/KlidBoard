@@ -16,6 +16,7 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -84,14 +85,53 @@ public class TextActionActivity extends Activity {
         cl.setMargins(dp(10), dp(40), dp(10), dp(14));
         root.addView(card, cl);
 
-        TextView title = Ui.text(this, Lang.t(finglish ? "فینگلیش به فارسی" : "ترجمه با Klid Board"), 18, onSurface, true);
-        card.addView(title);
-        TextView src = Ui.text(this, text, 14, variant, false);
+        // 3.17: header = tile · title · ✕
+        LinearLayout head = new LinearLayout(this);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        head.setLayoutDirection(Lang.en() ? View.LAYOUT_DIRECTION_LTR : View.LAYOUT_DIRECTION_RTL);
+        head.addView(Ui.squircleIcon(this, finglish ? "km_s_translate" : "km_s_g_translate", primary, 38));
+        TextView title = Ui.text(this, Lang.t(finglish ? "فینگلیش به فارسی" : "ترجمه با کلیدبورد"), 17, onSurface, true);
+        title.setPadding(dp(12), 0, dp(12), 0);
+        head.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        ImageView x = new ImageView(this);
+        x.setImageDrawable(Ui.tinted(this, "km_ic_close", variant));
+        x.setScaleType(ImageView.ScaleType.CENTER);
+        x.setBackground(Ui.ripple(Ui.oval(chipBg), Ui.alpha(primary, 0x33)));
+        x.setTag("ta:close");
+        x.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { finish(); }
+        });
+        head.addView(x, new LinearLayout.LayoutParams(dp(38), dp(38)));
+        card.addView(head);
+
+        // the selected text in its own card, so it's clear what is being translated
+        LinearLayout srcCard = new LinearLayout(this);
+        srcCard.setOrientation(LinearLayout.VERTICAL);
+        srcCard.setPadding(dp(14), dp(10), dp(14), dp(12));
+        srcCard.setBackground(Ui.round(Ui.alpha(variant, Ui.night(this) ? 0x30 : 0x12), dp(18)));
+        srcCard.setTag("ta:src");
+        LinearLayout srcHead = new LinearLayout(this);
+        srcHead.setGravity(Gravity.CENTER_VERTICAL);
+        srcHead.setLayoutDirection(Lang.en() ? View.LAYOUT_DIRECTION_LTR : View.LAYOUT_DIRECTION_RTL);
+        TextView srcLabel = Ui.text(this, Lang.t("متن انتخاب‌شده"), 12, variant, true);
+        srcLabel.setCompoundDrawablesRelative(small("km_s_text_select", variant), null, null, null);
+        srcLabel.setCompoundDrawablePadding(dp(5));
+        srcHead.addView(srcLabel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        status = Ui.text(this, "", 11.5f, primary, true);
+        status.setPadding(dp(10), dp(3), dp(10), dp(3));
+        status.setBackground(Ui.round(chipBg, dp(10)));
+        status.setVisibility(View.GONE);
+        srcHead.addView(status);
+        srcCard.addView(srcHead);
+        TextView src = Ui.text(this, text, text.length() <= 40 ? 19 : 15, onSurface, true);
         src.setMaxLines(4);
         src.setEllipsize(TextUtils.TruncateAt.END);
         src.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
-        src.setPadding(0, dp(8), 0, dp(8));
-        card.addView(src);
+        src.setPadding(0, dp(6), 0, 0);
+        srcCard.addView(src);
+        LinearLayout.LayoutParams scl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        scl.topMargin = dp(14);
+        card.addView(srcCard, scl);
 
         if (!finglish) {
             HorizontalScrollView hs = new HorizontalScrollView(this);
@@ -109,20 +149,26 @@ public class TextActionActivity extends Activity {
             showTargets();
         }
 
+        ImageView arrow = new ImageView(this);
+        arrow.setImageDrawable(Ui.tinted(this, "km_s_arrow_downward", primary));
+        arrow.setScaleType(ImageView.ScaleType.CENTER);
+        arrow.setBackground(Ui.oval(chipBg));
+        LinearLayout.LayoutParams al = new LinearLayout.LayoutParams(dp(30), dp(30));
+        al.gravity = Gravity.CENTER_HORIZONTAL;
+        al.topMargin = dp(6);
+        card.addView(arrow, al);
         ScrollView sv = new ScrollView(this);
         sv.setBackground(Ui.round(chipBg, dp(18)));
-        out = Ui.text(this, "", 16, onSurface, false);
+        out = Ui.text(this, "", 17, onSurface, false);
+        out.setLineSpacing(dp(3), 1f);
         out.setTextIsSelectable(true);
         out.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
         out.setPadding(dp(14), dp(12), dp(14), dp(12));
         out.setTag("ta:out");
         sv.addView(out);
         LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        sl.topMargin = dp(8);
+        sl.topMargin = dp(6);
         card.addView(sv, sl);
-        status = Ui.text(this, "", 12.5f, variant, false);
-        status.setPadding(dp(4), dp(6), dp(4), 0);
-        card.addView(status);
 
         LinearLayout acts = new LinearLayout(this);
         acts.setPadding(0, dp(12), 0, 0);
@@ -135,12 +181,15 @@ public class TextActionActivity extends Activity {
         if (!readOnly) acts.addView(button("جایگزین کن", "km_s_check", "ta:replace", new View.OnClickListener() {
             @Override public void onClick(View v) { replace(); }
         }), btnLp());
-        acts.addView(button("بستن", "km_ic_close", "ta:close", new View.OnClickListener() {
-            @Override public void onClick(View v) { finish(); }
-        }), btnLp());
         card.addView(acts);
         setContentView(root);
         Lang.apply(root);
+    }
+
+    private android.graphics.drawable.Drawable small(String icon, int color) {
+        android.graphics.drawable.Drawable d = Ui.tinted(this, icon, color);
+        if (d != null) d.setBounds(0, 0, dp(15), dp(15));
+        return d;
     }
 
     private LinearLayout.LayoutParams btnLp() {
@@ -190,6 +239,7 @@ public class TextActionActivity extends Activity {
         result = null;
         out.setText(Lang.t(finglish ? "در حال تبدیل…" : "در حال ترجمه…"));
         status.setText("");
+        status.setVisibility(View.GONE);
         final String src = text.length() > 4500 ? text.substring(0, 4500) : text;
         final boolean word = !finglish && src.length() <= 40 && !src.matches("(?s).*\\s.*");
         ClassicTools.Done done = new ClassicTools.Done() {
@@ -197,7 +247,7 @@ public class TextActionActivity extends Activity {
                 if (isFinishing()) return;
                 result = tr;
                 out.setText(tr);
-                if (!finglish && det != null && det.length() > 0) status.setText(Lang.f("زبان متن: %s", ClassicTools.langName(det)));
+                if (!finglish && det != null && det.length() > 0) { status.setText(ClassicTools.langName(det)); status.setVisibility(View.VISIBLE); }
                 // already in the target language → offer English (or Persian) instead
                 if (!finglish && det != null && det.equals(to)) {
                     to = "fa".equals(to) ? "en" : "fa";
@@ -252,7 +302,9 @@ public class TextActionActivity extends Activity {
                     }
                     int r = tts.setLanguage(java.util.Locale.forLanguageTag(to));
                     if (r == android.speech.tts.TextToSpeech.LANG_MISSING_DATA || r == android.speech.tts.TextToSpeech.LANG_NOT_SUPPORTED) {
-                        Toast.makeText(TextActionActivity.this, Lang.f("صدای «%s» روی گوشیت نصب نیست (تنظیمات گوشی › تبدیل متن به گفتار)", ClassicTools.langName(to)), Toast.LENGTH_LONG).show();
+                        // 3.17: no voice for this language on the phone (Persian usually) → Google's online voice
+                        if (!OnlineVoice.speak(TextActionActivity.this, say, to))
+                            Toast.makeText(TextActionActivity.this, Lang.f("صدای «%s» روی گوشیت نصب نیست (تنظیمات گوشی › تبدیل متن به گفتار)", ClassicTools.langName(to)), Toast.LENGTH_LONG).show();
                         return;
                     }
                     tts.speak(say, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "km_sel");
@@ -274,6 +326,7 @@ public class TextActionActivity extends Activity {
         super.onDestroy();
         try {
             if (tts != null) tts.shutdown();
+            OnlineVoice.stop();
         } catch (Throwable ignored) {
         }
     }

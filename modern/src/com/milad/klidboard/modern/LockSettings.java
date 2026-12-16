@@ -65,7 +65,7 @@ public class LockSettings extends Activity {
 
         if (on) {
             g = Ios.section(root, Lang.t("چه چیزهایی قفل بشن"), Lang.t("بخش‌هایی که قفل ندارن مثل همیشه کار می‌کنن؛ برای بقیه اول باید قفل رو باز کنی."));
-            toggleRow(g, "km_s_keyboard", Ios.ORANGE, "کل برنامه Klid Board", "تنظیمات، پوسته‌ها، پشتیبان‌گیری و همه‌ی صفحه‌ها", "app", AppLock.appLock(this));
+            toggleRow(g, "km_s_keyboard", Ios.ORANGE, "کل برنامه کلیدبورد", "تنظیمات، پوسته‌ها، پشتیبان‌گیری و همه‌ی صفحه‌ها", "app", AppLock.appLock(this));
             toggleRow(g, "km_s_badge", Ios.SKY, "کل اطلاعات سریع", "منوی اطلاعات سریع روی کیبورد و صفحه‌ی ویرایشش", "qi_all", AppLock.qiAll(this));
 
             boolean all = AppLock.qiAll(this);
@@ -92,7 +92,7 @@ public class LockSettings extends Activity {
                 }
             });
 
-            g = Ios.section(root, Lang.t("امنیت"), Lang.t("رمزت هیچ‌جا ذخیره نمی‌شه، فقط اثرش (هش) با نمک تصادفی. بعد از ۵ تلاش اشتباه، قفل ۳۰ ثانیه صبر می‌کنه و هر بار دو برابر می‌شه. صفحه‌های قفل‌شده از اسکرین‌شات و پیش‌نمایش برنامه‌های اخیر پنهان می‌مونن. اگه رمز رو فراموش کنی، فقط می‌شه کل داده‌های Klid Board رو پاک کرد."));
+            g = Ios.section(root, Lang.t("امنیت"), Lang.t("رمزت هیچ‌جا ذخیره نمی‌شه، فقط اثرش (هش) با نمک تصادفی. بعد از ۵ تلاش اشتباه، قفل ۳۰ ثانیه صبر می‌کنه و هر بار دو برابر می‌شه. صفحه‌های قفل‌شده از اسکرین‌شات و پیش‌نمایش برنامه‌های اخیر پنهان می‌مونن. اگه رمز رو فراموش کنی، فقط می‌شه کل داده‌های کلیدبورد رو پاک کرد."));
             Ios.row(g, "km_s_delete_forever", Ios.RED, Lang.t("خاموش کردن قفل"), null, null, new View.OnClickListener() {
                 @Override public void onClick(View v) {
                     confirmOff();

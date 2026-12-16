@@ -678,6 +678,17 @@ adb shell am start -W -f 0x10008000 -n $PKG/.customize.Perf >/dev/null; sleep 3;
 adb shell input keyevent KEYCODE_BACK; sleep 1
 adb shell input tap $FX $FY; sleep 2
 adb logcat -d -s KBTEST:I | grep -E "authseed|authcheck|authstate|fieldtext|authscan" > "$OUT/v317.txt" || true
+# ---- 3.18: clipboard rows / cards + choose-to-delete, saved texts without the keys drawn underneath ----
+tb0 clipseed 3; tb0 clip 2; shot v318_clip_rows; tb0 kbvis 1
+tb0 tag:clip:layout 2; shot v318_clip_grid; tb0 tag:clip:layout 2
+tb0 tag:clip:clear 2; tb0 tag:clip:item 1; shot v318_clip_select; tb0 tag:clip:selall 1; shot v318_clip_selall; tb0 tag:clip:selall 1
+tb0 tag:clip:item 1; tb0 clipstate 1; tb0 tag:clip:seldel 2; tb0 clipstate 1; shot v318_clip_deleted; tb0 tag:clip:close 1; tb0 kbvis 1
+tb0 saved 3; tb0 kbvis 1; shot v318_saved; adb shell input swipe $(px 0.35 0.9) $(px 0.35 0.72) 200; sleep 1; shot v318_saved_scroll; tb0 tag:saved:close 1; tb0 kbvis 1
+tb0 tapfirst 2; tb0 fieldtext 1
+adb shell am start -W -n $PKG/.modern.TextActionActivity -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT "delete" >/dev/null; sleep 6; shot v318_sel_word; adb shell input keyevent KEYCODE_BACK; sleep 1
+tb0 uimode:dark 1; adb shell am start -W -n $PKG/.modern.TextActionActivity -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT "'Good morning, how are you today?'" >/dev/null; sleep 6; shot v318_sel_dark; adb shell input keyevent KEYCODE_BACK; sleep 1; tb0 uimode:light 1
+adb shell input tap $FX $FY; sleep 2
+adb logcat -d -s KBTEST:I | grep -E "kbvis|clipstate|tag clip|fieldtext" > "$OUT/v318.txt" || true
 tb0 "qrshare:https://github.com/Miladx79/KlidBoard" 5; shot v315_qr_share; adb shell input keyevent KEYCODE_BACK; sleep 2; adb shell input tap $FX $FY; sleep 2
 adb shell am start -W -n $PKG/.dialog.VolumeMove >/dev/null; sleep 3; shot v315_volume; adb shell input keyevent KEYCODE_BACK; sleep 1
 adb shell am start -W -n $PKG/.cb.EditDialog --es text "'Meeting moved to Thursday'" >/dev/null; sleep 4; shot v315_clip_edit; adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input keyevent KEYCODE_BACK; sleep 1

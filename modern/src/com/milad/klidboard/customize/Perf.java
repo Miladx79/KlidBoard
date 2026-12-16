@@ -115,7 +115,7 @@ public class Perf extends Activity {
             g.setOrientation(LinearLayout.VERTICAL);
             root.addView(g);
             final boolean fOn = on;
-            segRow(g, "km_s_keyboard", Ios.RED, on ? "انتخاب Klid Board" : "فعال کردن کیبورد",
+            segRow(g, "km_s_keyboard", Ios.RED, on ? "انتخاب کلیدبورد" : "فعال کردن کیبورد",
                     on ? "فعاله ولی کیبورد پیش‌فرض نیست؛ بزن تا انتخابش کنی" : "هنوز فعال نشده؛ بزن تا تو تنظیمات گوشی روشنش کنی", 0, 1, new View.OnClickListener() {
                         @Override public void onClick(View v) {
                             if (!fOn) go(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS));

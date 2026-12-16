@@ -53,7 +53,7 @@
     <string name="newf">پوشه جدید</string>
     <string name="search">جستجو</string>
     <string name="crash_toast_text">اوه,مثل اینکه یه مشکلی پیش اومده!</string>
-    <string name="crash_dialog_title">Klid Board دچار خطای ناگهانی شد!</string>
+    <string name="crash_dialog_title">کلیدبورد دچار خطای ناگهانی شد!</string>
     <string name="crash_dialog_text">این برنامه با یک خطا روبرو شده است.جای هیچ نگرانی نیست!.فقط کافیه این پنجره رو تایید کنید و به وسیله برنامه ایمیل خودتون توضیحات پیرامون این خطا رو برای ما بفرستید تا در اولین فرصت مشکل برطرف بشه:)</string>
     <string name="crash_dialog_comment_prompt">اگر توضیح یا نظری در مورد این مشکل دارید در کادر زیر بنویسید</string>
     <string name="crash_dialog_ok_toast">از کمک شما صمیمانه سپاسگزاریم</string>
