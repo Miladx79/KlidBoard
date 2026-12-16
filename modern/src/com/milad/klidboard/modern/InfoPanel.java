@@ -362,6 +362,10 @@ final class InfoPanel extends LinearLayout {
         secret = AppLock.qiLocked(getContext(), c.id);
         AppLock.secureWindow(ims, secret);
         title.setText(Lang.t(c.label));
+        if (AuthStore.CAT.equals(c.id)) {
+            showAuth(c);
+            return;
+        }
         right.setImageDrawable(Ui.tinted(getContext(), "km_ic_back", fg));
         right.setOnClickListener(new OnClickListener() {
             @Override public void onClick(View v) {
@@ -455,5 +459,131 @@ final class InfoPanel extends LinearLayout {
             if ("national".equals(c.id) && it.extra != null && it.extra.length() == 10) list.addView(dateChips(it.extra));
         }
         body.addView(sv, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+
+    // ------------------------------------------------------------------ 3.17 authenticator
+
+    private void openAuth(boolean scan) {
+        try {
+            Intent i = new Intent(getContext(), AuthActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            if (scan) i.putExtra("scan", true);
+            getContext().startActivity(i);
+            close();
+            ims.requestHideSelf(0);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** Live codes with their countdown; tap types the code into the field (or copies it), hold copies. */
+    private void showAuth(final QuickFill.Cat c) {
+        // codes are secrets on the keyboard too: keep them out of screenshots / screen recording
+        secret = true;
+        AppLock.secureWindow(ims, true);
+        right.setImageDrawable(Ui.tinted(getContext(), "km_ic_back", fg));
+        right.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                showGrid();
+            }
+        });
+        left.setImageDrawable(Ui.tinted(getContext(), "km_ic_add", fg));
+        left.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                openAuth(false);
+            }
+        });
+        List<AuthStore.Account> all = AuthStore.list(getContext());
+        if (all.isEmpty()) {
+            LinearLayout empty = new LinearLayout(getContext());
+            empty.setOrientation(VERTICAL);
+            empty.setGravity(Gravity.CENTER);
+            empty.addView(Ui.shapedIcon(getContext(), c.shape, c.icon, c.color, 60, pal.dark));
+            TextView t = Ui.text(getContext(), Lang.t("هنوز حسابی برای کد دومرحله‌ای اضافه نکردی"), 14, fg2, false);
+            t.setGravity(Gravity.CENTER);
+            t.setPadding(dp(12), dp(10), dp(12), dp(10));
+            empty.addView(t);
+            LinearLayout btns = new LinearLayout(getContext());
+            btns.setGravity(Gravity.CENTER);
+            String[][] bs = {{"اسکن کد QR", "1"}, {"افزودن دستی", "0"}};
+            for (final String[] b : bs) {
+                int addBg = Contrast.ensureContainer(c.color, 0xFFFFFFFF, Contrast.TEXT);
+                TextView add = Ui.text(getContext(), Lang.t(b[0]), 14, b[1].equals("1") ? 0xFFFFFFFF : fg, true);
+                add.setGravity(Gravity.CENTER);
+                add.setPadding(dp(18), dp(10), dp(18), dp(10));
+                add.setBackground(Ui.ripple(Ui.round(b[1].equals("1") ? addBg : pal.surfaceVariant, dp(22)), 0x44FFFFFF));
+                add.setOnClickListener(new OnClickListener() {
+                    @Override public void onClick(View v) {
+                        openAuth(b[1].equals("1"));
+                    }
+                });
+                LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                lp.setMargins(dp(5), 0, dp(5), 0);
+                btns.addView(add, lp);
+            }
+            empty.addView(btns);
+            body.addView(empty, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            return;
+        }
+        ScrollView sv = new ScrollView(getContext());
+        LinearLayout list = new LinearLayout(getContext());
+        list.setOrientation(VERTICAL);
+        sv.addView(list);
+        final java.util.List<AuthUi.Row> rows = new java.util.ArrayList<AuthUi.Row>();
+        boolean gb = ToolsPanel.gboardMenu(getContext());
+        int rowBg = gb ? pal.surfaceVariant : Contrast.over(pal.surfaceVariant, pal.surface);
+        int accent = Contrast.ensureText(pal.primary, rowBg);
+        final int warnC = Contrast.ensureText(0xFFE5484D, rowBg);
+        for (final AuthStore.Account a : all) {
+            final AuthUi.Row r = new AuthUi.Row(getContext(), a, fg, fg2, accent, warnC, Ui.alpha(fg2, 0x40), true);
+            r.setBackground(gb ? Ui.ripple(Ui.round(pal.surfaceVariant, dp(24)), pal.ripple) : pal.card(getContext(), 18));
+            r.setTag("qi_auth:" + rows.size());
+            r.setOnClickListener(new OnClickListener() {
+                @Override public void onClick(View v) {
+                    if (r.hide()) {
+                        r.reveal();
+                        return;
+                    }
+                    v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                    String code = r.current();
+                    if (code == null) return;
+                    if (AuthStore.typeOnTap(getContext())) {
+                        InputConnection ic = ims.getCurrentInputConnection();
+                        if (ic != null) ic.commitText(code, 1);
+                        close();
+                    } else {
+                        AuthStore.copy(getContext(), code);
+                        Lang.toast(getContext(), "کد کپی شد", android.widget.Toast.LENGTH_SHORT).show();
+                    }
+                }
+            });
+            r.setOnLongClickListener(new OnLongClickListener() {
+                @Override public boolean onLongClick(View v) {
+                    String code = r.current();
+                    if (code != null) {
+                        AuthStore.copy(getContext(), code);
+                        Lang.toast(getContext(), "کد کپی شد", android.widget.Toast.LENGTH_SHORT).show();
+                    }
+                    return true;
+                }
+            });
+            r.refresh.setOnClickListener(new OnClickListener() {
+                @Override public void onClick(View v) {
+                    AuthStore.nextCounter(getContext(), a);
+                    showCat(c);
+                }
+            });
+            LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.setMargins(dp(2), dp(3), dp(2), dp(3));
+            list.addView(r, lp);
+            rows.add(r);
+        }
+        body.addView(sv, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        sv.postDelayed(new Runnable() {
+            @Override public void run() {
+                if (!sv.isAttachedToWindow()) return;
+                long now = System.currentTimeMillis();
+                for (AuthUi.Row r : rows) r.tick(now);
+                sv.postDelayed(this, 250);
+            }
+        }, 250);
     }
 }

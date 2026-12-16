@@ -262,6 +262,14 @@ public final class Brands {
             if (b == null) b = card(c, it.value);
             return b;
         }
+        if ("otp".equals(cat)) {
+            // 3.17 authenticator: the issuer / account name of the otpauth link («Google», «binance», me@gmail.com)
+            Totp.Spec sp = Totp.parse(it.value);
+            String hay = (it.label == null ? "" : it.label) + " " + (sp == null ? "" : sp.issuer + " " + sp.account.replace('@', ' ').replace('.', ' '));
+            Brand b = byLabel(c, hay, "app", "ex", "mail", "bank", "coin", "op");
+            if (b == null && sp != null) b = mail(c, sp.account);
+            return b;
+        }
         if ("other".equals(cat)) {
             Brand b = card(c, it.value);
             if (b == null && it.value != null && it.value.toUpperCase(Locale.US).startsWith("IR")) b = sheba(c, it.value);

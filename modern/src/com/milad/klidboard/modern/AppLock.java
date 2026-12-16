@@ -354,6 +354,7 @@ public final class AppLock {
         if (!configured(a)) return false;
         if (a instanceof LockSettings) return true;
         if (appLock(a)) return true;
+        if ((a instanceof AuthActivity || a instanceof AuthScanActivity) && qiLocked(a, AuthStore.CAT)) return true;
         return (a instanceof QuickFillActivity || a instanceof IconCropActivity) && qiAny(a);
     }
 

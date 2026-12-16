@@ -1314,3 +1314,83 @@ salam chetori رو بنویس، «سلام چطوری» تحویل بگیر. ا�
 ✨ قهوه	✨ Coffee
 ✨ جنگل	✨ Forest
 ✨ اسطوخودوس	✨ Lavender
+احراز هویت	Authenticator
+رمزنگاری‌شده و پشت قفل؛ کدها فقط روی همین گوشی ساخته می‌شن.	Encrypted and locked; codes are made only on this phone.
+رمزنگاری‌شده روی همین گوشی. برای امنیت بیشتر قفل بذار.	Encrypted on this phone. Add a lock for more safety.
+جستجوی حساب‌ها	Search accounts
+کد کپی شد؛ ۳۰ ثانیه دیگه از کلیپ‌بورد پاک می‌شه	Code copied; it leaves the clipboard in 30 seconds
+کد کپی شد	Code copied
+روی هر حساب بزن تا کدش کپی بشه؛ نگه دار برای ویرایش، سنجاق، کد QR یا حذف. توی کیبورد: اطلاعات سریع ← احراز هویت.	Tap an account to copy its code; hold it to rename, pin, show its QR or delete. On the keyboard: Quick info → Authenticator.
+کدهای دومرحله‌ای‌ت، همیشه دم دست	Your two-step codes, always at hand
+حساب‌هات رو با اسکن کد QR یا کلید راه‌اندازی اضافه کن، یا یه‌جا از گوگل اتنتیکیتور منتقلشون کن. بعد از توی کیبورد با یه ضربه واردشون کن.	Add accounts by scanning a QR code or entering a setup key, or move them all from Google Authenticator. Then type codes from the keyboard with one tap.
+اسکن کد QR	Scan a QR code
+با دوربین، از صفحه‌ی سایت یا کامپیوتر	With the camera, from a website or computer screen
+وارد کردن کلید راه‌اندازی	Enter a setup key
+کد متنی که سایت به‌جای QR نشون می‌ده	The text key a site shows instead of a QR code
+انتقال از گوگل اتنتیکیتور	Move from Google Authenticator
+اونجا: منو ← انتقال حساب‌ها ← خروجی؛ بعد اینجا کد(ها) رو اسکن کن	There: menu → Transfer accounts → Export; then scan the code(s) here
+از عکس یا اسکرین‌شات	From a photo or screenshot
+افزودن حساب	Add account
+حسابی پیدا نشد	No account found
+این حساب(ها) از قبل بودن؛ به‌روز شدن	These accounts were already here; updated
+%s حساب اضافه شد ✓	%s account(s) added ✓
+نام حساب (مثلاً ایمیل یا نام کاربری)	Account name (e.g. email or username)
+سرویس (مثلاً Google، Binance) – اختیاری	Service (e.g. Google, Binance) – optional
+کلید راه‌اندازی	Setup key
+نوع کلید	Type of key
+بر اساس زمان	Time based
+بر اساس شمارنده	Counter based
+تنظیمات پیشرفته ▾	Advanced ▾
+الگوریتم	Algorithm
+تعداد رقم	Digits
+مدت هر کد (ثانیه)	Period (seconds)
+کلید درست نیست: فقط حروف A تا Z و عددهای ۲ تا ۷	Invalid key: only letters A–Z and digits 2–7
+یه اسم برای حساب بنویس	Give the account a name
+حساب اضافه شد ✓	Account added ✓
+کپی کد	Copy code
+تغییر نام	Rename
+سنجاق بالای لیست	Pin to top
+نمایش کد QR این حساب	Show this account's QR code
+جابه‌جایی ترتیب	Reorder
+«%s» حذف بشه؟	Delete “%s”?
+حذف این حساب، احراز هویت دومرحله‌ای رو روی خود سایت خاموش نمی‌کنه. قبل از حذف، مطمئن شو راه دیگه‌ای برای ورود داری؛ وگرنه ممکنه دسترسی‌ت به حساب قطع بشه.	Deleting this account does not turn off two-step verification on the site. Make sure you have another way to sign in first, or you may lose access to the account.
+انتقال حساب‌ها	Transfer accounts
+تنظیمات احراز هویت	Authenticator settings
+صادر کردن حساب‌ها (نمایش کد QR)	Export accounts (show QR code)
+وارد کردن حساب‌ها (اسکن کد QR)	Import accounts (scan QR code)
+هنوز حسابی نداری	No accounts yet
+کدوم حساب‌ها منتقل بشن؟	Which accounts to transfer?
+صادر کردن حساب‌ها	Export accounts
+هر کسی این کد رو ببینه می‌تونه کدهای این حساب رو بسازه. فقط با گوشی خودت اسکنش کن.	Anyone who sees this code can make this account's codes. Only scan it with your own phone.
+با «وارد کردن حساب‌ها» توی گوگل اتنتیکیتور یا یه گوشی دیگه اسکنش کن. این کدها کلید حساب‌هاتن؛ به کسی نشون نده و ازشون عکس نگیر.	Scan with “Import accounts” in Google Authenticator or on another phone. These codes are your account keys; don't show them to anyone or take photos of them.
+کد %s از %s	Code %s of %s
+کد بعدی	Next code
+پنهان کردن کدها	Hide codes
+کد تا وقتی روش نزنی نشون داده نمی‌شه	A code stays hidden until you tap it
+نمایش کد بعدی	Show next code
+ده ثانیه‌ی آخر، کد بعدی هم دیده می‌شه	In the last ten seconds the next code shows too
+پاک شدن از کلیپ‌بورد	Clear from clipboard
+کد کپی‌شده بعد از ۳۰ ثانیه پاک می‌شه	A copied code is cleared after 30 seconds
+توی کیبورد با یه ضربه تایپ بشه	Type with one tap on the keyboard
+خاموش باشه، فقط کپی می‌شه	When off, it is only copied
+قفل احراز هویت	Authenticator lock
+روشن – با رمز یا اثر انگشت باز می‌شه	On – opens with your PIN or fingerprint
+اول یه قفل بساز؛ بعد «احراز هویت» رو قفل کن	Create a lock first, then lock the Authenticator
+احراز هویت قفل شد 🔒	Authenticator locked 🔒
+قفل احراز هویت برداشته شد	Authenticator lock removed
+کد QR رو داخل کادر بگیر. کدهای «انتقال حساب» گوگل اتنتیکیتور هم خونده می‌شن.	Hold the QR code inside the frame. Google Authenticator “Transfer accounts” codes work too.
+انتخاب عکس از گالری	Pick a photo from the gallery
+دسترسی دوربین داده نشد؛ می‌تونی عکس کد رو از گالری انتخاب کنی.	No camera access; you can pick a photo of the code from the gallery.
+دوربین باز نشد؛ از گالری انتخاب کن.	The camera didn't open; pick from the gallery.
+عکس کد QR رو انتخاب کن	Pick the QR code photo
+در حال خواندن عکس…	Reading the photo…
+توی این عکس کد QR پیدا نشد.	No QR code in this photo.
+این کد انتقال خونده نشد.	Couldn't read this transfer code.
+کد %s از %s اسکن شد؛ کد بعدی رو نشون بده	Scanned code %s of %s; show the next one
+این کد QR مال احراز هویت دومرحله‌ای نیست.	This QR code isn't a two-step verification code.
+حساب بدون نام	Unnamed account
+هنوز حسابی برای کد دومرحله‌ای اضافه نکردی	No two-step accounts yet
+افزودن دستی	Add by hand
+ایمیل، رمز، کارت، کد ملی و کریپتو	Email, passwords, cards, national ID and crypto
+کدهای دومرحله‌ای مثل گوگل اتنتیکیتور، با اسکن QR	Two-step codes like Google Authenticator, with QR scan
+کد دومرحله‌ای گوگل اتنتیکیتور توکن 2FA QR	two-step Google Authenticator token 2FA QR

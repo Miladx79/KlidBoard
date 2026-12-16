@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.17.0
+
+- **Authenticator (احراز هویت)** – a full Google Authenticator inside Klid Board, in Quick Info on the keyboard and as its own page in the app (Settings → Authenticator):
+  - Live codes with a countdown ring (red in the last 5 seconds), the next code in the last 10 seconds, HOTP counter codes with ↻.
+  - Add by **camera QR scan** (viewfinder, torch), **from a photo/screenshot**, or by **setup key** with time/counter type and advanced options (SHA-1/256/512, 6–8 digits, 15/30/60 s).
+  - **Transfer accounts** both ways in Google Authenticator's own format (otpauth-migration QR codes, multi-part), so accounts move over from Google Authenticator in one scan and back again; show a single account's QR.
+  - Rename, pin, reorder, delete (with a warning), search, brand icons or letter avatars.
+  - On the keyboard: Quick info → Authenticator (or Tools → Authenticator): tap an account to **type its code** straight into the field, hold to copy.
+  - Security: accounts are encrypted with the Android Keystore, never leave the phone, no screenshots or recents preview of codes, copied codes are marked sensitive and cleared from the clipboard after 30 s, optional "hide codes until tapped", and the Authenticator can sit behind the app lock (PIN / pattern / fingerprint) on the keyboard and in the app.
+- QR decoding uses ZXing core (Apache 2.0, QR reader only, vendored; licence in docs/licenses).
+
 ## 3.16.0
 
 - **Keys stopped working after translate → clipboard → back – fixed**: opening the clipboard from a long-press popup closed the popup in a way that left the keyboard thinking it was still open, so it ignored every touch. Now the popup is closed the keyboard's own way.

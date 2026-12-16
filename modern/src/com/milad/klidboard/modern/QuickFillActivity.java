@@ -95,6 +95,12 @@ public class QuickFillActivity extends Activity {
     private boolean editMode;
 
     void showCat(final QuickFill.Cat c) {
+        // 3.17: the two-step codes category is the full authenticator page
+        if (c != null && AuthStore.CAT.equals(c.id)) {
+            startActivity(new Intent(this, AuthActivity.class));
+            if (getIntent().getStringExtra("cat") != null) finish();
+            return;
+        }
         if (current != c) editMode = false;
         current = c;
         setTitle(c.label);

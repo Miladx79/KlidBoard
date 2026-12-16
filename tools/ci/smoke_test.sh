@@ -657,6 +657,27 @@ tb0 legacyclip 2; shot v315_legacy_clip; tb0 dismiss 1
 tb0 tr:open 2; tb0 popup0 2; shot v316_popup0; tb0 popupflag 1; tb0 legacyclip 2; tb0 popupflag 1; shot v316_legacy_over_tr; tb0 tag:clip:close 1; tb0 tr:close 1
 tb0 fieldtext 1; tb0 tapfirst 2; tb0 fieldtext 1; tb0 popupflag 1; shot v316_keys_alive
 tb0 popup0 2; tb0 legacyclip 2; tb0 tag:clip:close 1; tb0 tapfirst 2; tb0 fieldtext 1; tb0 popupflag 1
+# ---- 3.17: authenticator (Quick Info «احراز هویت», app page, transfer codes, scanner) ----
+adb shell pm grant $PKG android.permission.CAMERA 2>/dev/null || true
+tb0 lockshots 1; tb0 authclear 1; tb0 quick:otp 2; shot v317_kb_auth_empty; tb0 close 1
+tb0 authseed 1; tb0 authcheck 3; tb0 authstate 1
+tb0 quick:otp 2; shot v317_kb_auth; tb0 authstate 1; tb0 fieldtext 1; tb0 tag:qi_auth:1 2; tb0 fieldtext 1
+tb0 tools:auth 2; shot v317_kb_auth_tool; tb0 close 1
+tb0 authopen 4; shot v317_auth_list
+adb shell input swipe $(px 0.5 0.8) $(px 0.5 0.3) 300; sleep 1; shot v317_auth_list_2
+tb0 authdo:hide 1; shot v317_auth_hidden; tb0 authdo:hide 1
+tb0 authdo:key 2; shot v317_auth_key; adb shell input keyevent KEYCODE_BACK; sleep 1
+tb0 authdo:export 2; shot v317_auth_export; adb shell input keyevent KEYCODE_BACK; sleep 1
+tb0 authdo:settings 2; shot v317_auth_settings; adb shell input keyevent KEYCODE_BACK; sleep 1
+tb0 authdo:transfer 2; shot v317_auth_transfer; adb shell input keyevent KEYCODE_BACK; sleep 1
+tb0 authdo:import 3; shot v317_auth_import; tb0 authstate 1
+tb0 authscan 5; shot v317_auth_scan; adb shell input keyevent KEYCODE_BACK; sleep 1
+tb0 uimode:dark 1; tb0 authopen 4; shot v317_auth_dark; tb0 uimode:light 1
+adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell am start -W -f 0x10008000 -n $PKG/.customize.Perf >/dev/null; sleep 3; shot v317_perf
+adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell input tap $FX $FY; sleep 2
+adb logcat -d -s KBTEST:I | grep -E "authseed|authcheck|authstate|fieldtext|authscan" > "$OUT/v317.txt" || true
 tb0 "qrshare:https://github.com/Miladx79/KlidBoard" 5; shot v315_qr_share; adb shell input keyevent KEYCODE_BACK; sleep 2; adb shell input tap $FX $FY; sleep 2
 adb shell am start -W -n $PKG/.dialog.VolumeMove >/dev/null; sleep 3; shot v315_volume; adb shell input keyevent KEYCODE_BACK; sleep 1
 adb shell am start -W -n $PKG/.cb.EditDialog --es text "'Meeting moved to Thursday'" >/dev/null; sleep 4; shot v315_clip_edit; adb shell input keyevent KEYCODE_BACK; sleep 1; adb shell input keyevent KEYCODE_BACK; sleep 1

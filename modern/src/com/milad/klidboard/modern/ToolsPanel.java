@@ -168,6 +168,7 @@ public final class ToolsPanel extends LinearLayout {
             new Tool("emoji", "جستجوی ایموجی", "km_ic_search", 0xFFF4B400),
             new Tool("incognito", "حالت ناشناس", "km_s_visibility_off", 0xFF455A64),
             new Tool("qr", "کد QR از متن", "km_s_qr_code_2", 0xFF00897B),
+            new Tool("auth", "احراز هویت", "km_s_shield_person", 0xFF14A39A),
             new Tool("voice", "تایپ صوتی", "km_s_mic", 0xFFE5484D),
             new Tool("finglish", "فینگلیش", "km_s_g_translate", 0xFF0EA5E9),
     };
@@ -344,6 +345,7 @@ public final class ToolsPanel extends LinearLayout {
         if ("emoji".equals(key)) return "Emoji search";
         if ("incognito".equals(key)) return "Incognito";
         if ("qr".equals(key)) return "QR code";
+        if ("auth".equals(key)) return "Authenticator";
         return Lang.t(fa);
     }
 
@@ -387,6 +389,10 @@ public final class ToolsPanel extends LinearLayout {
                 showGrid();
             } else if ("qr".equals(key)) {
                 showQr();
+            } else if ("auth".equals(key)) {
+                // 3.17: the authenticator lives in Quick Info (same lock); open it straight on its page
+                close();
+                InfoPanel.test(ims, AuthStore.CAT);
             } else if ("settings".equals(key)) {
                 close();
                 Intent i = new Intent().setClassName(ims, "com.milad.klidboard.customize.Perf").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);

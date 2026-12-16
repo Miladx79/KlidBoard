@@ -236,6 +236,8 @@ final class TestHook {
             android.util.Log.i("KBTEST", "keystyle " + KeyStyle.debug());
         } else if ("keys".equals(w)) {
             keys(kb);
+        } else if (w.startsWith("auth")) {
+            auth(c, w);
         } else if ("quick".equals(w) || w.startsWith("quick:")) {
             if (ims != null) InfoPanel.test(ims, w.startsWith("quick:") ? w.substring(6) : null);
         } else if ("emoji".equals(w)) {
@@ -847,5 +849,71 @@ final class TestHook {
             }
         }
         return null;
+    }
+
+    // ------------------------------------------------------------------ 3.17 authenticator (CI)
+
+    private static void auth(final Context c, String w) throws Exception {
+        if ("authseed".equals(w)) {
+            java.util.List<Totp.Spec> l = new java.util.ArrayList<Totp.Spec>();
+            String[] uris = {
+                    "otpauth://totp/Google:alice@gmail.com?secret=JBSWY3DPEHPK3PXP&issuer=Google",
+                    "otpauth://totp/Binance:milad?secret=HXDMVJECJJWSRB3HWIZR4IFUGFTMXBOZ&issuer=Binance",
+                    "otpauth://totp/GitHub:Miladx79?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=GitHub&algorithm=SHA256&digits=8&period=60",
+                    "otpauth://hotp/Bank%20Melli:card?secret=MFRGGZDFMZTWQ2LK&issuer=Bank%20Melli&counter=3",
+                    "otpauth://totp/my%20vps?secret=ONSWG4TFOQYTEMY"};
+            for (String u : uris) l.add(Totp.parse(u));
+            android.util.Log.i("KBTEST", "authseed added=" + AuthStore.add(c, l) + " total=" + AuthStore.count(c));
+        } else if ("authclear".equals(w)) {
+            QuickFill.save(c, AuthStore.CAT, new java.util.ArrayList<QuickFill.Item>());
+        } else if ("authcheck".equals(w)) {
+            byte[] k1 = "12345678901234567890".getBytes("US-ASCII");
+            boolean rfc = "94287082".equals(Totp.hotp(k1, "HmacSHA1", 8, 59 / 30)) && "755224".equals(Totp.hotp(k1, "HmacSHA1", 6, 0))
+                    && "46119246".equals(Totp.hotp("12345678901234567890123456789012".getBytes("US-ASCII"), "HmacSHA256", 8, 59 / 30));
+            java.util.List<AuthStore.Account> all = AuthStore.list(c);
+            java.util.List<Totp.Spec> specs = new java.util.ArrayList<Totp.Spec>();
+            for (AuthStore.Account a : all) specs.add(a.spec);
+            java.util.List<String> qs = AuthMigration.encode(specs);
+            int back = 0;
+            boolean qr = true;
+            for (String q : qs) {
+                AuthMigration.Batch b = AuthMigration.decode(q);
+                back += b == null ? 0 : b.accounts.size();
+                android.graphics.Bitmap bm = ToolsPanel.qrBitmap(io.nayuki.qrcodegen.QrCode.encodeText(q, io.nayuki.qrcodegen.QrCode.Ecc.MEDIUM));
+                qr &= q.equals(QrDecode.decode(bm));
+            }
+            String ga = "otpauth-migration://offline?data=CjMKCkhlbGxvId6tvu8SGEV4YW1wbGU6YWxpY2VAZ29vZ2xlLmNvbRoHRXhhbXBsZSABKAEwAhABGAEgACjtvMKOBg%3D%3D";
+            AuthMigration.Batch gb = AuthMigration.decode(ga);
+            boolean gaOk = gb != null && gb.accounts.size() == 1 && "JBSWY3DPEHPK3PXP".equals(Totp.base32(gb.accounts.get(0).key));
+            android.util.Log.i("KBTEST", "authcheck rfc=" + rfc + " accounts=" + all.size() + " mig=" + (back == all.size()) + " codes=" + qs.size() + " qr=" + qr + " ga=" + gaOk);
+        } else if ("authopen".equals(w)) {
+            c.startActivity(new Intent(c, AuthActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        } else if (w.startsWith("authdo:")) {
+            final AuthActivity a = AuthActivity.sLast.get();
+            if (a == null) return;
+            String x = w.substring(7);
+            if ("key".equals(x)) a.enterKey();
+            else if ("settings".equals(x)) a.settings();
+            else if ("transfer".equals(x)) a.transfer();
+            else if ("export".equals(x)) {
+                java.util.List<Totp.Spec> sp = new java.util.ArrayList<Totp.Spec>();
+                for (AuthStore.Account ac : AuthStore.list(a)) sp.add(ac.spec);
+                a.showQr(AuthMigration.encode(sp), Lang.t("صادر کردن حساب‌ها"), false);
+            } else if ("import".equals(x)) {
+                // what a scan of Google's transfer code hands back
+                java.util.List<String> l = new java.util.ArrayList<String>();
+                l.add("otpauth-migration://offline?data=CjMKCkhlbGxvId6tvu8SGEV4YW1wbGU6YWxpY2VAZ29vZ2xlLmNvbRoHRXhhbXBsZSABKAEwAhABGAEgACjtvMKOBg%3D%3D");
+                a.importCodes(l);
+            } else if ("hide".equals(x)) {
+                AuthStore.sp(a).edit().putBoolean("km_auth_hide", !AuthStore.hideCodes(a)).apply();
+                a.fill();
+            }
+        } else if ("authscan".equals(w)) {
+            c.startActivity(new Intent(c, AuthScanActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        } else if ("authstate".equals(w)) {
+            StringBuilder b = new StringBuilder();
+            for (AuthStore.Account a : AuthStore.list(c)) b.append(a.title()).append('=').append(Totp.code(a.spec, System.currentTimeMillis())).append(a.spec.hotp() ? "(h" + a.spec.counter + ")" : "").append("; ");
+            android.util.Log.i("KBTEST", "authstate " + b);
+        }
     }
 }

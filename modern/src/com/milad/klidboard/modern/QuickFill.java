@@ -66,7 +66,7 @@ public final class QuickFill {
             new Cat("postal", "کد پستی", "km_ic_postal", Ui.ROSE, "km_shape_clover", "۱۰ رقم", false),
             new Cat("name", "نام", "km_ic_person", Ui.VIOLET, "km_shape_circle", "نام و نام خانوادگی", false),
             new Cat("national", "کد ملی", "km_s_badge", Ui.ROSE, "km_shape_arch", "۱۰ رقم کد ملی", false),
-            new Cat("otp", "کد دومرحله‌ای", "km_s_shield_lock", Ui.FIROUZEH, "km_shape_soft", "کلید راه‌اندازی یا لینک otpauth://", false),
+            new Cat("otp", "احراز هویت", "km_s_shield_person", Ui.FIROUZEH, "km_shape_soft", "کلید راه‌اندازی یا لینک otpauth://", false),
             new Cat("other", "سایر", "km_ic_more", Ui.SLATE, "km_shape_wave", "هر متنی", false),
     };
 

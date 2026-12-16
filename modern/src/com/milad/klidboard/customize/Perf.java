@@ -67,7 +67,8 @@ public class Perf extends Activity {
             {"look", "km_s_palette", "PURPLE", "ظاهر", "پوسته، پس‌زمینه، شکل و اندازه‌ی کلیدها، حالت شب"},
             {"bar", "km_s_toolbar", "AMBER", "نوار هوشمند", "دکمه‌ها، ترتیب، پک و رنگ آیکون‌ها"},
             {"typing", "km_s_swipe", "GREEN", "تایپ و حرکات", "سوییپ، دوضربه‌ای، میان‌برهای متنی، کلیدهای دلخواه"},
-            {"quick", "km_s_badge", "SKY", "اطلاعات سریع", "ایمیل، رمز، کارت، کد ملی و کد دومرحله‌ای"},
+            {"quick", "km_s_badge", "SKY", "اطلاعات سریع", "ایمیل، رمز، کارت، کد ملی و کریپتو"},
+            {"auth", "km_s_shield_person", "TEAL2", "احراز هویت", "کدهای دومرحله‌ای مثل گوگل اتنتیکیتور، با اسکن QR"},
             {"new", "km_s_auto_awesome", "TEAL", "امکانات کیبورد", "ترجمه، متن فانتزی، تاریخ، یک‌دست، منوی امکانات"},
             {"privacy", "km_s_shield", "BLUE", "قفل و حریم خصوصی", "قفل برنامه، حالت ناشناس، کلیپ‌بورد"},
             {"hw", "km_s_volume_up", "ORANGE", "صدا و لرزش", "مدل و بلندی صدای کلید، شدت لرزش"},
@@ -93,6 +94,7 @@ public class Perf extends Activity {
     private Intent catIntent(String key) {
         String M = "com.milad.klidboard.modern.";
         if ("quick".equals(key)) return cls(M + "QuickFillActivity");
+        if ("auth".equals(key)) return cls(M + "AuthActivity");
         if ("help".equals(key)) return cls(M + "HelpActivity");
         if ("about".equals(key)) return cls(M + "AboutActivity");
         return PrefPage.open(this, key);
@@ -270,6 +272,7 @@ public class Perf extends Activity {
         l.add(new Object[]{"km_s_space_bar", Ios.PURPLE, "ردیف آخر کیبورد", "فاصله نماد اینتر نقطه زبان", cls(M + "BottomRowActivity")});
         l.add(new Object[]{"km_s_dark_mode", Ios.INDIGO, "حالت شب برنامه", "تیره روشن سیستم", PrefPage.open(this, "look")});
         l.add(new Object[]{"km_s_badge", Ios.SKY, "اطلاعات سریع", "ایمیل رمز کارت شبا کد ملی کریپتو", cls(M + "QuickFillActivity")});
+        l.add(new Object[]{"km_s_shield_person", 0xFF00897B, "احراز هویت", "کد دومرحله‌ای گوگل اتنتیکیتور توکن 2FA QR", cls(M + "AuthActivity")});
         l.add(new Object[]{"km_s_lock", Ios.BLUE, "قفل برنامه", "پین رمز الگو اثر انگشت", cls(M + "LockSettings")});
         l.add(new Object[]{"km_s_toolbar", Ios.AMBER, "نوار هوشمند", "دکمه‌ها آیکون‌ها پیشنهاد کلمه", PrefPage.open(this, "bar")});
         l.add(new Object[]{"km_s_dashboard_customize", Ios.AMBER, "دکمه‌ها و ترتیب نوار", "ماشین‌حساب برگرد انتخاب کلمه", cls(M + "BarOrderActivity")});
