@@ -126,7 +126,7 @@ public final class Ios {
             return pg == null || pg.equals("look") || pg.equals("bar") || pg.equals("typing");
         }
         return !(n.equals("LockSettings") || n.equals("AboutActivity") || n.equals("HelpActivity") || n.equals("CrashLogActivity")
-                || n.equals("QuickFillActivity") || n.equals("LockActivity"));
+                || n.equals("QuickFillActivity") || n.equals("LockActivity") || n.equals("AuthActivity"));
     }
 
     static View tryField(Activity a) {
