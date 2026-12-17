@@ -67,7 +67,9 @@ done
 tb uimode:light 1
 adb shell am start -W -f 0x10008000 -n $PKG/.modern.PrefPage --es page typing >/dev/null; sleep 3; shot asr_typing_page
 
-# the keyboard's voice page (emulator mic = silence) in a text field
+# the keyboard's voice page (emulator mic = silence) in a text field (force-stop made Android fall back to Gboard)
+adb shell ime enable $PKG/.KlidBoardMain; adb shell ime set $PKG/.KlidBoardMain; sleep 2
+adb shell settings get secure default_input_method
 CPKG=$(adb shell pm resolve-activity --brief -a android.intent.action.INSERT -t vnd.android.cursor.dir/contact | tr -d '\r' | tail -1 | cut -d/ -f1)
 [ -n "$CPKG" ] && adb shell am force-stop "$CPKG"
 adb shell am start -a android.intent.action.INSERT -t vnd.android.cursor.dir/contact >/dev/null; sleep 4
