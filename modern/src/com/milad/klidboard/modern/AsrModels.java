@@ -331,6 +331,7 @@ public final class AsrModels {
                         if (f.length() < 1000) fetch(c, s[1], true, f, null, 0, 0);
                         if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
                     }
+                    boolean first = installedModels(c).isEmpty();
                     fetch(c, m.url, m.gz, modelFile(c, m.id), m.id, m.bytes, 0);
                     // a model that the engine can't read is no model
                     String err = AsrEngine.get(c).probe(m.id);
@@ -340,7 +341,7 @@ public final class AsrModels {
                         return;
                     }
                     SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(c);
-                    if (!installed(c, sp.getString(PREF_DEFAULT, ""))) sp.edit().putString(PREF_DEFAULT, m.id).apply();
+                    if (first || !installed(c, sp.getString(PREF_DEFAULT, "fa"))) sp.edit().putString(PREF_DEFAULT, m.id).apply();
                     post(id, m.bytes, m.bytes, true, null);
                 } catch (InterruptedException e) {
                     post(id, 0, m.bytes, true, "cancel");

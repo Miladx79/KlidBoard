@@ -61,7 +61,7 @@ public class AsrActivity extends Activity implements AsrModels.Listener {
     void build() {
         pills.clear();
         subs.clear();
-        LinearLayout col = Ios.page(this, Lang.t("گفتار به متن آفلاین"), true, "km_s_mic", Ios.TEAL);
+        LinearLayout col = Ios.page(this, Lang.t("گفتار به متن"), true, "km_s_mic", Ios.TEAL);
 
         // what it is
         LinearLayout g = Ios.section(col, null, null);

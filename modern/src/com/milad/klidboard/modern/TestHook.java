@@ -211,7 +211,8 @@ final class TestHook {
             ClipPanel cp = ClipPanel.current();
             android.util.Log.i("KBTEST", "clipstate " + (cp == null ? "closed" : cp.state()));
         } else if ("voice".equals(w)) {
-            if (ims != null) VoicePanel.open(ims);
+            VoicePanel vp0 = ims == null ? null : VoicePanel.open(ims);
+            android.util.Log.i("KBTEST", "voice open ims=" + (ims != null) + " frame=" + (Modern.sKbFrame != null && Modern.sKbFrame.get() != null) + " panel=" + (vp0 != null));
         } else if (w.startsWith("voicefinal:")) {
             VoicePanel vp = VoicePanel.current();
             if (vp != null) vp.handleFinal(w.substring(11).replace('_', ' '));

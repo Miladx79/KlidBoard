@@ -72,11 +72,13 @@ CPKG=$(adb shell pm resolve-activity --brief -a android.intent.action.INSERT -t 
 [ -n "$CPKG" ] && adb shell am force-stop "$CPKG"
 adb shell am start -a android.intent.action.INSERT -t vnd.android.cursor.dir/contact >/dev/null; sleep 4
 adb shell input tap $((W/2)) $((H*48/100)); sleep 3
-shot asr_kb
+tb "type: salam" 2; shot asr_kb
 tb voice 6; shot asr_voice_panel
+tb tag:voice:mic 4; tb voicestate 1; shot asr_voice_listening
+tb tag:voice:mic 4; tb voicestate 1
 tb voicestate 1
 sleep 8; tb voicestate 1; shot asr_voice_after
-tb "asrclean:غدد لنفاوی من ورم کردهاند و کتابها رو اِ آوردم, باشه?" 1
+tb "'asrclean:غدد لنفاوی من ورم کردهاند و کتابها رو اِ آوردم, باشه?'" 1
 tb voiceclose 1
 adb shell input keyevent KEYCODE_HOME; sleep 1
 
