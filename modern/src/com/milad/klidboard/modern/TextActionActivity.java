@@ -88,11 +88,11 @@ public class TextActionActivity extends Activity {
         // 3.17: header = tile · title · ✕
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        head.setLayoutDirection(Lang.en() ? View.LAYOUT_DIRECTION_LTR : View.LAYOUT_DIRECTION_RTL);
-        head.addView(Ui.squircleIcon(this, finglish ? "km_s_translate" : "km_s_g_translate", primary, 38));
+        addRow(head, Ui.squircleIcon(this, finglish ? "km_s_translate" : "km_s_g_translate", primary, 38), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         TextView title = Ui.text(this, Lang.t(finglish ? "فینگلیش به فارسی" : "ترجمه با کلیدبورد"), 17, onSurface, true);
         title.setPadding(dp(12), 0, dp(12), 0);
-        head.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        title.setGravity((Lang.en() ? Gravity.LEFT : Gravity.RIGHT) | Gravity.CENTER_VERTICAL);
+        addRow(head, title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         ImageView x = new ImageView(this);
         x.setImageDrawable(Ui.tinted(this, "km_ic_close", variant));
         x.setScaleType(ImageView.ScaleType.CENTER);
@@ -101,7 +101,7 @@ public class TextActionActivity extends Activity {
         x.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { finish(); }
         });
-        head.addView(x, new LinearLayout.LayoutParams(dp(38), dp(38)));
+        addRow(head, x, new LinearLayout.LayoutParams(dp(38), dp(38)));
         card.addView(head);
 
         // the selected text in its own card, so it's clear what is being translated
@@ -112,16 +112,19 @@ public class TextActionActivity extends Activity {
         srcCard.setTag("ta:src");
         LinearLayout srcHead = new LinearLayout(this);
         srcHead.setGravity(Gravity.CENTER_VERTICAL);
-        srcHead.setLayoutDirection(Lang.en() ? View.LAYOUT_DIRECTION_LTR : View.LAYOUT_DIRECTION_RTL);
         TextView srcLabel = Ui.text(this, Lang.t("متن انتخاب‌شده"), 12, variant, true);
-        srcLabel.setCompoundDrawablesRelative(small("km_s_text_select", variant), null, null, null);
+        if (Lang.en()) srcLabel.setCompoundDrawables(small("km_s_text_select", variant), null, null, null);
+        else {
+            srcLabel.setCompoundDrawables(null, null, small("km_s_text_select", variant), null);
+            srcLabel.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+        }
         srcLabel.setCompoundDrawablePadding(dp(5));
-        srcHead.addView(srcLabel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        addRow(srcHead, srcLabel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         status = Ui.text(this, "", 11.5f, primary, true);
         status.setPadding(dp(10), dp(3), dp(10), dp(3));
         status.setBackground(Ui.round(chipBg, dp(10)));
         status.setVisibility(View.GONE);
-        srcHead.addView(status);
+        addRow(srcHead, status, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         srcCard.addView(srcHead);
         TextView src = Ui.text(this, text, text.length() <= 40 ? 19 : 15, onSurface, true);
         src.setMaxLines(4);
@@ -184,6 +187,12 @@ public class TextActionActivity extends Activity {
         card.addView(acts);
         setContentView(root);
         Lang.apply(root);
+    }
+
+    /** The app is not RTL-enabled (layout direction is ignored): Persian rows are filled right to left by hand. */
+    private static void addRow(LinearLayout row, View v, LinearLayout.LayoutParams lp) {
+        if (Lang.en()) row.addView(v, lp);
+        else row.addView(v, 0, lp);
     }
 
     private android.graphics.drawable.Drawable small(String icon, int color) {

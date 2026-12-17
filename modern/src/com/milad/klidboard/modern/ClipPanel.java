@@ -469,14 +469,20 @@ public final class ClipPanel extends LinearLayout {
             // a check box in front of the text
             LinearLayout line = new LinearLayout(getContext());
             line.setGravity(Gravity.CENTER_VERTICAL);
-            line.setLayoutDirection(Lang.en() ? View.LAYOUT_DIRECTION_LTR : View.LAYOUT_DIRECTION_RTL);
             ImageView cb = new ImageView(getContext());
             cb.setImageDrawable(Ui.tinted(getContext(), chosen ? "km_s_check_box" : "km_s_check_box_blank", chosen ? Contrast.ensureIcon(pal.primary, pal.surfaceVariant) : pal.onSurfaceVariant));
             cb.setTag("clip:check");
             LayoutParams cl = new LayoutParams(dp(22), dp(22));
-            cl.setMarginEnd(dp(8));
-            line.addView(cb, cl);
-            line.addView(t, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            if (Lang.en()) cl.rightMargin = dp(8);
+            else cl.leftMargin = dp(8);
+            LayoutParams tl = new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            if (Lang.en()) {
+                line.addView(cb, cl);
+                line.addView(t, tl);
+            } else {
+                line.addView(t, tl);
+                line.addView(cb, cl);
+            }
             c.addView(line, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         } else c.addView(t, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         // footer: pin mark · kind · age
