@@ -2,7 +2,7 @@ name: Build & Test KlidBoard
 
 on:
   push:
-    branches: [ main, dev ]
+    branches: [ main, dev, asr ]
   workflow_dispatch:
     inputs:
       release:
@@ -34,6 +34,31 @@ jobs:
           PLAT=$(ls -d $ANDROID_HOME/platforms/android-[0-9][0-9] | sort -V | tail -1)
           echo "BT=$BT" >> $GITHUB_ENV
           echo "ANDROID_JAR=$PLAT/android.jar" >> $GITHUB_ENV
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            native/kelkasr/target
+          key: kelkasr-${{ hashFiles('native/kelkasr/Cargo.toml', 'native/kelkasr/src/**') }}
+          restore-keys: kelkasr-
+      - name: Native speech engine (tinyasr)
+        if: ${{ hashFiles('native/kelkasr/Cargo.toml') != '' }}
+        run: |
+          rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+          NDK="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"
+          TC="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$TC/aarch64-linux-android21-clang"
+          export CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER="$TC/armv7a-linux-androideabi21-clang"
+          export CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER="$TC/x86_64-linux-android21-clang"
+          export RUSTFLAGS="-C link-arg=-Wl,-z,max-page-size=16384"
+          cd native/kelkasr
+          for t in aarch64-linux-android:arm64-v8a armv7-linux-androideabi:armeabi-v7a x86_64-linux-android:x86_64; do
+            cargo build --release --target "${t%%:*}"
+            mkdir -p "../../app/lib/${t##*:}"
+            cp "target/${t%%:*}/release/libkelkasr.so" "../../app/lib/${t##*:}/"
+          done
+          ls -la ../../app/lib/*
       - name: Build APK
         env:
           KS_PASS: ${{ secrets.KS_PASS }}
@@ -72,6 +97,7 @@ jobs:
 
   emulator-test:
     needs: build
+    if: ${{ github.ref_name != 'asr' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -106,6 +132,7 @@ jobs:
 
   theme-audit:
     needs: build
+    if: ${{ github.ref_name != 'asr' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -140,7 +167,7 @@ jobs:
 
   audit-report:
     needs: theme-audit
-    if: always()
+    if: ${{ always() && github.ref_name != 'asr' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -153,3 +180,32 @@ jobs:
         with:
           name: audit-report
           path: audit-report
+
+  asr-test:
+    needs: build
+    if: ${{ github.ref_name == 'asr' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: test-apk, path: apk }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Pick APK
+        run: echo "APK=$(ls apk/*.apk | head -1)" >> $GITHUB_ENV
+      - name: Speech engine on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash tools/ci/asr_test.sh "$APK" asr-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: asr-test
+          path: asr-output

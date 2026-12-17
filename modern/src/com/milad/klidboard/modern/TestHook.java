@@ -216,6 +216,25 @@ final class TestHook {
             VoicePanel vp = VoicePanel.current();
             if (vp != null) vp.handleFinal(w.substring(11).replace('_', ' '));
             android.util.Log.i("KBTEST", "voicefinal " + (vp != null));
+        } else if (w.startsWith("asrfile:")) {
+            // asrfile:<raw s16le 16 kHz path>[|lang]
+            String[] a = w.substring(8).split("\\|");
+            AsrEngine.get(c).testFile(a[0], a.length > 1 ? a[1] : null);
+        } else if (w.startsWith("asrdl:")) {
+            final String id = w.substring(6);
+            AsrModels.addListener(new AsrModels.Listener() {
+                @Override public void onProgress(String mid, long done, long total, boolean fin, String err) {
+                    if (mid.equals(id) && fin) android.util.Log.i("KBTEST", "asrdl " + id + " done err=" + err + " installed=" + AsrModels.installed(c, id));
+                }
+            });
+            AsrModels.download(c, id);
+        } else if (w.startsWith("asrpref:")) {
+            String[] kv = w.substring(8).split("=", 2);
+            PreferenceManager.getDefaultSharedPreferences(c).edit().putString(kv[0], kv[1]).apply();
+        } else if ("asrstate".equals(w)) {
+            android.util.Log.i("KBTEST", "asrstate native=" + AsrEngine.available() + " err=" + AsrNative.loadError + " models=" + AsrModels.installedLangs(c) + " support=" + AsrModels.supportReady(c) + " kelk=" + VoicePanel.useKelk(c));
+        } else if (w.startsWith("asrclean:")) {
+            android.util.Log.i("KBTEST", "asrclean [" + AsrText.clean(c, w.substring(9)) + "]");
         } else if ("voicestate".equals(w)) {
             VoicePanel vp = VoicePanel.current();
             android.util.Log.i("KBTEST", "voicestate " + (vp == null ? "closed" : vp.state()));

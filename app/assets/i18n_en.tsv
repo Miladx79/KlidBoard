@@ -1405,3 +1405,103 @@ salam chetori رو بنویس، «سلام چطوری» تحویل بگیر. ا�
 %s مورد انتخاب شد	%s selected
 انتخاب همه	Select all
 %s مورد حذف شد	%s deleted
+گفتار به متن آفلاین	Offline speech to text
+روی میکروفون کیبورد بزن و حرف بزن؛ متن با نقطه‌گذاری همون‌جا تایپ می‌شه.	Tap the keyboard's mic and speak; the text is typed right there, punctuated.
+فایل صوتی و ویس به متن	Voice notes and audio files to text
+ویس تلگرام، واتساپ یا هر فایل صوتی رو با «اشتراک‌گذاری» به کلیدبورد بفرست.	Share a Telegram or WhatsApp voice note, or any audio file, to Klid Board.
+۱۰۰٪ خصوصی	100% private
+همه‌چیز روی خود گوشی انجام می‌شه و صدات جایی فرستاده نمی‌شه. اینترنت فقط برای دانلود مدل لازمه.	Everything runs on this phone and your voice is never sent anywhere. The internet is only needed to download a model.
+این گوشی پشتیبانی نمی‌شه	This phone isn't supported
+خاموشش کنی، دکمه‌ی میکروفون دوباره از تایپ صوتی گوگل استفاده می‌کنه.	Turn it off and the mic button uses Google voice typing again.
+تایپ صوتی آفلاین کلیدبورد	Klid Board offline voice typing
+زبان‌ها	Languages
+هر مدل حدود ۳۰ تا ۴۰ مگه و یه بار دانلود می‌شه. بار اول حدود ۶ مگ هم فایل کمکی (تشخیص سکوت، تشخیص زبان و پاراگراف‌بندی) دانلود می‌شه.	Each model is about 30–40 MB and downloads once. The first time, about 6 MB of helper files (silence detection, language detection and paragraphs) come with it.
+تشخیص خودکار زبان	Auto-detect language
+اگه چند زبان دانلود کرده باشی، خودش می‌فهمه به چه زبانی حرف می‌زنی	With several languages downloaded, it hears which one you're speaking
+بقیه‌ی زبان‌ها	More languages
+اگه فایل مدل (.tzf یا .tzf.gz) رو جای دیگه دانلود کردی، از اینجا اضافه‌ش کن.	Downloaded a model file (.tzf or .tzf.gz) elsewhere? Add it here.
+افزودن مدل از فایل	Add a model from a file
+حجم مدل‌ها روی گوشی	Space used by models
+امتحان کن	Try it
+فایل صوتی به متن	Audio file to text
+انتخاب فایل صوتی یا ویدیو	Choose an audio or video file
+ویس، آهنگ، ضبط جلسه یا فیلم	Voice note, song, meeting recording or video
+دقت و سرعت	Accuracy and speed
+«بیشترین دقت» هر جمله رو بعد از تموم شدن یه بار دیگه با دقت کامل می‌خونه؛ روی گوشی‌های جدید فرقی تو سرعت حس نمی‌شه.	"Most accurate" reads every finished sentence again at full accuracy; on recent phones you won't feel a difference in speed.
+دقت	Accuracy
+سریع	Fast
+متعادل	Balanced
+بیشترین دقت	Most accurate
+حداکثر (کند)	Maximum (slow)
+تعداد هسته‌ها	CPU cores
+حالت کم‌مصرف	Low-power mode
+برای گوشی‌های قدیمی؛ متن زنده کمتر به‌روز می‌شه	For older phones; the live text updates less often
+نگه داشتن مدل در حافظه	Keep the model in memory
+۳۰ ثانیه	30 seconds
+۱ دقیقه	1 minute
+۵ دقیقه	5 minutes
+همیشه	Always
+ضبط	Recording
+توقف خودکار بعد از سکوت	Stop after silence
+۴ ثانیه	4 seconds
+۸ ثانیه	8 seconds
+۱۵ ثانیه	15 seconds
+کاهش نویز	Noise reduction
+نویز محیط با ابزار خود گوشی کم می‌شه	Background noise is reduced by the phone's own effect
+همه‌ی اصلاح‌ها آفلاین و همون لحظه انجام می‌شه.	All fixes are done offline, instantly.
+اصلاح نیم‌فاصله	Fix half-spaces (ZWNJ)
+«کردهاند» ← «کرده‌اند»، «کتابها» ← «کتاب‌ها»	«کردهاند» → «کرده‌اند», «کتابها» → «کتاب‌ها»
+علامت‌های فارسی	Persian punctuation
+، ؟ ؛ به‌جای , ? ;	، ؟ ؛ instead of , ? ;
+اعداد فارسی	Persian digits
+۱۲۳ به‌جای 123	۱۲۳ instead of 123
+حذف «اِ» و «اوم»	Remove "uh" and "um"
+صداهای مکث از متن حذف می‌شن	Hesitation sounds are left out of the text
+حذف کلمه‌های تکراری	Remove repeated words
+«من من می‌خوام» ← «من می‌خوام»	"I I want" → "I want"
+پاراگراف‌بندی متن‌های طولانی	Paragraphs for long text
+برای فایل‌ها؛ متن بلند به پاراگراف تقسیم می‌شه	For files; long text is split into paragraphs
+«نقطه»، «ویرگول»، «خط بعد»، «پاک کن»، «بفرست»، «شکلک خنده»…	"period", "comma", "new line", "delete that", "send it", "laughing emoji"…
+موتور گفتار: tinyasr از dkaraush (GPL-3.0) – همون موتوری که تلگرام استفاده می‌کنه. مدل‌های «شنوا» از Reza2kn و «لمبالو» از lombalo (GPL-3.0).	Speech engine: tinyasr by dkaraush (GPL-3.0) – the engine Telegram uses. The "Shenava" models by Reza2kn and "Lombalo" by lombalo (GPL-3.0).
+✓ پیش‌فرض	✓ Default
+نصب شده	Installed
+دانلود متوقف بشه؟	Stop the download?
+توقف	Stop
+ادامه	Continue
+استفاده به‌عنوان پیش‌فرض	Use as default
+حذف از گوشی	Delete from phone
+دانلود نشد	Download failed
+روی دکمه بزن و یه چیزی بگو…	Tap the button and say something…
+اول یه مدل زبان دانلود کن	Download a language model first
+در حال آماده‌سازی مدل…	Getting the model ready…
+زبان:	Language:
+تموم شد	Done
+ ثانیه	 s
+در حال افزودن مدل…	Adding the model…
+مدل اضافه شد	Model added
+از فایل اضافه شده	Added from a file
+این فایل مدل گفتار نیست	This file isn't a speech model
+صدا به متن	Speech to text
+فایلی انتخاب نشده	No file chosen
+فایل دیگه	Another file
+زبان	Language
+اشتراک	Share
+زمان‌بندی	Timestamps
+در حال خواندن فایل…	Reading the file…
+این فایل خونده نشد	Couldn't read this file
+صدایی توی این فایل نیست	There's no audio in this file
+در حال تبدیل به متن…	Converting to text…
+ ثانیه صدا	 s of audio
+ ثانیه طول کشید	 s to process
+خطا	Error
+تایپ صوتی آفلاین	Offline voice typing
+دانلود مدل زبان	Download a language model
+گوگل	Google
+تنظیمات گفتار به متن	Speech-to-text settings
+برای تایپ صوتی آفلاین اول یه مدل زبان دانلود کن (روی دکمه‌ی میکروفون بزن)	For offline voice typing, download a language model first (tap the mic)
+میکروفون آزاد نیست (شاید یه برنامه‌ی دیگه داره ضبط می‌کنه)	The mic is busy (maybe another app is recording)
+برای تایپ صوتی آفلاین اول یه مدل زبان دانلود کن	For offline voice typing, download a language model first
+مدل باز نشد	Couldn't open the model
+گوش می‌دم…	Listening…
+صدا	Voice
+تایپ صوتی بدون اینترنت، مثل تلگرام؛ و تبدیل ویس به متن	Voice typing without internet, like Telegram; and voice notes to text

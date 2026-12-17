@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.19.0-asr (test build, branch asr)
+- **Offline speech to text, like Telegram** – Klid Board's own engine (tinyasr, the one Telegram uses) runs on the phone: no internet, nothing leaves the device.
+- Voice page: live text while you speak, punctuation and sentence ends from the model, a second full-accuracy pass per sentence, voice commands as before; «خودکار» picks between your downloaded languages (tinylid) and replays the speech in the right one.
+- New page «گفتار به متن آفلاین» (Settings › Typing): download / delete languages (4 Persian models: official, Persian + English, Shenava Rizeh 1.6, Lombalo; 37 language groups), add a model from a file, accuracy, cores, low-power, keep-in-memory, silence auto-stop, noise reduction, half-space fixes, Persian punctuation / digits, filler removal, live test.
+- «صدا به متن»: share any voice note, recording or video to Klid Board (or pick one) → text with paragraphs, timestamps, copy / share.
+
 ## 3.18.0
 
 - **Persian name:** in the Persian UI the app is now called «کلیدبورد» (no more mixed Persian/Latin lines like «ترجمه با Klid Board»); English UI keeps "Klid Board". The text-selection menu items are «ترجمه با کلیدبورد» and «فینگلیش با کلیدبورد».

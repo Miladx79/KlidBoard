@@ -1,0 +1,21 @@
+[package]
+name = "kelkasr"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "JNI bridge between Klid Board and tinyasr (on-device speech recognition)"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+tinyasr = { git = "https://github.com/dkaraush/tinyasr", rev = "fe093cb214523821999dc66caca0a5ba0d87c07e", features = ["c-api"] }
+jni = { version = "0.21", default-features = false }
+libc = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true

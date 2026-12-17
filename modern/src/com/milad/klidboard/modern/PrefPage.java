@@ -143,6 +143,8 @@ public class PrefPage extends Activity {
         sw(g, "km_s_keyboard_return", Ios.TEAL, "برگشت خودکار از صفحه‌ی نمادها", null, "mssym", true);
         sw(g, "km_s_space_bar", Ios.BLUE, "نیم‌فاصله با شیفت + فاصله", null, "km_zwnj_shift", true);
         list(g, "km_s_translate", Ios.SKY, "زبان پیش‌فرض", "langset", "langset", "langsetval", "3", null);
+        g = Ios.section(col, "صدا", null);
+        link(g, "km_s_mic", Ios.TEAL, "گفتار به متن آفلاین", "تایپ صوتی بدون اینترنت، مثل تلگرام؛ و تبدیل ویس به متن", cls(M + "AsrActivity"));
         g = Ios.section(col, "متن", null);
         link(g, "km_s_bolt", Ios.PINK, "میان‌برهای متنی", "کلمه‌ی کوتاه بنویس، جمله‌ی کامل بالای کیبورد پیشنهاد می‌شه", cls(M + "ShortcutsActivity"));
         link(g, "km_s_keyboard", Ios.INDIGO, "کلیدهای دلخواه", null, cls("com.milad.klidboard.customize.CustomKeys"));

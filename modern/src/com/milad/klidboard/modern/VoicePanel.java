@@ -56,6 +56,8 @@ public final class VoicePanel extends LinearLayout {
     private final ImageView mic;
     private final LinearLayout langRow;
     private SpeechRecognizer rec;
+    private AsrEngine.Dictation dict;   // 3.19: Klid Board's own offline engine (tinyasr)
+    private final boolean kelk;
     private boolean listening, closed, userStopped;
     private String lang;
     private String lastCommitted;
@@ -118,7 +120,9 @@ public final class VoicePanel extends LinearLayout {
         this.ims = ims;
         this.pal = pal;
         sp = PreferenceManager.getDefaultSharedPreferences(ims);
-        lang = sp.getString("km_voice_lang", Lang.en() ? "en-US" : "fa-IR");
+        kelk = useKelk(ims);
+        lang = kelk ? sp.getString("km_asr_lang", "auto") : sp.getString("km_voice_lang", Lang.en() ? "en-US" : "fa-IR");
+        if (kelk) AsrEngine.get(ims).preload();
         setOrientation(VERTICAL);
         setBackgroundColor(pal.surface);
         setClickable(true);
@@ -134,10 +138,10 @@ public final class VoicePanel extends LinearLayout {
                 close();
             }
         });
-        TextView title = Ui.text(ims, Lang.t("تایپ صوتی"), 16, pal.onSurface, true);
+        TextView title = Ui.text(ims, Lang.t(kelk ? "تایپ صوتی آفلاین" : "تایپ صوتی"), 16, pal.onSurface, true);
         title.setGravity(Gravity.CENTER);
-        final TextView cont = toggle("پیوسته", "km_voice_continuous", false, "voice:cont");
-        final TextView off = toggle("آفلاین", "km_voice_offline", false, "voice:offline");
+        final TextView cont = kelk ? engineChip() : toggle("پیوسته", "km_voice_continuous", false, "voice:cont");
+        final TextView off = kelk ? settingsChip() : toggle("آفلاین", "km_voice_offline", false, "voice:offline");
         if (Lang.en()) {
             head.addView(cont);
             head.addView(off);
@@ -149,7 +153,7 @@ public final class VoicePanel extends LinearLayout {
             head.addView(off);
             head.addView(cont);
         }
-        if (!offlinePossible()) off.setVisibility(GONE);
+        if (!kelk && !offlinePossible()) off.setVisibility(GONE);
         addView(head, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(44)));
 
         // languages
@@ -350,9 +354,73 @@ public final class VoicePanel extends LinearLayout {
         return t;
     }
 
+    /** 3.19: the language pills: Google's list, or «خودکار» + the languages of the downloaded offline models. */
+    private String[][] langs() {
+        if (!kelk) return LANGS;
+        java.util.List<String> in = AsrModels.installedLangs(ims);
+        if (in.isEmpty()) return new String[][]{{"get", Lang.t("دانلود مدل زبان")}};
+        String[][] out = new String[in.size() + 1][];
+        out[0] = new String[]{"auto", Lang.t("خودکار")};
+        for (int i = 0; i < in.size(); i++) out[i + 1] = new String[]{in.get(i), AsrModels.langName(in.get(i))};
+        return out;
+    }
+
+    static boolean useKelk(Context c) {
+        if (!AsrEngine.available()) return false;
+        return "kelk".equals(PreferenceManager.getDefaultSharedPreferences(c).getString("km_voice_engine", "kelk"));
+    }
+
+    private TextView engineChip() {
+        TextView t = Ui.text(getContext(), Lang.t("گوگل"), 12.5f, pal.onSurfaceVariant, true);
+        t.setTag("voice:engine");
+        t.setGravity(Gravity.CENTER);
+        t.setPadding(dp(11), 0, dp(11), 0);
+        t.setBackground(Ui.ripple(Ui.round(pal.surfaceVariant, dp(15)), pal.ripple));
+        t.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                tap(v);
+                sp.edit().putString("km_voice_engine", "system").apply();
+                close();
+                open(ims);
+            }
+        });
+        LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(30));
+        lp.setMargins(dp(3), 0, dp(3), 0);
+        t.setLayoutParams(lp);
+        return t;
+    }
+
+    private TextView settingsChip() {
+        TextView t = Ui.text(getContext(), "", 12.5f, pal.onSurface, true);
+        t.setTag("voice:settings");
+        t.setGravity(Gravity.CENTER);
+        t.setCompoundDrawablesRelativeWithIntrinsicBounds(Ui.tinted(getContext(), Ui.res(getContext(), "km_s_settings", "drawable") != 0 ? "km_s_settings" : "km_s_tune", pal.onSurface), null, null, null);
+        t.setPadding(dp(9), 0, dp(9), 0);
+        t.setBackground(Ui.ripple(Ui.round(pal.surfaceVariant, dp(15)), pal.ripple));
+        t.setContentDescription(Lang.t("تنظیمات گفتار به متن"));
+        t.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                tap(v);
+                openSettings();
+            }
+        });
+        LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(30));
+        lp.setMargins(dp(3), 0, dp(3), 0);
+        t.setLayoutParams(lp);
+        return t;
+    }
+
+    private void openSettings() {
+        try {
+            close();
+            ims.startActivity(new Intent(ims, AsrActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP));
+        } catch (Throwable ignored) {
+        }
+    }
+
     private void showLangs() {
         langRow.removeAllViews();
-        for (final String[] l : LANGS) {
+        for (final String[] l : langs()) {
             boolean on = l[0].equals(lang);
             TextView t = Ui.text(getContext(), l[1], 13, on ? pal.onPrimaryContainer : pal.onSurface, on);
             t.setGravity(Gravity.CENTER);
@@ -362,8 +430,12 @@ public final class VoicePanel extends LinearLayout {
             t.setOnClickListener(new OnClickListener() {
                 @Override public void onClick(View v) {
                     tap(v);
+                    if ("get".equals(l[0])) {
+                        openSettings();
+                        return;
+                    }
                     lang = l[0];
-                    sp.edit().putString("km_voice_lang", lang).apply();
+                    sp.edit().putString(kelk ? "km_asr_lang" : "km_voice_lang", lang).apply();
                     showLangs();
                     if (listening) {
                         stopListening();
@@ -421,6 +493,10 @@ public final class VoicePanel extends LinearLayout {
             }
             return;
         }
+        if (kelk) {
+            startKelk();
+            return;
+        }
         if (!SpeechRecognizer.isRecognitionAvailable(ims)) {
             noService();
             return;
@@ -447,6 +523,75 @@ public final class VoicePanel extends LinearLayout {
         }
     }
 
+    // ------------------------------------------------------------------ 3.19: offline engine
+    private void startKelk() {
+        if (AsrModels.installedModels(ims).isEmpty() || !AsrModels.supportReady(ims)) {
+            stateText = "nomodel";
+            setStatus("برای تایپ صوتی آفلاین اول یه مدل زبان دانلود کن (روی دکمه‌ی میکروفون بزن)");
+            mic.setOnClickListener(new OnClickListener() {
+                @Override public void onClick(View v) {
+                    tap(v);
+                    openSettings();
+                }
+            });
+            return;
+        }
+        if (dict != null && dict.active()) return;
+        final String want = "auto".equals(lang) ? null : lang;
+        dict = AsrEngine.get(ims).dictate(want, new AsrEngine.Listener() {
+            @Override public void onState(String state, String detail) {
+                if (closed) return;
+                stateText = state;
+                if ("loading".equals(state)) setStatus("در حال آماده‌سازی مدل…");
+                else if ("listening".equals(state)) {
+                    setState(true);
+                    setStatus("گوش می‌دم… صحبت کن");
+                } else if ("mic".equals(state)) {
+                    setState(false);
+                    setStatus("میکروفون آزاد نیست (شاید یه برنامه‌ی دیگه داره ضبط می‌کنه)");
+                } else if ("nomodel".equals(state)) {
+                    setState(false);
+                    setStatus("برای تایپ صوتی آفلاین اول یه مدل زبان دانلود کن");
+                } else if (state.startsWith("error")) {
+                    setState(false);
+                    setStatus(Lang.t("مدل باز نشد") + (detail == null || detail.isEmpty() ? "" : ": " + detail));
+                }
+            }
+
+            @Override public void onPartial(String text) {
+                if (closed) return;
+                live.setText(text);
+                InputConnection ic = ims.getCurrentInputConnection();
+                if (ic == null) return;
+                if (text.length() == 0) ic.setComposingText("", 1);
+                else ic.setComposingText(lead(ic) + text, 1);
+            }
+
+            @Override public void onCommit(String text, String lg) {
+                if (closed) return;
+                live.setText(text);
+                boolean stop = handleFinal(text);
+                if (stop && dict != null) dict.stop();
+            }
+
+            @Override public void onLevel(float level) {
+                rings.level(level * 12f - 2f);
+            }
+
+            @Override public void onLanguage(String lg, boolean sure) {
+                if (closed) return;
+                setStatus(Lang.t("گوش می‌دم…") + " " + AsrModels.langName(lg));
+            }
+
+            @Override public void onEnd(String reason) {
+                if (closed) return;
+                dict = null;
+                setState(false);
+                if ("stop".equals(reason)) setStatus("برای ادامه روی میکروفون بزن");
+            }
+        });
+    }
+
     private SpeechRecognizer create() {
         if (sp.getBoolean("km_voice_offline", false) && Build.VERSION.SDK_INT >= 31) {
             try {
@@ -465,6 +610,11 @@ public final class VoicePanel extends LinearLayout {
     }
 
     private void stopListening() {
+        if (dict != null) {
+            dict.stop();
+            setStatus("در حال نوشتن…");
+            return;
+        }
         try {
             if (rec != null) rec.stopListening();
         } catch (Throwable ignored) {
@@ -474,6 +624,10 @@ public final class VoicePanel extends LinearLayout {
     }
 
     private void destroyRecognizer() {
+        if (dict != null) {
+            dict.cancel();
+            dict = null;
+        }
         try {
             if (rec != null) {
                 rec.cancel();

@@ -78,6 +78,22 @@
                 <data android:mimeType="text/plain"/>
             </intent-filter>
         </activity-alias>
+        <activity android:label="گفتار به متن آفلاین" android:name="com.milad.klidboard.modern.AsrActivity" android:windowSoftInputMode="adjustResize"/>
+        <activity android:label="تبدیل صدا به متن" android:name="com.milad.klidboard.modern.TranscribeActivity" android:exported="true" android:taskAffinity="" android:excludeFromRecents="false">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="audio/*"/>
+                <data android:mimeType="video/*"/>
+                <data android:mimeType="application/ogg"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="content"/>
+                <data android:mimeType="audio/*"/>
+            </intent-filter>
+        </activity>
         <activity android:label="میکروفون" android:name="com.milad.klidboard.modern.VoicePermActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true" android:taskAffinity=""/>
         <activity android:label="آیکون از عکس" android:name="com.milad.klidboard.modern.IconCropActivity" android:theme="@style/KlidTheme.NoActionBar"/>
         <activity android:label="Klid Board" android:name="com.milad.klidboard.modern.LockActivity" android:theme="@style/KlidTheme.NoActionBar" android:taskAffinity="" android:launchMode="singleTop" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|uiMode" android:windowSoftInputMode="adjustResize"/>
