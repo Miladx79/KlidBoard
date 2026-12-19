@@ -34,9 +34,18 @@ public final class NxBar extends FrameLayout {
             {"info", "km_nx_person", "اطلاعات سریع"},
             {"clip", "km_nx_clip", "کلیپ‌بورد"},
             {"emoji", "km_nx_emoji", "ایموجی"},
+            {"edit", "km_s_text_select", "ویرایش متن"},
+            {"saved", "km_nx_saved", "متن‌های آماده"},
+            {"onehand", "km_nx_onehand", "حالت یک‌دست"},
+            {"search", "km_nx_search", "جستجو در گوگل"},
             {"menu", "km_nx_grid", "ابزارها"},
             {"hide", "km_nx_hide", "بستن کیبورد"},
     };
+    static final String DEFAULT_TOOLS = "voice,tr,info,clip,emoji,menu,hide";
+
+    static String[] chosen(Context c) {
+        return NxLook.sp(c).getString("nx_tools", DEFAULT_TOOLS).split(",");
+    }
 
     private final LinearLayout tools, sugg;
     private NxLook.Theme theme;
@@ -74,7 +83,10 @@ public final class NxBar extends FrameLayout {
     private void buildTools() {
         tools.removeAllViews();
         if (theme == null) return;
-        for (final String[] t : TOOLS) {
+        java.util.List<String[]> list = new java.util.ArrayList<String[]>();
+        for (String id : chosen(getContext())) for (String[] t : TOOLS) if (t[0].equals(id)) list.add(t);
+        if (list.isEmpty()) for (String[] t : TOOLS) if (DEFAULT_TOOLS.contains(t[0])) list.add(t);
+        for (final String[] t : list) {
             ImageView iv = new ImageView(getContext());
             iv.setImageDrawable(Ui.tinted(getContext(), t[1], theme.barIcon));
             iv.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
@@ -166,6 +178,56 @@ public final class NxBar extends FrameLayout {
             });
             sugg.addView(t, new LinearLayout.LayoutParams(dp(48), dp(42)));
         }
+    }
+
+    /** Gboard-style paste chip: a text copied a moment ago, offered once at the start of the strip. */
+    public void showClip(final String text) {
+        if (theme == null || text == null || text.trim().isEmpty() || showingSugg) return;
+        sugg.removeAllViews();
+        tools.setVisibility(GONE);
+        sugg.setVisibility(VISIBLE);
+        showingSugg = true;
+        LinearLayout chip = new LinearLayout(getContext());
+        chip.setGravity(Gravity.CENTER_VERTICAL);
+        chip.setPadding(dp(12), 0, dp(14), 0);
+        chip.setTag("nx_clipchip");
+        chip.setBackground(Ui.ripple(Ui.round(NxLook.argb(0x26, theme.text), dp(17)), NxLook.argb(0x33, theme.text)));
+        ImageView ic = new ImageView(getContext());
+        ic.setImageDrawable(Ui.tinted(getContext(), "km_nx_clip", theme.text));
+        chip.addView(ic, new LinearLayout.LayoutParams(dp(18), dp(18)));
+        TextView t = new TextView(getContext());
+        t.setSingleLine(true);
+        t.setEllipsize(TextUtils.TruncateAt.END);
+        t.setTypeface(NxLook.font(getContext()));
+        t.setTextSize(14.5f);
+        t.setTextColor(theme.text);
+        t.setText(text.trim().replace('\n', ' '));
+        t.setPadding(dp(8), 0, 0, 0);
+        t.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
+        chip.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        chip.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                if (listener != null) listener.onSuggestion(text, true);
+                setSuggestions("", null, null);
+            }
+        });
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(34));
+        lp.setMargins(dp(8), 0, dp(8), 0);
+        chip.setMinimumWidth(dp(80));
+        t.setMaxWidth(getResources().getDisplayMetrics().widthPixels - dp(120));
+        sugg.addView(chip, lp);
+        View fill = new View(getContext());
+        sugg.addView(fill, new LinearLayout.LayoutParams(0, 1, 1f));
+        ImageView close = new ImageView(getContext());
+        close.setImageDrawable(Ui.tinted(getContext(), "km_nx_grid", NxLook.argb(0xB0, theme.text)));
+        close.setPadding(dp(10), dp(10), dp(10), dp(10));
+        close.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                setSuggestions("", null, null);
+            }
+        });
+        sugg.addView(close, new LinearLayout.LayoutParams(dp(44), dp(42)));
     }
 
     public boolean showingSuggestions() {

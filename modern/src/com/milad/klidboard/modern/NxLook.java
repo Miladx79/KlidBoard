@@ -20,6 +20,7 @@ public final class NxLook {
         /** bg2 != 0: the keyboard background is a vertical gradient bg → bg2. */
         public final int bg, bg2, key, keyDown, func, funcDown, text, funcText, hint, accent, accentText, stroke, bar, barIcon;
         public final boolean dark;
+        public boolean photo;
 
         Theme(String id, String fa, String en, int bg, int bg2, int key, int func, int text, int funcText, int accent, int accentText, int stroke) {
             this.id = id;
@@ -96,6 +97,62 @@ public final class NxLook {
         return night ? THEMES[3] : new Theme("you", "رنگ گوشی (Material You)", "Material You", 0xFFE8ECF8, 0, 0xFFFFFFFF, 0xFFCFD8F2, 0xFF141B33, 0xFF141B33, 0xFF2E4AA8, 0xFFFFFFFF, 0);
     }
 
+    /** «دلخواه»: the user's own colours, optionally over a photo (files/nx_bg.jpg). */
+    static Theme custom(Context c) {
+        SharedPreferences p = sp(c);
+        int bg = p.getInt("nx_c_bg", 0xFF1E2230), key = p.getInt("nx_c_key", 0xFF343A4F), txt = p.getInt("nx_c_text", 0xFFFFFFFF),
+                acc = p.getInt("nx_c_accent", 0xFF14A39A);
+        boolean photo = p.getBoolean("nx_c_photo", false) && photoFile(c).exists();
+        int alpha = Math.round(255 * p.getInt("nx_c_keyalpha", photo ? 45 : 100) / 100f);
+        int keyA = (alpha << 24) | (key & 0xFFFFFF);
+        int func = Contrast.mix(key | 0xFF000000, bg | 0xFF000000, 0.35f);
+        int funcA = (Math.max(0, alpha - 25) << 24) | (func & 0xFFFFFF);
+        Theme t = new Theme("custom", "دلخواه", "Custom", bg, 0, keyA, funcA, txt, txt, acc, Contrast.best(acc | 0xFF000000), 0);
+        t.photo = photo;
+        return t;
+    }
+
+    public static java.io.File photoFile(Context c) {
+        return new java.io.File(c.getFilesDir(), "nx_bg.jpg");
+    }
+
+    /** The photo background, centre-cropped, with the dimming the user picked. */
+    public static android.graphics.drawable.Drawable photo(Context c) {
+        try {
+            final android.graphics.Bitmap b = android.graphics.BitmapFactory.decodeFile(photoFile(c).getPath());
+            if (b == null) return null;
+            final int dim = Math.round(255 * sp(c).getInt("nx_c_dim", 25) / 100f);
+            return new android.graphics.drawable.Drawable() {
+                final android.graphics.Paint pt = new android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG);
+                final android.graphics.Matrix m = new android.graphics.Matrix();
+
+                @Override public void draw(android.graphics.Canvas cv) {
+                    android.graphics.Rect r = getBounds();
+                    if (r.width() <= 0 || r.height() <= 0) return;
+                    float s = Math.max(r.width() / (float) b.getWidth(), r.height() / (float) b.getHeight());
+                    m.reset();
+                    m.setScale(s, s);
+                    m.postTranslate(r.left + (r.width() - b.getWidth() * s) / 2f, r.top + (r.height() - b.getHeight() * s) / 2f);
+                    cv.save();
+                    cv.clipRect(r);
+                    cv.drawBitmap(b, m, pt);
+                    cv.drawColor(dim << 24);
+                    cv.restore();
+                }
+
+                @Override public void setAlpha(int a) {}
+
+                @Override public void setColorFilter(android.graphics.ColorFilter f) {}
+
+                @Override public int getOpacity() {
+                    return android.graphics.PixelFormat.OPAQUE;
+                }
+            };
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     private static int sys(Context c, String name) {
         int id = c.getResources().getIdentifier(name, "color", "android");
         if (id == 0) throw new IllegalStateException(name);
@@ -108,6 +165,7 @@ public final class NxLook {
 
     public static Theme theme(Context c, String id) {
         if ("you".equals(id)) return you(c);
+        if ("custom".equals(id)) return custom(c);
         if ("auto".equals(id)) {
             boolean night = (c.getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
                     == android.content.res.Configuration.UI_MODE_NIGHT_YES;

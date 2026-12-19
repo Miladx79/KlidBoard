@@ -53,6 +53,8 @@ public final class NxKeyboardView extends View {
     private NxLook.Style style;
     private Listener listener;
     private boolean preview; // static preview (settings cards): no touch
+    private boolean drawBg = true; // false inside the IME: the input view paints the background (gradient / photo)
+    private android.graphics.drawable.Drawable previewPhoto;
     private int rowH, padTop, padBottom, padSide;
     private float gap, radiusF;
     private boolean shiftOn, capsOn;
@@ -85,6 +87,7 @@ public final class NxKeyboardView extends View {
         text.setFakeBoldText(false);
         text.setTypeface(NxLook.boldLabels(c) ? android.graphics.Typeface.create(NxLook.font(c), android.graphics.Typeface.BOLD) : NxLook.font(c));
         icons.clear();
+        previewPhoto = null;
         requestLayout();
         invalidate();
     }
@@ -95,6 +98,7 @@ public final class NxKeyboardView extends View {
         gap = dp(s.gap) * NxLook.gapPct(getContext()) / 100f;
         radiusF = Math.min(0.5f, s.round * NxLook.roundPct(getContext()) / 100f);
         icons.clear();
+        previewPhoto = null;
         invalidate();
     }
 
@@ -107,6 +111,11 @@ public final class NxKeyboardView extends View {
         rowH = dp(rowDp);
         padBottom = dp(4);
         requestLayout();
+    }
+
+    public void setDrawBackground(boolean b) {
+        drawBg = b;
+        invalidate();
     }
 
     public void setListener(Listener l) {
@@ -228,12 +237,20 @@ public final class NxKeyboardView extends View {
 
     @Override protected void onDraw(Canvas c) {
         if (theme == null) return;
-        drawBackground(c, getWidth(), getHeight());
+        if (drawBg) drawBackground(c, getWidth(), getHeight());
         if (page == null) return;
         for (List<NxLayout.Key> row : page.rows) for (NxLayout.Key k : row) drawKey(c, k, isDown(k));
     }
 
     private void drawBackground(Canvas c, int w, int hh) {
+        if (theme.photo) {
+            if (previewPhoto == null) previewPhoto = NxLook.photo(getContext());
+            if (previewPhoto != null) {
+                previewPhoto.setBounds(0, 0, w, hh);
+                previewPhoto.draw(c);
+                return;
+            }
+        }
         if (theme.bg2 != 0) {
             fill.setShader(new LinearGradient(0, 0, 0, hh, theme.bg | 0xFF000000, theme.bg2 | 0xFF000000, Shader.TileMode.CLAMP));
             c.drawRect(0, 0, w, hh, fill);
@@ -430,7 +447,9 @@ public final class NxKeyboardView extends View {
         if (k.code == NxLayout.ZWNJ) size = Math.min(box.height() * 0.24f, dp(11));
         else if (wordy) size = Math.min(box.height() * 0.30f, dp(15));
         else size = Math.min(box.height() * 0.46f, dp(23));
-        text.setTextSize(size * pct);
+        // never wider than the key: 12 Persian keys on a narrow phone
+        size = Math.min(size * pct, box.width() * (wordy ? 0.42f : 0.66f));
+        text.setTextSize(size);
         text.setColor(color);
         boolean showHint = k.hint != null && NxLook.hints(getContext()) && !preview || (k.hint != null && preview);
         float yy = cy - (text.descent() + text.ascent()) / 2f;

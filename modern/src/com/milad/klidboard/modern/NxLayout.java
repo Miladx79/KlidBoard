@@ -299,7 +299,7 @@ public final class NxLayout {
         r.add(space);
         if (fa && !sym) {
             Key z = sp("‌", ZWNJ, 1f);
-            z.label = "نیم‌فاصله";
+            z.label = "نیم";
             z.func = true;
             r.add(z);
         }

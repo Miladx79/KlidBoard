@@ -5,7 +5,7 @@ set -x
 APK="$1"
 OUT="${2:-nx-output}"
 PKG=com.milad.klidboard
-IME=$PKG/com.milad.klidboard.modern.NxIme
+IME=$PKG/.modern.NxIme
 mkdir -p "$OUT/shots"
 shot() { adb exec-out screencap -p > "$OUT/shots/$1.png" || true; }
 tb() { adb shell am broadcast --receiver-foreground -a com.milad.klidboard.TEST -p $PKG --es do "$1" >/dev/null; sleep ${2:-1}; }

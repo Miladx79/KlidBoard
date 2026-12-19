@@ -133,6 +133,7 @@ public class NxActivity extends Activity {
         List<String> ids = new ArrayList<String>();
         ids.add("auto");
         for (NxLook.Theme t : NxLook.THEMES) ids.add(t.id);
+        ids.add("custom");
         for (final String id : ids) {
             NxLook.Theme t = NxLook.theme(this, id);
             String title = id.equals("auto") ? Lang.t("خودکار (روز/شب)") : t.title();
@@ -147,6 +148,62 @@ public class NxActivity extends Activity {
         }
         g.addView(hs);
         hs.post(scrollToSelected(hs, row));
+
+        // the user's own theme
+        g = Ios.section(col, Lang.t("تم دلخواه"), Lang.t("هر رنگی رو عوض کنی، تم «دلخواه» انتخاب می‌شه. با عکس، دکمه‌ها نیمه‌شفاف می‌شن تا عکس دیده بشه."));
+        colorRow(g, "رنگ زمینه", "nx_c_bg", 0xFF1E2230);
+        colorRow(g, "رنگ دکمه‌ها", "nx_c_key", 0xFF343A4F);
+        colorRow(g, "رنگ حروف", "nx_c_text", 0xFFFFFFFF);
+        colorRow(g, "رنگ دکمه‌ی اصلی (↵)", "nx_c_accent", 0xFF14A39A);
+        boolean hasPhoto = sp.getBoolean("nx_c_photo", false) && NxLook.photoFile(this).exists();
+        Ios.row(g, "km_s_palette", Ios.PINK, Lang.t(hasPhoto ? "عوض کردن عکس پس‌زمینه" : "عکس پس‌زمینه از گالری"), null, null, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                try {
+                    AppLock.keepOpenForPicker();
+                    Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                    i.setType("image/*");
+                    startActivityForResult(i, 41);
+                } catch (Throwable ignored) {
+                }
+            }
+        }).setTag("nx_photo");
+        if (hasPhoto) {
+            Ios.row(g, "km_s_delete_forever", Ios.RED, Lang.t("برداشتن عکس"), null, null, new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    NxLook.photoFile(NxActivity.this).delete();
+                    sp.edit().putBoolean("nx_c_photo", false).putBoolean("nx_dirty", true).apply();
+                    live();
+                    build();
+                }
+            });
+            slider(g, "km_s_dark_mode", Ios.INDIGO, "تیرگی عکس", "nx_c_dim", 0, 80, 25, "٪");
+        }
+        slider(g, "km_s_format_color_fill", Ios.TEAL, "پررنگی دکمه‌ها", "nx_c_keyalpha", 0, 100, hasPhoto ? 45 : 100, "٪");
+
+        // strip & one hand
+        g = Ios.section(col, Lang.t("نوار بالا و حالت یک‌دست"), null);
+        Ios.row(g, "km_s_toolbar", Ios.AMBER, Lang.t("دکمه‌های نوار بالا"), Lang.t("کدوم ابزارها و به چه ترتیبی"), null, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                pickTools();
+            }
+        }).setTag("nx_tools");
+        sw(g, "km_nx_clip", Ios.TEAL, "پیشنهاد چسباندن متن کپی‌شده", "تا یک دقیقه بعد از کپی", "nx_clipchip", true);
+        final String[] ohVals = {"off", "right", "left"};
+        final String[] ohNames = {Lang.t("خاموش"), Lang.t("راست"), Lang.t("چپ")};
+        String oh = sp.getString("nx_onehand", "off");
+        int ohI = oh.equals("right") ? 1 : oh.equals("left") ? 2 : 0;
+        Ios.row(g, "km_nx_onehand", Ios.PURPLE, Lang.t("حالت یک‌دست"), null, Ios.value(this, ohNames[ohI]), new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                Ui.show(new android.app.AlertDialog.Builder(NxActivity.this).setTitle(Lang.t("حالت یک‌دست")).setItems(ohNames, new android.content.DialogInterface.OnClickListener() {
+                    @Override public void onClick(android.content.DialogInterface d, int w) {
+                        sp.edit().putString("nx_onehand", ohVals[w]).putBoolean("nx_dirty", true).apply();
+                        live();
+                        build();
+                    }
+                }));
+            }
+        });
+        slider(g, "km_s_unfold_more", Ios.BLUE, "عرض کیبورد یک‌دست", "nx_onehand_pct", 65, 92, 82, "٪");
 
         // sizes
         g = Ios.section(col, Lang.t("اندازه‌ها"), null);
@@ -302,6 +359,130 @@ public class NxActivity extends Activity {
                         if (imm != null) imm.showInputMethodPicker();
                     }
                 }).setTag("nx_pick");
+    }
+
+    private static final int[] SWATCHES = {
+            0xFF000000, 0xFF101012, 0xFF1E2230, 0xFF2A2D33, 0xFF3D4149, 0xFF6B7280, 0xFFB0B7C3, 0xFFE4E7EC, 0xFFFFFFFF,
+            0xFF0E1630, 0xFF1B2A6B, 0xFF2E4AA8, 0xFF3D5AFE, 0xFF0EA5E9, 0xFF4CC9F0, 0xFF06211F, 0xFF0F766E, 0xFF14A39A,
+            0xFF1E8E57, 0xFF6EE7B7, 0xFFC6E6D3, 0xFF3A2400, 0xFF7A5C2E, 0xFFE07B00, 0xFFF0A43A, 0xFFFFE8C2, 0xFFFFF4E2,
+            0xFF3D1020, 0xFFD6336C, 0xFFFF2E97, 0xFFF8D3DF, 0xFF3A1C71, 0xFF7C4DFF, 0xFFB39DDB, 0xFFE5484D, 0xFFFF6D3A};
+
+    private void colorRow(LinearLayout g, String title, final String key, final int def) {
+        View sw = new View(this);
+        GradientDrawable dot = new GradientDrawable();
+        dot.setShape(GradientDrawable.OVAL);
+        dot.setColor(sp.getInt(key, def));
+        dot.setStroke(dp(1), Ui.alpha(Ios.fg(this), 0x40));
+        sw.setBackground(dot);
+        sw.setLayoutParams(new LinearLayout.LayoutParams(dp(28), dp(28)));
+        Ios.row(g, "km_s_palette", Ios.BLUE, Lang.t(title), null, sw, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                pickColor(key, sp.getInt(key, def));
+            }
+        }).setTag("nx_color:" + key);
+    }
+
+    private void pickColor(final String key, int cur) {
+        final android.app.AlertDialog[] dlg = new android.app.AlertDialog[1];
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(16), dp(8), dp(16), dp(4));
+        LinearLayout row = null;
+        for (int i = 0; i < SWATCHES.length; i++) {
+            if (i % 6 == 0) {
+                row = new LinearLayout(this);
+                box.addView(row);
+            }
+            final int col = SWATCHES[i];
+            View v = new View(this);
+            GradientDrawable d = new GradientDrawable();
+            d.setShape(GradientDrawable.OVAL);
+            d.setColor(col);
+            d.setStroke(col == cur ? dp(3) : dp(1), col == cur ? Ios.accent(this) : Ui.alpha(Ios.fg(this), 0x40));
+            v.setBackground(d);
+            v.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View x) {
+                    setColor(key, col);
+                    if (dlg[0] != null) dlg[0].dismiss();
+                }
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(38), dp(38));
+            lp.setMargins(dp(5), dp(5), dp(5), dp(5));
+            row.addView(v, lp);
+        }
+        final android.widget.EditText hex = new android.widget.EditText(this);
+        hex.setHint("#RRGGBB");
+        hex.setSingleLine(true);
+        hex.setText(String.format("#%06X", cur & 0xFFFFFF));
+        box.addView(hex);
+        dlg[0] = new android.app.AlertDialog.Builder(this).setView(box).setPositiveButton(Lang.t("تأیید"), new android.content.DialogInterface.OnClickListener() {
+            @Override public void onClick(android.content.DialogInterface d, int w) {
+                try {
+                    setColor(key, android.graphics.Color.parseColor(hex.getText().toString().trim()) | 0xFF000000);
+                } catch (Throwable ignored) {
+                }
+            }
+        }).setNegativeButton(Lang.t("لغو"), null).create();
+        dlg[0].show();
+    }
+
+    private void setColor(String key, int col) {
+        sp.edit().putInt(key, col).putString("nx_theme", "custom").putBoolean("nx_dirty", true).apply();
+        live();
+        build();
+    }
+
+    private void pickTools() {
+        final String[] ids = new String[NxBar.TOOLS.length];
+        final String[] names = new String[NxBar.TOOLS.length];
+        final boolean[] on = new boolean[NxBar.TOOLS.length];
+        java.util.List<String> cur = java.util.Arrays.asList(NxBar.chosen(this));
+        for (int i = 0; i < NxBar.TOOLS.length; i++) {
+            ids[i] = NxBar.TOOLS[i][0];
+            names[i] = Lang.t(NxBar.TOOLS[i][2]);
+            on[i] = cur.contains(ids[i]);
+        }
+        Ui.show(new android.app.AlertDialog.Builder(this).setTitle(Lang.t("دکمه‌های نوار بالا"))
+                .setMultiChoiceItems(names, on, new android.content.DialogInterface.OnMultiChoiceClickListener() {
+                    @Override public void onClick(android.content.DialogInterface d, int w, boolean c) {
+                        on[w] = c;
+                    }
+                }).setPositiveButton(Lang.t("تأیید"), new android.content.DialogInterface.OnClickListener() {
+                    @Override public void onClick(android.content.DialogInterface d, int w) {
+                        StringBuilder b = new StringBuilder();
+                        for (int i = 0; i < ids.length; i++) if (on[i]) b.append(b.length() > 0 ? "," : "").append(ids[i]);
+                        sp.edit().putString("nx_tools", b.length() == 0 ? NxBar.DEFAULT_TOOLS : b.toString()).putBoolean("nx_dirty", true).apply();
+                        live();
+                    }
+                }).setNegativeButton(Lang.t("لغو"), null));
+    }
+
+    @Override protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req != 41 || res != RESULT_OK || data == null || data.getData() == null) return;
+        try {
+            android.graphics.BitmapFactory.Options o = new android.graphics.BitmapFactory.Options();
+            o.inJustDecodeBounds = true;
+            java.io.InputStream in = getContentResolver().openInputStream(data.getData());
+            android.graphics.BitmapFactory.decodeStream(in, null, o);
+            in.close();
+            int sample = 1;
+            while (Math.max(o.outWidth, o.outHeight) / sample > 1800) sample *= 2;
+            o = new android.graphics.BitmapFactory.Options();
+            o.inSampleSize = sample;
+            in = getContentResolver().openInputStream(data.getData());
+            android.graphics.Bitmap b = android.graphics.BitmapFactory.decodeStream(in, null, o);
+            in.close();
+            if (b == null) throw new IllegalStateException();
+            java.io.FileOutputStream out = new java.io.FileOutputStream(NxLook.photoFile(this));
+            b.compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, out);
+            out.close();
+            sp.edit().putBoolean("nx_c_photo", true).putString("nx_theme", "custom").putBoolean("nx_dirty", true).apply();
+            live();
+            build();
+        } catch (Throwable t) {
+            Toast.makeText(this, Lang.t("این عکس باز نشد"), Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void put(String k, String v) {

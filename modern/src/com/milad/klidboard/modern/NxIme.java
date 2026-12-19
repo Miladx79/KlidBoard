@@ -114,12 +114,63 @@ public final class NxIme extends InputMethodService implements NxKeyboardView.Li
         if (kb == null) return;
         kb.reload();
         NxLook.Theme t = kb.theme();
+        kb.setDrawBackground(false);
         bar.setTheme(t);
-        if (t.bg2 != 0) {
+        oneHanded();
+        android.graphics.drawable.Drawable ph = t.photo ? NxLook.photo(this) : null;
+        if (ph != null) col.setBackground(ph);
+        else if (t.bg2 != 0) {
             GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{t.bg | 0xFF000000, t.bg2 | 0xFF000000});
             col.setBackground(g);
         } else col.setBackgroundColor(t.bg | 0xFF000000);
         setPage(kind);
+    }
+
+    /** One-handed mode: the keys shrink to the thumb's side; a strip on the other side flips or restores them. */
+    private void oneHanded() {
+        View oldSide = frame.findViewWithTag("nx_side");
+        if (oldSide != null) frame.removeView(oldSide);
+        String mode = sp.getString("nx_onehand", "off");
+        FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) kb.getLayoutParams();
+        if (mode.equals("off")) {
+            lp.width = ViewGroup.LayoutParams.MATCH_PARENT;
+            lp.gravity = android.view.Gravity.TOP;
+            kb.setLayoutParams(lp);
+            return;
+        }
+        final boolean right = mode.equals("right");
+        int w = getResources().getDisplayMetrics().widthPixels;
+        int kw = Math.round(w * sp.getInt("nx_onehand_pct", 82) / 100f);
+        lp.width = kw;
+        lp.gravity = (right ? android.view.Gravity.RIGHT : android.view.Gravity.LEFT) | android.view.Gravity.TOP;
+        kb.setLayoutParams(lp);
+        LinearLayout side = new LinearLayout(this);
+        side.setTag("nx_side");
+        side.setOrientation(LinearLayout.VERTICAL);
+        side.setGravity(android.view.Gravity.CENTER);
+        NxLook.Theme t = kb.theme();
+        String[][] btns = {{right ? "km_nx_left" : "km_nx_right", "flip"}, {"km_s_unfold_more", "full"}};
+        for (final String[] b : btns) {
+            android.widget.ImageView iv = new android.widget.ImageView(this);
+            iv.setImageDrawable(Ui.tinted(this, b[0], t.barIcon));
+            iv.setPadding(Ui.dp(this, 10), Ui.dp(this, 10), Ui.dp(this, 10), Ui.dp(this, 10));
+            iv.setTag("nx_side:" + b[1]);
+            iv.setBackground(Ui.ripple(Ui.round(NxLook.argb(0x1E, t.text), Ui.dp(this, 16)), NxLook.argb(0x33, t.text)));
+            if (b[1].equals("full")) iv.setRotation(90);
+            iv.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    v.performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP);
+                    sp.edit().putString("nx_onehand", b[1].equals("full") ? "off" : right ? "left" : "right").apply();
+                    applyLook();
+                }
+            });
+            LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(Ui.dp(this, 46), Ui.dp(this, 46));
+            bl.setMargins(0, Ui.dp(this, 6), 0, Ui.dp(this, 6));
+            side.addView(iv, bl);
+        }
+        FrameLayout.LayoutParams sl = new FrameLayout.LayoutParams(w - kw, ViewGroup.LayoutParams.MATCH_PARENT,
+                (right ? android.view.Gravity.LEFT : android.view.Gravity.RIGHT));
+        frame.addView(side, 1, sl);
     }
 
     private void setPage(String k) {
@@ -157,6 +208,27 @@ public final class NxIme extends InputMethodService implements NxKeyboardView.Li
         if (kb != null) kb.setEnter(enterIcon(field.action));
         autoShift();
         updateSuggestions();
+        offerClip();
+    }
+
+    private long lastClipOffered;
+
+    /** A text copied in the last minute is offered once as a chip in the strip (not in password fields). */
+    private void offerClip() {
+        if (bar == null || field.password || !sp.getBoolean("nx_clipchip", true)) return;
+        try {
+            android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm == null || !cm.hasPrimaryClip()) return;
+            android.content.ClipDescription d = cm.getPrimaryClipDescription();
+            long ts = d != null && android.os.Build.VERSION.SDK_INT >= 26 ? d.getTimestamp() : 0;
+            if (ts == 0 || ts == lastClipOffered || System.currentTimeMillis() - ts > 60000) return;
+            android.content.ClipData cd = cm.getPrimaryClip();
+            CharSequence txt = cd == null || cd.getItemCount() == 0 ? null : cd.getItemAt(0).getText();
+            if (txt == null || txt.length() == 0) return;
+            lastClipOffered = ts;
+            bar.showClip(txt.toString());
+        } catch (Throwable ignored) {
+        }
     }
 
     @Override public void onFinishInputView(boolean finishing) {
@@ -636,6 +708,21 @@ public final class NxIme extends InputMethodService implements NxKeyboardView.Li
                 case "menu":
                     NxMenu.toggle(this, frame);
                     break;
+                case "edit":
+                    NxEdit.toggle(this, frame);
+                    break;
+                case "saved":
+                    SavedPanel.open(kb);
+                    break;
+                case "search":
+                    Modern.googleSearch(this);
+                    break;
+                case "onehand": {
+                    String cur = sp.getString("nx_onehand", "off");
+                    sp.edit().putString("nx_onehand", cur.equals("off") ? "right" : "off").apply();
+                    applyLook();
+                    break;
+                }
                 case "hide":
                     requestHideSelf(0);
                     break;
@@ -648,9 +735,6 @@ public final class NxIme extends InputMethodService implements NxKeyboardView.Li
     void menuAction(String id) {
         InputConnection ic = getCurrentInputConnection();
         switch (id) {
-            case "saved":
-                SavedPanel.open(kb);
-                return;
             case "selall":
                 if (ic != null) ic.performContextMenuAction(android.R.id.selectAll);
                 return;

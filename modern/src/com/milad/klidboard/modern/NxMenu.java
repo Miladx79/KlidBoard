@@ -25,6 +25,8 @@ public final class NxMenu extends LinearLayout {
             {"voice", "km_nx_mic", "تایپ صوتی"},
             {"tr", "km_nx_tr", "ترجمه"},
             {"saved", "km_nx_saved", "متن‌های آماده"},
+            {"edit", "km_s_text_select", "ویرایش متن"},
+            {"onehand", "km_nx_onehand", "حالت یک‌دست"},
             {"selall", "km_nx_selall", "انتخاب همه"},
             {"copy", "km_nx_copy", "کپی"},
             {"cut", "km_nx_cut", "برش"},
