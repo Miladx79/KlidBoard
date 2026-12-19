@@ -426,7 +426,7 @@ public final class ClipPanel extends LinearLayout {
             for (int i = 0; i < shown.size() && i < 100; i++) {
                 View card = card(shown.get(i), pins.contains(shown.get(i)));
                 LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                lp.setMargins(dp(3), dp(3), dp(3), dp(3));
+                lp.setMargins(dp(4), dp(5), dp(4), dp(5));
                 list.addView(card, lp);
             }
             return;
@@ -441,13 +441,13 @@ public final class ClipPanel extends LinearLayout {
             View card = card(shown.get(i), pins.contains(shown.get(i)));
             boolean alone = i == shown.size() - 1 && i % 2 == 0;
             LayoutParams lp = new LayoutParams(0, alone ? ViewGroup.LayoutParams.WRAP_CONTENT : ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-            lp.setMargins(dp(3), dp(3), dp(3), dp(3));
+            lp.setMargins(dp(4), dp(5), dp(4), dp(5));
             if (Lang.en()) row.addView(card, lp);
             else row.addView(card, 0, lp);
         }
         if (shown.size() % 2 == 1 && row != null) {
             LayoutParams lp = new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            lp.setMargins(dp(3), dp(3), dp(3), dp(3));
+            lp.setMargins(dp(4), dp(5), dp(4), dp(5));
             if (Lang.en()) row.addView(new View(getContext()), lp);
             else row.addView(new View(getContext()), 0, lp);
         }
@@ -456,13 +456,17 @@ public final class ClipPanel extends LinearLayout {
     private View card(final String text, final boolean pinned) {
         final LinearLayout c = new LinearLayout(getContext());
         c.setOrientation(VERTICAL);
-        c.setPadding(dp(10), dp(8), dp(10), dp(6));
+        // 3.20: roomier cards (the user found them small)
+        c.setPadding(dp(16), dp(14), dp(16), dp(12));
+        c.setMinimumHeight(dp(84));
+        c.setGravity(Gravity.CENTER_VERTICAL);
         c.setTag("clip:item");
         final boolean chosen = selecting && sel.contains(text);
-        c.setBackground(Ui.ripple(Ui.round(chosen ? Ui.mix(pal.surfaceVariant, pal.primary, 28) : pinned ? pal.primaryContainer : pal.surfaceVariant, dp(16)), pal.ripple));
+        c.setBackground(Ui.ripple(Ui.round(chosen ? Ui.mix(pal.surfaceVariant, pal.primary, 28) : pinned ? pal.primaryContainer : pal.surfaceVariant, dp(22)), pal.ripple));
         int fg = chosen ? Contrast.ensureText(pal.onSurface, Ui.mix(pal.surfaceVariant, pal.primary, 28)) : pinned ? pal.onPrimaryContainer : pal.onSurface;
-        TextView t = Ui.text(getContext(), text.trim().replace('\n', ' '), 13.5f, fg, false);
-        t.setMaxLines(listLayout(getContext()) ? 2 : 3);
+        TextView t = Ui.text(getContext(), text.trim().replace('\n', ' '), 15.5f, fg, false);
+        t.setMaxLines(listLayout(getContext()) ? 3 : 4);
+        t.setLineSpacing(dp(2), 1f);
         t.setEllipsize(TextUtils.TruncateAt.END);
         t.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
         if (selecting) {
@@ -488,7 +492,7 @@ public final class ClipPanel extends LinearLayout {
         // footer: pin mark · kind · age
         LinearLayout foot = new LinearLayout(getContext());
         foot.setGravity(Gravity.CENTER_VERTICAL);
-        foot.setPadding(0, dp(4), 0, 0);
+        foot.setPadding(0, dp(8), 0, 0);
         int dim = pinned ? Ui.alpha(pal.onPrimaryContainer, 0xB0) : pal.onSurfaceVariant;
         if (pinned) {
             ImageView pi = new ImageView(getContext());

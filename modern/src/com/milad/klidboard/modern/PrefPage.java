@@ -175,9 +175,12 @@ public class PrefPage extends Activity {
         sw(g, "km_s_volume_up", Ios.TEAL, "صدا حتی وقتی گوشی بی‌صداست", "با صدای رسانه‌ی گوشی پخش می‌شه", KeySound.SILENT, true);
         g = Ios.section(col, "مدل صدا", "روی هر مدل بزن تا بشنوی‌ش؛ صدای کلید خودش روشن می‌شه. اگه چیزی نشنیدی صدای رسانه‌ی گوشی رو زیاد کن.");
         String curPack = KeySound.pack(this);
+        final ImageView[] checks = new ImageView[KeySound.PACKS.length];
         for (int i = 0; i < KeySound.PACKS.length; i++) {
             final String pk = KeySound.PACKS[i];
+            final int idx = i;
             ImageView ck = new ImageView(this);
+            checks[i] = ck;
             ck.setImageDrawable(pk.equals(curPack) ? Ui.tinted(this, "km_s_check", Ios.accent(this)) : null);
             ck.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(this, 24), Ui.dp(this, 24)));
             Ios.row(g, null, 0, KeySound.NAMES[i], null, ck, new View.OnClickListener() {
@@ -185,7 +188,11 @@ public class PrefPage extends Activity {
                     // 3.16: choosing a sound turns key sounds on (it was easy to pick one and hear nothing)
                     sp.edit().putString(KeySound.PREF, pk).putBoolean("sound", true).apply();
                     KeySound.play(PrefPage.this, 5);
-                    build();
+                    // 3.20: update the ticks in place – rebuilding the page jumped back to the top of the list
+                    for (int k = 0; k < checks.length; k++)
+                        checks[k].setImageDrawable(k == idx ? Ui.tinted(PrefPage.this, "km_s_check", Ios.accent(PrefPage.this)) : null);
+                    Switch snd = (Switch) getWindow().getDecorView().findViewWithTag("sw:sound");
+                    if (snd != null && !snd.isChecked()) snd.setChecked(true);
                 }
             });
         }
@@ -250,6 +257,7 @@ public class PrefPage extends Activity {
                 sp.edit().putBoolean(key, on).apply();
             }
         });
+        s.setTag("sw:" + key);
         View r = Ios.row(g, icon, color, title, sub, s, null);
         Ios.bindRowToSwitch(r, s);
     }

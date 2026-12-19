@@ -1,0 +1,120 @@
+#!/usr/bin/env bash
+# 3.20: emulator test of «کلیدبورد نو» (NxIme, Klid Board's own keyboard): real taps on keys read from the view,
+# Persian / English typing + suggestions, gestures, every page, panels on it, every theme and key style, settings page.
+set -x
+APK="$1"
+OUT="${2:-nx-output}"
+PKG=com.milad.klidboard
+IME=$PKG/com.milad.klidboard.modern.NxIme
+mkdir -p "$OUT/shots"
+shot() { adb exec-out screencap -p > "$OUT/shots/$1.png" || true; }
+tb() { adb shell am broadcast --receiver-foreground -a com.milad.klidboard.TEST -p $PKG --es do "$1" >/dev/null; sleep ${2:-1}; }
+st() { tb nxstate 1; adb logcat -d -s KBTEST:I | grep "nxstate" | tail -1 | sed 's/.*nxstate //' ; }
+
+adb root >/dev/null 2>&1 && sleep 3 && adb wait-for-device
+adb logcat -c
+adb install -r -g "$APK" || { echo "INSTALL FAILED"; exit 1; }
+for i in $(seq 1 30); do adb shell ime list -a -s | grep -q "NxIme" && break; sleep 2; done
+adb shell ime list -a -s
+adb shell ime enable $IME
+adb shell ime set $IME
+adb shell settings get secure default_input_method
+W=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f1)
+H=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f2)
+px() { python3 -c "print(int($W*$1), int($H*$2))"; }
+
+# the settings page first (starts the app process so the test hook is registered)
+adb shell am start -W -n $PKG/.modern.NxActivity >/dev/null; sleep 4
+shot nx_page_1
+for k in 2 3 4 5 6; do adb shell input swipe $(px 0.5 0.85) $(px 0.5 0.25) 350; sleep 1; shot nx_page_$k; done
+adb shell input keyevent KEYCODE_BACK; sleep 1
+
+# a plain text field: the contacts editor's name field
+open_field() {
+  CPKG=$(adb shell pm resolve-activity --brief -a android.intent.action.INSERT -t vnd.android.cursor.dir/contact | tr -d '\r' | tail -1 | cut -d/ -f1)
+  [ -n "$CPKG" ] && adb shell am force-stop "$CPKG"
+  adb shell am start -a android.intent.action.INSERT -t vnd.android.cursor.dir/contact >/dev/null; sleep 4
+  adb shell input tap $((W/2)) $((H*48/100)); sleep 3
+}
+open_field
+shot nx_kb_first
+st
+
+# real taps: read every key's centre from the view, then tap them
+keys() { tb nx:keys 1; adb logcat -d -s KBTEST:I | grep "nxkeys" | tail -1 | sed 's/.*nxkeys [^ ]* //'; }
+tapkey() { # $1 = key id (text or #code)
+  local xy
+  xy=$(echo "$KEYS" | tr ' ' '\n' | grep -F -m1 "$1@" | sed 's/.*@//' | tr ',' ' ')
+  [ -n "$xy" ] && adb shell input tap $xy && sleep 0.25
+}
+tb nx:page:fa 1
+KEYS=$(keys); echo "FA KEYS: $KEYS"
+for ch in س ل ا م; do tapkey "$ch"; done
+sleep 1; shot nx_fa_typed; st
+tapkey "#-4"; for ch in د و س ت; do tapkey "$ch"; done
+sleep 1; shot nx_fa_sugg; st
+tapkey "#-9"; tapkey "#-2"; tapkey "#-2"; st
+# switch to English with the globe key and type
+tapkey "#-7"; sleep 1
+KEYS=$(keys); echo "EN KEYS: $KEYS"
+for ch in h e l l; do tapkey "$ch"; done
+sleep 1; shot nx_en_sugg; st
+tb nx:sugg:1 1; st
+for ch in w o r l d; do tapkey "$ch"; done
+tapkey "#-4"; tapkey "#-4"; sleep 1; st
+shot nx_en_typed
+# gestures with real swipes: space cursor slide, slide-up hint on "a", long-press on "e"
+SP=$(echo "$KEYS" | tr ' ' '\n' | grep -F -m1 "#-4@" | sed 's/.*@//' | tr ',' ' ')
+set -- $SP; adb shell input swipe $1 $2 $(($1-250)) $2 600; sleep 1; st
+A=$(echo "$KEYS" | tr ' ' '\n' | grep -F -m1 "a@" | sed 's/.*@//' | tr ',' ' ')
+set -- $A; adb shell input swipe $1 $2 $1 $(($2-160)) 200; sleep 1; st
+E=$(echo "$KEYS" | tr ' ' '\n' | grep -F -m1 "e@" | sed 's/.*@//' | tr ',' ' ')
+set -- $E; adb shell input swipe $1 $2 $1 $2 900; sleep 1; st
+# slide left from backspace to delete words
+D=$(echo "$KEYS" | tr ' ' '\n' | grep -F -m1 "#-2@" | sed 's/.*@//' | tr ',' ' ')
+set -- $D; adb shell input swipe $1 $2 $(($1-200)) $2 700; sleep 1; st
+shot nx_after_gestures
+
+# pages
+for p in fa fa_shift en en_shift sym sym2 fasym fasym2 num phone; do tb nx:page:$p 1; shot nx_pg_$p; done
+tb nx:page:fa 1
+
+# panels on the new keyboard
+for t in menu clip emoji info voice; do tb nx:tool:$t 3; shot nx_tool_$t; tb nx:tool:$t 1; done
+tb nx:tool:tr 3; shot nx_tool_tr; tb nx:tool:tr 1
+tb voiceclose 1
+
+# every theme and every key style
+for th in midnight daylight amoled lapis firouzeh saffron graphite rose mint ocean sunset aurora neon paper you; do
+  tb "nxlook:$th|" 2; shot nx_th_$th
+done
+tb "nxlook:midnight|" 1
+for s in soft pill bubble crisp island outline neumorph borderless underline glass; do
+  tb "nxlook:|$s" 2; shot nx_st_$s
+done
+tb "nxlook:daylight|neumorph" 2; shot nx_combo_day_neu
+tb "nxlook:lapis|island" 2; shot nx_combo_lapis_island
+tb "nxlook:midnight|soft" 1
+# number row off + hints off
+tb nxpref:nx_numrow=false 2; shot nx_numrow_off
+tb nxpref:nx_numrow=true 1
+
+# the old sound list keeps its place (3.20 fix): scroll down, pick a sound, the page must not jump
+adb shell input keyevent KEYCODE_HOME; sleep 1
+adb shell am start -W -n $PKG/.modern.PrefPage --es page hw >/dev/null; sleep 3
+for k in 1 2; do adb shell input swipe $(px 0.5 0.85) $(px 0.5 0.25) 350; sleep 1; done
+shot nx_sound_before
+adb shell input tap $(px 0.5 0.6); sleep 2
+shot nx_sound_after
+
+# speech page: Telegram-style language list
+adb shell am start -W -n $PKG/.modern.AsrActivity >/dev/null; sleep 3
+for k in 1 2 3; do adb shell input swipe $(px 0.5 0.85) $(px 0.5 0.2) 350; sleep 1; shot nx_asr_$k; done
+
+adb logcat -d > "$OUT/logcat_full.txt"
+adb logcat -d -s KBTEST:I KlidNx:* > "$OUT/nx.txt" || true
+grep -n -A40 "FATAL EXCEPTION" "$OUT/logcat_full.txt" > "$OUT/crashes.txt" || true
+grep -n "AndroidRuntime\|KlidNx" "$OUT/logcat_full.txt" | head -80 >> "$OUT/crashes.txt" || true
+echo "==== NX ===="; grep -E "nxstate|nxkeys|nx " "$OUT/nx.txt" | cut -c1-400
+echo "==== CRASHES ===="; grep -c "FATAL EXCEPTION" "$OUT/logcat_full.txt" || true
+exit 0

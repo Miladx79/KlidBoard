@@ -1,0 +1,174 @@
+package com.milad.klidboard.modern;
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.GradientDrawable;
+import android.text.TextUtils;
+import android.view.Gravity;
+import android.view.HapticFeedbackConstants;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import java.util.List;
+
+/**
+ * 3.20 – the strip above Klid Board's own keys. Idle it is a row of tools (voice, translate, quick info, clipboard,
+ * emoji, menu, hide); while a word is being typed it turns into word suggestions (the likeliest in the middle)
+ * with an emoji that fits the word at the end. Tapping the little chevron brings the tools back.
+ */
+public final class NxBar extends FrameLayout {
+    public interface Listener {
+        void onTool(String id);
+
+        void onSuggestion(String word, boolean emoji);
+    }
+
+    static final String[][] TOOLS = {
+            {"voice", "km_nx_mic", "تایپ صوتی"},
+            {"tr", "km_nx_tr", "ترجمه"},
+            {"info", "km_nx_person", "اطلاعات سریع"},
+            {"clip", "km_nx_clip", "کلیپ‌بورد"},
+            {"emoji", "km_nx_emoji", "ایموجی"},
+            {"menu", "km_nx_grid", "ابزارها"},
+            {"hide", "km_nx_hide", "بستن کیبورد"},
+    };
+
+    private final LinearLayout tools, sugg;
+    private NxLook.Theme theme;
+    private Listener listener;
+    private String word = "";
+    private boolean showingSugg;
+
+    public NxBar(Context c) {
+        super(c);
+        setTag("nx_bar");
+        tools = new LinearLayout(c);
+        tools.setGravity(Gravity.CENTER_VERTICAL);
+        tools.setPadding(dp(4), 0, dp(4), 0);
+        sugg = new LinearLayout(c);
+        sugg.setGravity(Gravity.CENTER_VERTICAL);
+        sugg.setVisibility(GONE);
+        addView(tools, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        addView(sugg, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+
+    int dp(float v) {
+        return Ui.dp(getContext(), v);
+    }
+
+    public void setListener(Listener l) {
+        listener = l;
+    }
+
+    public void setTheme(NxLook.Theme t) {
+        theme = t;
+        buildTools();
+        setSuggestions(word, null, null);
+    }
+
+    private void buildTools() {
+        tools.removeAllViews();
+        if (theme == null) return;
+        for (final String[] t : TOOLS) {
+            ImageView iv = new ImageView(getContext());
+            iv.setImageDrawable(Ui.tinted(getContext(), t[1], theme.barIcon));
+            iv.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+            iv.setPadding(dp(9), dp(9), dp(9), dp(9));
+            iv.setContentDescription(Lang.t(t[2]));
+            iv.setTag("nx_tool:" + t[0]);
+            GradientDrawable press = new GradientDrawable();
+            press.setShape(GradientDrawable.OVAL);
+            press.setColor(NxLook.argb(0x22, theme.text));
+            iv.setBackground(Ui.ripple(null, NxLook.argb(0x33, theme.text)));
+            iv.setOnClickListener(new OnClickListener() {
+                @Override public void onClick(View v) {
+                    v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                    if (listener != null) listener.onTool(t[0]);
+                }
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(42), 1f);
+            tools.addView(iv, lp);
+        }
+    }
+
+    /** Shows suggestions for the word being typed (empty word: the tools). */
+    public void setSuggestions(String w, List<String> words, String emoji) {
+        word = w == null ? "" : w;
+        sugg.removeAllViews();
+        boolean show = !word.isEmpty() && ((words != null && !words.isEmpty()) || emoji != null);
+        showingSugg = show;
+        tools.setVisibility(show ? GONE : VISIBLE);
+        sugg.setVisibility(show ? VISIBLE : GONE);
+        if (!show || theme == null) return;
+        // order on screen: 2nd · 1st · 3rd (the likeliest in the middle, where the thumb rests)
+        String[] slots = new String[3];
+        if (words.size() > 0) slots[1] = words.get(0);
+        if (words.size() > 1) slots[0] = words.get(1);
+        if (words.size() > 2) slots[2] = words.get(2);
+        ImageView back = new ImageView(getContext());
+        back.setImageDrawable(Ui.tinted(getContext(), "km_nx_grid", NxLook.argb(0xB0, theme.text)));
+        back.setPadding(dp(10), dp(10), dp(10), dp(10));
+        back.setTag("nx_sugg:tools");
+        back.setBackground(Ui.ripple(null, NxLook.argb(0x33, theme.text)));
+        back.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                tools.setVisibility(VISIBLE);
+                sugg.setVisibility(GONE);
+            }
+        });
+        sugg.addView(back, new LinearLayout.LayoutParams(dp(44), dp(42)));
+        for (int i = 0; i < 3; i++) {
+            if (i > 0) {
+                View d = new View(getContext());
+                d.setBackgroundColor(NxLook.argb(0x26, theme.text));
+                LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(dp(1), dp(18));
+                sugg.addView(d, dl);
+            }
+            final String s = slots[i];
+            TextView t = new TextView(getContext());
+            t.setGravity(Gravity.CENTER);
+            t.setSingleLine(true);
+            t.setEllipsize(TextUtils.TruncateAt.END);
+            t.setTypeface(i == 1 ? android.graphics.Typeface.create(NxLook.font(getContext()), android.graphics.Typeface.BOLD) : NxLook.font(getContext()));
+            t.setTextSize(i == 1 ? 16.5f : 15.5f);
+            t.setTextColor(i == 1 ? theme.text : NxLook.argb(0xD0, theme.text));
+            t.setText(s == null ? "" : s);
+            t.setTag("nx_sugg:" + i);
+            if (s != null) {
+                t.setBackground(Ui.ripple(null, NxLook.argb(0x33, theme.text)));
+                t.setOnClickListener(new OnClickListener() {
+                    @Override public void onClick(View v) {
+                        v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                        if (listener != null) listener.onSuggestion(s, false);
+                    }
+                });
+            }
+            sugg.addView(t, new LinearLayout.LayoutParams(0, dp(42), 1f));
+        }
+        if (emoji != null) {
+            final String e = emoji;
+            TextView t = new TextView(getContext());
+            t.setGravity(Gravity.CENTER);
+            t.setTextSize(21);
+            t.setText(e);
+            t.setTag("nx_sugg:emoji");
+            t.setBackground(Ui.ripple(null, NxLook.argb(0x33, theme.text)));
+            t.setOnClickListener(new OnClickListener() {
+                @Override public void onClick(View v) {
+                    v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                    if (listener != null) listener.onSuggestion(e, true);
+                }
+            });
+            sugg.addView(t, new LinearLayout.LayoutParams(dp(48), dp(42)));
+        }
+    }
+
+    public boolean showingSuggestions() {
+        return showingSugg;
+    }
+}

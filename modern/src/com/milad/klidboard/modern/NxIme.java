@@ -1,0 +1,736 @@
+package com.milad.klidboard.modern;
+
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.drawable.GradientDrawable;
+import android.inputmethodservice.InputMethodService;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.preference.PreferenceManager;
+import android.text.InputType;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.ExtractedText;
+import android.view.inputmethod.ExtractedTextRequest;
+import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+
+import java.text.BreakIterator;
+import java.util.List;
+
+/**
+ * 3.20 – «کلیدبورد نو»: Klid Board's own keyboard, written from scratch (no code from the old Klid Board 2 base).
+ * Input view = [suggestion / tools strip] over a {@link KbFrame} holding the {@link NxKeyboardView}; every panel
+ * of the app (clipboard, quick info, voice, translate, emoji, saved texts) opens inside that frame. The overlay on
+ * top draws key previews and long-press strips.
+ */
+public final class NxIme extends InputMethodService implements NxKeyboardView.Listener, NxBar.Listener {
+    /** What kind of field the keyboard is typing into. */
+    public static final class Field {
+        public boolean number, phone, email, url, password, multiline, noLearn, persian, capSentences;
+        public int action = EditorInfo.IME_ACTION_NONE;
+    }
+
+    private final Handler h = new Handler(Looper.getMainLooper());
+    private SharedPreferences sp;
+    private FrameLayout root, frame;
+    private LinearLayout col;
+    private NxBar bar;
+    private NxKeyboardView kb;
+    private NxKeyboardView.Overlay overlay;
+    private Field field = new Field();
+    private String lang = "fa"; // fa | en
+    private String kind = "fa";
+    private boolean shift, caps;
+    private long lastShiftTap;
+    private boolean autoSpaced; // a suggestion just added a space after itself
+    private int lastSpaceAt = -100;
+    private String selBefore = "";
+    private int delStart = -1, delEnd = -1;
+
+    @Override public void onCreate() {
+        super.onCreate();
+        sp = PreferenceManager.getDefaultSharedPreferences(this);
+        lang = sp.getString("nx_lang", "fa");
+        try {
+            Modern.onAppCreate(getApplication());
+        } catch (Throwable ignored) {
+        }
+        NxDict.get(this);
+        sInst = this;
+    }
+
+    NxLook.Theme theme() {
+        return kb != null ? kb.theme() : NxLook.theme(this);
+    }
+
+    @Override public boolean onEvaluateFullscreenMode() {
+        return false;
+    }
+
+    /** Every edit goes through the translate / emoji-search box while one of those is open. */
+    @Override public InputConnection getCurrentInputConnection() {
+        return TranslateBar.route(this, super.getCurrentInputConnection());
+    }
+
+    @Override public View onCreateInputView() {
+        root = new FrameLayout(this);
+        root.setTag("nx_root");
+        col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        bar = new NxBar(this);
+        bar.setListener(this);
+        col.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(this, 44)));
+        frame = new KbFrame(this);
+        kb = new NxKeyboardView(this);
+        kb.setListener(this);
+        frame.addView(kb, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        col.addView(frame, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        root.addView(col, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        overlay = new NxKeyboardView.Overlay(this);
+        root.addView(overlay, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        kb.overlay = overlay;
+        Modern.bindNx(this, frame);
+        // the tools strip steps aside while the translate / emoji-search bar sits above the keys
+        col.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override public void onGlobalLayout() {
+                boolean busy = TranslateBar.active() || EmojiSearch.active();
+                int want = busy ? View.GONE : View.VISIBLE;
+                if (bar.getVisibility() != want) bar.setVisibility(want);
+            }
+        });
+        applyLook();
+        return root;
+    }
+
+    void applyLook() {
+        if (kb == null) return;
+        kb.reload();
+        NxLook.Theme t = kb.theme();
+        bar.setTheme(t);
+        if (t.bg2 != 0) {
+            GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{t.bg | 0xFF000000, t.bg2 | 0xFF000000});
+            col.setBackground(g);
+        } else col.setBackgroundColor(t.bg | 0xFF000000);
+        setPage(kind);
+    }
+
+    private void setPage(String k) {
+        kind = k;
+        if (kb == null) return;
+        kb.setPage(NxLayout.build(this, k, field));
+        kb.setShift(shift, caps);
+        kb.setSpaceLabel(k.startsWith("fa") ? "فارسی" : k.startsWith("en") ? "English" : "");
+    }
+
+    // ------------------------------------------------------------------ field
+
+    @Override public void onStartInputView(EditorInfo ei, boolean restarting) {
+        super.onStartInputView(ei, restarting);
+        Modern.bindNx(this, frame);
+        try {
+            Modern.onStartInput(this, ei);
+        } catch (Throwable ignored) {
+        }
+        NxMenu.closeIfOpen(frame);
+        field = parse(ei);
+        if (kb != null && sp.getBoolean("nx_dirty", false)) {
+            sp.edit().putBoolean("nx_dirty", false).apply();
+            applyLook();
+        }
+        shift = false;
+        caps = false;
+        autoSpaced = false;
+        String page;
+        if (field.phone) page = "phone";
+        else if (field.number) page = "num";
+        else if (field.email || field.url || field.password) page = "en";
+        else page = lang;
+        setPage(page);
+        if (kb != null) kb.setEnter(enterIcon(field.action));
+        autoShift();
+        updateSuggestions();
+    }
+
+    @Override public void onFinishInputView(boolean finishing) {
+        super.onFinishInputView(finishing);
+        try {
+            Modern.closePanels(null);
+            NxMenu.closeIfOpen(frame);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    static Field parse(EditorInfo ei) {
+        Field f = new Field();
+        if (ei == null) return f;
+        int t = ei.inputType;
+        int cls = t & InputType.TYPE_MASK_CLASS, var = t & InputType.TYPE_MASK_VARIATION;
+        f.number = cls == InputType.TYPE_CLASS_NUMBER || cls == InputType.TYPE_CLASS_DATETIME;
+        f.phone = cls == InputType.TYPE_CLASS_PHONE;
+        if (cls == InputType.TYPE_CLASS_TEXT) {
+            f.email = var == InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS || var == InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS;
+            f.url = var == InputType.TYPE_TEXT_VARIATION_URI;
+            f.password = var == InputType.TYPE_TEXT_VARIATION_PASSWORD || var == InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD
+                    || var == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD;
+            f.multiline = (t & InputType.TYPE_TEXT_FLAG_MULTI_LINE) != 0;
+            f.capSentences = (t & InputType.TYPE_TEXT_FLAG_CAP_SENTENCES) != 0;
+            f.noLearn = f.password || (t & InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS) != 0 && f.email;
+        }
+        if (cls == InputType.TYPE_CLASS_NUMBER && (t & InputType.TYPE_NUMBER_VARIATION_PASSWORD) != 0) f.password = true;
+        f.noLearn |= f.password || (ei.imeOptions & 0x1000000) != 0; // IME_FLAG_NO_PERSONALIZED_LEARNING
+        int act = ei.imeOptions & EditorInfo.IME_MASK_ACTION;
+        boolean noEnterAction = (ei.imeOptions & EditorInfo.IME_FLAG_NO_ENTER_ACTION) != 0;
+        f.action = noEnterAction || f.multiline && act != EditorInfo.IME_ACTION_SEND ? EditorInfo.IME_ACTION_NONE : act;
+        return f;
+    }
+
+    static int enterIcon(int action) {
+        switch (action) {
+            case EditorInfo.IME_ACTION_SEARCH:
+                return 1;
+            case EditorInfo.IME_ACTION_SEND:
+                return 2;
+            case EditorInfo.IME_ACTION_NEXT:
+                return 3;
+            case EditorInfo.IME_ACTION_DONE:
+                return 4;
+            case EditorInfo.IME_ACTION_GO:
+                return 5;
+            default:
+                return 0;
+        }
+    }
+
+    private boolean learning() {
+        return !field.noLearn && Modern.learningAllowed() && sp.getBoolean("nx_learn", true);
+    }
+
+    // ------------------------------------------------------------------ typing
+
+    private String textBefore(int n) {
+        InputConnection ic = getCurrentInputConnection();
+        if (ic == null) return "";
+        CharSequence s = ic.getTextBeforeCursor(n, 0);
+        return s == null ? "" : s.toString();
+    }
+
+    static boolean wordChar(char c) {
+        return Character.isLetterOrDigit(c) || c == '\u200C' || c == '\'' || (c >= 0x064B && c <= 0x0652) || c == 0x0670;
+    }
+
+    /** The word right before the cursor (letters, half-spaces, harakat). */
+    private String currentWord() {
+        String b = textBefore(48);
+        int i = b.length();
+        while (i > 0 && wordChar(b.charAt(i - 1))) i--;
+        String w = b.substring(i);
+        // a trailing half-space belongs to the next word, not this one
+        return w;
+    }
+
+    private void learnLastWord() {
+        if (!learning()) return;
+        String w = currentWord();
+        if (w.length() >= 2 && !w.matches(".*\\d.*")) NxDict.get(this).learn(langOf(w), w);
+    }
+
+    private static String langOf(String w) {
+        for (int i = 0; i < w.length(); i++) {
+            char c = w.charAt(i);
+            if (c >= 0x0600 && c <= 0x06FF) return "fa";
+            if (Character.isLetter(c)) return "en";
+        }
+        return "en";
+    }
+
+    private static boolean sentencePunct(String s) {
+        return s.length() == 1 && ".,!?،؛:;؟)".contains(s);
+    }
+
+    @Override public void onText(String s) {
+        InputConnection ic = getCurrentInputConnection();
+        if (ic == null) return;
+        if (autoSpaced && sentencePunct(s)) {
+            // "word |" + "." → "word. " (the space a suggestion added moves after the punctuation)
+            CharSequence b = ic.getTextBeforeCursor(1, 0);
+            if (b != null && b.length() == 1 && b.charAt(0) == ' ') ic.deleteSurroundingText(1, 0);
+            ic.commitText(s + (")".equals(s) || ":".equals(s) ? "" : " "), 1);
+            autoSpaced = ")".equals(s) || ":".equals(s) ? false : true;
+            afterEdit();
+            return;
+        }
+        autoSpaced = false;
+        if (sentencePunct(s) || s.equals("\n")) learnLastWord();
+        String out = s;
+        if (shift && !caps && kind.startsWith("en") && s.length() == 1 && Character.isLetter(s.charAt(0))) out = s.toUpperCase(java.util.Locale.US);
+        ic.commitText(out, 1);
+        if (shift && !caps && kind.equals("en_shift")) {
+            shift = false;
+            setPage("en");
+        } else if (shift && !caps && kind.equals("fa_shift")) {
+            shift = false;
+            setPage("fa");
+        }
+        afterEdit();
+    }
+
+    /** Hook for the user's text shortcuts (Shortcuts: «typed word → expansion», checked on space only). */
+    private boolean handleShortcuts(String s) {
+        return false;
+    }
+
+    private void afterEdit() {
+        autoShift();
+        h.removeCallbacks(suggR);
+        h.postDelayed(suggR, 30);
+    }
+
+    private final Runnable suggR = new Runnable() {
+        @Override public void run() {
+            updateSuggestions();
+        }
+    };
+
+    private void updateSuggestions() {
+        if (bar == null) return;
+        if (field.password || field.number || field.phone || !sp.getBoolean("nx_suggest", true)) {
+            bar.setSuggestions("", null, null);
+            return;
+        }
+        String w = currentWord();
+        if (w.isEmpty() || w.matches("\\d+")) {
+            bar.setSuggestions("", null, null);
+            return;
+        }
+        List<String> s = NxDict.get(this).suggest(langOf(w), w, 3);
+        String emoji = null;
+        if (sp.getBoolean("nx_emoji_sugg", true) && w.length() >= 2) {
+            try {
+                List<String> e = EmojiSearch.search(this, w, 1);
+                if (e != null && !e.isEmpty()) emoji = e.get(0);
+            } catch (Throwable ignored) {
+            }
+        }
+        // the word itself (when it is not suggested) goes first, so a tap keeps exactly what was typed
+        if (!s.contains(w) && w.length() >= 2) {
+            s.add(0, w);
+            if (s.size() > 3) s = s.subList(0, 3);
+            // keep the likeliest completion in the middle
+            if (s.size() >= 2) {
+                String typed = s.remove(0);
+                s.add(1, typed);
+            }
+        }
+        bar.setSuggestions(w, s, emoji);
+    }
+
+    @Override public void onSuggestion(String word, boolean emoji) {
+        InputConnection ic = getCurrentInputConnection();
+        if (ic == null) return;
+        if (emoji) {
+            ic.commitText(word, 1);
+            afterEdit();
+            return;
+        }
+        String w = currentWord();
+        ic.beginBatchEdit();
+        if (!w.isEmpty()) ic.deleteSurroundingText(w.length(), 0);
+        ic.commitText(word + " ", 1);
+        ic.endBatchEdit();
+        if (learning()) NxDict.get(this).learn(langOf(word), word);
+        autoSpaced = true;
+        if (shift && !caps) {
+            shift = false;
+            if (kind.equals("en_shift")) setPage("en");
+        }
+        afterEdit();
+    }
+
+    private void autoShift() {
+        if (kb == null || caps || !kind.startsWith("en")) return;
+        boolean want = false;
+        if (sp.getBoolean("nx_autocap", true)) {
+            InputConnection ic = getCurrentInputConnection();
+            EditorInfo ei = getCurrentInputEditorInfo();
+            if (ic != null && ei != null && (ei.inputType & InputType.TYPE_MASK_CLASS) == InputType.TYPE_CLASS_TEXT && !field.email && !field.url && !field.password) {
+                try {
+                    want = ic.getCursorCapsMode(ei.inputType) != 0;
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+        if (want != shift) {
+            shift = want;
+            setPage(want ? "en_shift" : "en");
+        }
+    }
+
+    private void deleteOne(InputConnection ic) {
+        CharSequence sel = ic.getSelectedText(0);
+        if (sel != null && sel.length() > 0) {
+            ic.commitText("", 1);
+            return;
+        }
+        String b = textBefore(24);
+        if (b.isEmpty()) {
+            sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL);
+            return;
+        }
+        // one whole character: an emoji with skin tone / ZWJ family, a surrogate pair, or one letter
+        BreakIterator it = BreakIterator.getCharacterInstance();
+        it.setText(b);
+        int end = it.last();
+        int start = it.previous();
+        int n = start == BreakIterator.DONE ? 1 : end - start;
+        ic.deleteSurroundingText(Math.max(1, n), 0);
+    }
+
+    @Override public void onSpecial(int code) {
+        InputConnection ic = getCurrentInputConnection();
+        switch (code) {
+            case NxLayout.DEL:
+                if (ic == null) return;
+                autoSpaced = false;
+                deleteOne(ic);
+                afterEdit();
+                break;
+            case NxLayout.SPACE:
+                if (ic == null) return;
+                learnLastWord();
+                if (expandShortcut(ic)) {
+                    afterEdit();
+                    return;
+                }
+                if (sp.getBoolean("nx_dblspace", true)) {
+                    String b = textBefore(2);
+                    long now = SystemClock.uptimeMillis();
+                    if (b.length() == 2 && b.charAt(1) == ' ' && wordChar(b.charAt(0)) && now - lastSpaceTime < 600) {
+                        ic.deleteSurroundingText(1, 0);
+                        ic.commitText(". ", 1);
+                        lastSpaceTime = 0;
+                        afterEdit();
+                        return;
+                    }
+                    lastSpaceTime = now;
+                }
+                autoSpaced = false;
+                ic.commitText(" ", 1);
+                afterEdit();
+                break;
+            case NxLayout.ENTER:
+                if (ic == null) return;
+                learnLastWord();
+                autoSpaced = false;
+                if (field.action != EditorInfo.IME_ACTION_NONE && field.action != EditorInfo.IME_ACTION_UNSPECIFIED) {
+                    ic.performEditorAction(field.action);
+                } else {
+                    EditorInfo ei = getCurrentInputEditorInfo();
+                    if (ei != null && (ei.inputType & InputType.TYPE_MASK_CLASS) == InputType.TYPE_NULL) sendDownUpKeyEvents(KeyEvent.KEYCODE_ENTER);
+                    else ic.commitText("\n", 1);
+                }
+                afterEdit();
+                break;
+            case NxLayout.SHIFT: {
+                long now = SystemClock.uptimeMillis();
+                if (caps) {
+                    caps = false;
+                    shift = false;
+                } else if (shift && now - lastShiftTap < 380) {
+                    caps = true;
+                } else shift = !shift;
+                lastShiftTap = now;
+                String base = kind.startsWith("fa") ? "fa" : "en";
+                setPage(shift || caps ? base + "_shift" : base);
+                break;
+            }
+            case NxLayout.SYM:
+                shift = caps = false;
+                setPage(lang.equals("fa") ? "fasym" : "sym");
+                break;
+            case NxLayout.MORE_SYM:
+                setPage(lang.equals("fa") ? "fasym2" : "sym2");
+                break;
+            case NxLayout.ABC:
+                shift = caps = false;
+                setPage(field.email || field.url || field.password ? "en" : lang);
+                autoShift();
+                break;
+            case NxLayout.LANG:
+                lang = lang.equals("fa") ? "en" : "fa";
+                sp.edit().putString("nx_lang", lang).apply();
+                shift = caps = false;
+                setPage(lang);
+                autoShift();
+                updateSuggestions();
+                break;
+            case NxLayout.ZWNJ:
+                if (ic != null) ic.commitText("\u200C", 1);
+                afterEdit();
+                break;
+            case NxLayout.LEFT:
+                sendDownUpKeyEvents(KeyEvent.KEYCODE_DPAD_LEFT);
+                break;
+            case NxLayout.RIGHT:
+                sendDownUpKeyEvents(KeyEvent.KEYCODE_DPAD_RIGHT);
+                break;
+            case NxLayout.EMOJI:
+                onTool("emoji");
+                break;
+        }
+    }
+
+    private long lastSpaceTime;
+
+    /** The user's text shortcuts (Settings › shortcuts): «word» + space → its expansion. */
+    private boolean expandShortcut(InputConnection ic) {
+        try {
+            String w = currentWord();
+            if (w.length() < 2) return false;
+            if (!Shortcuts.on(this)) return false;
+            Shortcuts.Item it = Shortcuts.match(this, w);
+            String exp = it == null ? null : it.text;
+            if (exp == null) return false;
+            ic.beginBatchEdit();
+            ic.deleteSurroundingText(w.length(), 0);
+            ic.commitText(exp + " ", 1);
+            ic.endBatchEdit();
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    @Override public void onLongSpecial(int code) {
+        switch (code) {
+            case NxLayout.LANG:
+            case NxLayout.SPACE: {
+                InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+                if (imm != null) imm.showInputMethodPicker();
+                break;
+            }
+            case NxLayout.ENTER:
+                try {
+                    SavedPanel.open(kb);
+                } catch (Throwable ignored) {
+                }
+                break;
+            case NxLayout.SHIFT:
+                caps = true;
+                shift = true;
+                setPage((kind.startsWith("fa") ? "fa" : "en") + "_shift");
+                break;
+            case NxLayout.SYM:
+                setPage("num");
+                break;
+            case NxLayout.ZWNJ:
+                onTool("emoji");
+                break;
+        }
+    }
+
+    @Override public void onCursor(int dx) {
+        int n = Math.abs(dx);
+        // in Persian text the field itself moves the caret the way the finger goes
+        int key = dx > 0 ? KeyEvent.KEYCODE_DPAD_RIGHT : KeyEvent.KEYCODE_DPAD_LEFT;
+        for (int i = 0; i < n; i++) sendDownUpKeyEvents(key);
+    }
+
+    @Override public void onDeleteWords(int words, boolean done) {
+        InputConnection ic = getCurrentInputConnection();
+        if (ic == null) return;
+        ExtractedText et = null;
+        try {
+            et = ic.getExtractedText(new ExtractedTextRequest(), 0);
+        } catch (Throwable ignored) {
+        }
+        if (delEnd < 0) {
+            if (et == null) return;
+            delEnd = et.startOffset + Math.max(et.selectionStart, et.selectionEnd);
+        }
+        if (done) {
+            if (words > 0 && delStart >= 0) {
+                ic.setSelection(delStart, delEnd);
+                ic.commitText("", 1);
+            } else ic.setSelection(delEnd, delEnd);
+            delStart = delEnd = -1;
+            afterEdit();
+            return;
+        }
+        if (words <= 0) {
+            ic.setSelection(delEnd, delEnd);
+            delStart = -1;
+            return;
+        }
+        String b = textBefore(400);
+        int i = b.length();
+        for (int k = 0; k < words && i > 0; k++) {
+            while (i > 0 && !wordChar(b.charAt(i - 1))) i--;
+            while (i > 0 && wordChar(b.charAt(i - 1))) i--;
+        }
+        // the text before the cursor is measured from the caret the slide started at
+        int caret = et == null ? delEnd : et.startOffset + Math.min(et.selectionStart, et.selectionEnd);
+        int before = b.length();
+        int absStart = caret - (before - i);
+        if (absStart < 0) absStart = 0;
+        delStart = Math.min(absStart, delEnd);
+        ic.setSelection(delStart, delEnd);
+    }
+
+    @Override public void onUpdateSelection(int os, int oe, int ns, int ne, int cs, int ce) {
+        super.onUpdateSelection(os, oe, ns, ne, cs, ce);
+        if (delStart >= 0) return; // our own selection while sliding on backspace
+        if (ns != oe + 1 && ns != oe) autoSpaced = false;
+        h.removeCallbacks(suggR);
+        h.postDelayed(suggR, 40);
+        if (ns == ne) h.post(new Runnable() {
+            @Override public void run() {
+                autoShift();
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------ tools
+
+    @Override public void onTool(String id) {
+        if (frame == null) return;
+        Modern.bindNx(this, frame);
+        try {
+            switch (id) {
+                case "voice":
+                    VoicePanel.open(this);
+                    break;
+                case "tr":
+                    if (TranslateBar.active()) TranslateBar.close();
+                    else TranslateBar.open(this);
+                    break;
+                case "info":
+                    InfoPanel.toggle(this);
+                    break;
+                case "clip":
+                    ClipPanel.open(this);
+                    break;
+                case "emoji": {
+                    View old = frame.findViewWithTag("km_emoji_panel");
+                    if (old != null) {
+                        frame.removeView(old);
+                        break;
+                    }
+                    Modern.closePanels("emoji");
+                    NxMenu.closeIfOpen(frame);
+                    ModernEmojiPanel.openInFrame(frame, new Runnable() {
+                        @Override public void run() {
+                            View e = frame.findViewWithTag("km_emoji_panel");
+                            if (e != null) frame.removeView(e);
+                        }
+                    });
+                    break;
+                }
+                case "menu":
+                    NxMenu.toggle(this, frame);
+                    break;
+                case "hide":
+                    requestHideSelf(0);
+                    break;
+            }
+        } catch (Throwable t) {
+            android.util.Log.e("KlidNx", "tool " + id, t);
+        }
+    }
+
+    void menuAction(String id) {
+        InputConnection ic = getCurrentInputConnection();
+        switch (id) {
+            case "saved":
+                SavedPanel.open(kb);
+                return;
+            case "selall":
+                if (ic != null) ic.performContextMenuAction(android.R.id.selectAll);
+                return;
+            case "copy":
+                if (ic != null) ic.performContextMenuAction(android.R.id.copy);
+                return;
+            case "cut":
+                if (ic != null) ic.performContextMenuAction(android.R.id.cut);
+                return;
+            case "paste":
+                if (ic != null) ic.performContextMenuAction(android.R.id.paste);
+                return;
+            case "undo":
+                if (ic != null) {
+                    long t = SystemClock.uptimeMillis();
+                    ic.sendKeyEvent(new KeyEvent(t, t, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_Z, 0, KeyEvent.META_CTRL_ON | KeyEvent.META_CTRL_LEFT_ON));
+                    ic.sendKeyEvent(new KeyEvent(t, t, KeyEvent.ACTION_UP, KeyEvent.KEYCODE_Z, 0, KeyEvent.META_CTRL_ON | KeyEvent.META_CTRL_LEFT_ON));
+                }
+                return;
+            case "search":
+                Modern.googleSearch(this);
+                return;
+            case "look":
+                open(NxActivity.class, "look");
+                return;
+            case "settings":
+                open(NxActivity.class, null);
+                return;
+            default:
+                onTool(id);
+        }
+    }
+
+    private void open(Class<?> c, String page) {
+        try {
+            Intent i = new Intent(this, c);
+            if (page != null) i.putExtra("page", page);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(i);
+            requestHideSelf(0);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    // ------------------------------------------------------------------ test hook
+
+    void test(String what) {
+        if (what.equals("keys") && kb != null && kb.page() != null) {
+            int[] loc = new int[2];
+            kb.getLocationOnScreen(loc);
+            StringBuilder b = new StringBuilder();
+            for (NxLayout.Key k : kb.page().all()) {
+                String id = k.code != 0 ? "#" + k.code : k.text;
+                b.append(id).append('@').append(Math.round(loc[0] + k.x + k.kw / 2)).append(',').append(Math.round(loc[1] + k.y + k.kh / 2)).append(' ');
+            }
+            android.util.Log.i("KBTEST", "nxkeys " + kind + " " + b);
+            return;
+        }
+        if (what.startsWith("page:")) setPage(what.substring(5));
+        else if (what.equals("reload")) applyLook();
+        else if (what.startsWith("type:")) {
+            for (char ch : what.substring(5).toCharArray()) onText(String.valueOf(ch));
+        } else if (what.startsWith("special:")) onSpecial(Integer.parseInt(what.substring(8)));
+        else if (what.startsWith("tool:")) onTool(what.substring(5));
+        else if (what.startsWith("sugg:")) {
+            View v = bar.findViewWithTag("nx_sugg:" + what.substring(5));
+            if (v != null) v.performClick();
+        }
+    }
+
+    String state() {
+        String w = currentWord();
+        return "kind=" + kind + " lang=" + lang + " shift=" + shift + " caps=" + caps + " word=" + w + " before=" + textBefore(40).replace('\n', '⏎')
+                + " sugg=" + (bar != null && bar.showingSuggestions());
+    }
+
+    static NxIme sInst;
+
+    @Override public void onWindowShown() {
+        super.onWindowShown();
+        sInst = this;
+    }
+}

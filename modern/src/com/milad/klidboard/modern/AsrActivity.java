@@ -31,7 +31,7 @@ import java.util.Map;
  */
 public class AsrActivity extends Activity implements AsrModels.Listener {
     private SharedPreferences sp;
-    private final Map<String, TextView> pills = new HashMap<String, TextView>();
+    private final Map<String, java.util.List<TextView>> pills = new HashMap<String, java.util.List<TextView>>();
     private final Map<String, TextView> subs = new HashMap<String, TextView>();
     private TextView storage, testText, testStatus, testBtn;
     private AsrEngine.Dictation testDict;
@@ -89,14 +89,38 @@ public class AsrActivity extends Activity implements AsrModels.Listener {
         });
         Ios.bindRowToSwitch(Ios.row(g, "km_s_auto_awesome", Ios.PURPLE, Lang.t("تشخیص خودکار زبان"),
                 Lang.t("اگه چند زبان دانلود کرده باشی، خودش می‌فهمه به چه زبانی حرف می‌زنی"), auto, null), auto);
-        boolean other = false;
-        for (AsrModels.Model m : AsrModels.all(this)) {
-            if (!m.persian && !m.custom && !other) {
-                other = true;
-                g = Ios.section(col, Lang.t("بقیه‌ی زبان‌ها"), null);
-            }
-            modelRow(g, m);
+        for (AsrModels.Model m : AsrModels.all(this)) if (m.persian || m.custom) modelRow(g, m);
+        // 3.20: every other language on its own row, like Telegram; scripts / dialects in a small menu
+        g = Ios.section(col, Lang.t("بقیه‌ی زبان‌ها"), Lang.t("زبان‌هایی که یه مدل مشترک دارن با هم دانلود می‌شن."));
+        final LinearLayout langBox = g;
+        android.widget.EditText search = new android.widget.EditText(this);
+        search.setHint(Lang.t("جستجوی زبان…"));
+        search.setSingleLine(true);
+        search.setTextSize(15);
+        search.setTextColor(Ios.fg(this));
+        search.setHintTextColor(Ios.fg2(this));
+        search.setTag("asr:search");
+        search.setGravity(Lang.en() ? Gravity.LEFT | Gravity.CENTER_VERTICAL : Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+        search.setBackground(Ui.round(Ui.alpha(Ios.fg(this), 0x10), Ui.dp(this, 14)));
+        search.setPadding(Ui.dp(this, 14), Ui.dp(this, 10), Ui.dp(this, 14), Ui.dp(this, 10));
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        slp.setMargins(Ui.dp(this, 12), Ui.dp(this, 8), Ui.dp(this, 12), Ui.dp(this, 6));
+        g.addView(search, slp);
+        final java.util.List<View> rows = new java.util.ArrayList<View>();
+        final java.util.List<String> keys = new java.util.ArrayList<String>();
+        for (AsrModels.Language l : AsrModels.LANGUAGES) {
+            View r = langRow(g, l);
+            rows.add(r);
+            keys.add((l.fa + " " + l.en + " " + l.base).toLowerCase(java.util.Locale.US));
         }
+        search.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence a, int b, int c, int d) {}
+            @Override public void onTextChanged(CharSequence a, int b, int c, int d) {}
+            @Override public void afterTextChanged(android.text.Editable e) {
+                String q = e.toString().trim().toLowerCase(java.util.Locale.US);
+                for (int i = 0; i < rows.size(); i++) rows.get(i).setVisibility(q.isEmpty() || keys.get(i).contains(q) ? View.VISIBLE : View.GONE);
+            }
+        });
         g = Ios.section(col, null, Lang.t("اگه فایل مدل (.tzf یا .tzf.gz) رو جای دیگه دانلود کردی، از اینجا اضافه‌ش کن."));
         Ios.row(g, "km_s_add", Ios.BLUE, Lang.t("افزودن مدل از فایل"), null, null, new View.OnClickListener() {
             @Override public void onClick(View v) {
@@ -226,14 +250,76 @@ public class AsrActivity extends Activity implements AsrModels.Listener {
         });
         r.setTag("asr:model:" + m.id);
         TextView s = r.findViewWithTag("sub");
-        pills.put(m.id, pill);
+        addPill(m.id, pill);
         if (s != null) subs.put(m.id, s);
         paint(m);
     }
 
+    private void addPill(String id, TextView p) {
+        java.util.List<TextView> l = pills.get(id);
+        if (l == null) pills.put(id, l = new java.util.ArrayList<TextView>());
+        l.add(p);
+    }
+
+    private View langRow(LinearLayout g, final AsrModels.Language l) {
+        final AsrModels.Model m = AsrModels.find(this, l.model);
+        final TextView pill = Ui.text(this, "", 13.5f, 0xFFFFFFFF, true);
+        pill.setGravity(Gravity.CENTER);
+        pill.setPadding(Ui.dp(this, 16), Ui.dp(this, 7), Ui.dp(this, 16), Ui.dp(this, 7));
+        pill.setMinWidth(Ui.dp(this, 84));
+        pill.setTag("asr:pill:" + l.base);
+        pill.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                tapModel(m);
+            }
+        });
+        final boolean hasV = l.variants.length > 0;
+        String title = l.title() + (hasV ? "  ⌄" : "");
+        final LinearLayout r = Ios.row(g, null, 0, title, langSub(l, m), pill, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (hasV) pickVariant(v, l, m);
+                else tapModel(m);
+            }
+        });
+        r.setTag("asr:lang:" + l.base);
+        addPill(m.id, pill);
+        paint(m);
+        return r;
+    }
+
+    private String langSub(AsrModels.Language l, AsrModels.Model m) {
+        String s = AsrModels.mb(m.bytes);
+        if (l.variants.length > 0) s = AsrModels.variantName(AsrModels.variant(this, l)) + " · " + s;
+        return s;
+    }
+
+    private void pickVariant(final View row, final AsrModels.Language l, final AsrModels.Model m) {
+        android.widget.PopupMenu pm = new android.widget.PopupMenu(this, row, Lang.en() ? Gravity.LEFT : Gravity.RIGHT);
+        String cur = AsrModels.variant(this, l);
+        for (int i = 0; i < l.variants.length; i++) {
+            android.view.MenuItem it = pm.getMenu().add(0, i, i, Lang.en() ? l.variants[i][2] : l.variants[i][1]);
+            it.setCheckable(true);
+            it.setChecked(l.variants[i][0].equals(cur));
+        }
+        pm.getMenu().setGroupCheckable(0, true, true);
+        pm.setOnMenuItemClickListener(new android.widget.PopupMenu.OnMenuItemClickListener() {
+            @Override public boolean onMenuItemClick(android.view.MenuItem it) {
+                AsrModels.setVariant(AsrActivity.this, l, l.variants[it.getItemId()][0]);
+                TextView s = row.findViewWithTag("sub");
+                if (s != null) s.setText(langSub(l, m));
+                return true;
+            }
+        });
+        pm.show();
+    }
+
     private void paint(AsrModels.Model m) {
-        TextView p = pills.get(m.id);
-        if (p == null) return;
+        java.util.List<TextView> ps = pills.get(m.id);
+        if (ps == null) return;
+        for (TextView p : ps) paintPill(m, p);
+    }
+
+    private void paintPill(AsrModels.Model m, TextView p) {
         int accent = Ios.accent(this);
         long[] pr = AsrModels.progress(m.id);
         if (AsrModels.downloading(m.id)) {

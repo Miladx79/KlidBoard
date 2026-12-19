@@ -186,6 +186,25 @@ public final class ModernEmojiPanel {
         PreferenceManager.getDefaultSharedPreferences(c).edit().putString("km_recent_emoji", b.toString()).apply();
     }
 
+    /** 3.20: the emoji panel inside Klid Board's own keyboard frame (no legacy popup); onClose runs on «ABC» / close. */
+    static View openInFrame(android.widget.FrameLayout frame, final Runnable onClose) {
+        Context c = frame.getContext();
+        android.widget.FrameLayout fake = new android.widget.FrameLayout(c);
+        for (int i = 0; i < 4; i++) fake.addView(new View(c));
+        View closer = new View(c);
+        closer.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (onClose != null) onClose.run();
+            }
+        });
+        fake.addView(closer);
+        Panel p = new Panel(c, fake);
+        p.setTag(TAG);
+        frame.addView(p, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        sShown = new java.lang.ref.WeakReference<View>(p);
+        return p;
+    }
+
     // ---------------------------------------------------------------- entry point (called from PopUpControl runnable)
     public static void show(final View popUpControl) {
         try {

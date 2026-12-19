@@ -285,7 +285,7 @@ public final class AsrEngine {
             modelId = m.id;
             multi = forced == null && sp.getBoolean(AsrModels.PREF_AUTO, true) && distinctModels(in) > 1;
             confirmed = !multi;
-            sessionLangs = forced != null && m.langs.contains(forced) ? forced : null;
+            sessionLangs = forced != null && m.langs.contains(",") ? AsrModels.resolve(app, m, forced) : null;
             state("loading", m.title());
             lastVoice = SystemClock.elapsedRealtime();
             worker.post(new Runnable() {
@@ -524,7 +524,7 @@ public final class AsrEngine {
                 confirm();
                 return;
             }
-            List<String> langs = AsrModels.installedLangs(app);
+            List<String> langs = AsrModels.installedBases(app);
             StringBuilder allowed = new StringBuilder();
             for (String s : langs) allowed.append(allowed.length() > 0 ? "," : "").append(s);
             String r = AsrNative.lidPredict(lm, capture, captured, allowed.toString());
@@ -582,7 +582,7 @@ public final class AsrEngine {
             held.clear();
             lastPartial = "";
             modelId = m.id;
-            sessionLangs = m.langs.contains(",") ? lang : null;
+            sessionLangs = m.langs.contains(",") ? AsrModels.resolve(app, m, lang) : null;
             session = AsrNative.sessionNew(h, sessionLangs, sessionLangs, beam(), sp.getBoolean("km_asr_lowcpu", false));
             int step = 16000;
             short[] buf = new short[step];
@@ -712,7 +712,7 @@ public final class AsrEngine {
                 String want = lang;
                 AsrModels.Model m = want != null ? AsrModels.modelFor(app, want) : AsrModels.defaultModel(app);
                 if (want == null && AsrModels.installedModels(app).size() > 1 && lidModel() != 0) {
-                    String r = AsrNative.lidPredict(lid, pcm, Math.min(n, 16000 * 60), joined(AsrModels.installedLangs(app)));
+                    String r = AsrNative.lidPredict(lid, pcm, Math.min(n, 16000 * 60), joined(AsrModels.installedBases(app)));
                     Log.i(TAG, "file lid " + r);
                     String best = bestOf(r);
                     if (best != null) {
@@ -726,7 +726,7 @@ public final class AsrEngine {
                     err("load: " + e[0]);
                     return;
                 }
-                String langs = want != null && m.langs.contains(",") ? want : null;
+                String langs = want != null && m.langs.contains(",") ? AsrModels.resolve(app, m, want) : null;
                 long f = AsrNative.fileNew(h, pcm, n, langs, Math.max(beamPref(), 1));
                 StringBuilder all = new StringBuilder(), timed = new StringBuilder();
                 String j;

@@ -83,7 +83,7 @@ public final class AsrModels {
         BUILTIN.add(new Model("fa", "فارسی", "Persian", "fa", TINYASR + "fa.tzf.gz", 35815700, true, true,
                 "مدل اصلی (همونی که تلگرام استفاده می‌کنه) – پیشنهاد ما",
                 "The main model (the one Telegram uses) – recommended", false));
-        BUILTIN.add(new Model("en-fa", "فارسی + انگلیسی", "Persian + English", "fa,en", TINYASR + "en-fa.tzf.gz", 30111631, true, true,
+        BUILTIN.add(new Model("en-fa", "فارسی + انگلیسی", "Persian + English", "en,fa", TINYASR + "en-fa.tzf.gz", 30111631, true, true,
                 "برای وقتی که وسط فارسی انگلیسی هم می‌گی",
                 "For speech that mixes Persian and English", false));
         BUILTIN.add(new Model("fa-shenava", "فارسی – شنوا ریزه ۱.۶", "Persian – Shenava Rizeh 1.6", "fa,en",
@@ -96,29 +96,29 @@ public final class AsrModels {
                 "Fine-tuned on everyday speech (lombalo)", false));
         off("en-ru-uk", "انگلیسی، روسی، اوکراینی", "English, Russian, Ukrainian", "en,ru,uk", 33400935);
         off("en-es-it-pt", "انگلیسی، اسپانیایی، ایتالیایی، پرتغالی", "English, Spanish, Italian, Portuguese", "en,es,it,pt", 32201841);
-        off("ar", "عربی", "Arabic", "ar", 31288207);
+        off("ar", "عربی", "Arabic", "ar,ar-EG,ar-Levantine,ar-Gulf,ar-IQ,ar-MA,ar-DZ,ar-TN,ar-LY,ar-SD,ar-YE,ar-MR", 31288207);
         off("tr-az", "ترکی استانبولی، آذربایجانی", "Turkish, Azerbaijani", "tr,az", 31313514);
         off("fr-de", "فرانسوی، آلمانی", "French, German", "fr,de", 32274593);
-        off("ku", "کردی (کرمانجی، سورانی)", "Kurdish (Kurmanji, Sorani)", "ku", 36787172);
+        off("ku", "کردی (کرمانجی، سورانی)", "Kurdish (Kurmanji, Sorani)", "ku-Kurmanji,ku-Sorani", 36787172);
         off("tg", "تاجیکی", "Tajik", "tg", 36742404);
-        off("hi-mr-ur", "هندی، مراتی، اردو", "Hindi, Marathi, Urdu", "hi,mr,ur", 31845599);
-        off("zh", "چینی", "Chinese", "zh", 37248441);
+        off("hi-mr-ur", "هندی، مراتی، اردو", "Hindi, Marathi, Urdu", "hi,hi-Deva,mr,mr-Deva,ur", 31845599);
+        off("zh", "چینی", "Chinese", "zh-Hans,zh-Hant", 37248441);
         off("yue", "کانتونی", "Cantonese", "yue", 39728127);
-        off("ja", "ژاپنی", "Japanese", "ja", 38764152);
+        off("ja", "ژاپنی", "Japanese", "ja,ja-Hira,ja-Kana", 38764152);
         off("ko", "کره‌ای", "Korean", "ko", 37771646);
         off("he", "عبری", "Hebrew", "he", 37799563);
         off("el", "یونانی", "Greek", "el", 35845004);
         off("ka-hy", "گرجی، ارمنی", "Georgian, Armenian", "ka,hy", 36813389);
         off("kk-ky", "قزاقی، قرقیزی", "Kazakh, Kyrgyz", "kk,ky", 37766871);
-        off("uz", "ازبکی", "Uzbek", "uz", 34192850);
+        off("uz", "ازبکی", "Uzbek", "en,uz-Latn,uz-Latin-Russian,uz-Cyrl", 34192850);
         off("tk", "ترکمنی", "Turkmen", "tk", 36778359);
         off("tt-ba", "تاتاری، باشقیری", "Tatar, Bashkir", "tt,ba", 37754690);
         off("pl-cs-sk", "لهستانی، چکی، اسلواکی", "Polish, Czech, Slovak", "pl,cs,sk", 31813790);
-        off("nl-sv-no-da-is-af", "هلندی، سوئدی، نروژی، دانمارکی، ایسلندی، آفریکانس", "Dutch, Swedish, Norwegian, Danish, Icelandic, Afrikaans", "nl,sv,no,da,is,af", 38278216);
+        off("nl-sv-no-da-is-af", "هلندی، سوئدی، نروژی، دانمارکی، ایسلندی، آفریکانس", "Dutch, Swedish, Norwegian, Danish, Icelandic, Afrikaans", "nl,sv,no-Bokmål,no-Nynorsk,da,is,af", 38278216);
         off("hu-fi-et", "مجاری، فنلاندی، استونیایی", "Hungarian, Finnish, Estonian", "hu,fi,et", 37774766);
         off("lt-lv", "لیتوانیایی، لتونیایی", "Lithuanian, Latvian", "lt,lv", 36807639);
         off("ro-sq", "رومانیایی، آلبانیایی", "Romanian, Albanian", "ro,sq", 36809390);
-        off("bg-sr-hr-bs-sl-mk", "بلغاری، صربی، کرواتی، بوسنیایی، اسلوونیایی، مقدونی", "Bulgarian, Serbian, Croatian, Bosnian, Slovenian, Macedonian", "bg,sr,hr,bs,sl,mk", 36792926);
+        off("bg-sr-hr-bs-sl-mk", "بلغاری، صربی، کرواتی، بوسنیایی، اسلوونیایی، مقدونی", "Bulgarian, Serbian, Croatian, Bosnian, Slovenian, Macedonian", "bg,sr,sr_latn,hr,bs,sl,mk", 36792926);
         off("be", "بلاروسی", "Belarusian", "be", 36771925);
         off("id-ms", "اندونزیایی، مالایی", "Indonesian, Malay", "id,ms", 31307751);
         off("vi", "ویتنامی", "Vietnamese", "vi", 36794081);
@@ -130,6 +130,154 @@ public final class AsrModels {
         off("gu-bn-pa-si-or-as", "گجراتی، بنگالی، پنجابی، سینهالی، اوریا، آسامی", "Gujarati, Bengali, Punjabi, Sinhala, Odia, Assamese", "gu,bn,pa,si,or,as", 38290793);
         off("ta-te-kn-ml", "تامیلی، تلوگو، کانارا، مالایالم", "Tamil, Telugu, Kannada, Malayalam", "ta,te,kn,ml", 38749394);
         off("am", "امهری", "Amharic", "am", 36730123);
+    }
+
+
+    // ------------------------------------------------------------------ languages (3.20, Telegram-style list)
+
+    /** One spoken language: which model hears it, and its script / dialect variants (codes the model knows). */
+    public static final class Language {
+        public final String base, fa, en, model;
+        public final String[][] variants; // {code, fa, en}
+
+        Language(String base, String fa, String en, String model, String[][] variants) {
+            this.base = base;
+            this.fa = fa;
+            this.en = en;
+            this.model = model;
+            this.variants = variants;
+        }
+
+        public String title() {
+            return Lang.en() ? en : fa;
+        }
+    }
+
+    public static final List<Language> LANGUAGES = new ArrayList<Language>();
+
+    private static void lang(String base, String fa, String en, String model, String... v) {
+        String[][] vs = new String[v.length / 3][];
+        for (int i = 0; i + 2 < v.length; i += 3) vs[i / 3] = new String[]{v[i], v[i + 1], v[i + 2]};
+        LANGUAGES.add(new Language(base, fa, en, model, vs));
+    }
+
+    static {
+        lang("en", "انگلیسی", "English", "en-ru-uk");
+        lang("ru", "روسی", "Russian", "en-ru-uk");
+        lang("uk", "اوکراینی", "Ukrainian", "en-ru-uk");
+        lang("ar", "عربی", "Arabic", "ar", "ar", "فصیح", "Standard", "ar-EG", "مصری", "Egyptian", "ar-Levantine", "شامی", "Levantine",
+                "ar-Gulf", "خلیجی", "Gulf", "ar-IQ", "عراقی", "Iraqi", "ar-MA", "مغربی", "Moroccan", "ar-DZ", "الجزایری", "Algerian",
+                "ar-TN", "تونسی", "Tunisian", "ar-LY", "لیبیایی", "Libyan", "ar-SD", "سودانی", "Sudanese", "ar-YE", "یمنی", "Yemeni",
+                "ar-MR", "موریتانیایی", "Mauritanian");
+        lang("tr", "ترکی استانبولی", "Turkish", "tr-az");
+        lang("az", "ترکی آذربایجانی", "Azerbaijani", "tr-az");
+        lang("ku", "کردی", "Kurdish", "ku", "ku-Sorani", "سورانی", "Sorani", "ku-Kurmanji", "کرمانجی", "Kurmanji");
+        lang("tg", "تاجیکی", "Tajik", "tg");
+        lang("ur", "اردو", "Urdu", "hi-mr-ur");
+        lang("es", "اسپانیایی", "Spanish", "en-es-it-pt");
+        lang("pt", "پرتغالی", "Portuguese", "en-es-it-pt");
+        lang("it", "ایتالیایی", "Italian", "en-es-it-pt");
+        lang("fr", "فرانسوی", "French", "fr-de");
+        lang("de", "آلمانی", "German", "fr-de");
+        lang("zh", "چینی", "Chinese", "zh", "zh-Hans", "ساده‌شده", "Simplified", "zh-Hant", "سنتی", "Traditional");
+        lang("yue", "کانتونی", "Cantonese", "yue");
+        lang("ja", "ژاپنی", "Japanese", "ja", "ja", "کانجی و کانا", "Kanji + Kana", "ja-Hira", "هیراگانا", "Hiragana", "ja-Kana", "کاتاکانا", "Katakana");
+        lang("ko", "کره‌ای", "Korean", "ko");
+        lang("hi", "هندی", "Hindi", "hi-mr-ur");
+        lang("mr", "مراتی", "Marathi", "hi-mr-ur");
+        lang("bn", "بنگالی", "Bengali", "bn");
+        lang("id", "اندونزیایی", "Indonesian", "id-ms");
+        lang("ms", "مالایی", "Malay", "id-ms");
+        lang("vi", "ویتنامی", "Vietnamese", "vi");
+        lang("th", "تایلندی", "Thai", "th-lo");
+        lang("lo", "لائوسی", "Lao", "th-lo");
+        lang("km", "خمری", "Khmer", "en-km");
+        lang("my", "برمه‌ای", "Burmese", "my");
+        lang("te", "تلوگو", "Telugu", "ta-te-kn-ml");
+        lang("ta", "تامیلی", "Tamil", "ta-te-kn-ml");
+        lang("kn", "کانارا", "Kannada", "ta-te-kn-ml");
+        lang("ml", "مالایالم", "Malayalam", "ta-te-kn-ml");
+        lang("pa", "پنجابی", "Punjabi", "gu-bn-pa-si-or-as");
+        lang("si", "سینهالی", "Sinhala", "gu-bn-pa-si-or-as");
+        lang("gu", "گجراتی", "Gujarati", "gu-bn-pa-si-or-as");
+        lang("or", "اوریا", "Odia", "gu-bn-pa-si-or-as");
+        lang("as", "آسامی", "Assamese", "gu-bn-pa-si-or-as");
+        lang("am", "امهری", "Amharic", "am");
+        lang("he", "عبری", "Hebrew", "he");
+        lang("el", "یونانی", "Greek", "el");
+        lang("hy", "ارمنی", "Armenian", "ka-hy");
+        lang("ka", "گرجی", "Georgian", "ka-hy");
+        lang("uz", "ازبکی", "Uzbek", "uz", "uz-Latn", "لاتین", "Latin", "uz-Latin-Russian", "مخلوط", "Mixed", "uz-Cyrl", "سیریلیک", "Cyrillic");
+        lang("kk", "قزاقی", "Kazakh", "kk-ky");
+        lang("ky", "قرقیزی", "Kyrgyz", "kk-ky");
+        lang("tk", "ترکمنی", "Turkmen", "tk");
+        lang("tt", "تاتاری", "Tatar", "tt-ba");
+        lang("ba", "باشقیری", "Bashkir", "tt-ba");
+        lang("mn", "مغولی", "Mongolian", "mn");
+        lang("pl", "لهستانی", "Polish", "pl-cs-sk");
+        lang("cs", "چکی", "Czech", "pl-cs-sk");
+        lang("sk", "اسلواکی", "Slovak", "pl-cs-sk");
+        lang("ro", "رومانیایی", "Romanian", "ro-sq");
+        lang("sq", "آلبانیایی", "Albanian", "ro-sq");
+        lang("hu", "مجاری", "Hungarian", "hu-fi-et");
+        lang("fi", "فنلاندی", "Finnish", "hu-fi-et");
+        lang("et", "استونیایی", "Estonian", "hu-fi-et");
+        lang("nl", "هلندی", "Dutch", "nl-sv-no-da-is-af");
+        lang("sv", "سوئدی", "Swedish", "nl-sv-no-da-is-af");
+        lang("no", "نروژی", "Norwegian", "nl-sv-no-da-is-af", "no-Bokmål", "بوکمول", "Bokmål", "no-Nynorsk", "نینورسک", "Nynorsk");
+        lang("da", "دانمارکی", "Danish", "nl-sv-no-da-is-af");
+        lang("is", "ایسلندی", "Icelandic", "nl-sv-no-da-is-af");
+        lang("af", "آفریکانس", "Afrikaans", "nl-sv-no-da-is-af");
+        lang("sr", "صربی", "Serbian", "bg-sr-hr-bs-sl-mk", "sr", "سیریلیک", "Cyrillic", "sr_latn", "لاتین", "Latin");
+        lang("bg", "بلغاری", "Bulgarian", "bg-sr-hr-bs-sl-mk");
+        lang("hr", "کرواتی", "Croatian", "bg-sr-hr-bs-sl-mk");
+        lang("bs", "بوسنیایی", "Bosnian", "bg-sr-hr-bs-sl-mk");
+        lang("sl", "اسلوونیایی", "Slovenian", "bg-sr-hr-bs-sl-mk");
+        lang("mk", "مقدونی", "Macedonian", "bg-sr-hr-bs-sl-mk");
+        lang("be", "بلاروسی", "Belarusian", "be");
+        lang("lt", "لیتوانیایی", "Lithuanian", "lt-lv");
+        lang("lv", "لتونیایی", "Latvian", "lt-lv");
+    }
+
+    static String base(String code) {
+        return code == null ? "" : code.split("[-_]")[0].toLowerCase(java.util.Locale.US);
+    }
+
+    public static Language language(String code) {
+        String b = base(code);
+        if (b.equals("fa")) return new Language("fa", "فارسی", "Persian", "fa", new String[0][]);
+        for (Language l : LANGUAGES) if (l.base.equals(b)) return l;
+        return null;
+    }
+
+    /** The chosen script / dialect for a language with variants (its first variant until one is picked). */
+    public static String variant(Context c, Language l) {
+        if (l == null || l.variants.length == 0) return l == null ? null : l.base;
+        String v = PreferenceManager.getDefaultSharedPreferences(c).getString("km_asr_v_" + l.base, l.variants[0][0]);
+        for (String[] x : l.variants) if (x[0].equals(v)) return v;
+        return l.variants[0][0];
+    }
+
+    public static void setVariant(Context c, Language l, String code) {
+        PreferenceManager.getDefaultSharedPreferences(c).edit().putString("km_asr_v_" + l.base, code).apply();
+    }
+
+    public static String variantName(String code) {
+        Language l = language(code);
+        if (l != null) for (String[] x : l.variants) if (x[0].equals(code)) return Lang.en() ? x[2] : x[1];
+        return "";
+    }
+
+    /** The code {@code lang} (a base like "ku" or an exact code) has inside model {@code m}, or null when m can't hear it. */
+    public static String resolve(Context c, Model m, String lang) {
+        if (m == null || lang == null) return null;
+        List<String> ls = java.util.Arrays.asList(m.langList());
+        if (ls.contains(lang)) return lang;
+        String b = base(lang);
+        String v = variant(c, language(b));
+        if (v != null && ls.contains(v)) return v;
+        for (String x : ls) if (base(x).equals(b)) return x;
+        return null;
     }
 
     private static final Map<String, String[]> NAMES = new HashMap<String, String[]>();
@@ -150,7 +298,9 @@ public final class AsrModels {
     /** "fa" -> «فارسی» / "Persian"; unknown codes stay as they are. */
     public static String langName(String code) {
         if (code == null) return "";
-        String base = code.split("[-_]")[0].toLowerCase(java.util.Locale.US);
+        String base = base(code);
+        Language l = language(base);
+        if (l != null) return l.title();
         String[] n = NAMES.get(base);
         return n == null ? code : (Lang.en() ? n[1] : n[0]);
     }
@@ -230,16 +380,38 @@ public final class AsrModels {
 
     /** Languages the installed models cover (base codes), in model order. */
     public static List<String> installedLangs(Context c) {
-        LinkedHashSet<String> s = new LinkedHashSet<String>();
-        for (Model m : installedModels(c)) for (String l : m.langList()) s.add(l);
-        return new ArrayList<String>(s);
+        // one entry per language, in the chosen script / dialect ("ku-Sorani", not both Kurdish models' codes)
+        LinkedHashSet<String> bases = new LinkedHashSet<String>();
+        for (Model m : installedModels(c)) for (String l : m.langList()) bases.add(base(l));
+        List<String> out = new ArrayList<String>();
+        for (String b : bases) {
+            String v = null;
+            for (Model m : installedModels(c)) {
+                v = resolve(c, m, b);
+                if (v != null) break;
+            }
+            out.add(v == null ? b : v);
+        }
+        return out;
+    }
+
+    /** Base codes of the installed languages (for language identification). */
+    public static List<String> installedBases(Context c) {
+        LinkedHashSet<String> bases = new LinkedHashSet<String>();
+        for (Model m : installedModels(c)) for (String l : m.langList()) bases.add(base(l));
+        return new ArrayList<String>(bases);
     }
 
     /** The installed model that should hear {@code lang}: the default one when it knows it, else the first that does. */
     public static Model modelFor(Context c, String lang) {
         Model d = defaultModel(c);
-        if (d != null && d.langs.contains(lang)) return d;
-        for (Model m : installedModels(c)) for (String l : m.langList()) if (l.equals(lang)) return m;
+        if (d != null && resolve(c, d, lang) != null) return d;
+        Language l = language(lang);
+        if (l != null) {
+            Model own = find(c, l.model);
+            if (own != null && installed(c, own.id)) return own;
+        }
+        for (Model m : installedModels(c)) if (resolve(c, m, lang) != null) return m;
         return d;
     }
 

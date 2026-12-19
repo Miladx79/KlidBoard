@@ -15,6 +15,13 @@
             </intent-filter>
             <meta-data android:name="android.view.im" android:resource="@xml/method"/>
         </service>
+        <service android:exported="true" android:label="کلیدبورد نو" android:icon="@drawable/icon" android:name="com.milad.klidboard.modern.NxIme" android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod"/>
+            </intent-filter>
+            <meta-data android:name="android.view.im" android:resource="@xml/nx_method"/>
+        </service>
+        <activity android:exported="true" android:name="com.milad.klidboard.modern.NxActivity" android:label="کلیدبورد نو" android:windowSoftInputMode="adjustResize"/>
         <activity android:exported="true" android:name="com.milad.klidboard.activities.LMain" android:theme="@style/KlidTheme.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

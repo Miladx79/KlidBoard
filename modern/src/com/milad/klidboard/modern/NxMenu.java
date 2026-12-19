@@ -1,0 +1,125 @@
+package com.milad.klidboard.modern;
+
+import android.content.Context;
+import android.view.Gravity;
+import android.view.HapticFeedbackConstants;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+
+/**
+ * 3.20 – the tools page of Klid Board's own keyboard: a grid of round tiles over the keys (clipboard, emoji,
+ * quick info, voice, translate, saved texts, edit actions, Google search, look, settings).
+ */
+public final class NxMenu extends LinearLayout {
+    static final String TAG = "nx_menu";
+
+    static final String[][] ITEMS = {
+            {"clip", "km_nx_clip", "کلیپ‌بورد"},
+            {"emoji", "km_nx_emoji", "ایموجی"},
+            {"info", "km_nx_person", "اطلاعات سریع"},
+            {"voice", "km_nx_mic", "تایپ صوتی"},
+            {"tr", "km_nx_tr", "ترجمه"},
+            {"saved", "km_nx_saved", "متن‌های آماده"},
+            {"selall", "km_nx_selall", "انتخاب همه"},
+            {"copy", "km_nx_copy", "کپی"},
+            {"cut", "km_nx_cut", "برش"},
+            {"paste", "km_nx_clip", "چسباندن"},
+            {"undo", "km_nx_undo", "واگرد"},
+            {"search", "km_nx_search", "جستجو در گوگل"},
+            {"look", "km_nx_palette", "ظاهر کیبورد"},
+            {"settings", "km_nx_gear", "تنظیمات"},
+    };
+
+    static boolean toggle(NxIme ims, FrameLayout frame) {
+        View old = frame.findViewWithTag(TAG);
+        if (old != null) {
+            frame.removeView(old);
+            return false;
+        }
+        Modern.closePanels("menu");
+        NxMenu m = new NxMenu(ims);
+        m.setTag(TAG);
+        frame.addView(m, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        Lang.apply(m);
+        return true;
+    }
+
+    static void closeIfOpen(FrameLayout frame) {
+        View old = frame == null ? null : frame.findViewWithTag(TAG);
+        if (old != null) frame.removeView(old);
+    }
+
+    private NxMenu(final NxIme ims) {
+        super(ims);
+        setOrientation(VERTICAL);
+        NxLook.Theme t = ims.theme();
+        Palette pal = Palette.ofNx(t);
+        setBackgroundColor(pal.surface | 0xFF000000);
+        setClickable(true);
+        ScrollView sv = new ScrollView(ims);
+        sv.setVerticalScrollBarEnabled(false);
+        LinearLayout grid = new LinearLayout(ims);
+        grid.setOrientation(VERTICAL);
+        grid.setPadding(dp(8), dp(8), dp(8), dp(8));
+        sv.addView(grid);
+        addView(sv, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        int cols = 4;
+        LinearLayout row = null;
+        for (int i = 0; i < ITEMS.length; i++) {
+            if (i % cols == 0) {
+                row = new LinearLayout(ims);
+                grid.addView(row, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            }
+            final String[] it = ITEMS[i];
+            LinearLayout cell = new LinearLayout(ims);
+            cell.setOrientation(VERTICAL);
+            cell.setGravity(Gravity.CENTER_HORIZONTAL);
+            cell.setPadding(0, dp(8), 0, dp(8));
+            cell.setTag("nx_menu:" + it[0]);
+            ImageView iv = new ImageView(ims);
+            iv.setImageDrawable(Ui.tinted(ims, it[1], pal.onPrimaryContainer));
+            iv.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+            iv.setPadding(dp(13), dp(13), dp(13), dp(13));
+            iv.setBackground(Ui.round(pal.primaryContainer, dp(20)));
+            cell.addView(iv, new LayoutParams(dp(54), dp(54)));
+            TextView tv = Ui.text(ims, Lang.t(it[2]), 12f, pal.onSurface, false);
+            tv.setGravity(Gravity.CENTER);
+            tv.setMaxLines(2);
+            tv.setPadding(dp(2), dp(6), dp(2), 0);
+            cell.addView(tv, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            cell.setBackground(Ui.ripple(null, pal.ripple));
+            cell.setOnClickListener(new OnClickListener() {
+                @Override public void onClick(View v) {
+                    v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                    ViewGroup p = (ViewGroup) getParent();
+                    if (p != null) p.removeView(NxMenu.this);
+                    ims.menuAction(it[0]);
+                }
+            });
+            row.addView(cell, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        }
+        if (ITEMS.length % cols != 0) for (int k = ITEMS.length % cols; k < cols; k++) row.addView(new View(ims), new LayoutParams(0, 1, 1f));
+        // back to the keys
+        TextView back = Ui.text(ims, Lang.t("برگشت به کیبورد"), 14f, pal.primaryText, true);
+        back.setGravity(Gravity.CENTER);
+        back.setTag("nx_menu:back");
+        back.setPadding(0, dp(10), 0, dp(10));
+        back.setBackground(Ui.ripple(null, pal.ripple));
+        back.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                ViewGroup p = (ViewGroup) getParent();
+                if (p != null) p.removeView(NxMenu.this);
+            }
+        });
+        addView(back, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    int dp(float v) {
+        return Ui.dp(getContext(), v);
+    }
+}

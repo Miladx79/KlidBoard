@@ -221,6 +221,26 @@ final class TestHook {
             // asrfile:<raw s16le 16 kHz path>[|lang]
             String[] a = w.substring(8).split("\\|");
             AsrEngine.get(c).testFile(a[0], a.length > 1 ? a[1] : null);
+        } else if (w.startsWith("nx:")) {
+            if (NxIme.sInst != null) NxIme.sInst.test(w.substring(3));
+            android.util.Log.i("KBTEST", "nx " + w.substring(3) + " ime=" + (NxIme.sInst != null));
+        } else if ("nxstate".equals(w)) {
+            android.util.Log.i("KBTEST", "nxstate " + (NxIme.sInst == null ? "no-ime" : NxIme.sInst.state()));
+        } else if (w.startsWith("nxlook:")) {
+            String[] a = w.substring(7).split("\\|");
+            android.content.SharedPreferences.Editor e = PreferenceManager.getDefaultSharedPreferences(c).edit();
+            if (a.length > 0 && !a[0].isEmpty()) e.putString("nx_theme", a[0]);
+            if (a.length > 1 && !a[1].isEmpty()) e.putString("nx_style", a[1]);
+            e.commit();
+            if (NxIme.sInst != null) NxIme.sInst.applyLook();
+            android.util.Log.i("KBTEST", "nxlook " + w.substring(7));
+        } else if (w.startsWith("nxpref:")) {
+            String[] kv = w.substring(7).split("=", 2);
+            android.content.SharedPreferences.Editor e = PreferenceManager.getDefaultSharedPreferences(c).edit();
+            if (kv[1].equals("true") || kv[1].equals("false")) e.putBoolean(kv[0], Boolean.parseBoolean(kv[1]));
+            else e.putInt(kv[0], Integer.parseInt(kv[1]));
+            e.commit();
+            if (NxIme.sInst != null) NxIme.sInst.applyLook();
         } else if (w.startsWith("asrdl:")) {
             final String id = w.substring(6);
             AsrModels.addListener(new AsrModels.Listener() {

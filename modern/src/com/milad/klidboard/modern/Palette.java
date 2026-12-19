@@ -90,7 +90,16 @@ public final class Palette {
             if (f != null && f.getChildCount() > 0) kb = f.getChildAt(0);
         } catch (Throwable ignored) {
         }
+        if (kb instanceof NxKeyboardView) return ofNx(((NxKeyboardView) kb).theme());
         return of(c, kb);
+    }
+
+    /** 3.20: panels opened on Klid Board's own keyboard take its theme's colours. */
+    public static Palette ofNx(NxLook.Theme t) {
+        int bg = t.bg2 != 0 ? Contrast.mix(t.bg | 0xFF000000, t.bg2 | 0xFF000000, 0.5f) : t.bg;
+        Palette p = new Palette(8, bg, false, t.text, t.accent);
+        sLast = p;
+        return p;
     }
 
     public static Palette last() {

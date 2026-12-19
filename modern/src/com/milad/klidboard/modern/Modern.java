@@ -448,6 +448,7 @@ public final class Modern {
         try { if (!"voice".equals(keep)) VoicePanel.closeIfOpen(); } catch (Throwable ignored) {}
         try { if (!"tr".equals(keep)) TranslateBar.close(); } catch (Throwable ignored) {}
         try { if (!"es".equals(keep)) EmojiSearch.close(); } catch (Throwable ignored) {}
+        try { if (!"menu".equals(keep)) NxMenu.closeIfOpen(sKbFrame == null ? null : sKbFrame.get()); } catch (Throwable ignored) {}
         try {
             android.widget.FrameLayout f = sKbFrame == null ? null : sKbFrame.get();
             if (f != null) {
@@ -628,6 +629,12 @@ public final class Modern {
     }
 
     static WeakReference<FrameLayout> sKbFrame;
+
+    /** 3.20: Klid Board's own keyboard registers its frame and service so every panel opens on it. */
+    static void bindNx(InputMethodService ims, FrameLayout frame) {
+        sIms = new WeakReference<InputMethodService>(ims);
+        sKbFrame = new WeakReference<FrameLayout>(frame);
+    }
     private static WeakReference<InputMethodService> sIms = new WeakReference<InputMethodService>(null);
 
     static InputMethodService ims() {

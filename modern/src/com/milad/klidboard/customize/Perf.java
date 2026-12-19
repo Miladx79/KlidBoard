@@ -131,6 +131,34 @@ public class Perf extends Activity {
             root.addView(sp, new LinearLayout.LayoutParams(1, dp(14)));
         }
 
+        // 3.20: Klid Board's own keyboard, written from scratch – the big card on top
+        {
+            LinearLayout nx = new LinearLayout(this);
+            nx.setTag("km_nx_card");
+            nx.setOrientation(LinearLayout.VERTICAL);
+            nx.setPadding(dp(20), dp(18), dp(20), dp(18));
+            android.graphics.drawable.GradientDrawable ng = new android.graphics.drawable.GradientDrawable(
+                    android.graphics.drawable.GradientDrawable.Orientation.TL_BR, new int[]{0xFF1B2A6B, 0xFF2E4AA8, 0xFF14A39A});
+            ng.setCornerRadius(dp(28));
+            nx.setBackground(Ui.ripple(ng, 0x33FFFFFF));
+            TextView nt = Ui.text(this, Lang.t("✨ کلیدبورد نو"), 21, 0xFFFFFFFF, true);
+            TextView ns = Ui.text(this, Lang.t("کیبورد خودمون، از صفر: ۱۰ شکل دکمه، ۱۵ تم، پیشنهاد کلمه و حرکت‌های هوشمند"), 13.5f, 0xE6FFFFFF, false);
+            ns.setPadding(0, dp(6), 0, 0);
+            boolean faUi = !Lang.en(this);
+            nt.setGravity(faUi ? Gravity.RIGHT : Gravity.LEFT);
+            ns.setGravity(faUi ? Gravity.RIGHT : Gravity.LEFT);
+            nx.addView(nt, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            nx.addView(ns, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            nx.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    go(new Intent(Perf.this, com.milad.klidboard.modern.NxActivity.class));
+                }
+            });
+            pressScale(nx);
+            root.addView(nx, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            root.addView(new View(this), new LinearLayout.LayoutParams(1, dp(14)));
+        }
+
         // search
         final LinearLayout results = new LinearLayout(this);
         results.setOrientation(LinearLayout.VERTICAL);
