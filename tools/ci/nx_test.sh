@@ -86,15 +86,15 @@ tb voiceclose 1
 
 # every theme and every key style
 for th in midnight daylight amoled lapis firouzeh saffron graphite rose mint ocean sunset aurora neon paper you; do
-  tb "nxlook:$th|" 2; shot nx_th_$th
+  tb "nxlook:$th," 2; shot nx_th_$th
 done
-tb "nxlook:midnight|" 1
+tb "nxlook:midnight," 1
 for s in soft pill bubble crisp island outline neumorph borderless underline glass; do
-  tb "nxlook:|$s" 2; shot nx_st_$s
+  tb "nxlook:,$s" 2; shot nx_st_$s
 done
-tb "nxlook:daylight|neumorph" 2; shot nx_combo_day_neu
-tb "nxlook:lapis|island" 2; shot nx_combo_lapis_island
-tb "nxlook:midnight|soft" 1
+tb "nxlook:daylight,neumorph" 2; shot nx_combo_day_neu
+tb "nxlook:lapis,island" 2; shot nx_combo_lapis_island
+tb "nxlook:midnight,soft" 1
 # number row off + hints off
 tb nxpref:nx_numrow=false 2; shot nx_numrow_off
 tb nxpref:nx_numrow=true 1

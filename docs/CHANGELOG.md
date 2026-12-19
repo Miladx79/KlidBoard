@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.20.0
+- **«کلیدبورد نو» – Klid Board's own keyboard, written from scratch.** A second keyboard in the app (pick it in the phone's keyboard list), with none of the old Klid Board 2 code: its own key drawing, touch handling, layouts and settings (Settings › the big «✨ کلیدبورد نو» card).
+  - 10 key styles drawn live: soft rounded, pill, bubble (floating shadow), crisp, island 3D, outline, neumorphic, borderless, underline, glass.
+  - 15 colour themes + auto day/night: Midnight, Daylight, AMOLED, Lapis, Turquoise, Saffron, Graphite, Rose, Mint, Ocean, Sunset, Aurora, Neon, Paper, Material You – plus a **custom theme**: your own colours and a **photo background** from the gallery (dimming and key-opacity sliders).
+  - Sliders for key height, label size, corner roundness, key spacing and bottom padding; number row, corner symbols, key preview, bold labels, Persian digits, long-press delay.
+  - Persian (standard layout + harakat page), English QWERTY with accents, two symbol pages each, number and phone pads; email / web fields get @, / and .com.
+  - **Word suggestions** in Persian and English (built-in frequency lists + the words you type, learned on the phone only; never in passwords or incognito), emoji suggestions for the word you type, a paste chip for what you just copied.
+  - Gestures: slide on space to move the cursor, slide left from ⌫ to delete whole words, slide up on a key for its corner symbol, long-press strips with slide-to-pick, double-tap ⇧ for caps lock, double space for a period, hold ↵ for saved texts, hold 🌐 / space to switch keyboards.
+  - Top strip with voice typing, translate, quick info, clipboard, emoji, tools (choose which buttons); tools page (edit actions, Google search, look, settings); **text editing page** (cursor pad with select, line start/end, copy / cut / paste); **one-handed mode** (left / right, adjustable width).
+  - All the app's panels work on it and take its colours.
+- **Speech languages like Telegram:** every language tinyasr knows gets its own row (75 languages and variants), with a search box; scripts / dialects (Arabic dialects, Kurdish Sorani/Kurmanji, Serbian Cyrillic/Latin, Uzbek, Chinese, Japanese, Norwegian) are chosen from a small menu. Languages sharing a model download together.
+- Key sounds list: picking a sound no longer jumps back to the top of the list.
+- Clipboard: bigger cards with larger text.
+
 ## 3.19.0
 - **Offline speech to text, like Telegram** – Klid Board's own engine (tinyasr, the one Telegram uses) runs on the phone: no internet, nothing leaves the device.
 - Voice page: live text while you speak, punctuation and sentence ends from the model, a second full-accuracy pass per sentence, voice commands as before; «خودکار» picks between your downloaded languages (tinylid) and replays the speech in the right one.

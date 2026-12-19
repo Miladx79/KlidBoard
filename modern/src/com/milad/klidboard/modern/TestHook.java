@@ -227,7 +227,7 @@ final class TestHook {
         } else if ("nxstate".equals(w)) {
             android.util.Log.i("KBTEST", "nxstate " + (NxIme.sInst == null ? "no-ime" : NxIme.sInst.state()));
         } else if (w.startsWith("nxlook:")) {
-            String[] a = w.substring(7).split("\\|");
+            String[] a = w.substring(7).split("[|,]", -1);
             android.content.SharedPreferences.Editor e = PreferenceManager.getDefaultSharedPreferences(c).edit();
             if (a.length > 0 && !a[0].isEmpty()) e.putString("nx_theme", a[0]);
             if (a.length > 1 && !a[1].isEmpty()) e.putString("nx_style", a[1]);

@@ -456,6 +456,12 @@ public final class NxIme extends InputMethodService implements NxKeyboardView.Li
             sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL);
             return;
         }
+        // a half-space is its own character for the user (the break iterator glues it to the letter before)
+        char last = b.charAt(b.length() - 1);
+        if (last == '\u200C' || last == '\u200F' || last == '\u200E') {
+            ic.deleteSurroundingText(1, 0);
+            return;
+        }
         // one whole character: an emoji with skin tone / ZWJ family, a surrogate pair, or one letter
         BreakIterator it = BreakIterator.getCharacterInstance();
         it.setText(b);

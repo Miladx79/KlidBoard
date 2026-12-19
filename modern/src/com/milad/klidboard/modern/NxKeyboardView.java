@@ -442,7 +442,7 @@ public final class NxKeyboardView extends View {
             c.drawText(ellipsize(label, box.width() - dp(16)), cx, cy - (text.descent() + text.ascent()) / 2f, text);
             return;
         }
-        boolean wordy = label.length() > 2 || k.func;
+        boolean wordy = label.length() > 2 || k.func || label.equals("\uFDFC");
         float size;
         if (k.code == NxLayout.ZWNJ) size = Math.min(box.height() * 0.24f, dp(11));
         else if (wordy) size = Math.min(box.height() * 0.30f, dp(15));
@@ -668,7 +668,7 @@ public final class NxKeyboardView extends View {
                 p.x0 = x;
             }
             if (p.delSlide) {
-                int words = Math.max(0, (int) ((p.x0 - x) / dp(26)) + 1);
+                int words = Math.max(0, (int) ((p.x0 - x) / dp(34)) + 1);
                 if (x > p.x0 + dp(10)) words = 0;
                 if (words != p.delWords && listener != null) {
                     p.delWords = words;
@@ -735,8 +735,8 @@ public final class NxKeyboardView extends View {
         private NxLook.Theme th;
         private float kx, ky; // key position in overlay coordinates
         private final List<String> more = new ArrayList<String>();
-        private int sel = -1;
-        private float mLeft, mTop, mCell, mH;
+        private int sel = -1, sel0;
+        private float mLeft, mTop, mCell, mH, openX;
 
         public Overlay(Context c) {
             super(c);
@@ -749,6 +749,11 @@ public final class NxKeyboardView extends View {
 
         int dp(float v) {
             return Ui.dp(getContext(), v);
+        }
+
+        /** Takes no room of its own: the input view's height comes from the strip and the keys only. */
+        @Override protected void onMeasure(int w, int hh) {
+            setMeasuredDimension(MeasureSpec.getSize(w), MeasureSpec.getMode(hh) == MeasureSpec.EXACTLY ? MeasureSpec.getSize(hh) : 0);
         }
 
         private void pos(NxKeyboardView v, NxLayout.Key k) {
@@ -794,13 +799,15 @@ public final class NxKeyboardView extends View {
             mTop = ky - mH - dp(6);
             if (mTop < 0) mTop = 0;
             sel = more.size() > 1 && k.code == 0 ? 1 : 0;
+            sel0 = sel;
+            openX = fingerX;
             invalidate();
         }
 
         void trackMore(float fingerX) {
             if (moreKey == null) return;
             // fingerX is in keyboard coordinates; the strip is in ours (same x origin for a full-width keyboard)
-            int i = (int) Math.floor((fingerX - mLeft) / mCell);
+            int i = sel0 + Math.round((fingerX - openX) / mCell);
             if (i < 0) i = 0;
             if (i >= more.size()) i = more.size() - 1;
             if (i != sel) {
