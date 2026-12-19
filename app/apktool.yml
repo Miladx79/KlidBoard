@@ -13,7 +13,7 @@ packageInfo:
   renameManifestPackage: null
 versionInfo:
   versionCode: 156
-  versionName: 3.19.0-asr
+  versionName: 3.19.0
 resourcesAreCompressed: false
 sharedLibrary: false
 sparseResources: false
