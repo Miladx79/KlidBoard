@@ -459,11 +459,12 @@ public final class NxKeyboardView extends View {
         }
         c.drawText(ellipsize(label, box.width() - dp(4)), cx, yy, text);
         if (showHint) {
-            hintP.setTextSize(Math.min(box.height() * 0.22f, dp(11)) * pct);
+            hintP.setTextSize(Math.min(Math.min(box.height() * 0.21f, box.width() * 0.30f), dp(11)) * pct);
             hintP.setColor(NxLook.argb(0x9A, color));
             boolean right = page == null || !page.rtl;
-            float hx = right ? box.right - dp(7) : box.left + dp(7);
-            c.drawText(k.hint, hx, box.top + dp(4) - hintP.ascent(), hintP);
+            float hw = hintP.measureText(k.hint) / 2f + dp(3);
+            float hx = right ? box.right - hw : box.left + hw;
+            c.drawText(k.hint, hx, box.top + dp(2.5f) - hintP.ascent(), hintP);
         }
     }
 

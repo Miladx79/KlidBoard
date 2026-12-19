@@ -54,6 +54,7 @@ public final class NxIme extends InputMethodService implements NxKeyboardView.Li
     private int lastSpaceAt = -100;
     private String selBefore = "";
     private int delStart = -1, delEnd = -1;
+    private String delBefore;
 
     @Override public void onCreate() {
         super.onCreate();
@@ -175,6 +176,10 @@ public final class NxIme extends InputMethodService implements NxKeyboardView.Li
 
     private void setPage(String k) {
         kind = k;
+        if (!k.endsWith("_shift")) {
+            shift = false;
+            caps = false;
+        }
         if (kb == null) return;
         kb.setPage(NxLayout.build(this, k, field));
         kb.setShift(shift, caps);
@@ -632,6 +637,7 @@ public final class NxIme extends InputMethodService implements NxKeyboardView.Li
         if (delEnd < 0) {
             if (et == null) return;
             delEnd = et.startOffset + Math.max(et.selectionStart, et.selectionEnd);
+            delBefore = textBefore(400); // read once: while we select, "before the cursor" moves with the selection
         }
         if (done) {
             if (words > 0 && delStart >= 0) {
@@ -639,6 +645,7 @@ public final class NxIme extends InputMethodService implements NxKeyboardView.Li
                 ic.commitText("", 1);
             } else ic.setSelection(delEnd, delEnd);
             delStart = delEnd = -1;
+            delBefore = null;
             afterEdit();
             return;
         }
@@ -647,16 +654,13 @@ public final class NxIme extends InputMethodService implements NxKeyboardView.Li
             delStart = -1;
             return;
         }
-        String b = textBefore(400);
+        String b = delBefore == null ? "" : delBefore;
         int i = b.length();
         for (int k = 0; k < words && i > 0; k++) {
             while (i > 0 && !wordChar(b.charAt(i - 1))) i--;
             while (i > 0 && wordChar(b.charAt(i - 1))) i--;
         }
-        // the text before the cursor is measured from the caret the slide started at
-        int caret = et == null ? delEnd : et.startOffset + Math.min(et.selectionStart, et.selectionEnd);
-        int before = b.length();
-        int absStart = caret - (before - i);
+        int absStart = delEnd - (b.length() - i);
         if (absStart < 0) absStart = 0;
         delStart = Math.min(absStart, delEnd);
         ic.setSelection(delStart, delEnd);
