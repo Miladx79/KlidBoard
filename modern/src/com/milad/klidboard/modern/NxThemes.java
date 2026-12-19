@@ -57,22 +57,10 @@ public class NxThemes extends Activity {
         tabScroll.addView(tabs);
         outer.addView(tabScroll, outer.indexOfChild(sv), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        // live preview of the current look
-        FrameLayout heroBox = new FrameLayout(this);
-        hero = new NxKeyboardView(this);
-        hero.setPreviewOnly(true, 40);
-        hero.setPage(NxLayout.build(this, "fa", null));
-        hero.setSpaceLabel("فارسی");
-        heroBox.addView(hero, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        GradientDrawable clip = new GradientDrawable();
-        clip.setCornerRadius(dp(20));
-        clip.setColor(0xFF000000);
-        heroBox.setBackground(clip);
-        heroBox.setClipToOutline(true);
-        LinearLayout.LayoutParams hl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        hl.setMargins(dp(2), dp(4), dp(2), dp(10));
-        col.addView(heroBox, hl);
-
+        grid = new LinearLayout(this);
+        grid.setOrientation(LinearLayout.VERTICAL);
+        grid.setTag("nx_grid");
+        col.addView(grid, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout opt = Ios.section(col, null, null);
         Ios.row(opt, "km_s_format_paint", Ios.TEAL, Lang.t("شکل دکمه‌ی خود تم هم بیاد"),
                 Lang.t("هر تم با یه شکل دکمه طراحی شده؛ خاموشش کنی شکل فعلی‌ت می‌مونه."),
@@ -83,10 +71,6 @@ public class NxThemes extends Activity {
                     }
                 }), null);
 
-        grid = new LinearLayout(this);
-        grid.setOrientation(LinearLayout.VERTICAL);
-        grid.setTag("nx_grid");
-        col.addView(grid, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         fillTabs();
         fillGrid();
     }
@@ -127,9 +111,6 @@ public class NxThemes extends Activity {
 
     private void fillGrid() {
         grid.removeAllViews();
-        hero.reload();
-        hero.setPreviewOnly(true, 40);
-        hero.setPage(NxLayout.build(this, "fa", null));
         List<NxLook.Theme> list = new ArrayList<NxLook.Theme>(NxLook.inCat(this, cat));
         if (cat.equals("popular")) list.add(0, NxLook.theme(this, "auto"));
         String cur = sp.getString("nx_theme", "midnight");

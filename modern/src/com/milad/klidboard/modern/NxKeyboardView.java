@@ -111,10 +111,15 @@ public final class NxKeyboardView extends View {
         invalidate();
     }
 
+    private float fontScale = 1f;
+
     private void applyFont() {
-        android.graphics.Typeface f = NxLook.keyFont(getContext(), theme);
+        String name = NxLook.keyFontName(getContext(), theme);
+        android.graphics.Typeface f = NxLook.font(getContext(), name);
         text.setTypeface(NxLook.boldLabels(getContext()) ? android.graphics.Typeface.create(f, android.graphics.Typeface.BOLD) : f);
+        text.setFakeBoldText(NxLook.fontThin(name));
         hintP.setTypeface(f);
+        fontScale = NxLook.fontScale(name);
     }
 
     public NxLook.Theme theme() {
@@ -482,7 +487,7 @@ public final class NxKeyboardView extends View {
         else if (wordy) size = Math.min(box.height() * 0.30f, dp(15));
         else size = Math.min(box.height() * 0.46f, dp(23));
         // never wider than the key: 12 Persian keys on a narrow phone
-        size = Math.min(size * pct, box.width() * (wordy ? 0.42f : 0.66f));
+        size = Math.min(size * pct * fontScale, box.width() * (wordy ? 0.42f : 0.66f) * Math.min(fontScale, 1.2f));
         text.setTextSize(size);
         text.setColor(color);
         boolean showHint = k.hint != null && NxLook.hints(getContext()) && !preview || (k.hint != null && preview);

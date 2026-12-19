@@ -33,7 +33,9 @@ public final class NxLook {
             this.key = key;
             this.func = func;
             this.text = text;
-            this.funcText = funcText;
+            // a label must stay readable on its own key (e.g. light keys with dark function keys, like a piano)
+            int fBase = (func >>> 24) < 0x80 ? (bg | 0xFF000000) : (func | 0xFF000000);
+            this.funcText = Contrast.ratio(funcText | 0xFF000000, fBase) < 3.0 ? Contrast.best(fBase) : funcText;
             this.accent = accent;
             this.accentText = accentText;
             this.rainbow = stroke == 1;
@@ -43,7 +45,8 @@ public final class NxLook {
             this.funcDown = press(func, dark);
             this.hint = Contrast.alpha(text, 0x8C);
             this.bar = bg;
-            this.barIcon = Contrast.alpha(text, 0xD8);
+            int barBase = bg2 != 0 ? Contrast.mix(bg | 0xFF000000, bg2 | 0xFF000000, 0.3f) : bg | 0xFF000000;
+            this.barIcon = Contrast.alpha(Contrast.ratio(text | 0xFF000000, barBase) < 3.0 ? Contrast.best(barBase) : text, 0xD8);
         }
 
         public String title() {
@@ -442,6 +445,32 @@ public final class NxLook {
             FONTS.put(name, f);
         }
         return f;
+    }
+
+    /** Some fonts draw Persian much smaller than Vazirmatn; this brings them to the same visual size. */
+    public static float fontScale(String name) {
+        if (name == null) return 1f;
+        switch (name) {
+            case "koodak": case "roya": case "mehr": return 1.16f;
+            case "yekan": return 1.13f;
+            case "titr": return 1.1f;
+            case "naskh": return 1.06f;
+            case "nazanin": return 1.33f;
+            case "mitra": return 1.36f;
+            case "tabssom": return 1.4f;
+            default: return 1f;
+        }
+    }
+
+    /** Thin fonts get a stroke so they stay readable on coloured keys. */
+    public static boolean fontThin(String name) {
+        return "nazanin".equals(name) || "mitra".equals(name) || "roya".equals(name) || "tabssom".equals(name);
+    }
+
+    public static String keyFontName(Context c, Theme t) {
+        String pick = sp(c).getString("nx_font", "theme");
+        String n = pick.equals("theme") ? (t == null ? "" : t.font) : pick;
+        return n == null || n.isEmpty() ? "vazirmatn" : n;
     }
 
     /** The font the keys use: the user's choice, else the theme's own. */
