@@ -224,6 +224,9 @@ final class TestHook {
         } else if (w.startsWith("nx:")) {
             if (NxIme.sInst != null) NxIme.sInst.test(w.substring(3));
             android.util.Log.i("KBTEST", "nx " + w.substring(3) + " ime=" + (NxIme.sInst != null));
+        } else if (w.startsWith("nxthemes:")) {
+            c.startActivity(new Intent(c, NxThemes.class).putExtra("cat", w.substring(9)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP));
+            android.util.Log.i("KBTEST", "nxthemes " + w.substring(9));
         } else if ("nxstate".equals(w)) {
             android.util.Log.i("KBTEST", "nxstate " + (NxIme.sInst == null ? "no-ime" : NxIme.sInst.state()));
         } else if (w.startsWith("nxlook:")) {

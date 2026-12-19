@@ -55,6 +55,9 @@ public final class NxKeyboardView extends View {
     private boolean preview; // static preview (settings cards): no touch
     private boolean drawBg = true; // false inside the IME: the input view paints the background (gradient / photo)
     private android.graphics.drawable.Drawable previewPhoto;
+    private NxBack back;
+    private Shader rainbow;
+    private int rainbowW;
     private int rowH, padTop, padBottom, padSide;
     private float gap, radiusF;
     private boolean shiftOn, capsOn;
@@ -88,6 +91,9 @@ public final class NxKeyboardView extends View {
         text.setTypeface(NxLook.boldLabels(c) ? android.graphics.Typeface.create(NxLook.font(c), android.graphics.Typeface.BOLD) : NxLook.font(c));
         icons.clear();
         previewPhoto = null;
+        back = null;
+        rainbow = null;
+        applyFont();
         requestLayout();
         invalidate();
     }
@@ -99,7 +105,16 @@ public final class NxKeyboardView extends View {
         radiusF = Math.min(0.5f, s.round * NxLook.roundPct(getContext()) / 100f);
         icons.clear();
         previewPhoto = null;
+        back = null;
+        rainbow = null;
+        applyFont();
         invalidate();
+    }
+
+    private void applyFont() {
+        android.graphics.Typeface f = NxLook.keyFont(getContext(), theme);
+        text.setTypeface(NxLook.boldLabels(getContext()) ? android.graphics.Typeface.create(f, android.graphics.Typeface.BOLD) : f);
+        hintP.setTypeface(f);
     }
 
     public NxLook.Theme theme() {
@@ -243,6 +258,12 @@ public final class NxKeyboardView extends View {
     }
 
     private void drawBackground(Canvas c, int w, int hh) {
+        if (back == null) back = new NxBack(getContext(), theme);
+        back.setBounds(0, 0, w, hh);
+        back.draw(c);
+    }
+
+    private void drawBackgroundOld(Canvas c, int w, int hh) {
         if (theme.photo) {
             if (previewPhoto == null) previewPhoto = NxLook.photo(getContext());
             if (previewPhoto != null) {
@@ -367,7 +388,20 @@ public final class NxKeyboardView extends View {
             default:
                 fill.setColor(col);
                 c.drawRoundRect(r, rad, rad, fill);
-                if (theme.stroke != 0 && !enter) {
+                if (theme.rainbow && !enter) {
+                    // RGB gaming: a rainbow rim that runs across the whole keyboard
+                    if (rainbow == null || rainbowW != getWidth()) {
+                        rainbowW = getWidth();
+                        rainbow = new LinearGradient(0, 0, Math.max(1, getWidth()), getHeight(),
+                                new int[]{0xFFFF0055, 0xFFFFAA00, 0xFF00FF88, 0xFF00C8FF, 0xFF8A2BFF, 0xFFFF0055}, null, Shader.TileMode.CLAMP);
+                    }
+                    fill.setStyle(Paint.Style.STROKE);
+                    fill.setStrokeWidth(dp(1.4f));
+                    fill.setShader(rainbow);
+                    c.drawRoundRect(r, rad, rad, fill);
+                    fill.setShader(null);
+                    fill.setStyle(Paint.Style.FILL);
+                } else if (theme.stroke != 0 && !enter) {
                     fill.setStyle(Paint.Style.STROKE);
                     fill.setStrokeWidth(dp(1f));
                     fill.setColor(theme.stroke);

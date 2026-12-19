@@ -118,12 +118,7 @@ public final class NxIme extends InputMethodService implements NxKeyboardView.Li
         kb.setDrawBackground(false);
         bar.setTheme(t);
         oneHanded();
-        android.graphics.drawable.Drawable ph = t.photo ? NxLook.photo(this) : null;
-        if (ph != null) col.setBackground(ph);
-        else if (t.bg2 != 0) {
-            GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{t.bg | 0xFF000000, t.bg2 | 0xFF000000});
-            col.setBackground(g);
-        } else col.setBackgroundColor(t.bg | 0xFF000000);
+        col.setBackground(new NxBack(this, t));
         setPage(kind);
     }
 
@@ -333,6 +328,10 @@ public final class NxIme extends InputMethodService implements NxKeyboardView.Li
     }
 
     @Override public void onText(String s) {
+        if (NxLayout.EMOJI_MARK.equals(s)) {
+            onSpecial(NxLayout.EMOJI);
+            return;
+        }
         InputConnection ic = getCurrentInputConnection();
         if (ic == null) return;
         if (autoSpaced && sentencePunct(s)) {

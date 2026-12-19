@@ -121,25 +121,36 @@ public class NxActivity extends Activity {
         g.addView(hs);
         hs.post(scrollToSelected(hs, row));
 
-        // colour theme
+        // colour theme: the popular ones here, the full gallery (100+ themes in groups) one tap away
         g = Ios.section(col, Lang.t("رنگ و تم"), null);
+        Ios.row(g, "km_s_palette", Ios.PINK, Lang.t("گالری تم‌ها"),
+                Lang.t("بیش از ۱۰۰ تم در ۱۵ دسته: مدرن، کلاسیک، بیزینس، دخترونه، عروسکی، ایرانی، گیمینگ و…") + "  ·  " + NxLook.theme(this).title(), null,
+                new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        startActivity(new Intent(NxActivity.this, NxThemes.class));
+                    }
+                }).setTag("nx_gallery");
         hs = new HorizontalScrollView(this);
         hs.setHorizontalScrollBarEnabled(false);
         row = new LinearLayout(this);
         row.setPadding(dp(6), dp(6), dp(6), dp(10));
         hs.addView(row);
         String curTheme = sp.getString("nx_theme", "midnight");
-        NxLook.Style st = NxLook.style(this);
+        boolean useStyle = sp.getBoolean("nx_theme_style", true);
         List<String> ids = new ArrayList<String>();
         ids.add("auto");
-        for (NxLook.Theme t : NxLook.THEMES) ids.add(t.id);
-        ids.add("custom");
+        for (String id : NxLook.POPULAR) ids.add(id);
+        if (!ids.contains(curTheme)) ids.add(1, curTheme);
         for (final String id : ids) {
-            NxLook.Theme t = NxLook.theme(this, id);
+            final NxLook.Theme t = NxLook.theme(this, id);
             String title = id.equals("auto") ? Lang.t("خودکار (روز/شب)") : t.title();
+            NxLook.Style st = useStyle && t.style != null && !t.style.isEmpty() && !id.equals("auto") ? NxLook.style(t.style) : NxLook.style(this);
             View card = miniCard(t, st, title, id.equals(curTheme), "nx_theme:" + id, new Runnable() {
                 @Override public void run() {
-                    put("nx_theme", id);
+                    SharedPreferences.Editor e = sp.edit().putString("nx_theme", id).putBoolean("nx_dirty", true);
+                    if (sp.getBoolean("nx_theme_style", true) && t.style != null && !t.style.isEmpty() && !id.equals("auto")) e.putString("nx_style", t.style);
+                    e.apply();
+                    live();
                     build();
                 }
             });
@@ -148,6 +159,11 @@ public class NxActivity extends Activity {
         }
         g.addView(hs);
         hs.post(scrollToSelected(hs, row));
+        Ios.row(g, "km_s_format_size", Ios.INDIGO, Lang.t("فونت دکمه‌ها"), fontName(sp.getString("nx_font", "theme")), null, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                pickFont();
+            }
+        }).setTag("nx_font");
 
         // the user's own theme
         g = Ios.section(col, Lang.t("تم دلخواه"), Lang.t("هر رنگی رو عوض کنی، تم «دلخواه» انتخاب می‌شه. با عکس، دکمه‌ها نیمه‌شفاف می‌شن تا عکس دیده بشه."));
@@ -155,6 +171,24 @@ public class NxActivity extends Activity {
         colorRow(g, "رنگ دکمه‌ها", "nx_c_key", 0xFF343A4F);
         colorRow(g, "رنگ حروف", "nx_c_text", 0xFFFFFFFF);
         colorRow(g, "رنگ دکمه‌ی اصلی (↵)", "nx_c_accent", 0xFF14A39A);
+        colorRow(g, "رنگ دوم زمینه (گرادیان)", "nx_c_bg2", sp.getInt("nx_c_bg", 0xFF1E2230));
+        Ios.row(g, "km_s_gradient", Ios.PURPLE, Lang.t("طرح روی زمینه"), patternName(sp.getString("nx_c_pattern", "")), null, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                pickPattern();
+            }
+        }).setTag("nx_pattern");
+        if ("custom".equals(getIntent() == null ? null : getIntent().getStringExtra("scroll"))) {
+            final View target = (View) g.getParent() == null ? g : g;
+            col.post(new Runnable() {
+                @Override public void run() {
+                    View sv = (View) col.getParent();
+                    int y = 0;
+                    for (View v = target; v != null && v != col; v = (View) v.getParent()) y += v.getTop();
+                    if (sv instanceof android.widget.ScrollView) ((android.widget.ScrollView) sv).smoothScrollTo(0, Math.max(0, y - dp(60)));
+                }
+            });
+            getIntent().removeExtra("scroll");
+        }
         boolean hasPhoto = sp.getBoolean("nx_c_photo", false) && NxLook.photoFile(this).exists();
         Ios.row(g, "km_s_palette", Ios.PINK, Lang.t(hasPhoto ? "عوض کردن عکس پس‌زمینه" : "عکس پس‌زمینه از گالری"), null, null, new View.OnClickListener() {
             @Override public void onClick(View v) {
@@ -483,6 +517,70 @@ public class NxActivity extends Activity {
         } catch (Throwable t) {
             Toast.makeText(this, Lang.t("این عکس باز نشد"), Toast.LENGTH_SHORT).show();
         }
+    }
+
+    static final String[][] PATTERNS = {{"", "بدون طرح", "None"}, {"dots", "خال‌خالی", "Dots"}, {"hearts", "قلب", "Hearts"},
+            {"stars", "ستاره", "Stars"}, {"sparkles", "برق و درخشش", "Sparkles"}, {"blossoms", "شکوفه", "Blossoms"}, {"leaves", "برگ", "Leaves"},
+            {"snow", "برف", "Snow"}, {"clouds", "ابر", "Clouds"}, {"paws", "ردپای گربه", "Paws"}, {"bubbles", "حباب", "Bubbles"},
+            {"confetti", "کاغذرنگی", "Confetti"}, {"girih", "گره ایرانی (خاتم)", "Persian girih"}, {"honeycomb", "کندوی عسل", "Honeycomb"},
+            {"waves", "موج", "Waves"}, {"wood", "رگه‌ی چوب", "Wood grain"}, {"carbon", "فیبر کربن", "Carbon"}, {"brushed", "فلز براش‌خورده", "Brushed metal"},
+            {"grid", "شطرنجی", "Grid"}, {"stripes", "راه‌راه", "Stripes"}, {"stitch", "دوخت چرم", "Stitching"}};
+
+    private String patternName(String id) {
+        for (String[] f : PATTERNS) if (f[0].equals(id)) return Lang.en() ? f[2] : f[1];
+        return id;
+    }
+
+    private void pickPattern() {
+        String cur = sp.getString("nx_c_pattern", "");
+        String[] names = new String[PATTERNS.length];
+        int sel = 0;
+        for (int i = 0; i < PATTERNS.length; i++) {
+            names[i] = Lang.en() ? PATTERNS[i][2] : PATTERNS[i][1];
+            if (PATTERNS[i][0].equals(cur)) sel = i;
+        }
+        new android.app.AlertDialog.Builder(this).setTitle(Lang.t("طرح روی زمینه")).setSingleChoiceItems(names, sel, new android.content.DialogInterface.OnClickListener() {
+            @Override public void onClick(android.content.DialogInterface d, int w) {
+                sp.edit().putString("nx_c_pattern", PATTERNS[w][0]).putString("nx_theme", "custom").apply();
+                live();
+                d.dismiss();
+                build();
+            }
+        }).show();
+    }
+
+    private String fontName(String id) {
+        for (String[] f : NxLook.FONT_LIST) if (f[0].equals(id)) return Lang.en() ? f[2] : f[1];
+        return id;
+    }
+
+    private void pickFont() {
+        final String[][] fl = NxLook.FONT_LIST;
+        String cur = sp.getString("nx_font", "theme");
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(8), dp(4), dp(8), dp(4));
+        final android.app.AlertDialog[] dlg = new android.app.AlertDialog[1];
+        for (final String[] f : fl) {
+            TextView t = Ui.text(this, (f[0].equals(cur) ? "✓  " : "") + (Lang.en() ? f[2] : f[1]) + "   " + (f[0].equals("theme") ? "" : "سلام دنیا Abc"),
+                    18, f[0].equals(cur) ? Ios.accent(this) : Ios.fg(this), false);
+            if (!f[0].equals("theme")) t.setTypeface(NxLook.font(this, f[0]));
+            t.setPadding(dp(14), dp(12), dp(14), dp(12));
+            t.setTag("nx_fontpick:" + f[0]);
+            t.setBackground(Ui.ripple(Ui.round(0x00000000, dp(12)), Ui.alpha(Ios.accent(this), 0x33)));
+            t.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    put("nx_font", f[0]);
+                    if (dlg[0] != null) dlg[0].dismiss();
+                    build();
+                }
+            });
+            box.addView(t);
+        }
+        android.widget.ScrollView sv = new android.widget.ScrollView(this);
+        sv.addView(box);
+        dlg[0] = new android.app.AlertDialog.Builder(this).setTitle(Lang.t("فونت دکمه‌ها")).setView(sv).setNegativeButton(Lang.t("بستن"), null).create();
+        dlg[0].show();
     }
 
     private void put(String k, String v) {

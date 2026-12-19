@@ -97,6 +97,9 @@ public final class NxLayout {
         }
     }
 
+    /** The emoji face on the comma key: picking it opens the emoji panel instead of typing it. */
+    public static final String EMOJI_MARK = "😊";
+
     static final String FA_DIG = "۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹ ۰";
     static final String EN_DIG = "1 2 3 4 5 6 7 8 9 0";
 
@@ -116,10 +119,11 @@ public final class NxLayout {
             }
             List<Key> r1, r2, r3;
             if (kind.equals("fa")) {
-                r1 = row("ض ص ث ق ف غ ع ه خ ح ج چ");
+                // 3.21: Gboard's Persian rows – 11 / 11 / 10 + ⌫, bigger keys, no shift (harakat: hold the half-space key)
+                r1 = row("ض ص ث ق ف غ ع ه خ ح ج");
                 r2 = row("ش س ی ب ل ا ت ن م ک گ");
-                r3 = row("ظ ط ژ ز ر ذ د پ و");
-                if (!numRow && hints) hints(r1, (faDig ? FA_DIG : EN_DIG) + " _ _");
+                r3 = row("ظ ط ژ ز ر ذ د پ و چ");
+                if (!numRow && hints) hints(r1, (faDig ? FA_DIG : EN_DIG) + " _");
                 alt(r1, "ه", "ۀ", "ة", "هٔ");
                 alt(r1, "ح", "ح");
                 alt(r2, "ی", "ئ", "ي", "ى");
@@ -138,11 +142,16 @@ public final class NxLayout {
             }
             p.rows.add(r1);
             p.rows.add(r2);
-            p.centered.add(p.rows.size() - 1);
             List<Key> r3f = new ArrayList<Key>();
-            r3f.add(sp("⇧", SHIFT, 1.5f));
-            r3f.addAll(r3);
-            r3f.add(sp("⌫", DEL, 1.5f));
+            if (kind.equals("fa_shift")) {
+                p.centered.add(p.rows.size() - 1);
+                r3f.add(sp("⇧", SHIFT, 1.5f));
+                r3f.addAll(r3);
+                r3f.add(sp("⌫", DEL, 1.5f));
+            } else {
+                r3f.addAll(r3);
+                r3f.add(sp("⌫", DEL, 1f));
+            }
             p.rows.add(r3f);
             p.rows.add(bottom(c, "fa", field));
             return p;
@@ -290,7 +299,9 @@ public final class NxLayout {
         else if (url && !fa) comma = ch("/");
         else {
             comma = ch(fa ? "،" : ",");
-            comma.more = fa ? new String[]{",", "؛", ";"} : new String[]{"،", ";"};
+            // like Gboard: hold (or slide up on) the comma for emoji
+            comma.more = fa ? new String[]{EMOJI_MARK, ",", "؛", ";"} : new String[]{EMOJI_MARK, "،", ";"};
+            comma.hint = EMOJI_MARK;
         }
         comma.func = true;
         r.add(sp("🌐", LANG, 1f));
@@ -301,6 +312,7 @@ public final class NxLayout {
             Key z = sp("‌", ZWNJ, 1f);
             z.label = "نیم";
             z.func = true;
+            z.more = new String[]{"‌", "َ", "ُ", "ِ", "ّ", "ً", "ٌ", "ٍ", "ْ", "ٔ", "ء"};
             r.add(z);
         }
         Key dot;

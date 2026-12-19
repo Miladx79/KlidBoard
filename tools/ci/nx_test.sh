@@ -85,7 +85,7 @@ tb nx:tool:tr 3; shot nx_tool_tr; tb nx:tool:tr 1
 tb voiceclose 1
 
 # every theme and every key style
-for th in midnight daylight amoled lapis firouzeh saffron graphite rose mint ocean sunset aurora neon paper you; do
+for th in midnight daylight lapis khatam rug kashi sakura blush princess barbie bear bunny candy cloud unicorn honey galaxy aurora winter autumn yalda wood leather piano navy steel cyberpunk rgb matrix synthwave neon you; do
   tb "nxlook:$th," 2; shot nx_th_$th
 done
 tb "nxlook:midnight," 1
@@ -111,6 +111,13 @@ shot nx_sound_after
 adb shell am start -W -n $PKG/.modern.AsrActivity >/dev/null; sleep 3
 for k in 1 2 3; do adb shell input swipe $(px 0.5 0.85) $(px 0.5 0.2) 350; sleep 1; shot nx_asr_$k; done
 
+# 3.21 theme gallery
+adb shell input keyevent KEYCODE_BACK; sleep 1
+for cat in popular girly cute iranian business gaming; do
+  tb "nxthemes:$cat" 4; shot nx_gal_$cat
+done
+adb shell input swipe 160 560 160 200 400; sleep 2; shot nx_gal_gaming_2
+
 adb logcat -d > "$OUT/logcat_full.txt"
 adb logcat -d -s KBTEST:I KlidNx:* > "$OUT/nx.txt" || true
 grep -n -A40 "FATAL EXCEPTION" "$OUT/logcat_full.txt" > "$OUT/crashes.txt" || true
@@ -118,3 +125,4 @@ grep -n "AndroidRuntime\|KlidNx" "$OUT/logcat_full.txt" | head -80 >> "$OUT/cras
 echo "==== NX ===="; grep -E "nxstate|nxkeys|nx " "$OUT/nx.txt" | cut -c1-400
 echo "==== CRASHES ===="; grep -c "FATAL EXCEPTION" "$OUT/logcat_full.txt" || true
 exit 0
+

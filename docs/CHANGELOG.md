@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.21.0
+- **Theme gallery with groups (Klid Board Next):** 103 themes in 15 tabs you switch at the top – Popular, Modern, Classic, Business, Girly, Cute, Pastel, Gradient, Nature, Seasons & occasions, Persian, Gaming & neon, Dark, Light, Minimal – plus "My own". Live previews in a two-column grid; one tap applies.
+  - Themes come with drawn background patterns (hearts, stars, sparkles, cherry blossoms, leaves, snow, clouds, cat paws, bubbles, confetti, honeycomb, Persian girih / khatam stars, waves, wood grain, carbon fibre, brushed metal, grid, stripes, leather stitching), their own key shape and their own font (e.g. Koodak for cute themes, Nazanin for Persian ones, Yekan for business).
+  - New themes include Khatam, Persian rug, Isfahan tiles, Turquoise dome, Tehran night, Yalda, Nowruz, Sakura, Princess, Barbie, Rose gold, Teddy bear, Bunny, Kitty, Unicorn, Candy, Honey, Typewriter, Walnut wood, Leather, Piano, Retro PC, Corporate, Formal navy, Executive, Brushed steel, Finance, Galaxy, Cyberpunk, Matrix, RGB gaming (rainbow key rims), Synthwave, Toxic, One UI and Pixel looks, Dracula, Nordic and more.
+  - Key font picker (15 Persian fonts or the theme's own); custom theme gets a gradient colour and a background pattern.
+- **Gboard-style Persian layout:** 11 / 11 / 10 keys (چ moved next to و, no shift row), so every key is wider; hold the comma (or slide up on it) for emoji; hold the half-space key for harakat.
+
 ## 3.20.0
 - **«کلیدبورد نو» – Klid Board's own keyboard, written from scratch.** A second keyboard in the app (pick it in the phone's keyboard list), with none of the old Klid Board 2 code: its own key drawing, touch handling, layouts and settings (Settings › the big «✨ کلیدبورد نو» card).
   - 10 key styles drawn live: soft rounded, pill, bubble (floating shadow), crisp, island 3D, outline, neumorphic, borderless, underline, glass.
