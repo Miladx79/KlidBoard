@@ -236,6 +236,187 @@ public final class NxBack extends Drawable {
                 for (float x = -h; x < w; x += 22 * d) cv.drawLine(x, h, x + h, 0, p);
                 break;
             }
+            // ---- 3.22.1: more patterns
+            case "diamonds": {
+                float s = 26 * d;
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth(1.3f * d);
+                for (float y = 0; y < h + s; y += s)
+                    for (float x = 0; x < w + s; x += s) {
+                        Path q = new Path();
+                        q.moveTo(x, y - s / 2);
+                        q.lineTo(x + s / 2, y);
+                        q.lineTo(x, y + s / 2);
+                        q.lineTo(x - s / 2, y);
+                        q.close();
+                        cv.drawPath(q, p);
+                    }
+                break;
+            }
+            case "argyle": {
+                float s = 34 * d;
+                for (float y = 0; y < h + s; y += s)
+                    for (float x = ((int) (y / s) % 2 == 0 ? 0 : s / 2); x < w + s; x += s) {
+                        Path q = new Path();
+                        q.moveTo(x, y - s / 2);
+                        q.lineTo(x + s / 4, y);
+                        q.lineTo(x, y + s / 2);
+                        q.lineTo(x - s / 4, y);
+                        q.close();
+                        cv.drawPath(q, p);
+                    }
+                break;
+            }
+            case "triangles": {
+                float s = 24 * d;
+                for (float y = 0; y < h + s; y += s)
+                    for (float x = ((int) (y / s) % 2 == 0 ? 0 : s / 2); x < w + s; x += s) {
+                        if (rnd.nextInt(3) == 0) continue;
+                        Path q = new Path();
+                        q.moveTo(x, y);
+                        q.lineTo(x + s / 2, y + s * 0.85f);
+                        q.lineTo(x - s / 2, y + s * 0.85f);
+                        q.close();
+                        cv.drawPath(q, p);
+                    }
+                break;
+            }
+            case "hexagons": {
+                float r = 14 * d, hw = (float) (Math.sqrt(3) * r);
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth(1.3f * d);
+                int row = 0;
+                for (float y = 0; y < h + r * 2; y += r * 1.5f, row++)
+                    for (float x = (row % 2 == 0 ? 0 : hw / 2); x < w + hw; x += hw) {
+                        Path q = new Path();
+                        for (int i = 0; i < 6; i++) {
+                            double a = Math.PI / 6 + i * Math.PI / 3;
+                            float px = x + (float) (r * Math.cos(a)), py = y + (float) (r * Math.sin(a));
+                            if (i == 0) q.moveTo(px, py);
+                            else q.lineTo(px, py);
+                        }
+                        q.close();
+                        cv.drawPath(q, p);
+                    }
+                break;
+            }
+            case "chevron": {
+                float s = 20 * d;
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth(2.4f * d);
+                p.setStrokeJoin(Paint.Join.ROUND);
+                for (float y = 0; y < h + s; y += s) {
+                    Path q = new Path();
+                    q.moveTo(0, y);
+                    boolean up = true;
+                    for (float x = s / 2; x < w + s; x += s / 2) {
+                        q.lineTo(x, up ? y - s / 3 : y);
+                        up = !up;
+                    }
+                    cv.drawPath(q, p);
+                }
+                break;
+            }
+            case "rings": {
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth(1.2f * d);
+                float s = 48 * d;
+                for (float y = 0; y < h + s; y += s)
+                    for (float x = ((int) (y / s) % 2 == 0 ? 0 : s / 2); x < w + s; x += s)
+                        for (float r = 5 * d; r < s * 0.7f; r += 7 * d) cv.drawCircle(x, y, r, p);
+                break;
+            }
+            case "polka": {
+                float s = 36 * d;
+                for (float y = s / 2; y < h + s; y += s)
+                    for (float x = ((int) (y / s) % 2 == 0 ? s / 2 : s); x < w + s; x += s) cv.drawCircle(x, y, 7 * d, p);
+                break;
+            }
+            case "checker": {
+                float s = 18 * d;
+                for (float y = 0; y < h; y += s)
+                    for (float x = ((int) (y / s) % 2 == 0 ? 0 : s); x < w; x += s * 2) cv.drawRect(x, y, x + s, y + s, p);
+                break;
+            }
+            case "plaid": {
+                int a = col >>> 24;
+                Paint q = new Paint(p);
+                for (float x = 0; x < w; x += 40 * d) {
+                    q.setColor(((a * 2 / 3) << 24) | (col & 0xFFFFFF));
+                    cv.drawRect(x, 0, x + 12 * d, h, q);
+                    cv.drawRect(x + 18 * d, 0, x + 20 * d, h, p);
+                }
+                for (float y = 0; y < h; y += 40 * d) {
+                    q.setColor(((a * 2 / 3) << 24) | (col & 0xFFFFFF));
+                    cv.drawRect(0, y, w, y + 12 * d, q);
+                    cv.drawRect(0, y + 18 * d, w, y + 20 * d, p);
+                }
+                break;
+            }
+            case "mesh": {
+                p.setStrokeWidth(1f * d);
+                float s = 16 * d;
+                for (float x = -h; x < w; x += s) {
+                    cv.drawLine(x, h, x + h, 0, p);
+                    cv.drawLine(x, 0, x + h, h, p);
+                }
+                break;
+            }
+            case "plus": {
+                p.setStrokeWidth(2f * d);
+                p.setStrokeCap(Paint.Cap.ROUND);
+                float s = 26 * d, k = 4 * d;
+                for (float y = s / 2; y < h + s; y += s)
+                    for (float x = ((int) (y / s) % 2 == 0 ? s / 2 : s); x < w + s; x += s) {
+                        cv.drawLine(x - k, y, x + k, y, p);
+                        cv.drawLine(x, y - k, x, y + k, p);
+                    }
+                break;
+            }
+            case "terrazzo": {
+                int[] cs = {0xFFE76F51, 0xFF2A9D8F, 0xFFE9C46A, 0xFF264653, 0xFFF4A261};
+                int a = Math.min(0xFF, (col >>> 24) * 2);
+                for (int i = 0; i < w * h / (420 * d * d); i++) {
+                    p.setColor((a << 24) | (cs[i % cs.length] & 0xFFFFFF));
+                    float x = rnd.nextFloat() * w, y = rnd.nextFloat() * h, r = (1.5f + rnd.nextFloat() * 4) * d;
+                    Path q = new Path();
+                    q.moveTo(x - r, y);
+                    q.lineTo(x, y - r * (0.6f + rnd.nextFloat()));
+                    q.lineTo(x + r * (0.6f + rnd.nextFloat()), y + r * 0.3f);
+                    q.lineTo(x - r * 0.2f, y + r);
+                    q.close();
+                    cv.drawPath(q, p);
+                }
+                break;
+            }
+            case "rain": {
+                p.setStrokeWidth(1.4f * d);
+                p.setStrokeCap(Paint.Cap.ROUND);
+                for (int i = 0; i < w * h / (500 * d * d); i++) {
+                    float x = rnd.nextFloat() * w, y = rnd.nextFloat() * h, l = (6 + rnd.nextFloat() * 10) * d;
+                    cv.drawLine(x, y, x - l * 0.25f, y + l, p);
+                }
+                break;
+            }
+            case "music": glyphs(cv, w, h, "♪♫♩♬", 18, 46, d, p, rnd); break;
+            case "moons": glyphs(cv, w, h, "☾✦⋆", 16, 44, d, p, rnd); break;
+            case "crowns": glyphs(cv, w, h, "♛♕", 17, 46, d, p, rnd); break;
+            case "cards": glyphs(cv, w, h, "♠♥♦♣", 17, 42, d, p, rnd); break;
+            case "flowers": glyphs(cv, w, h, "✿❀❁", 18, 42, d, p, rnd); break;
+            case "snowflakes": glyphs(cv, w, h, "❄❅❆", 17, 44, d, p, rnd); break;
+            case "suns": glyphs(cv, w, h, "☀☼", 18, 48, d, p, rnd); break;
+            case "bolts": glyphs(cv, w, h, "ϟ⚡", 18, 44, d, p, rnd); break;
+            case "anchors": glyphs(cv, w, h, "⚓", 17, 46, d, p, rnd); break;
+            case "chess": glyphs(cv, w, h, "♞♜♝♛♚♟", 18, 44, d, p, rnd); break;
+            case "smiles": glyphs(cv, w, h, "☺☻", 18, 44, d, p, rnd); break;
+            case "peace": glyphs(cv, w, h, "☮☯", 17, 46, d, p, rnd); break;
+            case "coffee": glyphs(cv, w, h, "☕", 18, 46, d, p, rnd); break;
+            case "letters": glyphs(cv, w, h, "ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی", 17, 34, d, p, rnd); break;
+            case "abc": glyphs(cv, w, h, "ABCDEFGHIJKLMNOPQRSTUVWXYZ", 15, 32, d, p, rnd); break;
+            case "numbers": glyphs(cv, w, h, "۱۲۳۴۵۶۷۸۹۰", 16, 34, d, p, rnd); break;
+            case "binary": glyphs(cv, w, h, "01", 12, 18, d, p, rnd); break;
+            case "xo": glyphs(cv, w, h, "XO", 15, 32, d, p, rnd); break;
+            case "kisses": glyphs(cv, w, h, "♡❣❥", 17, 40, d, p, rnd); break;
             case "stitch": {
                 p.setStyle(Paint.Style.STROKE);
                 p.setStrokeWidth(1.4f * d);
@@ -244,6 +425,24 @@ public final class NxBack extends Drawable {
                 break;
             }
         }
+    }
+
+    /** A loose grid of glyphs (from the label font), each nudged and turned a little. size/step in dp. */
+    static void glyphs(Canvas cv, int w, int h, String set, float size, float step, float d, Paint p, Random rnd) {
+        p.setTextSize(size * d);
+        p.setTextAlign(Paint.Align.CENTER);
+        int[] cps = set.codePoints().toArray();
+        float s = step * d;
+        int i = 0;
+        for (float y = s / 2; y < h + s; y += s * 0.86f)
+            for (float x = ((int) (y / (s * 0.86f)) % 2 == 0 ? s / 2 : s); x < w + s; x += s, i++) {
+                String g = new String(Character.toChars(cps[rnd.nextInt(cps.length)]));
+                cv.save();
+                float jx = x + (rnd.nextFloat() - 0.5f) * s * 0.3f, jy = y + (rnd.nextFloat() - 0.5f) * s * 0.3f;
+                cv.rotate((rnd.nextFloat() - 0.5f) * 40, jx, jy);
+                cv.drawText(g, jx, jy + size * d * 0.35f, p);
+                cv.restore();
+            }
     }
 
     static void heart(Canvas cv, float x, float y, float s, Paint p) {

@@ -33,6 +33,11 @@ for k in 2 3 4; do adb shell input swipe $(px 0.5 0.85) $(px 0.5 0.25) 350; slee
 for pg in custom size keys bar typing; do
   adb shell am start -W -n $PKG/.modern.NxActivity --es page $pg >/dev/null; sleep 3; shot nx_set_$pg
   adb shell input swipe $(px 0.5 0.85) $(px 0.5 0.25) 350; sleep 1; shot nx_set_${pg}_2
+  if [ $pg = custom ]; then
+    tb nxpat 3; shot nx_patterns_1
+    for k in 2 3 4; do adb shell input swipe $(px 0.5 0.8) $(px 0.5 0.3) 350; sleep 1; shot nx_patterns_$k; done
+    tb nxpatclose 1
+  fi
 done
 adb shell input keyevent KEYCODE_BACK; sleep 1
 

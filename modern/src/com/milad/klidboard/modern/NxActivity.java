@@ -641,30 +641,104 @@ public class NxActivity extends Activity {
             {"snow", "برف", "Snow"}, {"clouds", "ابر", "Clouds"}, {"paws", "ردپای گربه", "Paws"}, {"bubbles", "حباب", "Bubbles"},
             {"confetti", "کاغذرنگی", "Confetti"}, {"girih", "گره ایرانی (خاتم)", "Persian girih"}, {"honeycomb", "کندوی عسل", "Honeycomb"},
             {"waves", "موج", "Waves"}, {"wood", "رگه‌ی چوب", "Wood grain"}, {"carbon", "فیبر کربن", "Carbon"}, {"brushed", "فلز براش‌خورده", "Brushed metal"},
-            {"grid", "شطرنجی", "Grid"}, {"stripes", "راه‌راه", "Stripes"}, {"stitch", "دوخت چرم", "Stitching"}};
+            {"grid", "شطرنجی", "Grid"}, {"stripes", "راه‌راه", "Stripes"}, {"stitch", "دوخت چرم", "Stitching"},
+            {"diamonds", "لوزی", "Diamonds"}, {"argyle", "آرگایل", "Argyle"}, {"triangles", "مثلث", "Triangles"}, {"hexagons", "شش‌ضلعی", "Hexagons"},
+            {"chevron", "زیگزاگ", "Chevron"}, {"rings", "دایره‌های تودرتو", "Rings"}, {"polka", "خال درشت", "Polka dots"}, {"checker", "شطرنج", "Checkerboard"},
+            {"plaid", "چهارخونه‌ی اسکاتلندی", "Plaid"}, {"mesh", "توری", "Mesh"}, {"plus", "به‌علاوه", "Plus signs"}, {"terrazzo", "موزاییک ترازو", "Terrazzo"},
+            {"rain", "بارون", "Rain"}, {"music", "نت موسیقی", "Music notes"}, {"moons", "ماه و ستاره", "Moons"}, {"crowns", "تاج", "Crowns"},
+            {"cards", "خال ورق", "Card suits"}, {"flowers", "گل", "Flowers"}, {"snowflakes", "دونه‌ی برف", "Snowflakes"}, {"suns", "خورشید", "Suns"},
+            {"bolts", "صاعقه", "Lightning"}, {"anchors", "لنگر", "Anchors"}, {"chess", "مهره‌ی شطرنج", "Chess pieces"}, {"smiles", "لبخند", "Smileys"},
+            {"peace", "صلح و یین‌یانگ", "Peace"}, {"coffee", "فنجون قهوه", "Coffee cups"}, {"kisses", "قلب‌های کوچیک", "Little hearts"},
+            {"letters", "حروف فارسی", "Persian letters"}, {"abc", "حروف انگلیسی", "ABC"}, {"numbers", "عددها", "Numbers"}, {"binary", "صفر و یک", "Binary"}, {"xo", "دوز (XO)", "Tic-tac-toe"}};
 
     private String patternName(String id) {
         for (String[] f : PATTERNS) if (f[0].equals(id)) return Lang.en() ? f[2] : f[1];
         return id;
     }
 
-    private void pickPattern() {
-        String cur = sp.getString("nx_c_pattern", "");
-        String[] names = new String[PATTERNS.length];
-        int sel = 0;
+    /** 3.22.1: the patterns as a grid of live previews on the custom theme's colours (not a plain list). */
+    void pickPattern() {
+        final String cur = sp.getString("nx_c_pattern", "");
+        final android.app.Dialog dlg = new android.app.Dialog(this);
+        dlg.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(12), dp(16), dp(12), dp(12));
+        box.setBackground(Ui.round(Ios.card(this), dp(26)));
+        TextView title = Ui.text(this, Lang.t("طرح روی زمینه"), 18, Ios.fg(this), true);
+        title.setPadding(dp(8), 0, dp(8), dp(10));
+        box.addView(title);
+        android.widget.ScrollView sv = new android.widget.ScrollView(this);
+        LinearLayout grid = new LinearLayout(this);
+        grid.setOrientation(LinearLayout.VERTICAL);
+        sv.addView(grid);
+        box.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        NxLook.Theme base = NxLook.custom(this);
+        int pw = dp(96), ph = dp(64);
+        LinearLayout row = null;
         for (int i = 0; i < PATTERNS.length; i++) {
-            names[i] = Lang.en() ? PATTERNS[i][2] : PATTERNS[i][1];
-            if (PATTERNS[i][0].equals(cur)) sel = i;
-        }
-        new android.app.AlertDialog.Builder(this).setTitle(Lang.t("طرح روی زمینه")).setSingleChoiceItems(names, sel, new android.content.DialogInterface.OnClickListener() {
-            @Override public void onClick(android.content.DialogInterface d, int w) {
-                sp.edit().putString("nx_c_pattern", PATTERNS[w][0]).putString("nx_theme", "custom").apply();
-                live();
-                d.dismiss();
-                build();
+            final String id = PATTERNS[i][0];
+            if (i % 3 == 0) {
+                row = new LinearLayout(this);
+                grid.addView(row);
             }
-        }).show();
+            LinearLayout cell = new LinearLayout(this);
+            cell.setOrientation(LinearLayout.VERTICAL);
+            cell.setGravity(Gravity.CENTER_HORIZONTAL);
+            cell.setPadding(dp(4), dp(4), dp(4), dp(6));
+            cell.setTag("nx_pat:" + (id.isEmpty() ? "none" : id));
+            boolean sel = id.equals(cur);
+            cell.setBackground(Ui.ripple(sel ? Ui.round(Ui.alpha(Ios.BLUE, 0x30), dp(16)) : null, Ui.alpha(Ios.fg(this), 0x22)));
+            android.widget.ImageView iv = new android.widget.ImageView(this);
+            android.graphics.Bitmap bm = android.graphics.Bitmap.createBitmap(pw, ph, android.graphics.Bitmap.Config.ARGB_8888);
+            android.graphics.Canvas cv = new android.graphics.Canvas(bm);
+            android.graphics.Paint bgp = new android.graphics.Paint();
+            if (base.bg2 != 0) bgp.setShader(new android.graphics.LinearGradient(0, 0, 0, ph, base.bg | 0xFF000000, base.bg2 | 0xFF000000, android.graphics.Shader.TileMode.CLAMP));
+            else bgp.setColor(base.bg | 0xFF000000);
+            cv.drawRect(0, 0, pw, ph, bgp);
+            if (!id.isEmpty()) {
+                base.pattern = id;
+                int pc = ((base.dark ? 0x40 : 0x48) << 24) | (base.text & 0xFFFFFF); // a bit stronger than on the keyboard, to see it small
+                NxBack.pattern(cv, pw, ph, id, pc, dp(1) * 0.8f);
+            }
+            iv.setImageBitmap(bm);
+            iv.setScaleType(android.widget.ImageView.ScaleType.FIT_XY);
+            GradientDrawable clip = new GradientDrawable();
+            clip.setCornerRadius(dp(12));
+            clip.setColor(0xFF000000);
+            if (sel) clip.setStroke(dp(2), Ios.BLUE);
+            iv.setBackground(clip);
+            iv.setClipToOutline(true);
+            if (sel) iv.setPadding(dp(2), dp(2), dp(2), dp(2));
+            cell.addView(iv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ph));
+            TextView nm = Ui.text(this, (sel ? "✓ " : "") + (Lang.en() ? PATTERNS[i][2] : PATTERNS[i][1]), 12, sel ? Ios.BLUE : Ios.fg(this), sel);
+            nm.setGravity(Gravity.CENTER);
+            nm.setSingleLine(true);
+            nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            nm.setPadding(0, dp(4), 0, 0);
+            cell.addView(nm);
+            cell.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    sp.edit().putString("nx_c_pattern", id).putString("nx_theme", "custom").putBoolean("nx_dirty", true).apply();
+                    live();
+                    dlg.dismiss();
+                    build();
+                }
+            });
+            row.addView(cell, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        }
+        while (row != null && row.getChildCount() < 3) row.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
+        dlg.setContentView(box);
+        android.view.Window w = dlg.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
+            w.setLayout((int) (getResources().getDisplayMetrics().widthPixels * 0.94f), (int) (getResources().getDisplayMetrics().heightPixels * 0.8f));
+        }
+        dlg.show();
+        sPatternDlg = dlg;
     }
+
+    static android.app.Dialog sPatternDlg; // CI
 
     private String fontName(String id) {
         for (String[] f : NxLook.FONT_LIST) if (f[0].equals(id)) return Lang.en() ? f[2] : f[1];

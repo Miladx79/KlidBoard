@@ -7,6 +7,7 @@
 - Compact clipboard again; ✕ and the header buttons sit in small bubbles.
 - Settings split into pages like before: Look & themes, Custom theme, Sizes & one hand, Keys & pages, Top strip, Typing – reachable from the app's home list.
 - Top strip: drag to reorder, switch each button on/off, strip height, icon size and colour, suggestion size.
+- 36 more background patterns (diamonds, hexagons, plaid, terrazzo, music notes, moons, crowns, card suits, chess, Persian letters, binary…) – 57 in all – picked from a grid of live previews.
 - Bottom row: turn the 🌐 key, the emoji on the comma and the half-space key on/off. Custom theme: side-key and side-label colours.
 
 ## 3.22.0

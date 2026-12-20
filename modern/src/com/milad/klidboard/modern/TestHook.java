@@ -123,6 +123,10 @@ final class TestHook {
             OneHand.set(c, 0);
             FrameLayout fr = Modern.sKbFrame == null ? null : Modern.sKbFrame.get();
             if (fr != null) OneHand.apply(fr);
+        } else if ("nxpat".equals(w)) {
+            if (NxActivity.sLast != null) NxActivity.sLast.pickPattern();
+        } else if ("nxpatclose".equals(w)) {
+            if (NxActivity.sPatternDlg != null) NxActivity.sPatternDlg.dismiss();
         } else if ("clipcount".equals(w)) {
             android.util.Log.i("KBTEST", "clipcount " + ClipPanel.history(c).size() + " first=" + (ClipPanel.history(c).isEmpty() ? "" : ClipPanel.history(c).get(0)));
         } else if ("clipseed".equals(w)) {
