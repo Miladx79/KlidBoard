@@ -62,8 +62,8 @@ public class NxActivity extends Activity {
     String page = "look";
 
     static final String[][] PAGES = {
-            {"look", "ظاهر و تم", "km_s_palette"}, {"custom", "تم دلخواه", "km_s_format_color_fill"}, {"size", "اندازه‌ها و یک‌دست", "km_s_unfold_more"},
-            {"keys", "دکمه‌ها و صفحه‌ها", "km_s_keyboard"}, {"bar", "نوار بالا", "km_s_toolbar"}, {"typing", "تایپ و پیشنهاد کلمه", "km_s_swipe"}};
+            {"look", "ظاهر و تم", "km_s_palette"}, {"custom", "تم دلخواه", "km_s_format_color_fill"}, {"size", "اندازه‌ها", "km_s_unfold_more"},
+            {"keys", "دکمه‌ها", "km_s_keyboard"}, {"bar", "نوار بالا", "km_s_toolbar"}, {"typing", "تایپ", "km_s_swipe"}};
 
     boolean on(String... pages) {
         for (String p : pages) if (p.equals(page)) return true;

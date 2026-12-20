@@ -12,6 +12,11 @@ tb() { adb shell am broadcast --receiver-foreground -a com.milad.klidboard.TEST 
 st() { tb nxstate 1; adb logcat -d -s KBTEST:I | grep "nxstate" | tail -1 | sed 's/.*nxstate //' ; }
 
 adb root >/dev/null 2>&1 && sleep 3 && adb wait-for-device
+# no "… isn't responding" dialogs from a slow emulator over our screens
+adb shell settings put global hide_error_dialogs 1
+adb shell settings put secure anr_show_background 0
+sleep 15
+adb shell input keyevent KEYCODE_HOME
 adb logcat -c
 adb install -r -g "$APK" || { echo "INSTALL FAILED"; exit 1; }
 for i in $(seq 1 30); do adb shell ime list -a -s | grep -q "KlidBoardMain" && break; sleep 2; done
