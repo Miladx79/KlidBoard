@@ -61,6 +61,13 @@ public class NxActivity extends Activity {
         themeCards.clear();
         LinearLayout col = Ios.page(this, Lang.t("کلیدبورد نو"), true, "km_nx_kb", Ios.BLUE);
 
+        if (!NxNudge.current(this)) {
+            // not in use yet: the two steps come first, so nobody misses that the new things live in this keyboard
+            statusBox = Ios.section(col, Lang.t("اول این دو قدم رو بزن"),
+                    Lang.t("تم‌های جدید، چیدمان جی‌بورد و همه‌ی امکانات تازه فقط توی «کلیدبورد نو» هستن، نه کیبورد قبلی."));
+            fillStatus();
+        }
+
         // live preview
         LinearLayout g = Ios.section(col, null, null);
         heroBox = new FrameLayout(this);
@@ -97,8 +104,10 @@ public class NxActivity extends Activity {
         g.addView(chips);
 
         // turn it on
-        statusBox = Ios.section(col, Lang.t("فعال‌سازی"), Lang.t("کلیدبورد نو یه کیبورد کاملاً جدیده که از صفر نوشته شده؛ کنار کیبورد قبلی نصب می‌شه و هر وقت خواستی بینشون جابه‌جا شو (نگه‌داشتن 🌐 یا فاصله)."));
-        fillStatus();
+        if (NxNudge.current(this)) {
+            statusBox = Ios.section(col, Lang.t("فعال‌سازی"), Lang.t("کلیدبورد نو یه کیبورد کاملاً جدیده که از صفر نوشته شده؛ کنار کیبورد قبلی نصب می‌شه و هر وقت خواستی بینشون جابه‌جا شو (نگه‌داشتن 🌐 یا فاصله)."));
+            fillStatus();
+        }
 
         // key style
         g = Ios.section(col, Lang.t("شکل دکمه‌ها"), null);

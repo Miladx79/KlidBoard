@@ -30,9 +30,24 @@ public class Perf extends Activity {
         return Ui.dp(this, v);
     }
 
+    private static boolean sNxShown;
+
+    private static boolean emu() {
+        String f = android.os.Build.FINGERPRINT + " " + android.os.Build.MODEL + " " + android.os.Build.PRODUCT;
+        return f.contains("generic") || f.contains("sdk_gphone") || f.contains("emulator") || f.contains("Emulator");
+    }
+
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        // 3.21.1: until the new keyboard is the one in use, the app opens on its page (once per launch)
+        try {
+            if (!sNxShown && b == null && !emu() && !com.milad.klidboard.modern.NxNudge.current(this)) {
+                sNxShown = true;
+                startActivity(new Intent(this, com.milad.klidboard.modern.NxActivity.class));
+            }
+        } catch (Throwable ignored) {
+        }
         setTitle("تنظیمات");
         if (getActionBar() != null) getActionBar().hide();
         com.milad.klidboard.modern.Updater.maybeCheckOnLaunch(this);
@@ -142,7 +157,7 @@ public class Perf extends Activity {
             ng.setCornerRadius(dp(28));
             nx.setBackground(Ui.ripple(ng, 0x33FFFFFF));
             TextView nt = Ui.text(this, Lang.t("✨ کلیدبورد نو"), 21, 0xFFFFFFFF, true);
-            TextView ns = Ui.text(this, Lang.t("کیبورد خودمون، از صفر: ۱۰ شکل دکمه، ۱۵ تم، پیشنهاد کلمه و حرکت‌های هوشمند"), 13.5f, 0xE6FFFFFF, false);
+            TextView ns = Ui.text(this, Lang.t("همه‌ی امکانات جدید اینجاست: ۱۰۳ تم در ۱۵ دسته، چیدمان جی‌بورد، پیشنهاد کلمه و حرکت‌های هوشمند"), 13.5f, 0xE6FFFFFF, false);
             ns.setPadding(0, dp(6), 0, 0);
             boolean faUi = !Lang.en(this);
             nt.setGravity(faUi ? Gravity.RIGHT : Gravity.LEFT);

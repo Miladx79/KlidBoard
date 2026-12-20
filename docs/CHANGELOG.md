@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.21.1
+- All new features live in «Klid Board Next», a separate keyboard you have to turn on – easy to miss. Now: the app opens on Klid Board Next's page (with the two setup steps first) until it is the keyboard in use, and the old keyboard shows a slim banner that switches to it in one tap (✕ hides it).
+
 ## 3.21.0
 - **Theme gallery with groups (Klid Board Next):** 103 themes in 15 tabs you switch at the top – Popular, Modern, Classic, Business, Girly, Cute, Pastel, Gradient, Nature, Seasons & occasions, Persian, Gaming & neon, Dark, Light, Minimal – plus "My own". Live previews in a two-column grid; one tap applies.
   - Themes come with drawn background patterns (hearts, stars, sparkles, cherry blossoms, leaves, snow, clouds, cat paws, bubbles, confetti, honeycomb, Persian girih / khatam stars, waves, wood grain, carbon fibre, brushed metal, grid, stripes, leather stitching), their own key shape and their own font (e.g. Koodak for cute themes, Nazanin for Persian ones, Yekan for business).
