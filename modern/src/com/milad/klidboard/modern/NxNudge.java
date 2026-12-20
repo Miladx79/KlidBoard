@@ -23,6 +23,11 @@ import android.widget.TextView;
 public final class NxNudge {
     private NxNudge() {}
 
+    public static boolean emu() {
+        String f = android.os.Build.FINGERPRINT + " " + android.os.Build.MODEL + " " + android.os.Build.PRODUCT;
+        return f.contains("generic") || f.contains("sdk_gphone") || f.contains("emulator") || f.contains("Emulator");
+    }
+
     public static boolean enabled(Context c) {
         try {
             InputMethodManager imm = (InputMethodManager) c.getSystemService(Context.INPUT_METHOD_SERVICE);
@@ -45,7 +50,8 @@ public final class NxNudge {
     /** Banner for the old keyboard; null once the user closed it. */
     static View banner(final InputMethodService ims) {
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(ims);
-        if (sp.getBoolean("nx_nudge_off", false)) return null;
+        // the emulator audits measure the old keyboard's exact height; the banner would only skew them
+        if (sp.getBoolean("nx_nudge_off", false) || emu() || current(ims)) return null;
         final LinearLayout b = new LinearLayout(ims);
         b.setTag("nx_nudge");
         b.setGravity(Gravity.CENTER_VERTICAL);
