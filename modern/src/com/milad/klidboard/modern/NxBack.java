@@ -401,14 +401,14 @@ public final class NxBack extends Drawable {
             case "music": glyphs(cv, w, h, "♪♫♩♬", 18, 46, d, p, rnd); break;
             case "moons": glyphs(cv, w, h, "☾✦⋆", 16, 44, d, p, rnd); break;
             case "crowns": glyphs(cv, w, h, "♛♕", 17, 46, d, p, rnd); break;
-            case "cards": glyphs(cv, w, h, "♠♥♦♣", 17, 42, d, p, rnd); break;
+            case "cards": glyphs(cv, w, h, "♠♣♤♧♡♢", 17, 42, d, p, rnd); break;
             case "flowers": glyphs(cv, w, h, "✿❀❁", 18, 42, d, p, rnd); break;
             case "snowflakes": glyphs(cv, w, h, "❄❅❆", 17, 44, d, p, rnd); break;
             case "suns": glyphs(cv, w, h, "☀☼", 18, 48, d, p, rnd); break;
-            case "bolts": glyphs(cv, w, h, "ϟ⚡", 18, 44, d, p, rnd); break;
+            case "bolts": glyphs(cv, w, h, "ϟ↯", 18, 44, d, p, rnd); break;
             case "anchors": glyphs(cv, w, h, "⚓", 17, 46, d, p, rnd); break;
             case "chess": glyphs(cv, w, h, "♞♜♝♛♚♟", 18, 44, d, p, rnd); break;
-            case "smiles": glyphs(cv, w, h, "☺☻", 18, 44, d, p, rnd); break;
+            case "smiles": glyphs(cv, w, h, "ツ☺☻", 18, 44, d, p, rnd); break;
             case "peace": glyphs(cv, w, h, "☮☯", 17, 46, d, p, rnd); break;
             case "coffee": glyphs(cv, w, h, "☕", 18, 46, d, p, rnd); break;
             case "letters": glyphs(cv, w, h, "ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی", 17, 34, d, p, rnd); break;
@@ -436,7 +436,8 @@ public final class NxBack extends Drawable {
         int i = 0;
         for (float y = s / 2; y < h + s; y += s * 0.86f)
             for (float x = ((int) (y / (s * 0.86f)) % 2 == 0 ? s / 2 : s); x < w + s; x += s, i++) {
-                String g = new String(Character.toChars(cps[rnd.nextInt(cps.length)]));
+                // U+FE0E: text presentation, so ☺ ♦ ⚡ ☕ take the pattern colour instead of turning into colour emoji
+                String g = new String(Character.toChars(cps[rnd.nextInt(cps.length)])) + "\uFE0E";
                 cv.save();
                 float jx = x + (rnd.nextFloat() - 0.5f) * s * 0.3f, jy = y + (rnd.nextFloat() - 0.5f) * s * 0.3f;
                 cv.rotate((rnd.nextFloat() - 0.5f) * 40, jx, jy);
