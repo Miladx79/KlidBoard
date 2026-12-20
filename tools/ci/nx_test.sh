@@ -23,10 +23,17 @@ W=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f1)
 H=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f2)
 px() { python3 -c "print(int($W*$1), int($H*$2))"; }
 
-# the settings page first (starts the app process so the test hook is registered)
+# the app's home (categories like the old settings), then every keyboard settings page
+adb shell am start -W -n $PKG/.customize.Perf >/dev/null; sleep 4
+shot nx_home
+adb shell input swipe $(px 0.5 0.85) $(px 0.5 0.25) 350; sleep 1; shot nx_home_2
 adb shell am start -W -n $PKG/.modern.NxActivity >/dev/null; sleep 4
 shot nx_page_1
-for k in 2 3 4 5 6; do adb shell input swipe $(px 0.5 0.85) $(px 0.5 0.25) 350; sleep 1; shot nx_page_$k; done
+for k in 2 3 4; do adb shell input swipe $(px 0.5 0.85) $(px 0.5 0.25) 350; sleep 1; shot nx_page_$k; done
+for pg in custom size keys bar typing; do
+  adb shell am start -W -n $PKG/.modern.NxActivity --es page $pg >/dev/null; sleep 3; shot nx_set_$pg
+  adb shell input swipe $(px 0.5 0.85) $(px 0.5 0.25) 350; sleep 1; shot nx_set_${pg}_2
+done
 adb shell input keyevent KEYCODE_BACK; sleep 1
 
 # a plain text field: the contacts editor's name field
@@ -76,16 +83,19 @@ set -- $D; adb shell input swipe $1 $2 $(($1-200)) $2 700; sleep 1; st
 shot nx_after_gestures
 
 # pages
-for p in fa fa_shift en en_shift sym sym2 fasym fasym2 num phone; do tb nx:page:$p 1; shot nx_pg_$p; done
+for p in fa fa_shift en en_shift sym sym2 sym3 sym4 sym5 sym6 fasym fasym2 num phone; do tb nx:page:$p 1; shot nx_pg_$p; done
 tb nx:page:fa 1
 
+# clipboard: copies made anywhere must show up in the keyboard's clipboard
+tb clipseed 4; tb clipcount 1
+adb logcat -d -s KBTEST:I | grep clipcount | tail -1
 # panels on the new keyboard
 for t in menu clip emoji info voice; do tb nx:tool:$t 3; shot nx_tool_$t; tb nx:tool:$t 1; done
 tb nx:tool:tr 3; shot nx_tool_tr; tb nx:tool:tr 1
 tb voiceclose 1
 
 # every theme and every key style
-for th in midnight daylight lapis khatam rug kashi sakura blush princess barbie bear bunny candy cloud unicorn honey galaxy aurora winter autumn yalda wood leather piano navy steel cyberpunk rgb matrix synthwave neon you; do
+for th in emerald lagoon peachy sunset dome midnight daylight lapis khatam rug kashi sakura blush princess barbie bear bunny candy cloud unicorn honey galaxy aurora winter autumn yalda wood leather piano navy steel cyberpunk rgb matrix synthwave neon you; do
   tb "nxlook:$th," 2; shot nx_th_$th
 done
 tb "nxlook:midnight," 1

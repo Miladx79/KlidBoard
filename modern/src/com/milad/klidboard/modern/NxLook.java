@@ -32,10 +32,10 @@ public final class NxLook {
             this.bg2 = bg2;
             this.key = key;
             this.func = func;
-            this.text = text;
-            // a label must stay readable on its own key (e.g. light keys with dark function keys, like a piano)
-            int fBase = (func >>> 24) < 0x80 ? (bg | 0xFF000000) : (func | 0xFF000000);
-            this.funcText = Contrast.ratio(funcText | 0xFF000000, fBase) < 3.0 ? Contrast.best(fBase) : funcText;
+            // 3.22.1: a label must stay readable on its key wherever the key sits on a gradient (white labels on
+            // see-through keys over a bright gradient were unreadable) → pick a deep shade of the theme instead
+            this.text = readable(text, key, bg, bg2);
+            this.funcText = readable(funcText, func, bg, bg2);
             this.accent = accent;
             this.accentText = accentText;
             this.rainbow = stroke == 1;
@@ -47,6 +47,26 @@ public final class NxLook {
             this.bar = bg;
             int barBase = bg2 != 0 ? Contrast.mix(bg | 0xFF000000, bg2 | 0xFF000000, 0.3f) : bg | 0xFF000000;
             this.barIcon = Contrast.alpha(Contrast.ratio(text | 0xFF000000, barBase) < 3.0 ? Contrast.best(barBase) : text, 0xD8);
+        }
+
+        /** {@code fg} if it reads (≥ 3:1) on key-over-bg at both ends of the gradient, else a deep/bright tone that does. */
+        static int readable(int fg, int key, int bg, int bg2) {
+            fg |= 0xFF000000;
+            int k1 = Contrast.over(key, bg | 0xFF000000);
+            int k2 = bg2 != 0 ? Contrast.over(key, bg2 | 0xFF000000) : k1;
+            if (Math.min(Contrast.ratio(fg, k1), Contrast.ratio(fg, k2)) >= 3.0) return fg;
+            boolean light = Contrast.lum(k1) + Contrast.lum(k2) > 0.6; // keys read light on average
+            int c;
+            if (light) {
+                int deep = Contrast.lum(bg | 0xFF000000) < Contrast.lum((bg2 != 0 ? bg2 : bg) | 0xFF000000) ? bg : bg2 != 0 ? bg2 : bg;
+                c = Contrast.mix(deep | 0xFF000000, 0xFF000000, 0.62f);
+            } else {
+                c = 0xFFFFFFFF;
+            }
+            int lighter = Contrast.lum(k1) > Contrast.lum(k2) ? k1 : k2, darker = lighter == k1 ? k2 : k1;
+            c = Contrast.ensure(c, light ? lighter : darker, 4.5);
+            if (Math.min(Contrast.ratio(c, k1), Contrast.ratio(c, k2)) < 3.0) c = Contrast.best(Contrast.mix(k1, k2, 0.5f));
+            return c;
         }
 
         public String title() {
@@ -246,10 +266,10 @@ public final class NxLook {
         boolean photo = p.getBoolean("nx_c_photo", false) && photoFile(c).exists();
         int alpha = Math.round(255 * p.getInt("nx_c_keyalpha", photo ? 45 : 100) / 100f);
         int keyA = (alpha << 24) | (key & 0xFFFFFF);
-        int func = Contrast.mix(key | 0xFF000000, bg | 0xFF000000, 0.35f);
+        int func = p.contains("nx_c_func") ? p.getInt("nx_c_func", 0) : Contrast.mix(key | 0xFF000000, bg | 0xFF000000, 0.35f);
         int funcA = (Math.max(0, alpha - 25) << 24) | (func & 0xFFFFFF);
         int bg2 = p.getInt("nx_c_bg2", 0);
-        Theme t = new Theme("custom", "دلخواه", "Custom", bg, bg2, keyA, funcA, txt, txt, acc, Contrast.best(acc | 0xFF000000), 0);
+        Theme t = new Theme("custom", "دلخواه", "Custom", bg, bg2, keyA, funcA, txt, p.getInt("nx_c_ftext", txt), acc, Contrast.best(acc | 0xFF000000), 0);
         t.photo = photo;
         t.cat = "mine";
         t.pattern = p.getString("nx_c_pattern", "");
@@ -337,6 +357,26 @@ public final class NxLook {
             this.round = round;
             this.kind = kind;
             this.gap = gap;
+        }
+
+        /** {@code fg} if it reads (≥ 3:1) on key-over-bg at both ends of the gradient, else a deep/bright tone that does. */
+        static int readable(int fg, int key, int bg, int bg2) {
+            fg |= 0xFF000000;
+            int k1 = Contrast.over(key, bg | 0xFF000000);
+            int k2 = bg2 != 0 ? Contrast.over(key, bg2 | 0xFF000000) : k1;
+            if (Math.min(Contrast.ratio(fg, k1), Contrast.ratio(fg, k2)) >= 3.0) return fg;
+            boolean light = Contrast.lum(k1) + Contrast.lum(k2) > 0.6; // keys read light on average
+            int c;
+            if (light) {
+                int deep = Contrast.lum(bg | 0xFF000000) < Contrast.lum((bg2 != 0 ? bg2 : bg) | 0xFF000000) ? bg : bg2 != 0 ? bg2 : bg;
+                c = Contrast.mix(deep | 0xFF000000, 0xFF000000, 0.62f);
+            } else {
+                c = 0xFFFFFFFF;
+            }
+            int lighter = Contrast.lum(k1) > Contrast.lum(k2) ? k1 : k2, darker = lighter == k1 ? k2 : k1;
+            c = Contrast.ensure(c, light ? lighter : darker, 4.5);
+            if (Math.min(Contrast.ratio(c, k1), Contrast.ratio(c, k2)) < 3.0) c = Contrast.best(Contrast.mix(k1, k2, 0.5f));
+            return c;
         }
 
         public String title() {

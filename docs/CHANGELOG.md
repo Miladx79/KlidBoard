@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.22.1
+- Clipboard works on the keyboard: copies made anywhere are saved again (the new keyboard never started the clipboard watcher).
+- Readable letters on every theme: on bright gradients with see-through keys (Emerald, Lagoon, Peach sunset, Barbie…) the labels switch to a deep shade of the theme.
+- The six symbol pages of the old keyboard are back (shapes, hearts and stars, arrows, maths, Arabic signs) – the n/6 key flips through them, and the symbol pages are as tall as the letters.
+- Compact clipboard again; ✕ and the header buttons sit in small bubbles.
+- Settings split into pages like before: Look & themes, Custom theme, Sizes & one hand, Keys & pages, Top strip, Typing – reachable from the app's home list.
+- Top strip: drag to reorder, switch each button on/off, strip height, icon size and colour, suggestion size.
+- Bottom row: turn the 🌐 key, the emoji on the comma and the half-space key on/off. Custom theme: side-key and side-label colours.
+
 ## 3.22.0
 - **One keyboard again: Klid Board.** The keyboard written from scratch (themes gallery, Gboard layout, suggestions, gestures…) now *is* Klid Board, with the same keyboard id as always – updating the app switches you to it in place, nothing extra to turn on. The old keyboard is no longer registered.
 - The app opens on Klid Board's own page (look, themes, keys, typing); the rest (saved texts, clipboard, voice, backup, language, lock…) is under "All settings".

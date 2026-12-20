@@ -41,6 +41,8 @@ public class NxActivity extends Activity {
         super.onCreate(b);
         sp = PreferenceManager.getDefaultSharedPreferences(this);
         sLast = this;
+        String pg = getIntent() == null ? null : getIntent().getStringExtra("page");
+        page = pg == null || pg.isEmpty() ? "look" : pg;
         build();
     }
 
@@ -56,22 +58,46 @@ public class NxActivity extends Activity {
 
     private LinearLayout statusBox;
     private boolean resumed;
+    /** 3.22.1: the settings are split into pages like the old ones (look, custom, size, keys, bar, typing). */
+    String page = "look";
+
+    static final String[][] PAGES = {
+            {"look", "ظاهر و تم", "km_s_palette"}, {"custom", "تم دلخواه", "km_s_format_color_fill"}, {"size", "اندازه‌ها و یک‌دست", "km_s_unfold_more"},
+            {"keys", "دکمه‌ها و صفحه‌ها", "km_s_keyboard"}, {"bar", "نوار بالا", "km_s_toolbar"}, {"typing", "تایپ و پیشنهاد کلمه", "km_s_swipe"}};
+
+    boolean on(String... pages) {
+        for (String p : pages) if (p.equals(page)) return true;
+        return false;
+    }
+
+    static String pageTitle(String id) {
+        for (String[] p : PAGES) if (p[0].equals(id)) return Lang.t(p[1]);
+        return "Klid Board";
+    }
+
+    void openPage(String id) {
+        startActivity(new Intent(this, NxActivity.class).putExtra("page", id));
+    }
 
     void build() {
         statusBox = null;
         minis.clear();
         styleCards.clear();
         themeCards.clear();
-        LinearLayout col = Ios.page(this, "Klid Board", true, "km_nx_kb", Ios.BLUE);
+        String icon = "km_nx_kb";
+        for (String[] pg : PAGES) if (pg[0].equals(page)) icon = pg[2];
+        final LinearLayout col = Ios.page(this, pageTitle(page), true, icon, Ios.BLUE);
 
-        if (!NxNudge.current(this)) {
+        if (on("look") && !NxNudge.current(this)) {
             // not in use yet: the two steps come first, so nobody misses that the new things live in this keyboard
             statusBox = Ios.section(col, Lang.t("روشن کردن کیبورد"), null);
             fillStatus();
         }
 
+        LinearLayout g = null;
+        if (on("look", "custom", "size", "keys", "bar")) {
         // live preview
-        LinearLayout g = Ios.section(col, null, null);
+        g = Ios.section(col, null, null);
         heroBox = new FrameLayout(this);
         heroBox.setTag("nx_hero");
         hero = new NxKeyboardView(this);
@@ -104,9 +130,9 @@ public class NxActivity extends Activity {
             chips.addView(c, cl);
         }
         g.addView(chips);
+        }
 
-        // turn it on
-
+        if (on("look")) {
         // key style
         g = Ios.section(col, Lang.t("شکل دکمه‌ها"), null);
         HorizontalScrollView hs = new HorizontalScrollView(this);
@@ -171,13 +197,28 @@ public class NxActivity extends Activity {
                 pickFont();
             }
         }).setTag("nx_font");
+        g = Ios.section(col, Lang.t("بیشتر"), null);
+        Ios.row(g, "km_s_format_color_fill", Ios.PURPLE, Lang.t("تم دلخواه"), Lang.t("رنگ هر بخش، گرادیان، طرح و عکس پس‌زمینه"), null, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                openPage("custom");
+            }
+        }).setTag("nx_go:custom");
+        Ios.row(g, "km_s_unfold_more", Ios.BLUE, Lang.t("اندازه‌ها و یک‌دست"), Lang.t("ارتفاع دکمه‌ها، حروف، گوشه‌ها، فاصله‌ها"), null, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                openPage("size");
+            }
+        }).setTag("nx_go:size");
+        }
 
+        if (on("custom")) {
         // the user's own theme
         g = Ios.section(col, Lang.t("تم دلخواه"), Lang.t("هر رنگی رو عوض کنی، تم «دلخواه» انتخاب می‌شه. با عکس، دکمه‌ها نیمه‌شفاف می‌شن تا عکس دیده بشه."));
         colorRow(g, "رنگ زمینه", "nx_c_bg", 0xFF1E2230);
         colorRow(g, "رنگ دکمه‌ها", "nx_c_key", 0xFF343A4F);
         colorRow(g, "رنگ حروف", "nx_c_text", 0xFFFFFFFF);
         colorRow(g, "رنگ دکمه‌ی اصلی (↵)", "nx_c_accent", 0xFF14A39A);
+        colorRow(g, "رنگ دکمه‌های کناری (⇧ ⌫ ۱۲۳)", "nx_c_func", NxLook.custom(this).func | 0xFF000000);
+        colorRow(g, "رنگ نوشته‌ی دکمه‌های کناری", "nx_c_ftext", sp.getInt("nx_c_text", 0xFFFFFFFF));
         colorRow(g, "رنگ دوم زمینه (گرادیان)", "nx_c_bg2", sp.getInt("nx_c_bg", 0xFF1E2230));
         Ios.row(g, "km_s_gradient", Ios.PURPLE, Lang.t("طرح روی زمینه"), patternName(sp.getString("nx_c_pattern", "")), null, new View.OnClickListener() {
             @Override public void onClick(View v) {
@@ -220,15 +261,12 @@ public class NxActivity extends Activity {
             slider(g, "km_s_dark_mode", Ios.INDIGO, "تیرگی عکس", "nx_c_dim", 0, 80, 25, "٪");
         }
         slider(g, "km_s_format_color_fill", Ios.TEAL, "پررنگی دکمه‌ها", "nx_c_keyalpha", 0, 100, hasPhoto ? 45 : 100, "٪");
+        }
 
-        // strip & one hand
-        g = Ios.section(col, Lang.t("نوار بالا و حالت یک‌دست"), null);
-        Ios.row(g, "km_s_toolbar", Ios.AMBER, Lang.t("دکمه‌های نوار بالا"), Lang.t("کدوم ابزارها و به چه ترتیبی"), null, new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                pickTools();
-            }
-        }).setTag("nx_tools");
-        sw(g, "km_nx_clip", Ios.TEAL, "پیشنهاد چسباندن متن کپی‌شده", "تا یک دقیقه بعد از کپی", "nx_clipchip", true);
+        if (on("bar")) barPage(col);
+
+        if (on("size")) {
+        g = Ios.section(col, Lang.t("حالت یک‌دست"), null);
         final String[] ohVals = {"off", "right", "left"};
         final String[] ohNames = {Lang.t("خاموش"), Lang.t("راست"), Lang.t("چپ")};
         String oh = sp.getString("nx_onehand", "off");
@@ -253,8 +291,11 @@ public class NxActivity extends Activity {
         slider(g, "km_s_grid_view", Ios.TEAL, "گردی گوشه‌ها", "nx_round", 0, 200, 100, "٪");
         slider(g, "km_s_space_bar", Ios.ORANGE, "فاصله‌ی بین دکمه‌ها", "nx_gap", 40, 220, 100, "٪");
         slider(g, "km_s_keyboard", Ios.GREEN, "فاصله از پایین صفحه", "nx_bottom", 0, 28, 6, "");
+        slider(g, "km_s_toolbar", Ios.AMBER, "ارتفاع نوار بالا", "nx_bar_h", 32, 56, 44, "");
+        slider(g, "km_s_format_size", Ios.PINK, "اندازه‌ی پیشنهاد کلمه‌ها", "nx_sugg_size", 80, 130, 100, "٪");
+        }
 
-        // keys
+        if (on("keys")) {
         g = Ios.section(col, Lang.t("دکمه‌ها"), null);
         sw(g, "km_s_text_fields", Ios.BLUE, "ردیف اعداد", "بالای حروف، مثل گوشی‌های جدید", "nx_numrow", true);
         sw(g, "km_s_text_select", Ios.PURPLE, "نماد گوشه‌ی دکمه‌ها", "با کشیدن رو به بالا یا نگه‌داشتن تایپ می‌شه", "nx_hints", true);
@@ -262,7 +303,13 @@ public class NxActivity extends Activity {
         sw(g, "km_s_format_size", Ios.ORANGE, "حروف پررنگ", null, "nx_bold", true);
         sw(g, "km_s_language", Ios.GREEN, "اعداد فارسی", "۱۲۳ روی صفحه‌ی فارسی و عددها", "nx_fadigits", true);
         slider(g, "km_s_history", Ios.PINK, "مکث برای نگه‌داشتن", "nx_long", 200, 650, 320, " ms");
+        g = Ios.section(col, Lang.t("ردیف پایین"), Lang.t("کدوم دکمه‌ها کنار فاصله باشن"));
+        sw(g, "km_s_language", Ios.BLUE, "دکمه‌ی 🌐 (عوض کردن زبان)", null, "nx_globe", true);
+        sw(g, "km_s_mood", Ios.ORANGE, "ایموجی روی کاما", "نگه‌داشتن یا کشیدن رو به بالا", "nx_comma_emoji", true);
+        sw(g, "km_s_space_bar", Ios.PURPLE, "دکمه‌ی نیم‌فاصله", "صفحه‌ی فارسی؛ نگه‌داشتنش اعراب می‌ده", "nx_zwnj_key", true);
+        }
 
+        if (on("typing")) {
         // typing
         g = Ios.section(col, Lang.t("تایپ"), Lang.t("کلمه‌ها فقط روی همین گوشی یاد گرفته می‌شن؛ توی رمزها و حالت ناشناس هیچی یاد گرفته نمی‌شه."));
         sw(g, "km_nx_spark", Ios.BLUE, "پیشنهاد کلمه", "فارسی و انگلیسی، از کلمه‌هایی که بیشتر می‌نویسی", "nx_suggest", true);
@@ -297,15 +344,67 @@ public class NxActivity extends Activity {
                 {"km_s_grid_view", "دکمه‌ی ابزارها در نوار بالا", "کپی، برش، چسباندن، واگرد، جستجو و…"},
         };
         for (String[] t : tips) Ios.row(g, t[0], Ios.BLUE, Lang.t(t[1]), Lang.t(t[2]), null, null);
+        Ios.row(g, "km_s_text_fields", Ios.TEAL, Lang.t("میان‌برهای متنی"), Lang.t("مثلاً «سع» + فاصله = سلام علیکم"), null, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                startActivity(new Intent(NxActivity.this, ShortcutsActivity.class));
+            }
+        });
+        }
+    }
 
-        // everything else Klid Board has (saved texts, clipboard, voice, backup, language, app lock…)
-        g = Ios.section(col, Lang.t("تنظیمات بیشتر"), null);
-        Ios.row(g, "km_s_dashboard_customize", Ios.GRAY, Lang.t("همه‌ی تنظیمات"),
-                Lang.t("متن‌های ذخیره‌شده، کلیپ‌بورد، تایپ صوتی، پشتیبان‌گیری، زبان برنامه، قفل…"), null, new View.OnClickListener() {
-                    @Override public void onClick(View v) {
-                        startActivity(new Intent(NxActivity.this, com.milad.klidboard.customize.Perf.class).putExtra("full", true));
-                    }
-                }).setTag("nx_more");
+    /** Top strip: drag to reorder, switch to show/hide each button (like the old smart bar page), plus the clip chip. */
+    private void barPage(LinearLayout col) {
+        LinearLayout g = Ios.section(col, Lang.t("دکمه‌های نوار بالا"), Lang.t("دکمه‌ی ≡ رو نگه دار و بکش تا جاش عوض بشه؛ با کلید هر دکمه رو روشن یا خاموش کن."));
+        final DragList dl = new DragList(this);
+        dl.setTag("nx_barlist");
+        final List<String> chosen = new ArrayList<String>(java.util.Arrays.asList(NxBar.chosen(this)));
+        List<String> order = new ArrayList<String>();
+        for (String id : chosen) for (String[] t : NxBar.TOOLS) if (t[0].equals(id) && !order.contains(id)) order.add(id);
+        for (String[] t : NxBar.TOOLS) if (!order.contains(t[0])) order.add(t[0]);
+        final int[] colors = {Ios.RED, Ios.BLUE, Ios.SKY, Ios.TEAL, Ios.ORANGE, Ios.PURPLE, Ios.GREEN, Ios.INDIGO, Ios.PINK, Ios.AMBER, Ios.GRAY};
+        List<DragList.Item> items = new ArrayList<DragList.Item>();
+        for (int i = 0; i < order.size(); i++) {
+            String[] t = NxBar.tool(order.get(i));
+            if (t == null) continue;
+            items.add(new DragList.Item(t[0], Lang.t(t[2]), t[1], colors[i % colors.length], chosen.contains(t[0]), true));
+        }
+        dl.setItems(items);
+        final List<String> cur = new ArrayList<String>(order);
+        final java.util.Set<String> vis = new java.util.HashSet<String>(chosen);
+        dl.setListener(new DragList.Listener() {
+            @Override public void onOrder(List<String> keys) {
+                cur.clear();
+                cur.addAll(keys);
+                saveTools(cur, vis);
+            }
+
+            @Override public void onToggle(String key, boolean on) {
+                if (on) vis.add(key);
+                else vis.remove(key);
+                saveTools(cur, vis);
+            }
+        });
+        g.addView(dl);
+        g = Ios.section(col, Lang.t("نوار"), null);
+        slider(g, "km_s_toolbar", Ios.AMBER, "ارتفاع نوار بالا", "nx_bar_h", 32, 56, 44, "");
+        slider(g, "km_s_format_size", Ios.PURPLE, "اندازه‌ی آیکون‌ها", "nx_bar_icon", 70, 140, 100, "٪");
+        slider(g, "km_s_format_size", Ios.PINK, "اندازه‌ی پیشنهاد کلمه‌ها", "nx_sugg_size", 80, 130, 100, "٪");
+        colorRow(g, "رنگ آیکون‌های نوار", "nx_c_baricon", NxLook.theme(this).barIcon | 0xFF000000);
+        if (sp.getInt("nx_c_baricon", 0) != 0) Ios.row(g, "km_s_history", Ios.GRAY, Lang.t("رنگ آیکون‌ها مثل تم"), null, null, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                sp.edit().remove("nx_c_baricon").putBoolean("nx_dirty", true).apply();
+                live();
+                build();
+            }
+        });
+        sw(g, "km_nx_clip", Ios.TEAL, "پیشنهاد چسباندن متن کپی‌شده", "تا یک دقیقه بعد از کپی", "nx_clipchip", true);
+    }
+
+    private void saveTools(List<String> order, java.util.Set<String> vis) {
+        StringBuilder b = new StringBuilder();
+        for (String id : order) if (vis.contains(id)) b.append(b.length() > 0 ? "," : "").append(id);
+        sp.edit().putString("nx_tools", b.length() == 0 ? "hide" : b.toString()).putBoolean("nx_dirty", true).apply();
+        live();
     }
 
     private Runnable scrollToSelected(final HorizontalScrollView hs, final LinearLayout row) {
@@ -477,7 +576,9 @@ public class NxActivity extends Activity {
     }
 
     private void setColor(String key, int col) {
-        sp.edit().putInt(key, col).putString("nx_theme", "custom").putBoolean("nx_dirty", true).apply();
+        SharedPreferences.Editor e = sp.edit().putInt(key, col).putBoolean("nx_dirty", true);
+        if (!key.equals("nx_c_baricon")) e.putString("nx_theme", "custom"); // the strip colour goes with every theme
+        e.apply();
         live();
         build();
     }

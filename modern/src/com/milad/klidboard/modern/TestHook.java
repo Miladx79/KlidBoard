@@ -123,6 +123,8 @@ final class TestHook {
             OneHand.set(c, 0);
             FrameLayout fr = Modern.sKbFrame == null ? null : Modern.sKbFrame.get();
             if (fr != null) OneHand.apply(fr);
+        } else if ("clipcount".equals(w)) {
+            android.util.Log.i("KBTEST", "clipcount " + ClipPanel.history(c).size() + " first=" + (ClipPanel.history(c).isEmpty() ? "" : ClipPanel.history(c).get(0)));
         } else if ("clipseed".equals(w)) {
             android.content.ClipboardManager cm = (android.content.ClipboardManager) c.getSystemService(Context.CLIPBOARD_SERVICE);
             String[] seed = {"https://github.com/Miladx79/KlidBoard", "6037991234567890", "سلام! فردا ساعت ۱۰ جلسه داریم، یادت نره 🙏", "Meeting moved to Thursday", "09121234567"};

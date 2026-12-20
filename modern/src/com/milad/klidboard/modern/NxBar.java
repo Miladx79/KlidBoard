@@ -43,6 +43,21 @@ public final class NxBar extends FrameLayout {
     };
     static final String DEFAULT_TOOLS = "voice,tr,info,clip,emoji,menu,hide";
 
+    static String[] tool(String id) {
+        for (String[] t : TOOLS) if (t[0].equals(id)) return t;
+        return null;
+    }
+
+    /** 3.22.1: the user's own icon colour for the strip (any theme), else the theme's. */
+    int iconColor() {
+        int c = NxLook.sp(getContext()).getInt("nx_c_baricon", 0);
+        return c != 0 ? c : theme.barIcon;
+    }
+
+    float sizePct(String key) {
+        return NxLook.sp(getContext()).getInt(key, 100) / 100f;
+    }
+
     static String[] chosen(Context c) {
         return NxLook.sp(c).getString("nx_tools", DEFAULT_TOOLS).split(",");
     }
@@ -88,9 +103,10 @@ public final class NxBar extends FrameLayout {
         if (list.isEmpty()) for (String[] t : TOOLS) if (DEFAULT_TOOLS.contains(t[0])) list.add(t);
         for (final String[] t : list) {
             ImageView iv = new ImageView(getContext());
-            iv.setImageDrawable(Ui.tinted(getContext(), t[1], theme.barIcon));
-            iv.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-            iv.setPadding(dp(9), dp(9), dp(9), dp(9));
+            iv.setImageDrawable(Ui.tinted(getContext(), t[1], iconColor()));
+            iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            int pad = Math.max(dp(3), Math.round(dp(9) - dp(24) * (sizePct("nx_bar_icon") - 1f) / 2f));
+            iv.setPadding(pad, pad, pad, pad);
             iv.setContentDescription(Lang.t(t[2]));
             iv.setTag("nx_tool:" + t[0]);
             GradientDrawable press = new GradientDrawable();
@@ -103,7 +119,7 @@ public final class NxBar extends FrameLayout {
                     if (listener != null) listener.onTool(t[0]);
                 }
             });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(42), 1f);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
             tools.addView(iv, lp);
         }
     }
@@ -133,7 +149,7 @@ public final class NxBar extends FrameLayout {
                 sugg.setVisibility(GONE);
             }
         });
-        sugg.addView(back, new LinearLayout.LayoutParams(dp(44), dp(42)));
+        sugg.addView(back, new LinearLayout.LayoutParams(dp(44), ViewGroup.LayoutParams.MATCH_PARENT));
         for (int i = 0; i < 3; i++) {
             if (i > 0) {
                 View d = new View(getContext());
@@ -147,7 +163,7 @@ public final class NxBar extends FrameLayout {
             t.setSingleLine(true);
             t.setEllipsize(TextUtils.TruncateAt.END);
             t.setTypeface(i == 1 ? android.graphics.Typeface.create(NxLook.font(getContext()), android.graphics.Typeface.BOLD) : NxLook.font(getContext()));
-            t.setTextSize(i == 1 ? 16.5f : 15.5f);
+            t.setTextSize((i == 1 ? 16.5f : 15.5f) * sizePct("nx_sugg_size"));
             t.setTextColor(i == 1 ? theme.text : NxLook.argb(0xD0, theme.text));
             t.setText(s == null ? "" : s);
             t.setTag("nx_sugg:" + i);
@@ -160,7 +176,7 @@ public final class NxBar extends FrameLayout {
                     }
                 });
             }
-            sugg.addView(t, new LinearLayout.LayoutParams(0, dp(42), 1f));
+            sugg.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
         }
         if (emoji != null) {
             final String e = emoji;
@@ -176,7 +192,7 @@ public final class NxBar extends FrameLayout {
                     if (listener != null) listener.onSuggestion(e, true);
                 }
             });
-            sugg.addView(t, new LinearLayout.LayoutParams(dp(48), dp(42)));
+            sugg.addView(t, new LinearLayout.LayoutParams(dp(48), ViewGroup.LayoutParams.MATCH_PARENT));
         }
     }
 
@@ -227,7 +243,7 @@ public final class NxBar extends FrameLayout {
                 setSuggestions("", null, null);
             }
         });
-        sugg.addView(close, new LinearLayout.LayoutParams(dp(44), dp(42)));
+        sugg.addView(close, new LinearLayout.LayoutParams(dp(44), ViewGroup.LayoutParams.MATCH_PARENT));
     }
 
     public boolean showingSuggestions() {

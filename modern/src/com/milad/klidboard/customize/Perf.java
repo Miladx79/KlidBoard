@@ -39,12 +39,7 @@ public class Perf extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
-        // 3.22: Klid Board is one keyboard; the app opens on its page, and this list is its "more settings"
-        if (getIntent() == null || !getIntent().getBooleanExtra("full", false)) {
-            startActivity(new Intent(this, com.milad.klidboard.modern.NxActivity.class));
-            finish();
-            return;
-        }
+
 
         setTitle("تنظیمات");
         if (getActionBar() != null) getActionBar().hide();
@@ -77,12 +72,14 @@ public class Perf extends Activity {
 
     /** One category of the home list: key, icon, colour, title, subtitle. */
     private static final String[][] CATS = {
-            {"look", "km_s_palette", "PURPLE", "ظاهر", "پوسته، پس‌زمینه، شکل و اندازه‌ی کلیدها، حالت شب"},
-            {"bar", "km_s_toolbar", "AMBER", "نوار هوشمند", "دکمه‌ها، ترتیب، پک و رنگ آیکون‌ها"},
-            {"typing", "km_s_swipe", "GREEN", "تایپ و حرکات", "سوییپ، دوضربه‌ای، میان‌برهای متنی، کلیدهای دلخواه"},
+            {"nx:look", "km_s_palette", "PURPLE", "ظاهر و تم", "بیش از ۱۰۰ تم، شکل دکمه‌ها، فونت، تم دلخواه"},
+            {"nx:size", "km_s_unfold_more", "SKY", "اندازه‌ها و یک‌دست", "ارتفاع دکمه‌ها و نوار، حروف، گوشه‌ها، فاصله‌ها"},
+            {"nx:keys", "km_s_keyboard", "GREEN", "دکمه‌ها و صفحه‌ها", "ردیف اعداد، نمادها، ردیف پایین، نگه‌داشتن"},
+            {"nx:bar", "km_s_toolbar", "AMBER", "نوار بالا", "دکمه‌ها، ترتیب، روشن و خاموش، رنگ و اندازه"},
+            {"nx:typing", "km_s_swipe", "TEAL", "تایپ و پیشنهاد کلمه", "پیشنهاد کلمه و ایموجی، حرکات، میان‌برهای متنی"},
             {"quick", "km_s_badge", "SKY", "اطلاعات سریع", "ایمیل، رمز، کارت، کد ملی و کریپتو"},
             {"auth", "km_s_shield_person", "TEAL2", "احراز هویت", "کدهای دومرحله‌ای مثل گوگل اتنتیکیتور، با اسکن QR"},
-            {"new", "km_s_auto_awesome", "TEAL", "امکانات کیبورد", "ترجمه، متن فانتزی، تاریخ، یک‌دست، منوی امکانات"},
+            {"new", "km_s_auto_awesome", "TEAL", "امکانات بیشتر", "ایموجی سبک تلگرام، اطلاعات سریع، گزارش خطا"},
             {"privacy", "km_s_shield", "BLUE", "قفل و حریم خصوصی", "قفل برنامه، حالت ناشناس، کلیپ‌بورد"},
             {"hw", "km_s_volume_up", "ORANGE", "صدا و لرزش", "مدل و بلندی صدای کلید، شدت لرزش"},
             {"backup", "km_s_backup", "INDIGO", "پشتیبان‌گیری", "ذخیره و برگردوندن همه‌ی تنظیمات"},
@@ -106,6 +103,7 @@ public class Perf extends Activity {
 
     private Intent catIntent(String key) {
         String M = "com.milad.klidboard.modern.";
+        if (key.startsWith("nx:")) return new Intent(this, com.milad.klidboard.modern.NxActivity.class).putExtra("page", key.substring(3));
         if ("quick".equals(key)) return cls(M + "QuickFillActivity");
         if ("auth".equals(key)) return cls(M + "AuthActivity");
         if ("help".equals(key)) return cls(M + "HelpActivity");
@@ -142,34 +140,6 @@ public class Perf extends Activity {
                     });
             View sp = new View(this);
             root.addView(sp, new LinearLayout.LayoutParams(1, dp(14)));
-        }
-
-        // 3.20: Klid Board's own keyboard, written from scratch – the big card on top
-        {
-            LinearLayout nx = new LinearLayout(this);
-            nx.setTag("km_nx_card");
-            nx.setOrientation(LinearLayout.VERTICAL);
-            nx.setPadding(dp(20), dp(18), dp(20), dp(18));
-            android.graphics.drawable.GradientDrawable ng = new android.graphics.drawable.GradientDrawable(
-                    android.graphics.drawable.GradientDrawable.Orientation.TL_BR, new int[]{0xFF1B2A6B, 0xFF2E4AA8, 0xFF14A39A});
-            ng.setCornerRadius(dp(28));
-            nx.setBackground(Ui.ripple(ng, 0x33FFFFFF));
-            TextView nt = Ui.text(this, Lang.t("✨ ظاهر و کیبورد"), 21, 0xFFFFFFFF, true);
-            TextView ns = Ui.text(this, Lang.t("همه‌ی امکانات جدید اینجاست: ۱۰۳ تم در ۱۵ دسته، چیدمان جی‌بورد، پیشنهاد کلمه و حرکت‌های هوشمند"), 13.5f, 0xE6FFFFFF, false);
-            ns.setPadding(0, dp(6), 0, 0);
-            boolean faUi = !Lang.en(this);
-            nt.setGravity(faUi ? Gravity.RIGHT : Gravity.LEFT);
-            ns.setGravity(faUi ? Gravity.RIGHT : Gravity.LEFT);
-            nx.addView(nt, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            nx.addView(ns, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            nx.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                    go(new Intent(Perf.this, com.milad.klidboard.modern.NxActivity.class));
-                }
-            });
-            pressScale(nx);
-            root.addView(nx, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            root.addView(new View(this), new LinearLayout.LayoutParams(1, dp(14)));
         }
 
         // search

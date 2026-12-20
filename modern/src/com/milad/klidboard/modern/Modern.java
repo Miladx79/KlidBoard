@@ -108,7 +108,7 @@ public final class Modern {
             @Override
             public void onPrimaryClipChanged() {
                 try {
-                    saveClip(app, cm);
+                    saveClip(app, cm, true);
                 } catch (Throwable ignored) {
                 }
             }
@@ -122,13 +122,29 @@ public final class Modern {
 
     private static volatile long sClipAt;
 
+    /** 3.22.1: the new keyboard saves whatever is on the clipboard when it opens (copies made while no listener ran). */
+    public static void syncClip(Context ctx) {
+        try {
+            Context app = ctx.getApplicationContext();
+            ClipboardManager cm = (ClipboardManager) app.getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm == null || !cm.hasPrimaryClip()) return;
+            ClipDescription d = cm.getPrimaryClipDescription();
+            long ts = d != null && Build.VERSION.SDK_INT >= 26 ? d.getTimestamp() : 0;
+            SharedPreferences sp = app.getSharedPreferences("ClipBoard", 0);
+            if (ts != 0 && ts == sp.getLong("km_sync_ts", 0)) return; // seen (and maybe deleted by the user) already
+            sp.edit().putLong("km_sync_ts", ts).apply();
+            saveClip(app, cm, false);
+        } catch (Throwable ignored) {
+        }
+    }
+
     /** ms since the last copy seen by the clipboard watcher (Long.MAX_VALUE when none). */
     static long clipAge() {
         return sClipAt == 0 ? Long.MAX_VALUE : SystemClock.elapsedRealtime() - sClipAt;
     }
 
-    private static void saveClip(Context app, ClipboardManager cm) {
-        sClipAt = SystemClock.elapsedRealtime();
+    private static void saveClip(Context app, ClipboardManager cm, boolean fresh) {
+        if (fresh) sClipAt = SystemClock.elapsedRealtime();
         if (manualIncognito(app)) return;
         ClipData clip = cm.getPrimaryClip();
         if (clip == null || clip.getItemCount() == 0) return;

@@ -66,6 +66,10 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
         }
         NxDict.get(this);
         sInst = this;
+        try {
+            Modern.startClipboardWatcher(this);
+        } catch (Throwable ignored) {
+        }
     }
 
     NxLook.Theme theme() {
@@ -88,7 +92,7 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
         col.setOrientation(LinearLayout.VERTICAL);
         bar = new NxBar(this);
         bar.setListener(this);
-        col.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(this, 44)));
+        col.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(this, Math.max(32, Math.min(56, sp.getInt("nx_bar_h", 44))))));
         frame = new KbFrame(this);
         kb = new NxKeyboardView(this);
         kb.setListener(this);
@@ -117,6 +121,15 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
         NxLook.Theme t = kb.theme();
         kb.setDrawBackground(false);
         bar.setTheme(t);
+        try {
+            ViewGroup.LayoutParams bl = bar.getLayoutParams();
+            int h = Ui.dp(this, Math.max(32, Math.min(56, sp.getInt("nx_bar_h", 44))));
+            if (bl != null && bl.height != h) {
+                bl.height = h;
+                bar.setLayoutParams(bl);
+            }
+        } catch (Throwable ignored) {
+        }
         oneHanded();
         col.setBackground(new NxBack(this, t));
         setPage(kind);
@@ -209,6 +222,11 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
         autoShift();
         updateSuggestions();
         offerClip();
+        try {
+            Modern.startClipboardWatcher(this);
+            Modern.syncClip(this);
+        } catch (Throwable ignored) {
+        }
     }
 
     private long lastClipOffered;
@@ -537,9 +555,19 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
                 shift = caps = false;
                 setPage(lang.equals("fa") ? "fasym" : "sym");
                 break;
-            case NxLayout.MORE_SYM:
-                setPage(lang.equals("fa") ? "fasym2" : "sym2");
+            case NxLayout.MORE_SYM: {
+                // next of the six symbol pages (after the last, back to the first)
+                String base = kind.startsWith("fa") ? "fasym" : "sym";
+                String tail = kind.startsWith(base) ? kind.substring(base.length()) : "";
+                int n = 1;
+                try {
+                    n = tail.isEmpty() ? 1 : Integer.parseInt(tail);
+                } catch (Throwable ignored) {
+                }
+                n = n % NxLayout.SYM_PAGES + 1;
+                setPage(n == 1 ? base : base + n);
                 break;
+            }
             case NxLayout.ABC:
                 shift = caps = false;
                 setPage(field.email || field.url || field.password ? "en" : lang);
@@ -825,5 +853,17 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
     @Override public void onWindowShown() {
         super.onWindowShown();
         sInst = this;
+        try {
+            AppLock.onKeyboardShown(this);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override public void onWindowHidden() {
+        super.onWindowHidden();
+        try {
+            Modern.onWindowHidden(this);
+        } catch (Throwable ignored) {
+        }
     }
 }

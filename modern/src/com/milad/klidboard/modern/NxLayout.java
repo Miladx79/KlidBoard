@@ -101,6 +101,27 @@ public final class NxLayout {
     public static final String EMOJI_MARK = "😊";
 
     static final String FA_DIG = "۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹ ۰";
+
+    public static final int SYM_PAGES = 6;
+
+    /** Symbol page n (1..6): four rows, the 4th without its n/6 and ⌫ keys. From the old keyboard's six pages. */
+    static String[] symRows(int n, boolean fa, boolean faDig) {
+        switch (n) {
+            case 1:
+                return fa ? new String[]{faDig ? FA_DIG : EN_DIG, "+ × ÷ = ' ٪ £ € ﷼ ^", "! @ # $ / \\ & * ( )", "- _ \" : ؛ ، ؟"}
+                        : new String[]{EN_DIG, "+ × ÷ = ' % £ € ¥ ^", "! @ # $ / \\ & * ( )", "- _ \" : ; , ?"};
+            case 2:
+                return new String[]{fa && faDig ? FA_DIG : EN_DIG, "` ~ \\ | < > { } [ ]", "¡ ° • ○ ● □ ■ © ® ™", "№ … ¤ 《 》 √ ¿"};
+            case 3:
+                return new String[]{fa && faDig ? FA_DIG : EN_DIG, "♥ ❤ ♡ ★ ☆ ✓ ✔ ✗ ✘ ☑", "✿ ❀ ☀ ☁ ☂ ☾ ✦ ✧ ♪ ♫", "☎ ✈ ⚡ ☕ ✂ ✎ ⚠"};
+            case 4:
+                return new String[]{fa && faDig ? FA_DIG : EN_DIG, "← → ↑ ↓ ↔ ⇐ ⇒ ➜ ➤ ↩", "「 」 『 』 【 】 « » ‹ ›", "❝ ❞ ‖ † ‡ § ∴"};
+            case 5:
+                return new String[]{"¹ ² ³ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹ ⁰", "ⁿ ½ ⅓ ¼ ⅛ ⅔ ¾ ⅜ ⅝ ⅞", "‾ ≤ ≥ ≈ ≠ Ω ∆ ∑ ¶ ‴", "α β η ρ π θ µ"};
+            default:
+                return new String[]{FA_DIG, "ﷺ ﷴ ﷲ ﷻ ﷽ ۩ ۞ ۝ ﴾ ﴿", "ؖ ؗ ؕ ۘ ۙ ۜ ۡ ۢ ۚ ۗ", "؎ ؏ ࢪ ۖ ؋ ؍ ؞"};
+        }
+    }
     static final String EN_DIG = "1 2 3 4 5 6 7 8 9 0";
 
     /** Builds a page. kind: fa, fa_shift, en, en_shift, sym, sym2, fasym, fasym2, num, phone. */
@@ -204,52 +225,53 @@ public final class NxLayout {
             p.rows.add(bottom(c, "en", field));
             return p;
         }
-        if (kind.equals("sym") || kind.equals("fasym")) {
-            boolean fa = kind.equals("fasym");
-            p.rtl = fa;
-            List<Key> d = row(fa && faDig ? FA_DIG : EN_DIG);
-            String[] other = (fa && faDig ? EN_DIG : FA_DIG).split(" ");
-            for (int i = 0; i < d.size(); i++) d.get(i).more = new String[]{other[i]};
-            p.rows.add(d);
-            List<Key> r2 = fa ? row("! ٬ ٫ ﷼ ٪ × ، * ) (") : row("@ # $ _ & - + ( ) /");
-            if (fa) {
-                alt(r2, "﷼", "$", "€", "£", "¥", "₿");
-                alt(r2, "×", "÷", "±");
-                alt(r2, "!", "¡");
-            } else {
-                alt(r2, "$", "€", "£", "¥", "﷼", "₿", "¢");
-                alt(r2, "-", "–", "—", "_", "·");
-                alt(r2, "+", "±");
-                alt(r2, "(", "[", "{", "<");
-                alt(r2, ")", "]", "}", ">");
-                alt(r2, "&", "§");
+        if (kind.startsWith("sym") || kind.startsWith("fasym")) {
+            // 3.22.1: the six symbol pages of the old keyboard (shapes, arrows, maths, Arabic signs…), each as tall as
+            // the letters, so the keyboard no longer shrinks by a row on the symbol pages. n/6 key = next page.
+            boolean fa = kind.startsWith("fa");
+            String tail = kind.substring(fa ? 5 : 3);
+            int n = tail.isEmpty() ? 1 : Math.max(1, Math.min(SYM_PAGES, Integer.parseInt(tail)));
+            String[] rows = symRows(n, fa, faDig);
+            List<Key> r1 = row(rows[0]), r2 = row(rows[1]), r3 = row(rows[2]);
+            if (n == 1 || n == 6) {
+                String[] other = ((n == 6 || (fa && faDig)) ? EN_DIG : FA_DIG).split(" ");
+                for (int i = 0; i < r1.size() && i < other.length; i++) r1.get(i).more = new String[]{other[i]};
             }
-            p.rows.add(r2);
-            List<Key> r3 = new ArrayList<Key>();
-            r3.add(sp("=\\<", MORE_SYM, 1.5f));
-            r3.addAll(fa ? row("؟ : ؛ « » - \" '") : row("* \" ' : ; ! ?"));
-            alt(r3, "\"", "“", "”", "„", "«", "»");
-            alt(r3, "'", "‘", "’", "‚");
-            alt(r3, "?", "¿", "؟");
-            alt(r3, "!", "¡");
-            alt(r3, "*", "★", "†", "‡");
-            r3.add(sp("⌫", DEL, 1.5f));
+            List<List<Key>> all = new ArrayList<List<Key>>();
+            all.add(r1);
+            all.add(r2);
+            all.add(r3);
+            for (List<Key> r : all) {
+                alt(r, "$", "€", "£", "¥", "﷼", "₿", "¢");
+                alt(r, "﷼", "$", "€", "£", "¥", "₿");
+                alt(r, "×", "÷", "±");
+                alt(r, "!", "¡");
+                alt(r, "(", "[", "{", "<");
+                alt(r, ")", "]", "}", ">");
+                alt(r, "%", "‰", "٪");
+                alt(r, "٪", "%", "‰");
+                alt(r, "&", "§");
+                alt(r, "♥", "❤️", "💕", "💖");
+                alt(r, "★", "⭐", "✨", "🌟");
+            }
+            List<Key> r4 = new ArrayList<Key>();
+            String pg = (fa && faDig ? "۱۲۳۴۵۶".charAt(n - 1) + "/۶" : n + "/6");
+            Key more = sp(pg, MORE_SYM, 1.5f);
+            more.more = null;
+            r4.add(more);
+            r4.addAll(row(rows[3]));
+            alt(r4, "\"", "“", "”", "„", "«", "»");
+            alt(r4, "?", "¿", "؟");
+            alt(r4, "؟", "?", "¿");
+            alt(r4, "-", "–", "—", "·");
+            r4.add(sp("⌫", DEL, 1.5f));
+            boolean digitsFirst = n <= 4 || n == 6;
+            // without the number row the letters have one row less – so do the symbols (the digits row stays on page 1)
+            if (numRow || !digitsFirst) p.rows.add(r1);
+            else if (n == 1) p.rows.add(r1);
+            if (numRow || !digitsFirst || n != 1) p.rows.add(r2);
             p.rows.add(r3);
-            p.rows.add(bottom(c, kind, field));
-            return p;
-        }
-        if (kind.equals("sym2") || kind.equals("fasym2")) {
-            p.rtl = kind.equals("fasym2");
-            p.rows.add(row("~ ` | • √ π ÷ × ¶ ∆"));
-            p.rows.add(row("£ ¢ € ¥ ^ ° = { } \\"));
-            List<Key> r3 = new ArrayList<Key>();
-            r3.add(sp("?123", SYM, 1.5f));
-            r3.addAll(row("% © ® ™ ✓ [ ] <"));
-            alt(r3, "%", "‰", "٪");
-            alt(r3, "✓", "✔", "✗", "✘");
-            r3.add(sp("⌫", DEL, 1.5f));
-            p.rows.add(r3);
-            p.rows.add(row("… → ← ↑ ↓ ♥ ★ ☺ ° ±"));
+            p.rows.add(r4);
             p.rows.add(bottom(c, kind, field));
             return p;
         }
@@ -304,11 +326,19 @@ public final class NxLayout {
             comma.hint = EMOJI_MARK;
         }
         comma.func = true;
-        r.add(sp("🌐", LANG, 1f));
+        android.content.SharedPreferences pr = NxLook.sp(c);
+        boolean globe = pr.getBoolean("nx_globe", true), zw = pr.getBoolean("nx_zwnj_key", true);
+        if (!pr.getBoolean("nx_comma_emoji", true) && comma.more != null && comma.more.length > 0 && EMOJI_MARK.equals(comma.more[0])) {
+            comma.more = java.util.Arrays.copyOfRange(comma.more, 1, comma.more.length);
+            comma.hint = null;
+        }
+        if (globe) r.add(sp("🌐", LANG, 1f));
         r.add(comma);
-        Key space = sp(fa ? "فارسی" : "English", SPACE, fa && !sym ? 3.6f : 4.6f);
+        // the space bar takes the room of any key the user switched off
+        float spaceW = (fa && !sym ? 3.6f : 4.6f) + (globe ? 0 : 1f) + (fa && !sym && !zw ? 1f : 0);
+        Key space = sp(fa ? "فارسی" : "English", SPACE, spaceW);
         r.add(space);
-        if (fa && !sym) {
+        if (fa && !sym && zw) {
             Key z = sp("‌", ZWNJ, 1f);
             z.label = "نیم";
             z.func = true;
