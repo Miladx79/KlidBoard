@@ -98,7 +98,8 @@ jobs:
 
   emulator-test:
     needs: build
-    if: ${{ github.ref_name != 'asr' }}
+    # 3.22: the old keyboard is no longer registered; its emulator tests only run on a 'legacy' branch
+    if: ${{ github.ref_name == 'legacy' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -133,7 +134,7 @@ jobs:
 
   theme-audit:
     needs: build
-    if: ${{ github.ref_name != 'asr' }}
+    if: ${{ github.ref_name == 'legacy' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -168,7 +169,7 @@ jobs:
 
   audit-report:
     needs: theme-audit
-    if: ${{ always() && github.ref_name != 'asr' }}
+    if: ${{ always() && github.ref_name == 'legacy' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

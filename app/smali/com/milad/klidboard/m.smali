@@ -7,14 +7,14 @@
 
 
 # instance fields
-.field final synthetic a:Lcom/milad/klidboard/KlidBoardMain;
+.field final synthetic a:Lcom/milad/klidboard/KlidBoardOld;
 
 
 # direct methods
-.method constructor <init>(Lcom/milad/klidboard/KlidBoardMain;)V
+.method constructor <init>(Lcom/milad/klidboard/KlidBoardOld;)V
     .locals 0
 
-    iput-object p1, p0, Lcom/milad/klidboard/m;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iput-object p1, p0, Lcom/milad/klidboard/m;->a:Lcom/milad/klidboard/KlidBoardOld;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -29,9 +29,9 @@
     const/4 v0, 0x0
 
     :goto_0
-    iget-object v1, p0, Lcom/milad/klidboard/m;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v1, p0, Lcom/milad/klidboard/m;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    iget-object v1, v1, Lcom/milad/klidboard/KlidBoardMain;->q:[Ljava/lang/String;
+    iget-object v1, v1, Lcom/milad/klidboard/KlidBoardOld;->q:[Ljava/lang/String;
 
     array-length v1, v1
 
@@ -40,9 +40,9 @@
     return-void
 
     :cond_0
-    iget-object v1, p0, Lcom/milad/klidboard/m;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v1, p0, Lcom/milad/klidboard/m;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    iget-object v1, v1, Lcom/milad/klidboard/KlidBoardMain;->q:[Ljava/lang/String;
+    iget-object v1, v1, Lcom/milad/klidboard/KlidBoardOld;->q:[Ljava/lang/String;
 
     aget-object v1, v1, v0
 
@@ -52,11 +52,11 @@
 
     if-eqz v1, :cond_1
 
-    iget-object v1, p0, Lcom/milad/klidboard/m;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v1, p0, Lcom/milad/klidboard/m;->a:Lcom/milad/klidboard/KlidBoardOld;
 
     const/4 v2, 0x1
 
-    iput-boolean v2, v1, Lcom/milad/klidboard/KlidBoardMain;->r:Z
+    iput-boolean v2, v1, Lcom/milad/klidboard/KlidBoardOld;->r:Z
 
     :cond_1
     add-int/lit8 v0, v0, 0x1

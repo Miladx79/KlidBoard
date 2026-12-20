@@ -54,9 +54,9 @@
 
     move-result-object v1
 
-    iget-object v1, v1, Lcom/milad/klidboard/view/d;->q:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v1, v1, Lcom/milad/klidboard/view/d;->q:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v1, v0}, Lcom/milad/klidboard/KlidBoardMain;->c(Ljava/lang/String;)V
+    invoke-virtual {v1, v0}, Lcom/milad/klidboard/KlidBoardOld;->c(Ljava/lang/String;)V
 
     :goto_0
     return-void

@@ -9,19 +9,13 @@
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
     <application android:theme="@style/KlidTheme" android:allowBackup="false" android:hardwareAccelerated="true" android:icon="@drawable/icon" android:label="@string/app_name" android:largeHeap="true" android:manageSpaceActivity="com.milad.klidboard.MSActivity" android:name="com.milad.klidboard.ApplicationLoader">
-        <service android:exported="true" android:name="com.milad.klidboard.KlidBoardMain" android:permission="android.permission.BIND_INPUT_METHOD">
-            <intent-filter>
-                <action android:name="android.view.InputMethod"/>
-            </intent-filter>
-            <meta-data android:name="android.view.im" android:resource="@xml/method"/>
-        </service>
-        <service android:exported="true" android:label="کلیدبورد نو" android:icon="@drawable/icon" android:name="com.milad.klidboard.modern.NxIme" android:permission="android.permission.BIND_INPUT_METHOD">
+        <service android:exported="true" android:label="@string/app_name" android:icon="@drawable/icon" android:name="com.milad.klidboard.KlidBoardMain" android:permission="android.permission.BIND_INPUT_METHOD">
             <intent-filter>
                 <action android:name="android.view.InputMethod"/>
             </intent-filter>
             <meta-data android:name="android.view.im" android:resource="@xml/nx_method"/>
         </service>
-        <activity android:exported="true" android:name="com.milad.klidboard.modern.NxActivity" android:label="کلیدبورد نو" android:windowSoftInputMode="adjustResize"/>
+        <activity android:exported="true" android:name="com.milad.klidboard.modern.NxActivity" android:label="@string/app_name" android:windowSoftInputMode="adjustResize"/>
         <activity android:exported="false" android:name="com.milad.klidboard.modern.NxThemes" android:label="گالری تم‌ها" android:windowSoftInputMode="adjustResize"/>
         <activity android:exported="true" android:name="com.milad.klidboard.activities.LMain" android:theme="@style/KlidTheme.NoActionBar">
             <intent-filter>

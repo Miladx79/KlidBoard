@@ -42,11 +42,11 @@
 
     move-result-object v0
 
-    iget-object v0, v0, Lcom/milad/klidboard/view/d;->q:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, v0, Lcom/milad/klidboard/view/d;->q:Lcom/milad/klidboard/KlidBoardOld;
 
     const/16 v1, 0x13
 
-    invoke-virtual {v0, v1}, Lcom/milad/klidboard/KlidBoardMain;->a(I)V
+    invoke-virtual {v0, v1}, Lcom/milad/klidboard/KlidBoardOld;->a(I)V
 
     goto :goto_0
 
@@ -57,11 +57,11 @@
 
     move-result-object v0
 
-    iget-object v0, v0, Lcom/milad/klidboard/view/d;->q:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, v0, Lcom/milad/klidboard/view/d;->q:Lcom/milad/klidboard/KlidBoardOld;
 
     const/16 v1, 0x14
 
-    invoke-virtual {v0, v1}, Lcom/milad/klidboard/KlidBoardMain;->a(I)V
+    invoke-virtual {v0, v1}, Lcom/milad/klidboard/KlidBoardOld;->a(I)V
 
     goto :goto_0
 
@@ -72,9 +72,9 @@
 
     move-result-object v0
 
-    iget-object v0, v0, Lcom/milad/klidboard/view/d;->q:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, v0, Lcom/milad/klidboard/view/d;->q:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardMain;->c()V
+    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardOld;->c()V
 
     goto :goto_0
 
@@ -85,9 +85,9 @@
 
     move-result-object v0
 
-    iget-object v0, v0, Lcom/milad/klidboard/view/d;->q:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, v0, Lcom/milad/klidboard/view/d;->q:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardMain;->d()V
+    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardOld;->d()V
 
     goto :goto_0
 
@@ -98,11 +98,11 @@
 
     move-result-object v0
 
-    iget-object v0, v0, Lcom/milad/klidboard/view/d;->q:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, v0, Lcom/milad/klidboard/view/d;->q:Lcom/milad/klidboard/KlidBoardOld;
 
     const/16 v1, 0x5c
 
-    invoke-virtual {v0, v1}, Lcom/milad/klidboard/KlidBoardMain;->a(I)V
+    invoke-virtual {v0, v1}, Lcom/milad/klidboard/KlidBoardOld;->a(I)V
 
     goto :goto_0
 
@@ -113,11 +113,11 @@
 
     move-result-object v0
 
-    iget-object v0, v0, Lcom/milad/klidboard/view/d;->q:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, v0, Lcom/milad/klidboard/view/d;->q:Lcom/milad/klidboard/KlidBoardOld;
 
     const/16 v1, 0x5d
 
-    invoke-virtual {v0, v1}, Lcom/milad/klidboard/KlidBoardMain;->a(I)V
+    invoke-virtual {v0, v1}, Lcom/milad/klidboard/KlidBoardOld;->a(I)V
 
     goto :goto_0
 
@@ -130,7 +130,7 @@
 
     move-result-object v1
 
-    iget-object v1, v1, Lcom/milad/klidboard/view/d;->q:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v1, v1, Lcom/milad/klidboard/view/d;->q:Lcom/milad/klidboard/KlidBoardOld;
 
     const-class v2, Lcom/milad/klidboard/customize/CustomKeys;
 
@@ -150,9 +150,9 @@
 
     move-result-object v1
 
-    iget-object v1, v1, Lcom/milad/klidboard/view/d;->q:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v1, v1, Lcom/milad/klidboard/view/d;->q:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v1, v0}, Lcom/milad/klidboard/KlidBoardMain;->startActivity(Landroid/content/Intent;)V
+    invoke-virtual {v1, v0}, Lcom/milad/klidboard/KlidBoardOld;->startActivity(Landroid/content/Intent;)V
 
     goto :goto_0
 

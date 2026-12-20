@@ -29,9 +29,9 @@
     # KlidBoard-milad 3.8.0: the number / phone pads have no emoji (CHMode / -2) key, so the smart bar's
     # emoji button did nothing there. Modern.emojiFallback opens the panel with a stand-in key.
     iget-object v0, p0, Lcom/milad/klidboard/f;->a:Lcom/milad/klidboard/e;
-    invoke-static {v0}, Lcom/milad/klidboard/e;->a(Lcom/milad/klidboard/e;)Lcom/milad/klidboard/KlidBoardMain;
+    invoke-static {v0}, Lcom/milad/klidboard/e;->a(Lcom/milad/klidboard/e;)Lcom/milad/klidboard/KlidBoardOld;
     move-result-object v0
-    iget-object v0, v0, Lcom/milad/klidboard/KlidBoardMain;->b:Lcom/milad/klidboard/view/KlidBoardView;
+    iget-object v0, v0, Lcom/milad/klidboard/KlidBoardOld;->b:Lcom/milad/klidboard/view/KlidBoardView;
     invoke-static {v0}, Lcom/milad/klidboard/modern/Modern;->emojiFallback(Landroid/view/View;)Z
     move-result v0
     if-eqz v0, :km_emoji_normal
@@ -42,11 +42,11 @@
 
     iget-object v0, p0, Lcom/milad/klidboard/f;->a:Lcom/milad/klidboard/e;
 
-    invoke-static {v0}, Lcom/milad/klidboard/e;->a(Lcom/milad/klidboard/e;)Lcom/milad/klidboard/KlidBoardMain;
+    invoke-static {v0}, Lcom/milad/klidboard/e;->a(Lcom/milad/klidboard/e;)Lcom/milad/klidboard/KlidBoardOld;
 
     move-result-object v0
 
-    iget-object v0, v0, Lcom/milad/klidboard/KlidBoardMain;->b:Lcom/milad/klidboard/view/KlidBoardView;
+    iget-object v0, v0, Lcom/milad/klidboard/KlidBoardOld;->b:Lcom/milad/klidboard/view/KlidBoardView;
 
     invoke-virtual {v0}, Lcom/milad/klidboard/view/KlidBoardView;->getKeyboard()Landroid/inputmethodservice/Keyboard;
 
@@ -87,11 +87,11 @@
 
     iget-object v2, p0, Lcom/milad/klidboard/f;->a:Lcom/milad/klidboard/e;
 
-    invoke-static {v2}, Lcom/milad/klidboard/e;->a(Lcom/milad/klidboard/e;)Lcom/milad/klidboard/KlidBoardMain;
+    invoke-static {v2}, Lcom/milad/klidboard/e;->a(Lcom/milad/klidboard/e;)Lcom/milad/klidboard/KlidBoardOld;
 
     move-result-object v2
 
-    iget-object v2, v2, Lcom/milad/klidboard/KlidBoardMain;->b:Lcom/milad/klidboard/view/KlidBoardView;
+    iget-object v2, v2, Lcom/milad/klidboard/KlidBoardOld;->b:Lcom/milad/klidboard/view/KlidBoardView;
 
     invoke-virtual {v2, v0}, Lcom/milad/klidboard/view/KlidBoardView;->a(Landroid/inputmethodservice/Keyboard$Key;)Z
 
@@ -120,11 +120,11 @@
 
     iget-object v2, p0, Lcom/milad/klidboard/f;->a:Lcom/milad/klidboard/e;
 
-    invoke-static {v2}, Lcom/milad/klidboard/e;->a(Lcom/milad/klidboard/e;)Lcom/milad/klidboard/KlidBoardMain;
+    invoke-static {v2}, Lcom/milad/klidboard/e;->a(Lcom/milad/klidboard/e;)Lcom/milad/klidboard/KlidBoardOld;
 
     move-result-object v2
 
-    iget-object v2, v2, Lcom/milad/klidboard/KlidBoardMain;->b:Lcom/milad/klidboard/view/KlidBoardView;
+    iget-object v2, v2, Lcom/milad/klidboard/KlidBoardOld;->b:Lcom/milad/klidboard/view/KlidBoardView;
 
     invoke-virtual {v2, v0}, Lcom/milad/klidboard/view/KlidBoardView;->a(Landroid/inputmethodservice/Keyboard$Key;)Z
 

@@ -28,7 +28,7 @@
 
     iget-object v0, p0, Lcom/milad/klidboard/h;->a:Lcom/milad/klidboard/e;
 
-    invoke-static {v0}, Lcom/milad/klidboard/e;->a(Lcom/milad/klidboard/e;)Lcom/milad/klidboard/KlidBoardMain;
+    invoke-static {v0}, Lcom/milad/klidboard/e;->a(Lcom/milad/klidboard/e;)Lcom/milad/klidboard/KlidBoardOld;
 
     move-result-object v0
 
@@ -48,7 +48,7 @@
 
     const/4 v2, 0x0
 
-    invoke-virtual {v0, v1, v2}, Lcom/milad/klidboard/KlidBoardMain;->a(I[I)V
+    invoke-virtual {v0, v1, v2}, Lcom/milad/klidboard/KlidBoardOld;->a(I[I)V
 
     return-void
 .end method

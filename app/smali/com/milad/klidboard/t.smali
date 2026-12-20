@@ -49,17 +49,17 @@
 
     iget-object v0, p0, Lcom/milad/klidboard/t;->a:Lcom/milad/klidboard/s;
 
-    invoke-static {v0}, Lcom/milad/klidboard/s;->a(Lcom/milad/klidboard/s;)Lcom/milad/klidboard/KlidBoardMain;
+    invoke-static {v0}, Lcom/milad/klidboard/s;->a(Lcom/milad/klidboard/s;)Lcom/milad/klidboard/KlidBoardOld;
 
     move-result-object v0
 
-    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardMain;->i()V
+    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardOld;->i()V
 
     new-instance v0, Landroid/content/Intent;
 
     iget-object v1, p0, Lcom/milad/klidboard/t;->a:Lcom/milad/klidboard/s;
 
-    invoke-static {v1}, Lcom/milad/klidboard/s;->a(Lcom/milad/klidboard/s;)Lcom/milad/klidboard/KlidBoardMain;
+    invoke-static {v1}, Lcom/milad/klidboard/s;->a(Lcom/milad/klidboard/s;)Lcom/milad/klidboard/KlidBoardOld;
 
     move-result-object v1
 
@@ -79,11 +79,11 @@
 
     iget-object v1, p0, Lcom/milad/klidboard/t;->a:Lcom/milad/klidboard/s;
 
-    invoke-static {v1}, Lcom/milad/klidboard/s;->a(Lcom/milad/klidboard/s;)Lcom/milad/klidboard/KlidBoardMain;
+    invoke-static {v1}, Lcom/milad/klidboard/s;->a(Lcom/milad/klidboard/s;)Lcom/milad/klidboard/KlidBoardOld;
 
     move-result-object v1
 
-    invoke-virtual {v1, v0}, Lcom/milad/klidboard/KlidBoardMain;->startActivity(Landroid/content/Intent;)V
+    invoke-virtual {v1, v0}, Lcom/milad/klidboard/KlidBoardOld;->startActivity(Landroid/content/Intent;)V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
@@ -92,7 +92,7 @@
     :try_start_1
     iget-object v0, p0, Lcom/milad/klidboard/t;->a:Lcom/milad/klidboard/s;
 
-    invoke-static {v0}, Lcom/milad/klidboard/s;->a(Lcom/milad/klidboard/s;)Lcom/milad/klidboard/KlidBoardMain;
+    invoke-static {v0}, Lcom/milad/klidboard/s;->a(Lcom/milad/klidboard/s;)Lcom/milad/klidboard/KlidBoardOld;
 
     move-result-object v0
 
@@ -102,7 +102,7 @@
 
     move-result-object v1
 
-    invoke-virtual {v0, v1}, Lcom/milad/klidboard/KlidBoardMain;->unbindService(Landroid/content/ServiceConnection;)V
+    invoke-virtual {v0, v1}, Lcom/milad/klidboard/KlidBoardOld;->unbindService(Landroid/content/ServiceConnection;)V
 
     iget-object v0, p0, Lcom/milad/klidboard/t;->a:Lcom/milad/klidboard/s;
 

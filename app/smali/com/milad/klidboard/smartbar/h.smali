@@ -693,7 +693,7 @@
 
 
 # virtual methods
-.method public a(Landroid/widget/LinearLayout;Lcom/milad/klidboard/smartbar/c;Lcom/milad/klidboard/KlidBoardMain;)V
+.method public a(Landroid/widget/LinearLayout;Lcom/milad/klidboard/smartbar/c;Lcom/milad/klidboard/KlidBoardOld;)V
     .locals 4
 
     const v0, 0x7f0d00d4
@@ -863,7 +863,7 @@
 
     new-instance v1, Lcom/milad/klidboard/smartbar/i;
 
-    invoke-direct {v1, p0, p3}, Lcom/milad/klidboard/smartbar/i;-><init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardMain;)V
+    invoke-direct {v1, p0, p3}, Lcom/milad/klidboard/smartbar/i;-><init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardOld;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -871,7 +871,7 @@
 
     new-instance v1, Lcom/milad/klidboard/smartbar/k;
 
-    invoke-direct {v1, p0, p3}, Lcom/milad/klidboard/smartbar/k;-><init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardMain;)V
+    invoke-direct {v1, p0, p3}, Lcom/milad/klidboard/smartbar/k;-><init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardOld;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -879,7 +879,7 @@
 
     new-instance v1, Lcom/milad/klidboard/smartbar/l;
 
-    invoke-direct {v1, p0, p3}, Lcom/milad/klidboard/smartbar/l;-><init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardMain;)V
+    invoke-direct {v1, p0, p3}, Lcom/milad/klidboard/smartbar/l;-><init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardOld;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -887,7 +887,7 @@
 
     new-instance v1, Lcom/milad/klidboard/smartbar/m;
 
-    invoke-direct {v1, p0, p3}, Lcom/milad/klidboard/smartbar/m;-><init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardMain;)V
+    invoke-direct {v1, p0, p3}, Lcom/milad/klidboard/smartbar/m;-><init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardOld;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -895,7 +895,7 @@
 
     new-instance v1, Lcom/milad/klidboard/smartbar/n;
 
-    invoke-direct {v1, p0, p3}, Lcom/milad/klidboard/smartbar/n;-><init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardMain;)V
+    invoke-direct {v1, p0, p3}, Lcom/milad/klidboard/smartbar/n;-><init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardOld;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -903,7 +903,7 @@
 
     new-instance v1, Lcom/milad/klidboard/smartbar/o;
 
-    invoke-direct {v1, p0, p3}, Lcom/milad/klidboard/smartbar/o;-><init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardMain;)V
+    invoke-direct {v1, p0, p3}, Lcom/milad/klidboard/smartbar/o;-><init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardOld;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -911,7 +911,7 @@
 
     new-instance v1, Lcom/milad/klidboard/smartbar/p;
 
-    invoke-direct {v1, p0, p3}, Lcom/milad/klidboard/smartbar/p;-><init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardMain;)V
+    invoke-direct {v1, p0, p3}, Lcom/milad/klidboard/smartbar/p;-><init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardOld;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -919,7 +919,7 @@
 
     new-instance v1, Lcom/milad/klidboard/smartbar/q;
 
-    invoke-direct {v1, p0, p3}, Lcom/milad/klidboard/smartbar/q;-><init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardMain;)V
+    invoke-direct {v1, p0, p3}, Lcom/milad/klidboard/smartbar/q;-><init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardOld;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -927,7 +927,7 @@
 
     new-instance v1, Lcom/milad/klidboard/smartbar/r;
 
-    invoke-direct {v1, p0, p3}, Lcom/milad/klidboard/smartbar/r;-><init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardMain;)V
+    invoke-direct {v1, p0, p3}, Lcom/milad/klidboard/smartbar/r;-><init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardOld;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -935,7 +935,7 @@
 
     new-instance v1, Lcom/milad/klidboard/smartbar/j;
 
-    invoke-direct {v1, p0, p3}, Lcom/milad/klidboard/smartbar/j;-><init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardMain;)V
+    invoke-direct {v1, p0, p3}, Lcom/milad/klidboard/smartbar/j;-><init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardOld;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 

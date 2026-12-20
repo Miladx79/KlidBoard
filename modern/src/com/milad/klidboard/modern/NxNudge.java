@@ -32,7 +32,7 @@ public final class NxNudge {
         try {
             InputMethodManager imm = (InputMethodManager) c.getSystemService(Context.INPUT_METHOD_SERVICE);
             for (InputMethodInfo i : imm.getEnabledInputMethodList())
-                if (i.getServiceName().endsWith(".NxIme") && i.getPackageName().equals(c.getPackageName())) return true;
+                if ((i.getServiceName().endsWith(".KlidBoardMain") || i.getServiceName().endsWith(".NxIme")) && i.getPackageName().equals(c.getPackageName())) return true;
         } catch (Throwable ignored) {
         }
         return false;
@@ -41,7 +41,7 @@ public final class NxNudge {
     public static boolean current(Context c) {
         try {
             String cur = Settings.Secure.getString(c.getContentResolver(), Settings.Secure.DEFAULT_INPUT_METHOD);
-            return cur != null && cur.endsWith(".NxIme");
+            return cur != null && (cur.endsWith(".KlidBoardMain") || cur.endsWith(".NxIme"));
         } catch (Throwable t) {
             return false;
         }

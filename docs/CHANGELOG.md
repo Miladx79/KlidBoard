@@ -1,7 +1,8 @@
 # Changelog
 
-## 3.21.1
-- All new features live in «Klid Board Next», a separate keyboard you have to turn on – easy to miss. Now: the app opens on Klid Board Next's page (with the two setup steps first) until it is the keyboard in use, and the old keyboard shows a slim banner that switches to it in one tap (✕ hides it).
+## 3.22.0
+- **One keyboard again: Klid Board.** The keyboard written from scratch (themes gallery, Gboard layout, suggestions, gestures…) now *is* Klid Board, with the same keyboard id as always – updating the app switches you to it in place, nothing extra to turn on. The old keyboard is no longer registered.
+- The app opens on Klid Board's own page (look, themes, keys, typing); the rest (saved texts, clipboard, voice, backup, language, lock…) is under "All settings".
 
 ## 3.21.0
 - **Theme gallery with groups (Klid Board Next):** 103 themes in 15 tabs you switch at the top – Popular, Modern, Classic, Business, Girly, Cute, Pastel, Gradient, Nature, Seasons & occasions, Persian, Gaming & neon, Dark, Light, Minimal – plus "My own". Live previews in a two-column grid; one tap applies.

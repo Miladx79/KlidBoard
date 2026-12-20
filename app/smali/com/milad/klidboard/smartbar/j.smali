@@ -9,16 +9,16 @@
 # instance fields
 .field final synthetic a:Lcom/milad/klidboard/smartbar/h;
 
-.field private final synthetic b:Lcom/milad/klidboard/KlidBoardMain;
+.field private final synthetic b:Lcom/milad/klidboard/KlidBoardOld;
 
 
 # direct methods
-.method constructor <init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardMain;)V
+.method constructor <init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardOld;)V
     .locals 0
 
     iput-object p1, p0, Lcom/milad/klidboard/smartbar/j;->a:Lcom/milad/klidboard/smartbar/h;
 
-    iput-object p2, p0, Lcom/milad/klidboard/smartbar/j;->b:Lcom/milad/klidboard/KlidBoardMain;
+    iput-object p2, p0, Lcom/milad/klidboard/smartbar/j;->b:Lcom/milad/klidboard/KlidBoardOld;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -31,8 +31,8 @@
     .locals 6
 
     # KlidBoard-milad 3.8.1: number / phone pads have no 0-row key, so the copied-list button did nothing there
-    iget-object v0, p0, Lcom/milad/klidboard/smartbar/j;->b:Lcom/milad/klidboard/KlidBoardMain;
-    iget-object v0, v0, Lcom/milad/klidboard/KlidBoardMain;->b:Lcom/milad/klidboard/view/KlidBoardView;
+    iget-object v0, p0, Lcom/milad/klidboard/smartbar/j;->b:Lcom/milad/klidboard/KlidBoardOld;
+    iget-object v0, v0, Lcom/milad/klidboard/KlidBoardOld;->b:Lcom/milad/klidboard/view/KlidBoardView;
     invoke-static {v0}, Lcom/milad/klidboard/modern/Modern;->clipFallback(Landroid/view/View;)Z
     move-result v0
     if-eqz v0, :km_clip_normal
@@ -41,9 +41,9 @@
 
     const/4 v5, 0x0
 
-    iget-object v0, p0, Lcom/milad/klidboard/smartbar/j;->b:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/smartbar/j;->b:Lcom/milad/klidboard/KlidBoardOld;
 
-    iget-object v0, v0, Lcom/milad/klidboard/KlidBoardMain;->b:Lcom/milad/klidboard/view/KlidBoardView;
+    iget-object v0, v0, Lcom/milad/klidboard/KlidBoardOld;->b:Lcom/milad/klidboard/view/KlidBoardView;
 
     invoke-virtual {v0}, Lcom/milad/klidboard/view/KlidBoardView;->getKeyboard()Landroid/inputmethodservice/Keyboard;
 
@@ -78,9 +78,9 @@
 
     aget v2, v2, v5
 
-    iget-object v3, p0, Lcom/milad/klidboard/smartbar/j;->b:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v3, p0, Lcom/milad/klidboard/smartbar/j;->b:Lcom/milad/klidboard/KlidBoardOld;
 
-    iget-object v3, v3, Lcom/milad/klidboard/KlidBoardMain;->s:Lcom/milad/klidboard/e;
+    iget-object v3, v3, Lcom/milad/klidboard/KlidBoardOld;->s:Lcom/milad/klidboard/e;
 
     iget-object v3, v3, Lcom/milad/klidboard/e;->a:Lcom/milad/klidboard/i;
 
@@ -100,9 +100,9 @@
 
     aget v2, v2, v5
 
-    iget-object v3, p0, Lcom/milad/klidboard/smartbar/j;->b:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v3, p0, Lcom/milad/klidboard/smartbar/j;->b:Lcom/milad/klidboard/KlidBoardOld;
 
-    iget-object v3, v3, Lcom/milad/klidboard/KlidBoardMain;->s:Lcom/milad/klidboard/e;
+    iget-object v3, v3, Lcom/milad/klidboard/KlidBoardOld;->s:Lcom/milad/klidboard/e;
 
     iget-object v3, v3, Lcom/milad/klidboard/e;->a:Lcom/milad/klidboard/i;
 
@@ -119,9 +119,9 @@
     if-ne v2, v3, :cond_0
 
     :cond_2
-    iget-object v2, p0, Lcom/milad/klidboard/smartbar/j;->b:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v2, p0, Lcom/milad/klidboard/smartbar/j;->b:Lcom/milad/klidboard/KlidBoardOld;
 
-    iget-object v2, v2, Lcom/milad/klidboard/KlidBoardMain;->b:Lcom/milad/klidboard/view/KlidBoardView;
+    iget-object v2, v2, Lcom/milad/klidboard/KlidBoardOld;->b:Lcom/milad/klidboard/view/KlidBoardView;
 
     invoke-virtual {v2, v0}, Lcom/milad/klidboard/view/KlidBoardView;->a(Landroid/inputmethodservice/Keyboard$Key;)Z
 

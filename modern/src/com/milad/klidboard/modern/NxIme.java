@@ -31,7 +31,7 @@ import java.util.List;
  * of the app (clipboard, quick info, voice, translate, emoji, saved texts) opens inside that frame. The overlay on
  * top draws key previews and long-press strips.
  */
-public final class NxIme extends InputMethodService implements NxKeyboardView.Listener, NxBar.Listener {
+public class NxIme extends InputMethodService implements NxKeyboardView.Listener, NxBar.Listener {
     /** What kind of field the keyboard is typing into. */
     public static final class Field {
         public boolean number, phone, email, url, password, multiline, noLearn, persian, capSentences;

@@ -46,7 +46,8 @@ public class NxActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
-        if (sp != null && statusBox != null) fillStatus();
+        if (sp != null && resumed) build();
+        resumed = true;
     }
 
     int dp(float v) {
@@ -54,17 +55,18 @@ public class NxActivity extends Activity {
     }
 
     private LinearLayout statusBox;
+    private boolean resumed;
 
     void build() {
+        statusBox = null;
         minis.clear();
         styleCards.clear();
         themeCards.clear();
-        LinearLayout col = Ios.page(this, Lang.t("کلیدبورد نو"), true, "km_nx_kb", Ios.BLUE);
+        LinearLayout col = Ios.page(this, "Klid Board", true, "km_nx_kb", Ios.BLUE);
 
         if (!NxNudge.current(this)) {
             // not in use yet: the two steps come first, so nobody misses that the new things live in this keyboard
-            statusBox = Ios.section(col, Lang.t("اول این دو قدم رو بزن"),
-                    Lang.t("تم‌های جدید، چیدمان جی‌بورد و همه‌ی امکانات تازه فقط توی «کلیدبورد نو» هستن، نه کیبورد قبلی."));
+            statusBox = Ios.section(col, Lang.t("روشن کردن کیبورد"), null);
             fillStatus();
         }
 
@@ -104,10 +106,6 @@ public class NxActivity extends Activity {
         g.addView(chips);
 
         // turn it on
-        if (NxNudge.current(this)) {
-            statusBox = Ios.section(col, Lang.t("فعال‌سازی"), Lang.t("کلیدبورد نو یه کیبورد کاملاً جدیده که از صفر نوشته شده؛ کنار کیبورد قبلی نصب می‌شه و هر وقت خواستی بینشون جابه‌جا شو (نگه‌داشتن 🌐 یا فاصله)."));
-            fillStatus();
-        }
 
         // key style
         g = Ios.section(col, Lang.t("شکل دکمه‌ها"), null);
@@ -299,6 +297,15 @@ public class NxActivity extends Activity {
                 {"km_s_grid_view", "دکمه‌ی ابزارها در نوار بالا", "کپی، برش، چسباندن، واگرد، جستجو و…"},
         };
         for (String[] t : tips) Ios.row(g, t[0], Ios.BLUE, Lang.t(t[1]), Lang.t(t[2]), null, null);
+
+        // everything else Klid Board has (saved texts, clipboard, voice, backup, language, app lock…)
+        g = Ios.section(col, Lang.t("تنظیمات بیشتر"), null);
+        Ios.row(g, "km_s_dashboard_customize", Ios.GRAY, Lang.t("همه‌ی تنظیمات"),
+                Lang.t("متن‌های ذخیره‌شده، کلیپ‌بورد، تایپ صوتی، پشتیبان‌گیری، زبان برنامه، قفل…"), null, new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        startActivity(new Intent(NxActivity.this, com.milad.klidboard.customize.Perf.class).putExtra("full", true));
+                    }
+                }).setTag("nx_more");
     }
 
     private Runnable scrollToSelected(final HorizontalScrollView hs, final LinearLayout row) {
@@ -380,13 +387,13 @@ public class NxActivity extends Activity {
         boolean enabled = false, current = false;
         try {
             InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-            for (InputMethodInfo i : imm.getEnabledInputMethodList()) if (i.getServiceName().endsWith(".NxIme") && i.getPackageName().equals(getPackageName())) enabled = true;
+            for (InputMethodInfo i : imm.getEnabledInputMethodList()) if ((i.getServiceName().endsWith(".KlidBoardMain") || i.getServiceName().endsWith(".NxIme")) && i.getPackageName().equals(getPackageName())) enabled = true;
             String cur = Settings.Secure.getString(getContentResolver(), Settings.Secure.DEFAULT_INPUT_METHOD);
-            current = cur != null && cur.endsWith(".NxIme");
+            current = cur != null && (cur.endsWith(".KlidBoardMain") || cur.endsWith(".NxIme"));
         } catch (Throwable ignored) {
         }
         Ios.row(statusBox, enabled ? "km_s_check" : "km_s_keyboard", enabled ? Ios.GREEN : Ios.BLUE,
-                Lang.t(enabled ? "فعاله ✓" : "۱. روشن کردن کلیدبورد نو"), enabled ? null : Lang.t("توی تنظیمات گوشی «کلیدبورد نو» رو روشن کن"), null,
+                Lang.t(enabled ? "فعاله ✓" : "۱. روشن کردن Klid Board"), enabled ? null : Lang.t("توی تنظیمات گوشی «Klid Board» رو روشن کن"), null,
                 new View.OnClickListener() {
                     @Override public void onClick(View v) {
                         try {

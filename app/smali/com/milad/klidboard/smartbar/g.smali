@@ -32,7 +32,7 @@
 
     iget-object v0, p0, Lcom/milad/klidboard/smartbar/g;->a:Lcom/milad/klidboard/smartbar/c;
 
-    invoke-static {v0}, Lcom/milad/klidboard/smartbar/c;->b(Lcom/milad/klidboard/smartbar/c;)Lcom/milad/klidboard/KlidBoardMain;
+    invoke-static {v0}, Lcom/milad/klidboard/smartbar/c;->b(Lcom/milad/klidboard/smartbar/c;)Lcom/milad/klidboard/KlidBoardOld;
 
     move-result-object v0
 
@@ -56,7 +56,7 @@
 
     move-result-object v1
 
-    invoke-virtual {v0, v1}, Lcom/milad/klidboard/KlidBoardMain;->c(Ljava/lang/String;)V
+    invoke-virtual {v0, v1}, Lcom/milad/klidboard/KlidBoardOld;->c(Ljava/lang/String;)V
 
     return-void
 .end method

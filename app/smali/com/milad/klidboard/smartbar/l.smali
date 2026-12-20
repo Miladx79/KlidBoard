@@ -9,16 +9,16 @@
 # instance fields
 .field final synthetic a:Lcom/milad/klidboard/smartbar/h;
 
-.field private final synthetic b:Lcom/milad/klidboard/KlidBoardMain;
+.field private final synthetic b:Lcom/milad/klidboard/KlidBoardOld;
 
 
 # direct methods
-.method constructor <init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardMain;)V
+.method constructor <init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardOld;)V
     .locals 0
 
     iput-object p1, p0, Lcom/milad/klidboard/smartbar/l;->a:Lcom/milad/klidboard/smartbar/h;
 
-    iput-object p2, p0, Lcom/milad/klidboard/smartbar/l;->b:Lcom/milad/klidboard/KlidBoardMain;
+    iput-object p2, p0, Lcom/milad/klidboard/smartbar/l;->b:Lcom/milad/klidboard/KlidBoardOld;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -31,7 +31,7 @@
     .locals 1
 
     # KlidBoard-milad: Gboard-style Google search (selection, else field text, else open Google)
-    iget-object v0, p0, Lcom/milad/klidboard/smartbar/l;->b:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/smartbar/l;->b:Lcom/milad/klidboard/KlidBoardOld;
 
     invoke-static {v0}, Lcom/milad/klidboard/modern/Modern;->googleSearch(Landroid/inputmethodservice/InputMethodService;)V
 

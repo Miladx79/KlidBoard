@@ -5,7 +5,7 @@ set -x
 APK="$1"
 OUT="${2:-nx-output}"
 PKG=com.milad.klidboard
-IME=$PKG/.modern.NxIme
+IME=$PKG/.KlidBoardMain
 mkdir -p "$OUT/shots"
 shot() { adb exec-out screencap -p > "$OUT/shots/$1.png" || true; }
 tb() { adb shell am broadcast --receiver-foreground -a com.milad.klidboard.TEST -p $PKG --es do "$1" >/dev/null; sleep ${2:-1}; }
@@ -14,7 +14,7 @@ st() { tb nxstate 1; adb logcat -d -s KBTEST:I | grep "nxstate" | tail -1 | sed 
 adb root >/dev/null 2>&1 && sleep 3 && adb wait-for-device
 adb logcat -c
 adb install -r -g "$APK" || { echo "INSTALL FAILED"; exit 1; }
-for i in $(seq 1 30); do adb shell ime list -a -s | grep -q "NxIme" && break; sleep 2; done
+for i in $(seq 1 30); do adb shell ime list -a -s | grep -q "KlidBoardMain" && break; sleep 2; done
 adb shell ime list -a -s
 adb shell ime enable $IME
 adb shell ime set $IME

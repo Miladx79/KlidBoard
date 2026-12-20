@@ -4,7 +4,7 @@
 
 
 # instance fields
-.field final synthetic a:Lcom/milad/klidboard/KlidBoardMain;
+.field final synthetic a:Lcom/milad/klidboard/KlidBoardOld;
 
 .field private b:Ljava/lang/StringBuilder;
 
@@ -12,10 +12,10 @@
 
 
 # direct methods
-.method constructor <init>(Lcom/milad/klidboard/KlidBoardMain;)V
+.method constructor <init>(Lcom/milad/klidboard/KlidBoardOld;)V
     .locals 1
 
-    iput-object p1, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iput-object p1, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
     invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
 
@@ -63,38 +63,38 @@
 
     if-eqz v0, :cond_2
 
-    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardMain;->a()Z
+    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardOld;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardMain;->b()Landroid/view/inputmethod/InputConnection;
+    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardOld;->b()Landroid/view/inputmethod/InputConnection;
 
     move-result-object v0
 
     invoke-interface {v0}, Landroid/view/inputmethod/InputConnection;->finishComposingText()Z
 
     :cond_0
-    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
     const/16 v1, 0x43
 
-    invoke-virtual {v0, v1}, Lcom/milad/klidboard/KlidBoardMain;->a(I)V
+    invoke-virtual {v0, v1}, Lcom/milad/klidboard/KlidBoardOld;->a(I)V
 
-    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    iget-object v1, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v1, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v1}, Lcom/milad/klidboard/KlidBoardMain;->getCurrentInputEditorInfo()Landroid/view/inputmethod/EditorInfo;
+    invoke-virtual {v1}, Lcom/milad/klidboard/KlidBoardOld;->getCurrentInputEditorInfo()Landroid/view/inputmethod/EditorInfo;
 
     move-result-object v1
 
-    invoke-static {v0, v1}, Lcom/milad/klidboard/KlidBoardMain;->a(Lcom/milad/klidboard/KlidBoardMain;Landroid/view/inputmethod/EditorInfo;)V
+    invoke-static {v0, v1}, Lcom/milad/klidboard/KlidBoardOld;->a(Lcom/milad/klidboard/KlidBoardOld;Landroid/view/inputmethod/EditorInfo;)V
 
     :cond_1
     :goto_0
@@ -113,26 +113,26 @@
 
     if-eqz v0, :cond_4
 
-    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardMain;->a()Z
+    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardOld;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_3
 
-    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardMain;->b()Landroid/view/inputmethod/InputConnection;
+    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardOld;->b()Landroid/view/inputmethod/InputConnection;
 
     move-result-object v0
 
     invoke-interface {v0}, Landroid/view/inputmethod/InputConnection;->finishComposingText()Z
 
     :cond_3
-    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    iget-object v0, v0, Lcom/milad/klidboard/KlidBoardMain;->b:Lcom/milad/klidboard/view/KlidBoardView;
+    iget-object v0, v0, Lcom/milad/klidboard/KlidBoardOld;->b:Lcom/milad/klidboard/view/KlidBoardView;
 
     invoke-virtual {v0}, Lcom/milad/klidboard/view/KlidBoardView;->o()Z
 
@@ -151,28 +151,28 @@
 
     if-eqz v0, :cond_6
 
-    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardMain;->a()Z
+    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardOld;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_5
 
-    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardMain;->b()Landroid/view/inputmethod/InputConnection;
+    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardOld;->b()Landroid/view/inputmethod/InputConnection;
 
     move-result-object v0
 
     invoke-interface {v0}, Landroid/view/inputmethod/InputConnection;->finishComposingText()Z
 
     :cond_5
-    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
     const/16 v1, 0x42
 
-    invoke-virtual {v0, v1}, Lcom/milad/klidboard/KlidBoardMain;->a(I)V
+    invoke-virtual {v0, v1}, Lcom/milad/klidboard/KlidBoardOld;->a(I)V
 
     goto :goto_0
 
@@ -197,17 +197,17 @@
 
     if-lez v0, :cond_7
 
-    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardMain;->a()Z
+    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardOld;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_7
 
-    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardMain;->b()Landroid/view/inputmethod/InputConnection;
+    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardOld;->b()Landroid/view/inputmethod/InputConnection;
 
     move-result-object v0
 
@@ -245,17 +245,17 @@
 
     invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardMain;->a()Z
+    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardOld;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_8
 
-    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardMain;->b()Landroid/view/inputmethod/InputConnection;
+    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardOld;->b()Landroid/view/inputmethod/InputConnection;
 
     move-result-object v0
 
@@ -290,17 +290,17 @@
 
     invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->setLength(I)V
 
-    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardMain;->a()Z
+    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardOld;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_b
 
-    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardMain;->b()Landroid/view/inputmethod/InputConnection;
+    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardOld;->b()Landroid/view/inputmethod/InputConnection;
 
     move-result-object v0
 
@@ -309,7 +309,7 @@
     invoke-interface {v0, v2, v5}, Landroid/view/inputmethod/InputConnection;->setComposingText(Ljava/lang/CharSequence;I)Z
 
     :cond_b
-    iget-object v2, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v2, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -340,7 +340,7 @@
 
     move-result-object v0
 
-    invoke-virtual {v2, v0}, Lcom/milad/klidboard/KlidBoardMain;->c(Ljava/lang/String;)V
+    invoke-virtual {v2, v0}, Lcom/milad/klidboard/KlidBoardOld;->c(Ljava/lang/String;)V
 
     iput-boolean v4, p0, Lcom/milad/klidboard/l;->c:Z
 
@@ -369,7 +369,7 @@
 
     if-eqz v0, :cond_f
 
-    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
     const-string v1, "android.permission.RECORD_AUDIO"
 
@@ -381,7 +381,7 @@
 
     new-instance v0, Landroid/content/Intent;
 
-    iget-object v1, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v1, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
     const-class v2, Lcom/milad/klidboard/voice/RequestPerm;
 
@@ -391,9 +391,9 @@
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setFlags(I)Landroid/content/Intent;
 
-    iget-object v1, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v1, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v1, v0}, Lcom/milad/klidboard/KlidBoardMain;->startActivity(Landroid/content/Intent;)V
+    invoke-virtual {v1, v0}, Lcom/milad/klidboard/KlidBoardOld;->startActivity(Landroid/content/Intent;)V
 
     goto/16 :goto_0
 
@@ -404,26 +404,26 @@
 
     invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->setLength(I)V
 
-    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardMain;->a()Z
+    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardOld;->a()Z
 
     move-result v0
 
     if-eqz v0, :cond_10
 
-    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardMain;->b()Landroid/view/inputmethod/InputConnection;
+    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardOld;->b()Landroid/view/inputmethod/InputConnection;
 
     move-result-object v0
 
     invoke-interface {v0}, Landroid/view/inputmethod/InputConnection;->finishComposingText()Z
 
     :cond_10
-    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/l;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v0, v1}, Lcom/milad/klidboard/KlidBoardMain;->c(Ljava/lang/String;)V
+    invoke-virtual {v0, v1}, Lcom/milad/klidboard/KlidBoardOld;->c(Ljava/lang/String;)V
 
     goto/16 :goto_0
 .end method

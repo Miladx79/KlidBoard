@@ -9,16 +9,16 @@
 # instance fields
 .field final synthetic a:Lcom/milad/klidboard/smartbar/h;
 
-.field private final synthetic b:Lcom/milad/klidboard/KlidBoardMain;
+.field private final synthetic b:Lcom/milad/klidboard/KlidBoardOld;
 
 
 # direct methods
-.method constructor <init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardMain;)V
+.method constructor <init>(Lcom/milad/klidboard/smartbar/h;Lcom/milad/klidboard/KlidBoardOld;)V
     .locals 0
 
     iput-object p1, p0, Lcom/milad/klidboard/smartbar/n;->a:Lcom/milad/klidboard/smartbar/h;
 
-    iput-object p2, p0, Lcom/milad/klidboard/smartbar/n;->b:Lcom/milad/klidboard/KlidBoardMain;
+    iput-object p2, p0, Lcom/milad/klidboard/smartbar/n;->b:Lcom/milad/klidboard/KlidBoardOld;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -30,9 +30,9 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    iget-object v0, p0, Lcom/milad/klidboard/smartbar/n;->b:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/smartbar/n;->b:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardMain;->c()V
+    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardOld;->c()V
 
     return-void
 .end method

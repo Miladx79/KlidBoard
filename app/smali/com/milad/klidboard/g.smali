@@ -30,11 +30,11 @@
 
     iget-object v0, p0, Lcom/milad/klidboard/g;->a:Lcom/milad/klidboard/e;
 
-    invoke-static {v0}, Lcom/milad/klidboard/e;->a(Lcom/milad/klidboard/e;)Lcom/milad/klidboard/KlidBoardMain;
+    invoke-static {v0}, Lcom/milad/klidboard/e;->a(Lcom/milad/klidboard/e;)Lcom/milad/klidboard/KlidBoardOld;
 
     move-result-object v0
 
-    iget-object v0, v0, Lcom/milad/klidboard/KlidBoardMain;->b:Lcom/milad/klidboard/view/KlidBoardView;
+    iget-object v0, v0, Lcom/milad/klidboard/KlidBoardOld;->b:Lcom/milad/klidboard/view/KlidBoardView;
 
     invoke-virtual {v0}, Lcom/milad/klidboard/view/KlidBoardView;->getKeyboard()Landroid/inputmethodservice/Keyboard;
 
@@ -108,11 +108,11 @@
     :cond_2
     iget-object v2, p0, Lcom/milad/klidboard/g;->a:Lcom/milad/klidboard/e;
 
-    invoke-static {v2}, Lcom/milad/klidboard/e;->a(Lcom/milad/klidboard/e;)Lcom/milad/klidboard/KlidBoardMain;
+    invoke-static {v2}, Lcom/milad/klidboard/e;->a(Lcom/milad/klidboard/e;)Lcom/milad/klidboard/KlidBoardOld;
 
     move-result-object v2
 
-    iget-object v2, v2, Lcom/milad/klidboard/KlidBoardMain;->b:Lcom/milad/klidboard/view/KlidBoardView;
+    iget-object v2, v2, Lcom/milad/klidboard/KlidBoardOld;->b:Lcom/milad/klidboard/view/KlidBoardView;
 
     invoke-virtual {v2, v0}, Lcom/milad/klidboard/view/KlidBoardView;->a(Landroid/inputmethodservice/Keyboard$Key;)Z
 

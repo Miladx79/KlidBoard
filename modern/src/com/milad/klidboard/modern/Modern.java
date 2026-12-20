@@ -286,11 +286,6 @@ public final class Modern {
         try {
             LinearLayout root = new LinearLayout(ims);
             root.setOrientation(LinearLayout.VERTICAL);
-            try {
-                View nb = NxNudge.banner(ims);
-                if (nb != null) root.addView(nb, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            } catch (Throwable ignored) {
-            }
             FrameLayout holder = new FrameLayout(ims);
             holder.setVisibility(View.GONE);
             root.addView(holder, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));

@@ -30,7 +30,6 @@ public class Perf extends Activity {
         return Ui.dp(this, v);
     }
 
-    private static boolean sNxShown;
 
     private static boolean emu() {
         String f = android.os.Build.FINGERPRINT + " " + android.os.Build.MODEL + " " + android.os.Build.PRODUCT;
@@ -40,14 +39,13 @@ public class Perf extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
-        // 3.21.1: until the new keyboard is the one in use, the app opens on its page (once per launch)
-        try {
-            if (!sNxShown && b == null && !emu() && !com.milad.klidboard.modern.NxNudge.current(this)) {
-                sNxShown = true;
-                startActivity(new Intent(this, com.milad.klidboard.modern.NxActivity.class));
-            }
-        } catch (Throwable ignored) {
+        // 3.22: Klid Board is one keyboard; the app opens on its page, and this list is its "more settings"
+        if (getIntent() == null || !getIntent().getBooleanExtra("full", false)) {
+            startActivity(new Intent(this, com.milad.klidboard.modern.NxActivity.class));
+            finish();
+            return;
         }
+
         setTitle("تنظیمات");
         if (getActionBar() != null) getActionBar().hide();
         com.milad.klidboard.modern.Updater.maybeCheckOnLaunch(this);
@@ -156,7 +154,7 @@ public class Perf extends Activity {
                     android.graphics.drawable.GradientDrawable.Orientation.TL_BR, new int[]{0xFF1B2A6B, 0xFF2E4AA8, 0xFF14A39A});
             ng.setCornerRadius(dp(28));
             nx.setBackground(Ui.ripple(ng, 0x33FFFFFF));
-            TextView nt = Ui.text(this, Lang.t("✨ کلیدبورد نو"), 21, 0xFFFFFFFF, true);
+            TextView nt = Ui.text(this, Lang.t("✨ ظاهر و کیبورد"), 21, 0xFFFFFFFF, true);
             TextView ns = Ui.text(this, Lang.t("همه‌ی امکانات جدید اینجاست: ۱۰۳ تم در ۱۵ دسته، چیدمان جی‌بورد، پیشنهاد کلمه و حرکت‌های هوشمند"), 13.5f, 0xE6FFFFFF, false);
             ns.setPadding(0, dp(6), 0, 0);
             boolean faUi = !Lang.en(this);

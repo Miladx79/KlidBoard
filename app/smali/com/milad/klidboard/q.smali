@@ -7,16 +7,16 @@
 
 
 # instance fields
-.field final synthetic a:Lcom/milad/klidboard/KlidBoardMain;
+.field final synthetic a:Lcom/milad/klidboard/KlidBoardOld;
 
 .field private final synthetic b:I
 
 
 # direct methods
-.method constructor <init>(Lcom/milad/klidboard/KlidBoardMain;I)V
+.method constructor <init>(Lcom/milad/klidboard/KlidBoardOld;I)V
     .locals 0
 
-    iput-object p1, p0, Lcom/milad/klidboard/q;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iput-object p1, p0, Lcom/milad/klidboard/q;->a:Lcom/milad/klidboard/KlidBoardOld;
 
     iput p2, p0, Lcom/milad/klidboard/q;->b:I
 
@@ -30,9 +30,9 @@
 .method public run()V
     .locals 3
 
-    iget-object v0, p0, Lcom/milad/klidboard/q;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/q;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardMain;->getCurrentInputConnection()Landroid/view/inputmethod/InputConnection;
+    invoke-virtual {v0}, Lcom/milad/klidboard/KlidBoardOld;->getCurrentInputConnection()Landroid/view/inputmethod/InputConnection;
 
     move-result-object v0
 

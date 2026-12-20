@@ -86,7 +86,7 @@
 
     iget-object v1, p0, Lcom/milad/klidboard/smartbar/SavedTextView;->a:Lcom/milad/klidboard/view/d;
 
-    iget-object v1, v1, Lcom/milad/klidboard/view/d;->q:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v1, v1, Lcom/milad/klidboard/view/d;->q:Lcom/milad/klidboard/KlidBoardOld;
 
     invoke-static {v1}, Lcom/milad/klidboard/modern/Modern;->savedItemLayout(Landroid/content/Context;)I
 

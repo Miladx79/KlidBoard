@@ -8,7 +8,7 @@
 
 .field public b:Ljava/lang/Object;
 
-.field private c:Lcom/milad/klidboard/KlidBoardMain;
+.field private c:Lcom/milad/klidboard/KlidBoardOld;
 
 .field private d:Landroid/content/Context;
 
@@ -20,25 +20,25 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/milad/klidboard/KlidBoardMain;)V
+.method public constructor <init>(Lcom/milad/klidboard/KlidBoardOld;)V
     .locals 3
 
     const/4 v0, 0x0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/milad/klidboard/s;->c:Lcom/milad/klidboard/KlidBoardMain;
+    iput-object p1, p0, Lcom/milad/klidboard/s;->c:Lcom/milad/klidboard/KlidBoardOld;
 
     iput-object p1, p0, Lcom/milad/klidboard/s;->d:Landroid/content/Context;
 
     iput v0, p0, Lcom/milad/klidboard/s;->e:I
 
     :try_start_0
-    invoke-virtual {p1}, Lcom/milad/klidboard/KlidBoardMain;->getPackageManager()Landroid/content/pm/PackageManager;
+    invoke-virtual {p1}, Lcom/milad/klidboard/KlidBoardOld;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v0
 
-    invoke-virtual {p1}, Lcom/milad/klidboard/KlidBoardMain;->getPackageName()Ljava/lang/String;
+    invoke-virtual {p1}, Lcom/milad/klidboard/KlidBoardOld;->getPackageName()Ljava/lang/String;
 
     move-result-object v1
 
@@ -69,10 +69,10 @@
     goto :goto_0
 .end method
 
-.method static synthetic a(Lcom/milad/klidboard/s;)Lcom/milad/klidboard/KlidBoardMain;
+.method static synthetic a(Lcom/milad/klidboard/s;)Lcom/milad/klidboard/KlidBoardOld;
     .locals 1
 
-    iget-object v0, p0, Lcom/milad/klidboard/s;->c:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/s;->c:Lcom/milad/klidboard/KlidBoardOld;
 
     return-object v0
 .end method
@@ -114,13 +114,13 @@
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
 
-    iget-object v1, p0, Lcom/milad/klidboard/s;->c:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v1, p0, Lcom/milad/klidboard/s;->c:Lcom/milad/klidboard/KlidBoardOld;
 
     iget-object v2, p0, Lcom/milad/klidboard/s;->g:Lcom/milad/klidboard/t;
 
     const/4 v3, 0x1
 
-    invoke-virtual {v1, v0, v2, v3}, Lcom/milad/klidboard/KlidBoardMain;->bindService(Landroid/content/Intent;Landroid/content/ServiceConnection;I)Z
+    invoke-virtual {v1, v0, v2, v3}, Lcom/milad/klidboard/KlidBoardOld;->bindService(Landroid/content/Intent;Landroid/content/ServiceConnection;I)Z
 
     return-void
 .end method
@@ -130,9 +130,9 @@
 
     const/4 v0, 0x1
 
-    iget-object v1, p0, Lcom/milad/klidboard/s;->c:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v1, p0, Lcom/milad/klidboard/s;->c:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v1}, Lcom/milad/klidboard/KlidBoardMain;->getPackageManager()Landroid/content/pm/PackageManager;
+    invoke-virtual {v1}, Lcom/milad/klidboard/KlidBoardOld;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v1
 

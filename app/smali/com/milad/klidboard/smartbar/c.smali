@@ -14,7 +14,7 @@
 
 .field e:Z
 
-.field private f:Lcom/milad/klidboard/KlidBoardMain;
+.field private f:Lcom/milad/klidboard/KlidBoardOld;
 
 .field private g:I
 
@@ -24,7 +24,7 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/milad/klidboard/KlidBoardMain;)V
+.method public constructor <init>(Lcom/milad/klidboard/KlidBoardOld;)V
     .locals 3
 
     invoke-direct {p0, p1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
@@ -33,11 +33,11 @@
 
     iput-boolean v0, p0, Lcom/milad/klidboard/smartbar/c;->e:Z
 
-    iput-object p1, p0, Lcom/milad/klidboard/smartbar/c;->f:Lcom/milad/klidboard/KlidBoardMain;
+    iput-object p1, p0, Lcom/milad/klidboard/smartbar/c;->f:Lcom/milad/klidboard/KlidBoardOld;
 
     const-string v0, "layout_inflater"
 
-    invoke-virtual {p1, v0}, Lcom/milad/klidboard/KlidBoardMain;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+    invoke-virtual {p1, v0}, Lcom/milad/klidboard/KlidBoardOld;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v0
 
@@ -89,7 +89,7 @@
 
     invoke-direct {v1, p1}, Lcom/milad/klidboard/smartbar/h;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v1, v0, p0, p1}, Lcom/milad/klidboard/smartbar/h;->a(Landroid/widget/LinearLayout;Lcom/milad/klidboard/smartbar/c;Lcom/milad/klidboard/KlidBoardMain;)V
+    invoke-virtual {v1, v0, p0, p1}, Lcom/milad/klidboard/smartbar/h;->a(Landroid/widget/LinearLayout;Lcom/milad/klidboard/smartbar/c;Lcom/milad/klidboard/KlidBoardOld;)V
 
     new-instance v0, Lcom/milad/klidboard/database/c;
 
@@ -99,11 +99,11 @@
 
     new-instance v0, Lcom/milad/klidboard/smartbar/d;
 
-    invoke-direct {v0, p0, p1}, Lcom/milad/klidboard/smartbar/d;-><init>(Lcom/milad/klidboard/smartbar/c;Lcom/milad/klidboard/KlidBoardMain;)V
+    invoke-direct {v0, p0, p1}, Lcom/milad/klidboard/smartbar/d;-><init>(Lcom/milad/klidboard/smartbar/c;Lcom/milad/klidboard/KlidBoardOld;)V
 
     new-instance v1, Lcom/milad/klidboard/smartbar/e;
 
-    invoke-direct {v1, p0, p1}, Lcom/milad/klidboard/smartbar/e;-><init>(Lcom/milad/klidboard/smartbar/c;Lcom/milad/klidboard/KlidBoardMain;)V
+    invoke-direct {v1, p0, p1}, Lcom/milad/klidboard/smartbar/e;-><init>(Lcom/milad/klidboard/smartbar/c;Lcom/milad/klidboard/KlidBoardOld;)V
 
     iget-object v2, p0, Lcom/milad/klidboard/smartbar/c;->a:Landroid/widget/TextView;
 
@@ -136,10 +136,10 @@
     return v0
 .end method
 
-.method static synthetic b(Lcom/milad/klidboard/smartbar/c;)Lcom/milad/klidboard/KlidBoardMain;
+.method static synthetic b(Lcom/milad/klidboard/smartbar/c;)Lcom/milad/klidboard/KlidBoardOld;
     .locals 1
 
-    iget-object v0, p0, Lcom/milad/klidboard/smartbar/c;->f:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/smartbar/c;->f:Lcom/milad/klidboard/KlidBoardOld;
 
     return-object v0
 .end method

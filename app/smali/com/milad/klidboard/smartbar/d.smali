@@ -9,16 +9,16 @@
 # instance fields
 .field final synthetic a:Lcom/milad/klidboard/smartbar/c;
 
-.field private final synthetic b:Lcom/milad/klidboard/KlidBoardMain;
+.field private final synthetic b:Lcom/milad/klidboard/KlidBoardOld;
 
 
 # direct methods
-.method constructor <init>(Lcom/milad/klidboard/smartbar/c;Lcom/milad/klidboard/KlidBoardMain;)V
+.method constructor <init>(Lcom/milad/klidboard/smartbar/c;Lcom/milad/klidboard/KlidBoardOld;)V
     .locals 0
 
     iput-object p1, p0, Lcom/milad/klidboard/smartbar/d;->a:Lcom/milad/klidboard/smartbar/c;
 
-    iput-object p2, p0, Lcom/milad/klidboard/smartbar/d;->b:Lcom/milad/klidboard/KlidBoardMain;
+    iput-object p2, p0, Lcom/milad/klidboard/smartbar/d;->b:Lcom/milad/klidboard/KlidBoardOld;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -50,7 +50,7 @@
 
     invoke-virtual {v1, v0}, Lcom/milad/klidboard/smartbar/c;->a(Ljava/lang/String;)V
 
-    iget-object v1, p0, Lcom/milad/klidboard/smartbar/d;->b:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v1, p0, Lcom/milad/klidboard/smartbar/d;->b:Lcom/milad/klidboard/KlidBoardOld;
 
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -80,7 +80,7 @@
 
     move-result-object v0
 
-    invoke-virtual {v1, v0}, Lcom/milad/klidboard/KlidBoardMain;->c(Ljava/lang/String;)V
+    invoke-virtual {v1, v0}, Lcom/milad/klidboard/KlidBoardOld;->c(Ljava/lang/String;)V
 
     iget-object v0, p0, Lcom/milad/klidboard/smartbar/d;->a:Lcom/milad/klidboard/smartbar/c;
 

@@ -192,7 +192,7 @@
 
 .field p:Landroid/os/Handler;
 
-.field public q:Lcom/milad/klidboard/KlidBoardMain;
+.field public q:Lcom/milad/klidboard/KlidBoardOld;
 
 .field r:I
 
@@ -5264,10 +5264,10 @@
     goto :goto_0
 .end method
 
-.method public setKBM(Lcom/milad/klidboard/KlidBoardMain;)V
+.method public setKBM(Lcom/milad/klidboard/KlidBoardOld;)V
     .locals 0
 
-    iput-object p1, p0, Lcom/milad/klidboard/view/d;->q:Lcom/milad/klidboard/KlidBoardMain;
+    iput-object p1, p0, Lcom/milad/klidboard/view/d;->q:Lcom/milad/klidboard/KlidBoardOld;
 
     return-void
 .end method

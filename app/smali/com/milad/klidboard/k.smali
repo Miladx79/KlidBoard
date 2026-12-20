@@ -4,14 +4,14 @@
 
 
 # instance fields
-.field final synthetic a:Lcom/milad/klidboard/KlidBoardMain;
+.field final synthetic a:Lcom/milad/klidboard/KlidBoardOld;
 
 
 # direct methods
-.method constructor <init>(Lcom/milad/klidboard/KlidBoardMain;)V
+.method constructor <init>(Lcom/milad/klidboard/KlidBoardOld;)V
     .locals 0
 
-    iput-object p1, p0, Lcom/milad/klidboard/k;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iput-object p1, p0, Lcom/milad/klidboard/k;->a:Lcom/milad/klidboard/KlidBoardOld;
 
     invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
 
@@ -37,21 +37,21 @@
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/milad/klidboard/k;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/k;->a:Lcom/milad/klidboard/KlidBoardOld;
 
     const/16 v1, 0x43
 
-    invoke-virtual {v0, v1}, Lcom/milad/klidboard/KlidBoardMain;->a(I)V
+    invoke-virtual {v0, v1}, Lcom/milad/klidboard/KlidBoardOld;->a(I)V
 
-    iget-object v0, p0, Lcom/milad/klidboard/k;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/k;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    iget-object v1, p0, Lcom/milad/klidboard/k;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v1, p0, Lcom/milad/klidboard/k;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    invoke-virtual {v1}, Lcom/milad/klidboard/KlidBoardMain;->getCurrentInputEditorInfo()Landroid/view/inputmethod/EditorInfo;
+    invoke-virtual {v1}, Lcom/milad/klidboard/KlidBoardOld;->getCurrentInputEditorInfo()Landroid/view/inputmethod/EditorInfo;
 
     move-result-object v1
 
-    invoke-static {v0, v1}, Lcom/milad/klidboard/KlidBoardMain;->a(Lcom/milad/klidboard/KlidBoardMain;Landroid/view/inputmethod/EditorInfo;)V
+    invoke-static {v0, v1}, Lcom/milad/klidboard/KlidBoardOld;->a(Lcom/milad/klidboard/KlidBoardOld;Landroid/view/inputmethod/EditorInfo;)V
 
     :goto_0
     return-void
@@ -69,16 +69,16 @@
 
     if-eqz v0, :cond_1
 
-    iget-object v0, p0, Lcom/milad/klidboard/k;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/k;->a:Lcom/milad/klidboard/KlidBoardOld;
 
-    iget-object v0, v0, Lcom/milad/klidboard/KlidBoardMain;->b:Lcom/milad/klidboard/view/KlidBoardView;
+    iget-object v0, v0, Lcom/milad/klidboard/KlidBoardOld;->b:Lcom/milad/klidboard/view/KlidBoardView;
 
     invoke-virtual {v0}, Lcom/milad/klidboard/view/KlidBoardView;->o()Z
 
     goto :goto_0
 
     :cond_1
-    iget-object v0, p0, Lcom/milad/klidboard/k;->a:Lcom/milad/klidboard/KlidBoardMain;
+    iget-object v0, p0, Lcom/milad/klidboard/k;->a:Lcom/milad/klidboard/KlidBoardOld;
 
     invoke-virtual {p2}, Landroid/content/Intent;->getExtras()Landroid/os/Bundle;
 
@@ -90,7 +90,7 @@
 
     move-result-object v1
 
-    invoke-virtual {v0, v1}, Lcom/milad/klidboard/KlidBoardMain;->c(Ljava/lang/String;)V
+    invoke-virtual {v0, v1}, Lcom/milad/klidboard/KlidBoardOld;->c(Ljava/lang/String;)V
 
     goto :goto_0
 .end method
