@@ -116,7 +116,13 @@ final class InfoPanel extends LinearLayout {
         header.addView(right, new LayoutParams(dp(44), dp(44)));
         header.addView(title, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         header.addView(left, new LayoutParams(dp(44), dp(44)));
-        addView(header, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(46)));
+        LayoutParams hlp = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(46));
+        if (Ui.inNx(ims) && !"classic".equals(android.preference.PreferenceManager.getDefaultSharedPreferences(ims).getString("nx_panel_style", "new"))) {
+            // 3.23 new look: the header sits in one bubble, like the clipboard's
+            header.setBackground(Ui.round(pal.surfaceVariant, dp(23)));
+            hlp.setMargins(0, dp(2), 0, dp(6));
+        }
+        addView(header, hlp);
 
         body = new LinearLayout(ims);
         body.setOrientation(VERTICAL);

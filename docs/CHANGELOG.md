@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.23.0
+- **Old and new side by side – you choose.** Every look of the old keyboard is back as an option next to the new ones:
+  - **All 70 old Klid Board themes** (original, Material, cute, leather, denim, wood, neon, gold frame…) in a new "Klid Board originals" tab of the gallery, drawn with their own key pictures and backgrounds.
+  - **10 more key shapes**: Klid Board classic, round, square, joined tiles, mechanical keycap, glossy, gradient, neon glow, stitched, big capsule.
+  - **Panel look**: new (theme colours, header in one bubble) or classic (the old colourful tiles); tools menu looks: grid, capsule, circle, minimal, outline, list, compact and the old colourful tiles.
+- **Every old setting works on the new keyboard** (nothing falls back to old screens any more):
+  - Letter layouts: Gboard (new), Google, Samsung, Sony, Huawei, HTC and the old Nokia multi-tap keypad, with each layout's long-press letters.
+  - Bottom row modes: 🌐 left / next to enter / with a wider space bar / swipe the space bar to switch language / no 🌐.
+  - Typing: double-tap keys and their speed, mixed-case English, back from symbols after space, half-space with ⇧ + space, default language, autocomplete with space, swipe shortcuts (up / down / left / right: period, enter, space, delete, close, language, question mark, numbers), cursor slide and word delete switches, multitouch, nearby-key protection, volume keys move the cursor, @ and .com keys, two-tone keys, smart bar on/off, landscape key height.
+  - New pages in the new design: Sound & vibration (sound models, volume, silent mode, strength), Features & panels (panel look, tools menu, clipboard look/layout/auto-clear, voice typing look and commands, Telegram emoji, incognito, saved texts, shortcuts), app night mode and language under Look.
+  - Saved texts editor rebuilt in the new design (same 50 texts as before).
+- 31 more new themes (mechanical, Game Boy, arcade, neon pink/green, glossy, denim, saddle leather, Klid Board black/white/gray, Termeh, Persepolis, mosaic, music, chess, café, rainy day, moonlight, royal, gradients…) – over 200 themes in all.
+
 ## 3.22.1
 - Clipboard works on the keyboard: copies made anywhere are saved again (the new keyboard never started the clipboard watcher).
 - Readable letters on every theme: on bright gradients with see-through keys (Emerald, Lagoon, Peach sunset, Barbie…) the labels switch to a deep shade of the theme.

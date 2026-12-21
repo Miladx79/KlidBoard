@@ -23,6 +23,10 @@ public final class NxLook {
         public boolean photo, gradH, rainbow;
         /** 3.21: category, background pattern (see NxBack), label font (assets/fonts/<font>.ttf) and the key style it looks best with. */
         public String cat = "", pattern = "", font = "", style = "";
+        /** 3.23: a theme of the old keyboard (its value 1..70): keys and background are its own drawables. */
+        public int oldNo;
+        public Object oldKey, oldFunc, oldEnter, oldSpace; // Integer drawable id or Skins.K
+        public int oldBgRes; // drawable id of a picture background (0: plain bg colour)
 
         Theme(String id, String fa, String en, int bg, int bg2, int key, int func, int text, int funcText, int accent, int accentText, int stroke) {
             this.id = id;
@@ -70,6 +74,7 @@ public final class NxLook {
         }
 
         public String title() {
+            if (oldNo != 0 && Lang.en()) return Lang.t(fa);
             return Lang.en() ? en : fa;
         }
 
@@ -89,7 +94,7 @@ public final class NxLook {
 
     /** 3.21: theme groups, in the order of the tabs. */
     public static final String[][] CATS = {
-            {"popular", "محبوب", "Popular"}, {"modern", "مدرن", "Modern"}, {"classic", "کلاسیک", "Classic"}, {"business", "بیزینس", "Business"},
+            {"popular", "محبوب", "Popular"}, {"klid", "تم‌های قدیمی کلید بورد", "Klid Board originals"}, {"modern", "مدرن", "Modern"}, {"classic", "کلاسیک", "Classic"}, {"business", "بیزینس", "Business"},
             {"girly", "دخترونه", "Girly"}, {"cute", "عروسکی", "Cute"}, {"pastel", "پاستلی", "Pastel"}, {"gradient", "گرادیان", "Gradient"},
             {"nature", "طبیعت", "Nature"}, {"season", "فصل‌ها و مناسبت‌ها", "Seasons"}, {"iranian", "ایرانی", "Persian"},
             {"gaming", "گیمینگ و نئون", "Gaming & neon"}, {"dark", "تیره", "Dark"}, {"light", "روشن", "Light"}, {"minimal", "مینیمال", "Minimal"},
@@ -215,6 +220,39 @@ public final class NxLook {
         t("stone", "سنگ", "Stone", "minimal", 0xFF3C3C3C, 0x00000000, 0xFF4A4A4A, 0xFF424242, 0xFFF0F0F0, 0xFFBDBDBD, 0xFF1A1A1A, 0x00000000, "", "", "crisp");
         t("air", "هوا", "Air", "minimal", 0xFFFFFFFF, 0x00000000, 0xFFFFFFFF, 0xFFFFFFFF, 0xFF222222, 0xFF222222, 0xFFFFFFFF, 0x1F000000, "", "", "outline");
         t("midnight_line", "خط شب", "Night line", "minimal", 0xFF121212, 0x00000000, 0x00000000, 0x00000000, 0xFFE0E0E0, 0xFF2EA043, 0, 0x00000000, "", "", "underline");
+        // ---- 3.23: more themes
+        t("mech_retro", "کیبورد مکانیکی", "Mechanical retro", "classic", 0xFF2F3437, 0x00000000, 0xFFE8E4DA, 0xFFB9B2A3, 0xFF2B2B2B, 0xFFE8743B, 0, 0x00000000, "", "", "keycap");
+        t("mech_dark", "مکانیکی تیره", "Mechanical dark", "gaming", 0xFF121417, 0x00000000, 0xFF2A2E35, 0xFF20242A, 0xFFE6E9EF, 0xFF7C5CFF, 0, 0x00000000, "", "", "keycap");
+        t("gameboy", "گیم‌بوی", "Game Boy", "gaming", 0xFF8B956D, 0x00000000, 0xFFC4CFA1, 0xFF6B7353, 0xFF1F2B12, 0xFF9C2A4B, 0xFFFFFFFF, 0x00000000, "", "", "keycap");
+        t("arcade", "آرکید", "Arcade", "gaming", 0xFF120B2E, 0xFF2A0F4F, 0xFF221447, 0xFF1A0F3A, 0xFFFFFFFF, 0xFF00E5FF, 0xFF001A20, 0x00000000, "grid", "", "neon");
+        t("neon_pink", "نئون صورتی", "Neon pink", "gaming", 0xFF0A0610, 0x00000000, 0xFF140C1E, 0xFF100A18, 0xFFFFE6F6, 0xFFFF3EA5, 0xFFFFFFFF, 0x00000000, "", "", "neon");
+        t("neon_green", "نئون سبز", "Neon green", "gaming", 0xFF050A07, 0x00000000, 0xFF0C1610, 0xFF09110C, 0xFFE6FFEE, 0xFF39FF88, 0xFF00250F, 0x00000000, "binary", "", "neon");
+        t("glossy_black", "مشکی براق", "Glossy black", "modern", 0xFF0B0B0D, 0x00000000, 0xFF2B2D33, 0xFF1F2025, 0xFFFFFFFF, 0xFF4C8DFF, 0, 0x00000000, "", "", "gloss");
+        t("glossy_white", "سفید براق", "Glossy white", "light", 0xFFE9ECF1, 0x00000000, 0xFFFFFFFF, 0xFFD5DAE2, 0xFF1A1D23, 0xFF2E4AA8, 0, 0x00000000, "", "", "gloss");
+        t("candy_gloss", "آبنباتی براق", "Candy gloss", "cute", 0xFFFFE3EF, 0x00000000, 0xFFFF9EC7, 0xFFB89CFF, 0xFFFFFFFF, 0xFFFF5C9A, 0xFFFFFFFF, 0x00000000, "hearts", "koodak", "gloss");
+        t("denim", "جین", "Denim", "classic", 0xFF2E3B55, 0xFF24304A, 0xFF4A5A7C, 0xFF3C4A68, 0xFFF1E7D6, 0xFFD7A15A, 0xFF2A1600, 0x00000000, "", "", "stitch");
+        t("saddle", "چرم زین", "Saddle leather", "classic", 0xFF4A2C1A, 0xFF3A2213, 0xFFB8834F, 0xFF9C6C3E, 0xFFFFF4E4, 0xFF6B3E1E, 0xFFFFFFFF, 0x00000000, "stitch", "", "stitch");
+        t("klid_dark", "کلید بورد مشکی", "Klid Board black", "classic", 0xFF1B1B1D, 0x00000000, 0xFF3A3B40, 0xFF2C2D31, 0xFFFFFFFF, 0xFF3D8BFF, 0, 0x00000000, "", "", "klid");
+        t("klid_light", "کلید بورد سفید", "Klid Board white", "classic", 0xFFD7DBE1, 0x00000000, 0xFFFFFFFF, 0xFFBFC5CE, 0xFF15171A, 0xFF3D8BFF, 0, 0x00000000, "", "", "klid");
+        t("klid_gray", "کلید بورد خاکستری", "Klid Board gray", "classic", 0xFF5B6068, 0x00000000, 0xFF878D96, 0xFF6E747C, 0xFFFFFFFF, 0xFFFFC14D, 0xFF2A1A00, 0x00000000, "", "", "klid");
+        t("bubble_pop", "حباب‌های رنگی", "Bubble pop", "cute", 0xFFE8F4FF, 0x00000000, 0xFFFFFFFF, 0xFFC9E3FF, 0xFF20456E, 0xFFFF7EB6, 0xFF4A0E2A, 0x00000000, "bubbles", "koodak", "circle");
+        t("pebbles", "سنگ‌ریزه", "Pebbles", "minimal", 0xFFE7E2DA, 0x00000000, 0xFFF7F4EF, 0xFFD9D2C6, 0xFF3D3830, 0xFF7D6B55, 0, 0x00000000, "terrazzo", "", "circle");
+        t("mosaic", "موزاییک", "Mosaic", "iranian", 0xFF1D3557, 0xFF14243D, 0xFF2A4A75, 0xFF223D62, 0xFFF1FAEE, 0xFFE63946, 0, 0x00000000, "hexagons", "nazanin", "tiles");
+        t("termeh", "ترمه", "Termeh", "iranian", 0xFF5B0E1E, 0xFF3D0914, 0xFF7E1A2E, 0xFF6A1426, 0xFFFFE8C2, 0xFFD4A63A, 0xFF2A1A00, 0x00000000, "argyle", "nazanin", "stitch");
+        t("persepolis", "تخت جمشید", "Persepolis", "iranian", 0xFFD8C3A0, 0xFFC4A97C, 0xFFF1E4CC, 0xFFD9C29B, 0xFF4A3520, 0xFF8C5A2B, 0, 0x00000000, "diamonds", "nazanin", "klid");
+        t("music", "موسیقی", "Music", "modern", 0xFF15121F, 0xFF261C3B, 0xFF2A2340, 0xFF211B34, 0xFFF3EEFF, 0xFFB388FF, 0xFF1E0A40, 0x00000000, "music", "", "soft");
+        t("chess", "شطرنج", "Chess", "business", 0xFF1E1E1E, 0x00000000, 0xFFEDEDED, 0xFF3A3A3A, 0xFF111111, 0xFFC9A227, 0xFF1A1200, 0x00000000, "checker", "", "crisp");
+        t("coffee_shop", "کافه", "Coffee shop", "nature", 0xFF3B2A20, 0xFF2A1D16, 0xFF5A4334, 0xFF4A372B, 0xFFF7EADB, 0xFFD9A066, 0xFF2A1606, 0x00000000, "coffee", "sahel", "soft");
+        t("rainy", "روز بارونی", "Rainy day", "season", 0xFF37474F, 0xFF263238, 0xFF4E6570, 0xFF42565F, 0xFFECEFF1, 0xFF80D8FF, 0xFF00303F, 0x00000000, "rain", "", "glass");
+        t("moonlight", "مهتاب", "Moonlight", "nature", 0xFF0E1330, 0xFF1C2554, 0x22FFFFFF, 0x16FFFFFF, 0xFFFFFFFF, 0xFFFFE08A, 0xFF2A2000, 0x00000000, "moons", "", "glass");
+        t("sunflower", "آفتابگردون", "Sunflower", "season", 0xFFFFF3C2, 0x00000000, 0xFFFFFFFF, 0xFFFFE28A, 0xFF4A3600, 0xFF6B8E23, 0xFFFFFFFF, 0x00000000, "suns", "", "bubble");
+        t("royal", "سلطنتی", "Royal", "business", 0xFF1A1033, 0xFF2B1A52, 0xFF2E2050, 0xFF261A44, 0xFFF7E9C6, 0xFFD4AF37, 0xFF2A1E00, 0x00000000, "crowns", "nazanin", "soft");
+        t("love_letter", "نامه‌ی عاشقانه", "Love letter", "girly", 0xFFFFF0F2, 0x00000000, 0xFFFFFFFF, 0xFFFFD5DC, 0xFF6B1E2E, 0xFFE0405F, 0, 0x00000000, "kisses", "shabnam", "bubble");
+        t("ocean_gradient", "آبی گرادیانی", "Blue gradient", "gradient", 0xFF0F2C5A, 0xFF1B5FA8, 0xFF2A5E9E, 0xFF214E86, 0xFFFFFFFF, 0xFF7FD1FF, 0xFF002338, 0x00000000, "", "", "gradient");
+        t("sunset_gradient", "غروب گرادیانی", "Sunset gradient", "gradient", 0xFF3A1C71, 0xFFFFAF7B, 0xFF7A3E86, 0xFF5E2F72, 0xFFFFFFFF, 0xFFFFC38A, 0xFF3A1600, 0x00000000, "", "", "gradient");
+        t("mint_gradient", "نعنایی گرادیانی", "Mint gradient", "gradient", 0xFFD6F5EA, 0xFFB4EBDB, 0xFFFFFFFF, 0xFFC4EEE0, 0xFF0F3D2E, 0xFF1EA97C, 0, 0x00000000, "", "", "gradient");
+        t("hacker", "هکری", "Hacker", "gaming", 0xFF000000, 0x00000000, 0xFF001200, 0xFF000C00, 0xFF33FF66, 0xFF33FF66, 0xFF000000, 0x00000000, "binary", "", "outline");
+        t("tictac", "دوز", "Tic-tac-toe", "cute", 0xFFFFF8E7, 0x00000000, 0xFFFFFFFF, 0xFFFFE7B0, 0xFF4A3A20, 0xFFFF6B6B, 0, 0x00000000, "xo", "koodak", "bubble");
         Theme you = new Theme("you", "رنگ گوشی (Material You)", "Material You", 0, 0, 0, 0, 0, 0, 0, 0, 0);
         you.cat = "modern";
         THEMES_L.add(10, you);
@@ -232,6 +270,7 @@ public final class NxLook {
             out.add(custom(c));
             return out;
         }
+        if (cat.equals("klid")) return oldThemes(c);
         for (Theme t : THEMES) if (t.cat.equals(cat)) out.add(t.id.equals("you") ? you(c) : t);
         return out;
     }
@@ -256,6 +295,167 @@ public final class NxLook {
             }
         }
         return night ? theme(c, "lapis") : new Theme("you", "رنگ گوشی (Material You)", "Material You", 0xFFE8ECF8, 0, 0xFFFFFFFF, 0xFFCFD8F2, 0xFF141B33, 0xFF141B33, 0xFF2E4AA8, 0xFFFFFFFF, 0);
+    }
+
+    // ------------------------------------------------------------------ 3.23: the old keyboard's themes
+
+    /** Themes 1..14 of the original keyboard: number, background (color:/drawable:), key, side key (or null), text colour. */
+    static final String[][] ORIGINAL = {
+            {"1", "color:keybackios", "btn_key_ios", null, "black"}, {"2", "drawable:bg_galaxy", "btn_key_galaxy", "btn_key_galaxy_dark", "white"},
+            {"3", "color:black", "btn_key_default", null, "white"}, {"4", "color:black", "btn_key_flat", null, "white"},
+            {"5", "color:white", "btn_key_flat_dark", null, "black"}, {"6", "color:black", "btn_key_kk", null, "white"},
+            {"7", "color:white", "btn_key_kk", null, "black"}, {"8", "color:tgray", "btn_key_gray", "btn_key_gray_2", "white"},
+            {"9", "color:twhite", "btn_key_white", "btn_key_white_2", "black"}, {"10", "color:keybackios7", "btn_key_ios7", "btn_key_ios7_2", "black"},
+            {"11", "color:keybackngalaxy", "btn_key_ngalaxy", "btn_key_ngalaxy_2", "galaxyw_text_color"},
+            {"12", "drawable:bg_4galaxy", "btn_key_4galaxy", "btn_key_4galaxy_2", "white"},
+            {"13", "color:black", "btn_key_glow", null, "white"}, {"14", "color:white", "btn_key_glow_light", null, "black"}};
+
+    private static final java.util.HashMap<Integer, Theme> OLD_CACHE = new java.util.HashMap<Integer, Theme>();
+
+    /** Every old theme the app still carries, in the order of the old theme page. */
+    static java.util.List<Theme> oldThemes(Context c) {
+        java.util.List<Theme> out = new java.util.ArrayList<Theme>();
+        int[] order = new int[70];
+        int n = 0;
+        for (int v = 59; v <= 70; v++) order[n++] = v;
+        for (int v = 41; v <= 58; v++) order[n++] = v;
+        for (int v = 15; v <= 40; v++) order[n++] = v;
+        for (int v = 1; v <= 14; v++) order[n++] = v;
+        for (int i = 0; i < n; i++) {
+            Theme t = old(c, order[i]);
+            if (t != null) out.add(t);
+        }
+        return out;
+    }
+
+    static Theme old(Context c, int no) {
+        Theme cached = OLD_CACHE.get(no);
+        if (cached != null) return cached;
+        try {
+            android.content.res.Resources r = c.getResources();
+            String pkg = c.getPackageName();
+            int bg, text, bgRes = 0;
+            Object key, func, enter, space;
+            if (Skins.isSkin(no)) {
+                Skins.S s = Skins.get(no);
+                bgRes = r.getIdentifier("km_sk_" + s.id + "_bg", "drawable", pkg);
+                text = r.getColor(r.getIdentifier("km_sk_" + s.id + "_text", "color", pkg));
+                key = s.key;
+                func = s.func;
+                enter = s.enter;
+                space = s.space;
+                bg = bgRes != 0 ? average(r.getDrawable(bgRes)) : 0xFF202020;
+            } else if (no >= 15) {
+                String n = ModernThemes.stem(no);
+                if (n == null) return null;
+                int bgc = r.getIdentifier("km_" + n + "_bg", "color", pkg), tx = r.getIdentifier("km_" + n + "_text", "color", pkg);
+                int k = r.getIdentifier("km_" + n + "_key", "drawable", pkg), f = r.getIdentifier("km_" + n + "_func", "drawable", pkg);
+                if (bgc == 0 || k == 0) return null;
+                bg = r.getColor(bgc);
+                text = tx == 0 ? Contrast.best(bg) : r.getColor(tx);
+                key = k;
+                func = f != 0 ? f : k;
+                enter = func;
+                space = key;
+            } else {
+                String[] o = null;
+                for (String[] e : ORIGINAL) if (Integer.parseInt(e[0]) == no) o = e;
+                if (o == null) return null;
+                String[] b = o[1].split(":");
+                int k = r.getIdentifier(o[2], "drawable", pkg);
+                if (k == 0) return null;
+                int f = o[3] == null ? 0 : r.getIdentifier(o[3], "drawable", pkg);
+                if (b[0].equals("drawable")) {
+                    bgRes = r.getIdentifier(b[1], "drawable", pkg);
+                    bg = bgRes != 0 ? average(r.getDrawable(bgRes)) : 0xFF000000;
+                } else {
+                    int id = r.getIdentifier(b[1], "color", pkg);
+                    bg = id != 0 ? r.getColor(id) : ("white".equals(b[1]) ? 0xFFFFFFFF : 0xFF000000);
+                }
+                int tid = r.getIdentifier(o[4], "color", pkg);
+                text = tid != 0 ? r.getColor(tid) : ("black".equals(o[4]) ? 0xFF000000 : 0xFFFFFFFF);
+                key = k;
+                func = f != 0 ? f : k;
+                enter = func;
+                space = key;
+            }
+            int keyC = face(c, key, bg), funcC = face(c, func, bg), enterC = face(c, enter, bg);
+            int acc = Contrast.ratio(enterC | 0xFF000000, keyC | 0xFF000000) > 1.3 ? enterC : Contrast.ratio(text | 0xFF000000, bg | 0xFF000000) > 3 ? text : Contrast.best(bg | 0xFF000000);
+            Theme t = new Theme("old" + no, oldName(c, no), oldName(c, no), bg | 0xFF000000, 0, keyC | 0xFF000000, funcC | 0xFF000000, text, text,
+                    acc | 0xFF000000, Contrast.best(enterC | 0xFF000000), 0);
+            t.cat = "klid";
+            t.oldNo = no;
+            t.oldKey = key;
+            t.oldFunc = func;
+            t.oldEnter = enter;
+            t.oldSpace = space;
+            t.oldBgRes = bgRes;
+            OLD_CACHE.put(no, t);
+            return t;
+        } catch (Throwable e) {
+            return null;
+        }
+    }
+
+    static String oldName(Context c, int no) {
+        try {
+            String[] names = c.getResources().getStringArray(Ui.res(c, "theme", "array"));
+            String[] vals = c.getResources().getStringArray(Ui.res(c, "themeval", "array"));
+            for (int i = 0; i < vals.length && i < names.length; i++)
+                if (vals[i].equals(String.valueOf(no))) return names[i].replace("✨ ", "").replace("🎨 ", "").replace(" (جدید)", "").trim();
+        } catch (Throwable ignored) {
+        }
+        return "Klid " + no;
+    }
+
+    /** A key drawable of an old theme, as a fresh Drawable. */
+    static android.graphics.drawable.Drawable oldDrawable(Context c, Object spec) {
+        if (spec instanceof Skins.K) return Skins.drawable(c, (Skins.K) spec);
+        if (spec instanceof Integer) return c.getResources().getDrawable((Integer) spec);
+        return null;
+    }
+
+    /** The colour a key face shows (its centre, over the background). */
+    private static int face(Context c, Object spec, int bg) {
+        if (spec instanceof Skins.K) {
+            Skins.K k = (Skins.K) spec;
+            int m = Contrast.mix(k.top | 0xFF000000, k.bottom | 0xFF000000, 0.5f);
+            int a = Math.max(k.top >>> 24, k.bottom >>> 24);
+            return a < 0x40 && !k.outlineOnly ? Contrast.over((a << 24) | (m & 0xFFFFFF), bg | 0xFF000000) : k.outlineOnly ? bg : m;
+        }
+        try {
+            android.graphics.drawable.Drawable d = oldDrawable(c, spec);
+            android.graphics.Bitmap bm = android.graphics.Bitmap.createBitmap(64, 48, android.graphics.Bitmap.Config.ARGB_8888);
+            android.graphics.Canvas cv = new android.graphics.Canvas(bm);
+            cv.drawColor(bg | 0xFF000000);
+            d.setBounds(0, 0, 64, 48);
+            d.draw(cv);
+            int px = bm.getPixel(32, 24);
+            bm.recycle();
+            return px;
+        } catch (Throwable t) {
+            return bg;
+        }
+    }
+
+    private static int average(android.graphics.drawable.Drawable d) {
+        try {
+            android.graphics.Bitmap bm = android.graphics.Bitmap.createBitmap(8, 8, android.graphics.Bitmap.Config.ARGB_8888);
+            d.setBounds(0, 0, 8, 8);
+            d.draw(new android.graphics.Canvas(bm));
+            long r = 0, g = 0, b = 0;
+            for (int y = 0; y < 8; y++)
+                for (int x = 0; x < 8; x++) {
+                    int p = bm.getPixel(x, y);
+                    r += (p >> 16) & 0xFF;
+                    g += (p >> 8) & 0xFF;
+                    b += p & 0xFF;
+                }
+            bm.recycle();
+            return 0xFF000000 | ((int) (r / 64) << 16) | ((int) (g / 64) << 8) | (int) (b / 64);
+        } catch (Throwable t) {
+            return 0xFF202020;
+        }
     }
 
     /** «دلخواه»: the user's own colours, optionally over a photo (files/nx_bg.jpg). */
@@ -329,6 +529,13 @@ public final class NxLook {
 
     public static Theme theme(Context c, String id) {
         if ("you".equals(id)) return you(c);
+        if (id != null && id.startsWith("old")) {
+            try {
+                Theme o = old(c, Integer.parseInt(id.substring(3)));
+                if (o != null) return o;
+            } catch (Throwable ignored) {
+            }
+        }
         if ("custom".equals(id)) return custom(c);
         if ("auto".equals(id)) {
             boolean night = (c.getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
@@ -395,6 +602,17 @@ public final class NxLook {
             new Style("borderless", "بی‌قاب", "Borderless", 0.2f, 2, 2f),
             new Style("underline", "زیرخط", "Underline", 0f, 6, 3f),
             new Style("glass", "شیشه‌ای", "Glass", 0.22f, 7, 3.6f),
+            // 3.23: more shapes, among them the old Klid Board key look
+            new Style("klid", "کلاسیک کلید بورد", "Klid Board classic", 0.12f, 10, 3f),
+            new Style("circle", "دایره‌ای", "Round", 0.5f, 8, 3.2f),
+            new Style("square", "مربعی", "Square", 0f, 0, 2.6f),
+            new Style("tiles", "کاشی چسبیده", "Joined tiles", 0f, 0, 0.8f),
+            new Style("keycap", "کیکپ مکانیکی", "Mechanical keycap", 0.16f, 13, 3f),
+            new Style("gloss", "براق", "Glossy", 0.22f, 14, 3.2f),
+            new Style("gradient", "گرادیانی", "Gradient", 0.24f, 11, 3.4f),
+            new Style("neon", "نئونی", "Neon glow", 0.24f, 12, 3.8f),
+            new Style("stitch", "دوخت‌دار", "Stitched", 0.22f, 15, 3.4f),
+            new Style("capsule", "کپسولی بزرگ", "Big capsule", 0.5f, 3, 2.4f),
     };
 
     public static Style style(Context c) {
@@ -414,6 +632,9 @@ public final class NxLook {
 
     /** Key row height in dp (slider 40–64). */
     public static int rowDp(Context c) {
+        // 3.23: landscape has its own height («ارتفاع در حالت افقی»), like the old size page
+        if (c.getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE)
+            return sp(c).getInt("nx_row_land", 40);
         return sp(c).getInt("nx_row", 52);
     }
 

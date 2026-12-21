@@ -27,6 +27,9 @@ public class PrefPage extends Activity {
     private String page;
 
     public static Intent open(Context c, String page) {
+        // 3.23: the keyboard's own settings live in the new pages; these old pages only set the old keyboard
+        String nx = "look".equals(page) ? "keys" : "bar".equals(page) ? "bar" : "typing".equals(page) ? "typing" : "hw".equals(page) ? "sound" : "new".equals(page) ? "features" : null;
+        if (nx != null) return new Intent(c, NxActivity.class).putExtra("page", nx);
         return new Intent(c, PrefPage.class).putExtra("page", page);
     }
 

@@ -61,6 +61,16 @@ public final class NxBack extends Drawable {
                 drew = true;
             }
         }
+        if (!drew && t.oldBgRes != 0) {
+            // 3.23: an old theme's own picture background
+            try {
+                Drawable d = c.getResources().getDrawable(t.oldBgRes);
+                d.setBounds(0, 0, w, h);
+                d.draw(cv);
+                drew = true;
+            } catch (Throwable ignored) {
+            }
+        }
         if (!drew) {
             if (t.bg2 != 0) {
                 p.setShader(new LinearGradient(0, 0, t.gradH ? w : 0, t.gradH ? 0 : h, t.bg | 0xFF000000, t.bg2 | 0xFF000000, Shader.TileMode.CLAMP));

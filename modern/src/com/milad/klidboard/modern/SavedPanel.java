@@ -235,8 +235,8 @@ public final class SavedPanel extends LinearLayout {
             } else if ("start".equals(a)) key(KeyEvent.KEYCODE_PAGE_UP);
             else if ("end".equals(a)) key(KeyEvent.KEYCODE_PAGE_DOWN);
             else if ("settings".equals(a)) {
-                Intent i = new Intent().setClassName(ims, "com.milad.klidboard.customize.CustomKeys")
-                        .setAction(Intent.ACTION_MAIN).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                // 3.23: the editor in the new design (was the old CustomKeys list)
+                Intent i = new Intent(ims, SavedTextsActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 frame.removeView(this);
                 ims.startActivity(i);
                 ims.requestHideSelf(0);

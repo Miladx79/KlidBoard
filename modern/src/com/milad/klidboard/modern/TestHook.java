@@ -247,6 +247,7 @@ final class TestHook {
             String[] kv = w.substring(7).split("=", 2);
             android.content.SharedPreferences.Editor e = PreferenceManager.getDefaultSharedPreferences(c).edit();
             if (kv[1].equals("true") || kv[1].equals("false")) e.putBoolean(kv[0], Boolean.parseBoolean(kv[1]));
+            else if (kv[1].startsWith("s:")) e.putString(kv[0], kv[1].substring(2));
             else e.putInt(kv[0], Integer.parseInt(kv[1]));
             e.commit();
             if (NxIme.sInst != null) NxIme.sInst.applyLook();

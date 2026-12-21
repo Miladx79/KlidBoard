@@ -85,7 +85,18 @@ public final class Ui {
     public static final String[] ICON_STYLE_NAMES = {"گوشه‌گرد", "دایره", "شکل‌دار", "تونال", "پاستلی", "گرادیان", "شیشه‌ای", "حلقه", "دوتون", "نئون", "خطی", "غروب", "فقط نماد رنگی", "ساده"};
 
     public static String iconStyle(Context c) {
-        return android.preference.PreferenceManager.getDefaultSharedPreferences(c).getString("km_qi_icon_style", "squircle");
+        android.content.SharedPreferences sp = android.preference.PreferenceManager.getDefaultSharedPreferences(c);
+        // 3.23: inside the keyboard the panels follow the keyboard's theme («طرح جدید») unless the old look is chosen
+        if (inNx(c) && !"classic".equals(sp.getString("nx_panel_style", "new"))) return "nx";
+        return sp.getString("km_qi_icon_style", "squircle");
+    }
+
+    /** True when drawing inside Klid Board's own keyboard. */
+    public static boolean inNx(Context c) {
+        Context b = c;
+        for (int i = 0; i < 4 && b instanceof android.content.ContextWrapper && !(b instanceof NxIme); i++)
+            b = ((android.content.ContextWrapper) b).getBaseContext();
+        return b instanceof NxIme;
     }
 
     private static String glyph(Context c, String icon) {
@@ -100,6 +111,20 @@ public final class Ui {
             icon = "km_s_image";
         }
         if ("squircle".equals(style) || style == null) return squircleIcon(c, icon, color, sizeDp);
+        if ("nx".equals(style)) {
+            Palette pal = Palette.last();
+            FrameLayout f = new FrameLayout(c);
+            int px = dp(c, sizeDp);
+            f.setBackground(round(pal != null ? pal.primaryContainer : 0xFF2A3350, px * 0.32f));
+            ImageView ic = new ImageView(c);
+            ic.setImageDrawable(tinted(c, glyph(c, icon), pal != null ? pal.onPrimaryContainer : 0xFFFFFFFF));
+            int s = dp(c, sizeDp * 0.56f);
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(s, s);
+            lp.gravity = Gravity.CENTER;
+            f.addView(ic, lp);
+            f.setLayoutParams(new LinearLayout.LayoutParams(px, px));
+            return f;
+        }
         FrameLayout f = new FrameLayout(c);
         int px = dp(c, sizeDp);
         int fg = 0xFFFFFFFF;

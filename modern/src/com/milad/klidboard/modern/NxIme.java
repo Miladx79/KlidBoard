@@ -107,7 +107,8 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
         col.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
             @Override public void onGlobalLayout() {
                 boolean busy = TranslateBar.active() || EmojiSearch.active();
-                int want = busy ? View.GONE : View.VISIBLE;
+                // 3.23: «نوار هوشمند» can be switched off, like on the old keyboard
+                int want = busy || !sp.getBoolean("sbarenable", true) ? View.GONE : View.VISIBLE;
                 if (bar.getVisibility() != want) bar.setVisibility(want);
             }
         });
@@ -216,7 +217,13 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
         if (field.phone) page = "phone";
         else if (field.number) page = "num";
         else if (field.email || field.url || field.password) page = "en";
-        else page = lang;
+        else {
+            // «زبان پیش‌فرض»: 1 Persian, 2 English, 3 the last one used
+            String ls = sp.getString("langset", "3");
+            if ("1".equals(ls)) lang = "fa";
+            else if ("2".equals(ls)) lang = "en";
+            page = lang;
+        }
         setPage(page);
         if (kb != null) kb.setEnter(enterIcon(field.action));
         autoShift();
@@ -366,7 +373,7 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
         String out = s;
         if (shift && !caps && kind.startsWith("en") && s.length() == 1 && Character.isLetter(s.charAt(0))) out = s.toUpperCase(java.util.Locale.US);
         ic.commitText(out, 1);
-        if (shift && !caps && kind.equals("en_shift")) {
+        if (shift && !caps && kind.equals("en_shift") && !sp.getBoolean("mcapsr", false)) {
             shift = false;
             setPage("en");
         } else if (shift && !caps && kind.equals("fa_shift")) {
@@ -374,6 +381,22 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
             setPage("fa");
         }
         afterEdit();
+    }
+
+    /** «تکمیل خودکار با فاصله»: space takes the likeliest completion of the word being typed. */
+    private boolean autoComplete(InputConnection ic) {
+        if (field.password || field.number || field.phone || field.email || field.url) return false;
+        String w = currentWord();
+        if (w.length() < 2) return false;
+        List<String> s = NxDict.get(this).suggest(langOf(w), w, 3);
+        if (s == null || s.isEmpty()) return false;
+        String best = s.get(0);
+        if (best.equals(w) || !best.startsWith(w)) return false;
+        ic.beginBatchEdit();
+        ic.deleteSurroundingText(w.length(), 0);
+        ic.commitText(best + " ", 1);
+        ic.endBatchEdit();
+        return true;
     }
 
     /** Hook for the user's text shortcuts (Shortcuts: «typed word → expansion», checked on space only). */
@@ -504,6 +527,25 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
                 break;
             case NxLayout.SPACE:
                 if (ic == null) return;
+                if (kind.equals("fa_shift") && sp.getBoolean("km_zwnj_shift", true)) {
+                    // «نیم‌فاصله با شیفت + فاصله»
+                    ic.commitText("\u200C", 1);
+                    setPage("fa");
+                    afterEdit();
+                    return;
+                }
+                if (sp.getBoolean("sbarautocomp", false) && autoComplete(ic)) {
+                    afterEdit();
+                    return;
+                }
+                if (sp.getBoolean("mssym", true) && (kind.startsWith("sym") || kind.startsWith("fasym"))) {
+                    // «برگشت خودکار از صفحه‌ی نمادها»
+                    ic.commitText(" ", 1);
+                    setPage(lang);
+                    autoShift();
+                    afterEdit();
+                    return;
+                }
                 learnLastWord();
                 if (expandShortcut(ic)) {
                     afterEdit();
@@ -594,10 +636,105 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
             case NxLayout.EMOJI:
                 onTool("emoji");
                 break;
+            case NxLayout.CLIP:
+                onTool("clip");
+                break;
         }
     }
 
     private long lastSpaceTime;
+
+    // ------------------------------------------------------------------ 3.23: the old keyboard's typing options
+
+    private String multiKey;
+    private int multiIdx;
+    private long multiTime;
+
+    @Override public void onMulti(NxLayout.Key k) {
+        InputConnection ic = getCurrentInputConnection();
+        if (ic == null) return;
+        int[] cps = k.multi.codePoints().toArray();
+        long now = SystemClock.uptimeMillis();
+        if (k.multi.equals(multiKey) && now - multiTime < 900) {
+            multiIdx = (multiIdx + 1) % cps.length;
+            ic.beginBatchEdit();
+            ic.deleteSurroundingText(1, 0);
+            ic.commitText(new String(Character.toChars(cps[multiIdx])), 1);
+            ic.endBatchEdit();
+        } else {
+            multiIdx = 0;
+            ic.commitText(new String(Character.toChars(cps[0])), 1);
+        }
+        multiKey = k.multi;
+        multiTime = now;
+        afterEdit();
+    }
+
+    @Override public void onDoubleTap(NxLayout.Key k) {
+        InputConnection ic = getCurrentInputConnection();
+        if (ic == null) return;
+        String alt = k.hint != null ? k.hint : k.more[0];
+        if (NxLayout.EMOJI_MARK.equals(alt)) return;
+        ic.beginBatchEdit();
+        CharSequence b = ic.getTextBeforeCursor(k.text == null ? 1 : k.text.length(), 0);
+        if (b != null && k.text != null && b.toString().equals(k.text)) ic.deleteSurroundingText(k.text.length(), 0);
+        ic.commitText(alt, 1);
+        ic.endBatchEdit();
+        afterEdit();
+    }
+
+    /** Old «میان‌برهای سوییپ»: 1 nothing, 2 period, 3 enter, 4 space, 5 delete, 6 close, 7 language, 8 question mark, 9 numbers. */
+    @Override public boolean onSwipe(int dir) {
+        String key = dir == 0 ? "swipup" : dir == 1 ? "swipdown" : dir == 2 ? "swipleft" : "swipright";
+        String v = sp.getString(key, "1");
+        InputConnection ic = getCurrentInputConnection();
+        switch (v) {
+            case "2":
+                onText(kind.startsWith("fa") ? "." : ".");
+                return true;
+            case "3":
+                onSpecial(NxLayout.ENTER);
+                return true;
+            case "4":
+                onSpecial(NxLayout.SPACE);
+                return true;
+            case "5":
+                if (ic != null) deleteOne(ic);
+                afterEdit();
+                return true;
+            case "6":
+                requestHideSelf(0);
+                return true;
+            case "7":
+                onSpecial(NxLayout.LANG);
+                return true;
+            case "8":
+                onText(kind.startsWith("fa") ? "؟" : "?");
+                return true;
+            case "9":
+                onSpecial(NxLayout.SYM);
+                return true;
+        }
+        return false;
+    }
+
+    /** «جابه‌جایی مکان‌نما با دکمه‌ی صدا». */
+    @Override public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if ((keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) && isInputViewShown()
+                && sp.getBoolean("volumecontrol", false)) {
+            boolean rtl = kind.startsWith("fa");
+            boolean right = keyCode == KeyEvent.KEYCODE_VOLUME_UP;
+            sendDownUpKeyEvents(right != rtl ? KeyEvent.KEYCODE_DPAD_RIGHT : KeyEvent.KEYCODE_DPAD_LEFT);
+            return true;
+        }
+        return super.onKeyDown(keyCode, event);
+    }
+
+    @Override public boolean onKeyUp(int keyCode, KeyEvent event) {
+        if ((keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) && isInputViewShown()
+                && sp.getBoolean("volumecontrol", false)) return true;
+        return super.onKeyUp(keyCode, event);
+    }
 
     /** The user's text shortcuts (Settings › shortcuts): «word» + space → its expansion. */
     private boolean expandShortcut(InputConnection ic) {

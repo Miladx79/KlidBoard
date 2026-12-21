@@ -39,6 +39,15 @@ public final class NxKeyboardView extends View {
         void onDeleteWords(int words, boolean done);
 
         void onLongSpecial(int code);
+
+        /** 3.23: a Nokia multi-tap key. */
+        void onMulti(NxLayout.Key k);
+
+        /** 3.23: the same letter tapped twice quickly («کلیدهای دو ضربه‌ای»): replace it with its second letter. */
+        void onDoubleTap(NxLayout.Key k);
+
+        /** 3.23: a swipe over the letters (0 up, 1 down, 2 left, 3 right); true when it did something. */
+        boolean onSwipe(int dir);
     }
 
     private final Handler h = new Handler(Looper.getMainLooper());
@@ -290,7 +299,13 @@ public final class NxKeyboardView extends View {
         boolean enter = k.code == NxLayout.ENTER;
         if (enter) return down ? NxLook.Theme.press(theme.accent, theme.dark) | 0xFF000000 : theme.accent;
         if (k.code == NxLayout.SHIFT && (shiftOn || capsOn)) return Contrast.mix(theme.func | 0xFF000000, theme.accent | 0xFF000000, 0.35f);
-        if (k.func) return down ? theme.funcDown : theme.func;
+        android.content.SharedPreferences pr = NxLook.sp(getContext());
+        if (k.func && pr.getBoolean("mbgcaction", false)) {
+            // «رنگ دوگانه‌ی کلیدها»: the side keys take a tint of the theme's accent
+            int c = Contrast.mix(theme.func | 0xFF000000, theme.accent | 0xFF000000, 0.42f) & 0xFFFFFF | (Math.max(theme.func >>> 24, 0x90) << 24);
+            return down ? NxLook.Theme.press(c, theme.dark) : c;
+        }
+        if (k.func || (k.digitRow && pr.getBoolean("mbgcnum", false))) return down ? theme.funcDown : theme.func;
         return down ? theme.keyDown : theme.key;
     }
 
@@ -299,9 +314,32 @@ public final class NxKeyboardView extends View {
         return k.func ? theme.funcText : theme.text;
     }
 
+    private final java.util.HashMap<Object, Drawable> oldFaces = new java.util.HashMap<Object, Drawable>();
+    private final int[] PRESSED = {android.R.attr.state_pressed}, NORMAL = {};
+
+    /** 3.23: a key of an old Klid Board theme, drawn with that theme's own key picture. */
+    private boolean drawOldKey(Canvas c, NxLayout.Key k, boolean down) {
+        Object spec = k.code == NxLayout.ENTER ? theme.oldEnter : k.code == NxLayout.SPACE ? theme.oldSpace : k.func ? theme.oldFunc : theme.oldKey;
+        if (spec == null) return false;
+        Drawable d = oldFaces.get(spec);
+        if (d == null) {
+            d = NxLook.oldDrawable(getContext(), spec);
+            if (d == null) return false;
+            oldFaces.put(spec, d);
+        }
+        d.setState(down ? PRESSED : NORMAL);
+        d.setBounds(Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom));
+        d.draw(c);
+        return true;
+    }
+
     private void drawKey(Canvas c, NxLayout.Key k, boolean down) {
         float g = gap / 2f;
         r.set(k.x + g, k.y + g, k.x + k.kw - g, k.y + k.kh - g);
+        if (theme.oldNo != 0 && drawOldKey(c, k, down)) {
+            drawLabel(c, k, r, labelColor(k), down);
+            return;
+        }
         float rad = Math.min(r.width(), r.height()) * radiusF;
         int col = keyColor(k, down);
         int kind = style.kind;
@@ -386,6 +424,91 @@ public final class NxKeyboardView extends View {
                     fill.setShader(new LinearGradient(0, r.top, 0, r.bottom, theme.dark ? 0x66FFFFFF : 0xFFFFFFFF, theme.dark ? 0x0AFFFFFF : 0x22FFFFFF, Shader.TileMode.CLAMP));
                     c.drawRoundRect(r, rad, rad, fill);
                     fill.setShader(null);
+                    fill.setStyle(Paint.Style.FILL);
+                }
+                break;
+            }
+            case 8: { // round keys: a circle in the key's cell (wide keys stay a capsule)
+                fill.setColor(col);
+                if (r.width() <= r.height() * 1.35f) {
+                    float cr = Math.min(r.width(), r.height()) / 2f;
+                    c.drawCircle(r.centerX(), r.centerY(), cr, fill);
+                } else c.drawRoundRect(r, r.height() / 2f, r.height() / 2f, fill);
+                break;
+            }
+            case 10: { // the old Klid Board key: soft top-to-bottom face, a thin frame and a shadow line under it
+                int base = NxLook.opaque(col, theme.bg);
+                if (!down) {
+                    fill.setColor(theme.dark ? 0x66000000 : 0x40000000);
+                    r.offset(0, dp(1.3f));
+                    c.drawRoundRect(r, rad, rad, fill);
+                    r.offset(0, -dp(1.3f));
+                }
+                fill.setShader(new LinearGradient(0, r.top, 0, r.bottom, Contrast.mix(base, 0xFFFFFFFF, down ? 0.02f : 0.14f), Contrast.mix(base, 0xFF000000, 0.06f), Shader.TileMode.CLAMP));
+                c.drawRoundRect(r, rad, rad, fill);
+                fill.setShader(null);
+                fill.setStyle(Paint.Style.STROKE);
+                fill.setStrokeWidth(dp(0.9f));
+                fill.setColor(Contrast.mix(base, 0xFF000000, theme.dark ? 0.35f : 0.18f));
+                c.drawRoundRect(r, rad, rad, fill);
+                fill.setStyle(Paint.Style.FILL);
+                break;
+            }
+            case 11: { // gradient face: key colour into a breath of the accent
+                int base = NxLook.opaque(col, theme.bg);
+                int to = enter ? Contrast.mix(base, 0xFF000000, 0.15f) : Contrast.mix(base, theme.accent | 0xFF000000, down ? 0.4f : 0.22f);
+                fill.setShader(new LinearGradient(r.left, r.top, r.right, r.bottom, base, to, Shader.TileMode.CLAMP));
+                c.drawRoundRect(r, rad, rad, fill);
+                fill.setShader(null);
+                break;
+            }
+            case 12: { // neon: dark glass with a glowing rim in the accent colour
+                int acc = theme.accent | 0xFF000000;
+                fill.setColor(enter ? col : down ? NxLook.argb(0x55, acc) : NxLook.argb(theme.dark ? 0x22 : 0x18, acc));
+                c.drawRoundRect(r, rad, rad, fill);
+                if (!enter) {
+                    fill.setStyle(Paint.Style.STROKE);
+                    for (int i = 3; i >= 1; i--) {
+                        fill.setStrokeWidth(dp(i * 1.6f));
+                        fill.setColor(NxLook.argb(i == 1 ? 0xE6 : i == 2 ? 0x40 : 0x1A, acc));
+                        c.drawRoundRect(r, rad, rad, fill);
+                    }
+                    fill.setStyle(Paint.Style.FILL);
+                }
+                break;
+            }
+            case 13: { // mechanical keycap: a darker skirt and a lighter, slightly raised top
+                int base = NxLook.opaque(col, theme.bg);
+                fill.setColor(Contrast.mix(base, 0xFF000000, theme.dark ? 0.38f : 0.2f));
+                c.drawRoundRect(r, rad, rad, fill);
+                RectF top = new RectF(r);
+                top.inset(r.width() * 0.09f, r.height() * 0.08f);
+                top.offset(0, down ? 0 : -r.height() * 0.05f);
+                fill.setColor(down ? Contrast.mix(base, 0xFF000000, 0.08f) : Contrast.mix(base, 0xFFFFFFFF, theme.dark ? 0.06f : 0.35f));
+                c.drawRoundRect(top, rad * 0.8f, rad * 0.8f, fill);
+                break;
+            }
+            case 14: { // glossy: the face with a light reflection over its top half
+                fill.setColor(col);
+                c.drawRoundRect(r, rad, rad, fill);
+                RectF gl = new RectF(r.left + dp(1), r.top + dp(1), r.right - dp(1), r.centerY());
+                fill.setShader(new LinearGradient(0, gl.top, 0, gl.bottom, down ? 0x30FFFFFF : 0x66FFFFFF, 0x08FFFFFF, Shader.TileMode.CLAMP));
+                c.drawRoundRect(gl, rad, rad, fill);
+                fill.setShader(null);
+                break;
+            }
+            case 15: { // stitched: the face with a dashed seam inside, like leather or denim
+                fill.setColor(col);
+                c.drawRoundRect(r, rad, rad, fill);
+                if (!enter) {
+                    RectF in = new RectF(r);
+                    in.inset(dp(3), dp(3));
+                    fill.setStyle(Paint.Style.STROKE);
+                    fill.setStrokeWidth(dp(1f));
+                    fill.setColor(NxLook.argb(0x90, theme.text));
+                    fill.setPathEffect(new android.graphics.DashPathEffect(new float[]{dp(3), dp(2.5f)}, 0));
+                    c.drawRoundRect(in, Math.max(0, rad - dp(3)), Math.max(0, rad - dp(3)), fill);
+                    fill.setPathEffect(null);
                     fill.setStyle(Paint.Style.FILL);
                 }
                 break;
@@ -524,7 +647,8 @@ public final class NxKeyboardView extends View {
         NxLayout.Key key;
         float x0, y0, x, y;
         long t0;
-        boolean longDone, moved, cursorMode, delSlide, popup;
+        boolean longDone, moved, cursorMode, delSlide, popup, langSwipe;
+        float sx = -1; // 3.23: smoothed x («جلوگیری از تایپ حروف نزدیک»)
         int cursorSteps, delWords;
         Runnable longR, repeatR;
     }
@@ -574,6 +698,8 @@ public final class NxKeyboardView extends View {
         switch (a) {
             case MotionEvent.ACTION_DOWN:
             case MotionEvent.ACTION_POINTER_DOWN: {
+                // 3.23: «مالتی‌تاچ» off → a second finger is ignored, like the old keyboard
+                if (a == MotionEvent.ACTION_POINTER_DOWN && !NxLook.sp(getContext()).getBoolean("nx_multitouch", true)) break;
                 // rollover typing: a key still held when the next finger lands is typed now
                 for (Ptr p : new ArrayList<Ptr>(ptrs)) {
                     if (!p.popup && !p.cursorMode && !p.delSlide && p.key != null && p.key.code == 0 && !p.longDone) {
@@ -678,6 +804,7 @@ public final class NxKeyboardView extends View {
     private void move(Ptr p, float x, float y) {
         p.x = x;
         p.y = y;
+        p.sx = p.sx < 0 ? x : (x - p.sx) * 0.3f + p.sx;
         float dx = x - p.x0, dy = y - p.y0;
         if (Math.abs(dx) > dp(8) || Math.abs(dy) > dp(8)) p.moved = true;
         if (p.popup && overlay != null) {
@@ -686,6 +813,15 @@ public final class NxKeyboardView extends View {
         }
         NxLayout.Key k = p.key;
         if (k.code == NxLayout.SPACE) {
+            // 3.23: «تعویض زبان با کشیدن فاصله» (bottom-row mode 5), or the cursor slide (switchable)
+            if ("5".equals(NxLayout.downRow(getContext()))) {
+                if (Math.abs(dx) > dp(40) && !p.langSwipe) {
+                    p.langSwipe = true;
+                    if (p.longR != null) h.removeCallbacks(p.longR);
+                }
+                return;
+            }
+            if (!NxLook.sp(getContext()).getBoolean("km_space_cursor", true)) return;
             if (!p.cursorMode && Math.abs(dx) > dp(18)) {
                 p.cursorMode = true;
                 if (p.longR != null) h.removeCallbacks(p.longR);
@@ -702,6 +838,7 @@ public final class NxKeyboardView extends View {
             return;
         }
         if (k.code == NxLayout.DEL) {
+            if (!NxLook.sp(getContext()).getBoolean("km_swipe_delete", true)) return;
             if (!p.delSlide && dx < -dp(22) && Math.abs(dx) > Math.abs(dy)) {
                 p.delSlide = true;
                 if (p.repeatR != null) h.removeCallbacks(p.repeatR);
@@ -738,6 +875,10 @@ public final class NxKeyboardView extends View {
             return;
         }
         if (p.cursorMode) return;
+        if (p.langSwipe) {
+            listener.onSpecial(NxLayout.LANG);
+            return;
+        }
         if (p.delSlide) {
             listener.onDeleteWords(p.delWords, true);
             return;
@@ -745,18 +886,55 @@ public final class NxKeyboardView extends View {
         if (k.code == NxLayout.DEL) return; // typed on touch down
         if (p.longDone) return;
         float dy = p.y - p.y0, dx = p.x - p.x0;
+        if (k.code == 0 && up) {
+            // 3.23: the old swipe shortcuts over the letters (only when one is set, so normal sliding is untouched)
+            int dir = -1;
+            if (dy < -k.kh * 2.2f && Math.abs(dy) > Math.abs(dx) * 1.4f) dir = 0;
+            else if (dy > k.kh * 1.1f && Math.abs(dy) > Math.abs(dx) * 1.4f) dir = 1;
+            else if (Math.abs(dx) > k.kw * 2.2f && Math.abs(dx) > Math.abs(dy) * 1.6f) dir = dx < 0 ? 2 : 3;
+            if (dir >= 0 && listener.onSwipe(dir)) {
+                lastTapKey = null;
+                return;
+            }
+        }
+        if (k.code == 0 && k.multi != null) {
+            listener.onMulti(k);
+            return;
+        }
         if (k.code == 0) {
+            long tnow = SystemClock.uptimeMillis();
+            android.content.SharedPreferences pr = NxLook.sp(getContext());
+            if (page != null && page.rtl && pr.getBoolean("twotap", false) && k == lastTapKey && tnow - lastTapTime < twoTapMs(pr)
+                    && (k.hint != null || (k.more != null && k.more.length > 0)) && Math.abs(dx) < k.kw && Math.abs(dy) < k.kh) {
+                lastTapKey = null;
+                listener.onDoubleTap(k);
+                return;
+            }
+            lastTapKey = k;
+            lastTapTime = tnow;
             if (up && k.hint != null && dy < -dp(28) && Math.abs(dy) > Math.abs(dx) * 1.4f) {
                 listener.onText(k.hint);
                 return;
             }
             // a finger that slid onto a neighbour types the key it was lifted on (fat-finger corrections)
-            NxLayout.Key now = up ? keyAt(p.x, p.y) : k;
+            float ux = pr.getBoolean("nx_smooth", true) && p.sx >= 0 ? p.sx : p.x;
+            NxLayout.Key now = up ? keyAt(ux, p.y) : k;
             if (now != null && now != k && now.code == 0 && !p.longDone && Math.abs(dy) < k.kh) k = now;
             if (k.text != null) listener.onText(k.text);
             return;
         }
         listener.onSpecial(k.code);
+    }
+
+    private NxLayout.Key lastTapKey;
+    private long lastTapTime;
+
+    static int twoTapMs(android.content.SharedPreferences pr) {
+        try {
+            return Integer.parseInt(pr.getString("time", "300"));
+        } catch (Throwable t) {
+            return 300;
+        }
     }
 
     @Override protected void onDetachedFromWindow() {

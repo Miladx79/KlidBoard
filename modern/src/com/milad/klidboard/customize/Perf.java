@@ -74,14 +74,14 @@ public class Perf extends Activity {
     private static final String[][] CATS = {
             {"nx:look", "km_s_palette", "PURPLE", "ظاهر و تم", "بیش از ۱۰۰ تم، شکل دکمه‌ها، فونت، تم دلخواه"},
             {"nx:size", "km_s_unfold_more", "SKY", "اندازه‌ها و یک‌دست", "ارتفاع دکمه‌ها و نوار، حروف، گوشه‌ها، فاصله‌ها"},
-            {"nx:keys", "km_s_keyboard", "GREEN", "دکمه‌ها و صفحه‌ها", "ردیف اعداد، نمادها، ردیف پایین، نگه‌داشتن"},
+            {"nx:keys", "km_s_keyboard", "GREEN", "دکمه‌ها و چیدمان", "چیدمان حروف (سامسونگ، گوگل، نوکیا…)، ردیف اعداد، ردیف پایین"},
             {"nx:bar", "km_s_toolbar", "AMBER", "نوار بالا", "دکمه‌ها، ترتیب، روشن و خاموش، رنگ و اندازه"},
-            {"nx:typing", "km_s_swipe", "TEAL", "تایپ و پیشنهاد کلمه", "پیشنهاد کلمه و ایموجی، حرکات، میان‌برهای متنی"},
+            {"nx:typing", "km_s_swipe", "TEAL", "تایپ و حرکات", "پیشنهاد کلمه، دو ضربه‌ای، سوییپ‌ها، زبان پیش‌فرض، مالتی‌تاچ"},
+            {"nx:sound", "km_s_volume_up", "ORANGE", "صدا و لرزش", "مدل و بلندی صدای کلید، شدت لرزش"},
+            {"nx:features", "km_s_auto_awesome", "TEAL", "امکانات و پنل‌ها", "طرح پنل‌ها (جدید/قدیمی)، منوی ابزار، کلیپ‌بورد، تایپ صوتی"},
             {"quick", "km_s_badge", "SKY", "اطلاعات سریع", "ایمیل، رمز، کارت، کد ملی و کریپتو"},
             {"auth", "km_s_shield_person", "TEAL2", "احراز هویت", "کدهای دومرحله‌ای مثل گوگل اتنتیکیتور، با اسکن QR"},
-            {"new", "km_s_auto_awesome", "TEAL", "امکانات بیشتر", "ایموجی سبک تلگرام، اطلاعات سریع، گزارش خطا"},
             {"privacy", "km_s_shield", "BLUE", "قفل و حریم خصوصی", "قفل برنامه، حالت ناشناس، کلیپ‌بورد"},
-            {"hw", "km_s_volume_up", "ORANGE", "صدا و لرزش", "مدل و بلندی صدای کلید، شدت لرزش"},
             {"backup", "km_s_backup", "INDIGO", "پشتیبان‌گیری", "ذخیره و برگردوندن همه‌ی تنظیمات"},
             {"help", "km_s_help", "TEAL2", "راهنما", "ترفندها و امکانات کیبورد"},
             {"about", "km_s_info", "RED", "درباره و به‌روزرسانی", "سازنده، نسخه و به‌روزرسانی"},
@@ -270,32 +270,37 @@ public class Perf extends Activity {
         v.setStateListAnimator(sla);
     }
 
+    private Intent nx(String page) {
+        return new Intent(this, com.milad.klidboard.modern.NxActivity.class).putExtra("page", page);
+    }
+
     /** Search index: icon, colour, title, description, where it opens. */
     private java.util.List<Object[]> index() {
         java.util.List<Object[]> l = new java.util.ArrayList<Object[]>();
         String M = "com.milad.klidboard.modern.";
-        l.add(new Object[]{"km_s_palette", Ios.PURPLE, "پوسته‌ها", "تم رنگ کیبورد چرم چوب نئون", cls(M + "ThemePicker")});
-        l.add(new Object[]{"km_s_wallpaper", Ios.TEAL, "پس‌زمینه", "عکس گالری رنگ گرادیان", cls(M + "BgStudio")});
-        l.add(new Object[]{"km_s_text_fields", Ios.PURPLE, "فونت و متن کلیدها", "فونت اندازه‌ی حروف", cls(M + "KeysActivity")});
-        l.add(new Object[]{"km_s_format_size", Ios.ORANGE, "اندازه و فاصله", "ارتفاع کیبورد فاصله کلیدها", cls(M + "SizeActivity")});
-        l.add(new Object[]{"km_s_smart_button", Ios.PINK, "شکل کلیدها", "کلاسیک جی‌بورد گرد تخت", PrefPage.open(this, "look")});
-        l.add(new Object[]{"km_s_grid_view", Ios.INDIGO, "چیدمان حروف", "سامسونگ گوگل استاندارد", PrefPage.open(this, "look")});
-        l.add(new Object[]{"km_s_space_bar", Ios.PURPLE, "ردیف آخر کیبورد", "فاصله نماد اینتر نقطه زبان", cls(M + "BottomRowActivity")});
-        l.add(new Object[]{"km_s_dark_mode", Ios.INDIGO, "حالت شب برنامه", "تیره روشن سیستم", PrefPage.open(this, "look")});
+        // 3.23: every keyboard setting opens its page in the new design
+        l.add(new Object[]{"km_s_palette", Ios.PURPLE, "ظاهر و تم", "تم پوسته رنگ گالری چرم چوب نئون کلاسیک قدیمی شکل کلید", nx("look")});
+        l.add(new Object[]{"km_s_palette", Ios.PINK, "گالری تم‌ها", "بیش از ۲۰۰ تم، تم‌های قدیمی کلید بورد", new Intent(this, com.milad.klidboard.modern.NxThemes.class)});
+        l.add(new Object[]{"km_s_wallpaper", Ios.TEAL, "پس‌زمینه و تم دلخواه", "عکس گالری رنگ گرادیان طرح", nx("custom")});
+        l.add(new Object[]{"km_s_text_fields", Ios.PURPLE, "فونت دکمه‌ها", "فونت اندازه‌ی حروف", nx("look")});
+        l.add(new Object[]{"km_s_format_size", Ios.ORANGE, "اندازه و فاصله", "ارتفاع کیبورد فاصله کلیدها افقی یک‌دست", nx("size")});
+        l.add(new Object[]{"km_s_smart_button", Ios.PINK, "شکل کلیدها", "کلاسیک کپسولی گرد دایره‌ای مربعی مکانیکی براق نئون", nx("look")});
+        l.add(new Object[]{"km_s_grid_view", Ios.INDIGO, "چیدمان حروف", "سامسونگ گوگل سونی هواوی اچ‌تی‌سی نوکیا", nx("keys")});
+        l.add(new Object[]{"km_s_space_bar", Ios.PURPLE, "ردیف پایین کیبورد", "فاصله تعویض زبان کاما نیم‌فاصله", nx("keys")});
+        l.add(new Object[]{"km_s_dark_mode", Ios.INDIGO, "حالت شب برنامه", "تیره روشن سیستم", nx("look")});
         l.add(new Object[]{"km_s_badge", Ios.SKY, "اطلاعات سریع", "ایمیل رمز کارت شبا کد ملی کریپتو", cls(M + "QuickFillActivity")});
         l.add(new Object[]{"km_s_shield_person", 0xFF00897B, "احراز هویت", "کد دومرحله‌ای گوگل اتنتیکیتور توکن 2FA QR", cls(M + "AuthActivity")});
         l.add(new Object[]{"km_s_lock", Ios.BLUE, "قفل برنامه", "پین رمز الگو اثر انگشت", cls(M + "LockSettings")});
-        l.add(new Object[]{"km_s_toolbar", Ios.AMBER, "نوار هوشمند", "دکمه‌ها آیکون‌ها پیشنهاد کلمه", PrefPage.open(this, "bar")});
-        l.add(new Object[]{"km_s_dashboard_customize", Ios.AMBER, "دکمه‌ها و ترتیب نوار", "ماشین‌حساب برگرد انتخاب کلمه", cls(M + "BarOrderActivity")});
-        l.add(new Object[]{"km_s_brush", Ios.PINK, "پک آیکون نوار", "سبک و رنگ آیکون‌های نوار هوشمند", cls(M + "IconPackPicker")});
-        l.add(new Object[]{"km_s_swipe", Ios.GREEN, "سوییپ و تایپ", "کشیدن دوضربه‌ای حرف بزرگ", PrefPage.open(this, "typing")});
+        l.add(new Object[]{"km_s_toolbar", Ios.AMBER, "نوار بالا", "دکمه‌ها ترتیب آیکون پیشنهاد کلمه", nx("bar")});
+        l.add(new Object[]{"km_s_dashboard_customize", Ios.AMBER, "منوی ابزارها و پنل‌ها", "طرح جدید قدیمی کاشی رنگی کلیپ‌بورد", nx("features")});
+        l.add(new Object[]{"km_s_swipe", Ios.GREEN, "تایپ و سوییپ", "کشیدن دوضربه‌ای حرف بزرگ زبان پیش‌فرض مالتی‌تاچ", nx("typing")});
         l.add(new Object[]{"km_s_bolt", Ios.PINK, "میان‌برهای متنی", "جایگزینی متن کلمه کوتاه جمله", cls(M + "ShortcutsActivity")});
-        l.add(new Object[]{"km_s_volume_up", Ios.ORANGE, "صدا و لرزش", "صدای کلید لرزش", PrefPage.open(this, "hw")});
-        l.add(new Object[]{"km_s_auto_awesome", Ios.TEAL, "امکانات کیبورد", "ترجمه متن فانتزی تاریخ یک‌دست", PrefPage.open(this, "new")});
+        l.add(new Object[]{"km_s_volume_up", Ios.ORANGE, "صدا و لرزش", "صدای کلید لرزش مدل صدا", nx("sound")});
+        l.add(new Object[]{"km_s_auto_awesome", Ios.TEAL, "امکانات کیبورد", "کلیپ‌بورد تایپ صوتی ایموجی تلگرام ناشناس", nx("features")});
         l.add(new Object[]{"km_s_backup", Ios.INDIGO, "پشتیبان‌گیری", "ذخیره برگردوندن", PrefPage.open(this, "backup")});
         l.add(new Object[]{"km_s_help", Ios.TEAL, "راهنما", "ترفندها", cls(M + "HelpActivity")});
         l.add(new Object[]{"km_s_info", Ios.RED, "درباره و به‌روزرسانی", "نسخه سازنده", cls(M + "AboutActivity")});
-        l.add(new Object[]{"km_s_translate", Ios.PURPLE, "زبان برنامه", "فارسی English", PrefPage.open(this, "look")});
+        l.add(new Object[]{"km_s_translate", Ios.PURPLE, "زبان برنامه", "فارسی English", nx("look")});
         return l;
     }
 

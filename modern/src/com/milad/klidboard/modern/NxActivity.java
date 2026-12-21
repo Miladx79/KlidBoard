@@ -16,6 +16,7 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.CompoundButton;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -63,7 +64,8 @@ public class NxActivity extends Activity {
 
     static final String[][] PAGES = {
             {"look", "ظاهر و تم", "km_s_palette"}, {"custom", "تم دلخواه", "km_s_format_color_fill"}, {"size", "اندازه‌ها", "km_s_unfold_more"},
-            {"keys", "دکمه‌ها", "km_s_keyboard"}, {"bar", "نوار بالا", "km_s_toolbar"}, {"typing", "تایپ", "km_s_swipe"}};
+            {"keys", "دکمه‌ها", "km_s_keyboard"}, {"bar", "نوار بالا", "km_s_toolbar"}, {"typing", "تایپ", "km_s_swipe"},
+            {"sound", "صدا و لرزش", "km_s_volume_up"}, {"features", "امکانات و پنل‌ها", "km_s_auto_awesome"}};
 
     boolean on(String... pages) {
         for (String p : pages) if (p.equals(page)) return true;
@@ -208,6 +210,12 @@ public class NxActivity extends Activity {
                 openPage("size");
             }
         }).setTag("nx_go:size");
+        Ios.row(g, "km_s_auto_awesome", Ios.TEAL, Lang.t("طرح پنل‌ها و منوها"), Lang.t("جدید یا قدیمی، منوی ابزارها، کلیپ‌بورد"), null, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                openPage("features");
+            }
+        }).setTag("nx_go:features");
+        appSection(col);
         }
 
         if (on("custom")) {
@@ -264,6 +272,8 @@ public class NxActivity extends Activity {
         }
 
         if (on("bar")) barPage(col);
+        if (on("sound")) soundPage(col);
+        if (on("features")) featuresPage(col);
 
         if (on("size")) {
         g = Ios.section(col, Lang.t("حالت یک‌دست"), null);
@@ -287,6 +297,7 @@ public class NxActivity extends Activity {
         // sizes
         g = Ios.section(col, Lang.t("اندازه‌ها"), null);
         slider(g, "km_s_unfold_more", Ios.BLUE, "ارتفاع دکمه‌ها", "nx_row", 40, 66, 52, "");
+        slider(g, "km_s_screen_rotation", Ios.INDIGO, "ارتفاع دکمه‌ها در حالت افقی", "nx_row_land", 28, 60, 40, "");
         slider(g, "km_s_format_size", Ios.PURPLE, "اندازه‌ی حروف", "nx_label", 80, 130, 100, "٪");
         slider(g, "km_s_grid_view", Ios.TEAL, "گردی گوشه‌ها", "nx_round", 0, 200, 100, "٪");
         slider(g, "km_s_space_bar", Ios.ORANGE, "فاصله‌ی بین دکمه‌ها", "nx_gap", 40, 220, 100, "٪");
@@ -303,10 +314,23 @@ public class NxActivity extends Activity {
         sw(g, "km_s_format_size", Ios.ORANGE, "حروف پررنگ", null, "nx_bold", true);
         sw(g, "km_s_language", Ios.GREEN, "اعداد فارسی", "۱۲۳ روی صفحه‌ی فارسی و عددها", "nx_fadigits", true);
         slider(g, "km_s_history", Ios.PINK, "مکث برای نگه‌داشتن", "nx_long", 200, 650, 320, " ms");
+        sw(g, "km_s_alternate_email", Ios.INDIGO, "کلید @ و .com در ایمیل و آدرس وب", null, "mdomain", true);
+        g = Ios.section(col, Lang.t("چیدمان حروف فارسی"), Lang.t("چیدمان‌های کیبورد قدیمی هم اینجان؛ پیش‌نمایش بالا عوض می‌شه."));
+        String[] lNames = new String[NxLayout.FA_LAYOUTS.length], lVals = new String[NxLayout.FA_LAYOUTS.length];
+        for (int i = 0; i < lVals.length; i++) {
+            lVals[i] = NxLayout.FA_LAYOUTS[i][0];
+            lNames[i] = Lang.en() ? NxLayout.FA_LAYOUTS[i][2] : NxLayout.FA_LAYOUTS[i][1];
+        }
+        choice(g, "km_s_grid_view", Ios.INDIGO, "چیدمان حروف", "nx_fa_layout", lNames, lVals, "gboard");
         g = Ios.section(col, Lang.t("ردیف پایین"), Lang.t("کدوم دکمه‌ها کنار فاصله باشن"));
-        sw(g, "km_s_language", Ios.BLUE, "دکمه‌ی 🌐 (عوض کردن زبان)", null, "nx_globe", true);
+        choice(g, "km_s_language", Ios.BLUE, "دکمه‌ی 🌐 و تعویض زبان", "nx_downrow",
+                new String[]{"🌐 سمت چپ", "🌐 کنار اینتر", "🌐 سمت چپ، فاصله‌ی بزرگ‌تر", "🌐 کنار اینتر، فاصله‌ی بزرگ‌تر", "بدون 🌐؛ تعویض زبان با کشیدن فاصله", "بدون 🌐"},
+                new String[]{"1", "2", "3", "4", "5", "0"}, NxLayout.downRow(this));
         sw(g, "km_s_mood", Ios.ORANGE, "ایموجی روی کاما", "نگه‌داشتن یا کشیدن رو به بالا", "nx_comma_emoji", true);
         sw(g, "km_s_space_bar", Ios.PURPLE, "دکمه‌ی نیم‌فاصله", "صفحه‌ی فارسی؛ نگه‌داشتنش اعراب می‌ده", "nx_zwnj_key", true);
+        g = Ios.section(col, Lang.t("رنگ دوگانه‌ی دکمه‌ها"), null);
+        sw(g, "km_s_pin", Ios.TEAL, "ردیف اعداد هم‌رنگ دکمه‌های کناری", null, "mbgcnum", false);
+        sw(g, "km_s_format_paint", Ios.PINK, "دکمه‌های کناری با رنگ تم", "⇧ ⌫ ۱۲۳ 🌐 کمی رنگ دکمه‌ی اصلی رو می‌گیرن", "mbgcaction", false);
         }
 
         if (on("typing")) {
@@ -318,13 +342,34 @@ public class NxActivity extends Activity {
         sw(g, "km_s_text_fields", Ios.TEAL, "حرف بزرگ خودکار (انگلیسی)", "اول جمله", "nx_autocap", true);
         sw(g, "km_s_space_bar", Ios.GREEN, "دو بار فاصله = نقطه", null, "nx_dblspace", true);
         sw(g, "km_s_vibration", Ios.PINK, "لرزش", null, "nx_vibrate", true);
-        Ios.row(g, "km_s_volume_up", Ios.RED, Lang.t("صدای دکمه‌ها"), null, null, new View.OnClickListener() {
+        Ios.row(g, "km_s_volume_up", Ios.RED, Lang.t("صدا و لرزش"), null, null, new View.OnClickListener() {
             @Override public void onClick(View v) {
-                Intent i = new Intent(NxActivity.this, PrefPage.class);
-                i.putExtra("page", "hw");
-                startActivity(i);
+                openPage("sound");
             }
-        });
+        }).setTag("nx_go:sound");
+        sw(g, "km_s_auto_awesome", Ios.ORANGE, "تکمیل خودکار با فاصله", "فاصله، محتمل‌ترین کلمه رو کامل می‌کنه", "sbarautocomp", false);
+        sw(g, "km_s_text_fields", Ios.INDIGO, "تایپ مختلط انگلیسی", "شیفت بعد از هر حرف خاموش نمی‌شه", "mcapsr", false);
+        sw(g, "km_s_keyboard_return", Ios.TEAL, "برگشت خودکار از صفحه‌ی نمادها", "بعد از زدن فاصله", "mssym", true);
+        sw(g, "km_s_space_bar", Ios.BLUE, "نیم‌فاصله با ⇧ + فاصله", "روی صفحه‌ی اعراب (⇧) فارسی", "km_zwnj_shift", true);
+        choice(g, "km_s_language", Ios.SKY, "زبان پیش‌فرض", "langset", new String[]{"فارسی", "English", "آخرین زبانی که استفاده شد"}, new String[]{"1", "2", "3"}, "3");
+        sw(g, "km_s_touch_app", Ios.PINK, "کلیدهای دو ضربه‌ای", "دو بار زدن سریع یه حرف = حرف دومش", "twotap", false);
+        choice(g, "km_s_timer", Ios.GRAY, "سرعت دو ضربه", "time", new String[]{"۰٫۱ ثانیه", "۰٫۲ ثانیه", "۰٫۳ ثانیه", "۰٫۴ ثانیه", "۰٫۶ ثانیه", "۰٫۸ ثانیه", "۱ ثانیه"},
+                new String[]{"100", "200", "300", "400", "600", "800", "1000"}, "300");
+
+        g = Ios.section(col, Lang.t("میان‌برهای سوییپ"), Lang.t("کشیدن انگشت روی حروف (بلندتر از دو دکمه)"));
+        String[] swN = {"کاری انجام نشه", "نقطه", "خط بعد (اینتر)", "فاصله", "پاک کردن آخرین حرف", "بستن کیبورد", "تعویض زبان", "علامت سؤال", "رفتن به اعداد"};
+        String[] swV = {"1", "2", "3", "4", "5", "6", "7", "8", "9"};
+        choice(g, "km_s_arrow_upward", Ios.BLUE, "کشیدن به بالا", "swipup", swN, swV, "1");
+        choice(g, "km_s_arrow_downward", Ios.TEAL, "کشیدن به پایین", "swipdown", swN, swV, "1");
+        choice(g, "km_s_arrow_back", Ios.ORANGE, "کشیدن به چپ", "swipleft", swN, swV, "1");
+        choice(g, "km_s_arrow_forward", Ios.PURPLE, "کشیدن به راست", "swipright", swN, swV, "1");
+
+        g = Ios.section(col, Lang.t("لمس"), null);
+        sw(g, "km_s_space_bar", Ios.TEAL, "جابه‌جایی مکان‌نما با کشیدن فاصله", null, "km_space_cursor", true);
+        sw(g, "km_s_backspace", Ios.RED, "حذف کلمه‌ای با کشیدن ⌫", null, "km_swipe_delete", true);
+        sw(g, "km_s_gesture", Ios.ORANGE, "مالتی‌تاچ", "تایپ با دو انگشت هم‌زمان", "nx_multitouch", true);
+        sw(g, "km_s_timelapse", Ios.GRAY, "جلوگیری از تایپ حروف نزدیک", "لرزش انگشت روی دکمه‌ی کناری نمی‌ره", "nx_smooth", true);
+        sw(g, "km_s_unfold_more", Ios.INDIGO, "جابه‌جایی مکان‌نما با دکمه‌ی صدا", "وقتی کیبورد بازه", "volumecontrol", false);
         Ios.row(g, "km_s_delete_forever", Ios.RED, Lang.t("پاک کردن کلمه‌های یادگرفته"), null, null, new View.OnClickListener() {
             @Override public void onClick(View v) {
                 NxDict.get(NxActivity.this).clear();
@@ -352,8 +397,175 @@ public class NxActivity extends Activity {
         }
     }
 
+    /** The app's own look: night mode and language (they lived on the old «ظاهر» page). */
+    private void appSection(LinearLayout col) {
+        LinearLayout g = Ios.section(col, Lang.t("برنامه"), null);
+        String m = Glass.mode(this);
+        String ml = "dark".equals(m) ? "تیره" : "light".equals(m) ? "روشن" : "مثل گوشی";
+        Ios.row(g, "km_s_dark_mode", Ios.INDIGO, Lang.t("حالت شب برنامه"), null, Lang.keep(Ios.value(this, Lang.t(ml))), new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                final String[] keys = {"system", "light", "dark"};
+                String[] names = {Lang.t("مثل گوشی"), Lang.t("روشن"), Lang.t("تیره")};
+                int cur = java.util.Arrays.asList(keys).indexOf(Glass.mode(NxActivity.this));
+                Ui.show(new android.app.AlertDialog.Builder(NxActivity.this).setTitle(Lang.t("حالت شب برنامه"))
+                        .setSingleChoiceItems(names, Math.max(0, cur), new android.content.DialogInterface.OnClickListener() {
+                            @Override public void onClick(android.content.DialogInterface d, int w) {
+                                d.dismiss();
+                                Glass.setMode(NxActivity.this, keys[w]);
+                            }
+                        }));
+            }
+        }).setTag("km_row_mode");
+        final boolean en = Lang.en(this);
+        Ios.row(g, "km_s_translate", Ios.PURPLE, en ? "App language" : "زبان برنامه / App language", null, Lang.keep(Ios.value(this, en ? "English" : "فارسی")), new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                Ui.show(new android.app.AlertDialog.Builder(NxActivity.this).setTitle("زبان برنامه / App language")
+                        .setSingleChoiceItems(new String[]{"فارسی", "English"}, en ? 1 : 0, new android.content.DialogInterface.OnClickListener() {
+                            @Override public void onClick(android.content.DialogInterface d, int w) {
+                                d.dismiss();
+                                String nl = w == 1 ? "en" : "fa";
+                                if (!nl.equals(Lang.get(NxActivity.this))) {
+                                    Lang.set(NxActivity.this, nl);
+                                    recreate();
+                                }
+                            }
+                        }));
+            }
+        });
+    }
+
+    /** 3.23: «صدا و لرزش» in the new design (same settings as before: sound, its model and volume, vibration). */
+    private void soundPage(LinearLayout col) {
+        LinearLayout g = Ios.section(col, null, null);
+        sw(g, "km_s_volume_up", Ios.BLUE, "صدای دکمه‌ها", null, "sound", false);
+        sw(g, "km_s_volume_up", Ios.TEAL, "صدا حتی وقتی گوشی بی‌صداست", "با صدای رسانه‌ی گوشی پخش می‌شه", KeySound.SILENT, true);
+        Ios.slider(g, "km_s_volume_up", Ios.ORANGE, Lang.t("بلندی صدا"), null, 0, 100, sp.getInt(KeySound.VOL, 60), "٪", new Ios.IntListener() {
+            @Override public void onValue(int v) {
+                sp.edit().putInt(KeySound.VOL, v).apply();
+                KeySound.play(NxActivity.this, 5);
+            }
+        });
+        g = Ios.section(col, Lang.t("مدل صدا"), Lang.t("روی هر مدل بزن تا بشنوی‌ش؛ صدای دکمه‌ها خودش روشن می‌شه."));
+        String cur = KeySound.pack(this);
+        for (int i = 0; i < KeySound.PACKS.length; i++) {
+            final String pk = KeySound.PACKS[i];
+            ImageView ck = new ImageView(this);
+            ck.setImageDrawable(pk.equals(cur) ? Ui.tinted(this, "km_s_check", Ios.accent(this)) : null);
+            ck.setLayoutParams(new LinearLayout.LayoutParams(dp(24), dp(24)));
+            Ios.row(g, "km_s_music_note", Ios.PURPLE, Lang.t(KeySound.NAMES[i]), null, ck, new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    sp.edit().putString(KeySound.PREF, pk).putBoolean("sound", true).apply();
+                    KeySound.play(NxActivity.this, 5);
+                    build();
+                }
+            }).setTag("nx_sound:" + pk);
+        }
+        g = Ios.section(col, Lang.t("لرزش"), null);
+        sw(g, "km_s_vibration", Ios.PINK, "لرزش", null, "nx_vibrate", true);
+        slider(g, "km_s_vibration", Ios.PURPLE, "شدت لرزش", "vibval", 0, 50, 10, "");
+    }
+
+    /** 3.23: the old «امکانات» page in the new design – how the panels over the keys look and behave. */
+    private void featuresPage(LinearLayout col) {
+        LinearLayout g = Ios.section(col, Lang.t("طرح پنل‌ها"), Lang.t("پنل‌های روی کیبورد (اطلاعات سریع، منوها و…) با طرح جدید و رنگ تم، یا طرح قدیمی رنگارنگ."));
+        choice(g, "km_s_palette", Ios.PURPLE, "طرح پنل‌ها", "nx_panel_style", new String[]{"جدید (رنگ تم)", "قدیمی (رنگارنگ)"}, new String[]{"new", "classic"}, "new");
+        arr(g, "km_s_dashboard_customize", Ios.TEAL, "ظاهر منوی ابزارها", "km_tools_style", "km_toolsstyle", "km_toolsstyleval", "grid", "colorful", "کاشی‌های رنگی قدیمی");
+        arr(g, "km_s_badge", Ios.SKY, "شکل نماد دسته‌ها (طرح قدیمی)", "km_qi_icon_style", null, null, "squircle", null, null);
+        g = Ios.section(col, Lang.t("کلیپ‌بورد"), null);
+        arr(g, "km_s_content_paste", Ios.GREEN, "ظاهر کلیپ‌بورد", "km_clip_style", "km_voicestyle", "km_voicestyleval", "modern", null, null);
+        arr(g, "km_s_view_list", Ios.BLUE, "چیدمان کلیپ‌بورد", "km_clip_layout", "km_cliplayout", "km_cliplayoutval", "list", null, null);
+        arr(g, "km_s_timer", Ios.ORANGE, "پاک شدن خودکار کلیپ‌بورد", "km_clip_expire", "km_clipexpire", "km_clipexpireval", "never", null, null);
+        sw(g, "km_s_content_paste", Ios.GREEN, "پیشنهاد چسباندن متن کپی‌شده", "تا یه دقیقه بعد از کپی بالای کیبورد میاد", "nx_clipchip", true);
+        g = Ios.section(col, Lang.t("تایپ صوتی و ایموجی"), null);
+        arr(g, "km_s_mic", Ios.RED, "ظاهر تایپ صوتی", "km_voice_style", "km_voicestyle", "km_voicestyleval", "modern", null, null);
+        sw(g, "km_s_record_voice_over", Ios.PURPLE, "دستورهای صوتی", "«نقطه»، «خط بعد»، «پاک کن»…", "km_voice_commands", true);
+        Ios.row(g, "km_s_mic", Ios.TEAL, Lang.t("گفتار به متن آفلاین"), null, null, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                startActivity(new Intent(NxActivity.this, AsrActivity.class));
+            }
+        });
+        sw(g, "km_s_mood", Ios.ORANGE, "ایموجی سبک تلگرام", null, "km_tg_emoji", true);
+        Ios.row(g, "km_nx_saved", Ios.PINK, Lang.t("متن‌های آماده"), Lang.t("۵۰ متنی که با یه دکمه تایپ می‌شن"), null, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                startActivity(new Intent(NxActivity.this, SavedTextsActivity.class));
+            }
+        }).setTag("nx_go:saved");
+        Ios.row(g, "km_s_bolt", Ios.AMBER, Lang.t("میان‌برهای متنی"), Lang.t("مثلاً «سع» + فاصله = سلام علیکم"), null, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                startActivity(new Intent(NxActivity.this, ShortcutsActivity.class));
+            }
+        });
+        g = Ios.section(col, Lang.t("حریم خصوصی"), null);
+        sw(g, "km_s_visibility_off", Ios.GRAY, "حالت ناشناس خودکار", "تو فیلدهای رمز و تب ناشناس چیزی یاد گرفته نمی‌شه", "km_incognito", true);
+        Ios.row(g, "km_s_badge", Ios.SKY, Lang.t("اطلاعات سریع"), Lang.t("ایمیل، رمز، کارت، کد ملی و کد دومرحله‌ای"), null, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                startActivity(new Intent(NxActivity.this, QuickFillActivity.class));
+            }
+        });
+        Ios.row(g, "km_s_bug_report", Ios.PINK, Lang.t("گزارش آخرین خطا"), null, null, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                startActivity(new Intent(NxActivity.this, CrashLogActivity.class));
+            }
+        });
+    }
+
+    /** A row that picks one value (dialog), showing the current one. */
+    private void choice(LinearLayout g, String icon, int color, final String title, final String key, final String[] names, final String[] vals, String def) {
+        String cur = sp.getString(key, def);
+        int sel = 0;
+        for (int i = 0; i < vals.length; i++) if (vals[i].equals(cur)) sel = i;
+        final String[] tn = new String[names.length];
+        for (int i = 0; i < names.length; i++) tn[i] = Lang.t(names[i]);
+        final int fsel = sel;
+        Ios.row(g, icon, color, Lang.t(title), null, Ios.value(this, tn[sel]), new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                Ui.show(new android.app.AlertDialog.Builder(NxActivity.this).setTitle(Lang.t(title)).setSingleChoiceItems(tn, fsel, new android.content.DialogInterface.OnClickListener() {
+                    @Override public void onClick(android.content.DialogInterface d, int w) {
+                        d.dismiss();
+                        sp.edit().putString(key, vals[w]).putBoolean("nx_dirty", true).apply();
+                        refreshPreviews();
+                        live();
+                        build();
+                    }
+                }));
+            }
+        }).setTag("nx_choice:" + key);
+    }
+
+    /** {@link #choice} with names / values from the app's arrays (the old settings' lists); extra = one more option. */
+    private void arr(LinearLayout g, String icon, int color, String title, String key, String namesArr, String valsArr, String def, String extraVal, String extraName) {
+        String[] names, vals;
+        try {
+            if (namesArr == null) {
+                names = Ui.ICON_STYLE_NAMES;
+                vals = Ui.ICON_STYLES;
+            } else {
+                names = getResources().getStringArray(Ui.res(this, namesArr, "array"));
+                vals = getResources().getStringArray(Ui.res(this, valsArr, "array"));
+            }
+        } catch (Throwable t) {
+            return;
+        }
+        int n = Math.min(names.length, vals.length);
+        if (extraVal != null) {
+            String[] nn = new String[n + 1], vv = new String[n + 1];
+            System.arraycopy(names, 0, nn, 0, n);
+            System.arraycopy(vals, 0, vv, 0, n);
+            nn[n] = extraName;
+            vv[n] = extraVal;
+            names = nn;
+            vals = vv;
+        } else if (names.length != vals.length) {
+            names = java.util.Arrays.copyOf(names, n);
+            vals = java.util.Arrays.copyOf(vals, n);
+        }
+        choice(g, icon, color, title, key, names, vals, def);
+    }
+
     /** Top strip: drag to reorder, switch to show/hide each button (like the old smart bar page), plus the clip chip. */
     private void barPage(LinearLayout col) {
+        LinearLayout g0 = Ios.section(col, null, null);
+        sw(g0, "km_s_toolbar", Ios.AMBER, "نوار بالا (نوار هوشمند)", "پیشنهاد کلمه و دکمه‌های سریع بالای کیبورد", "sbarenable", true);
         LinearLayout g = Ios.section(col, Lang.t("دکمه‌های نوار بالا"), Lang.t("دکمه‌ی ≡ رو نگه دار و بکش تا جاش عوض بشه؛ با کلید هر دکمه رو روشن یا خاموش کن."));
         final DragList dl = new DragList(this);
         dl.setTag("nx_barlist");

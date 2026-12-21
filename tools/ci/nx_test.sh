@@ -35,15 +35,19 @@ adb shell input swipe $(px 0.5 0.85) $(px 0.5 0.25) 350; sleep 1; shot nx_home_2
 adb shell am start -W -n $PKG/.modern.NxActivity >/dev/null; sleep 4
 shot nx_page_1
 for k in 2 3 4; do adb shell input swipe $(px 0.5 0.85) $(px 0.5 0.25) 350; sleep 1; shot nx_page_$k; done
-for pg in custom size keys bar typing; do
+for pg in custom size keys bar typing sound features; do
   adb shell am start -W -n $PKG/.modern.NxActivity --es page $pg >/dev/null; sleep 3; shot nx_set_$pg
   adb shell input swipe $(px 0.5 0.85) $(px 0.5 0.25) 350; sleep 1; shot nx_set_${pg}_2
+  if [ $pg = typing ] || [ $pg = keys ] || [ $pg = features ]; then
+    for k in 3 4; do adb shell input swipe $(px 0.5 0.85) $(px 0.5 0.25) 350; sleep 1; shot nx_set_${pg}_$k; done
+  fi
   if [ $pg = custom ]; then
     tb nxpat 3; shot nx_patterns_1
     for k in 2 3 4; do adb shell input swipe $(px 0.5 0.8) $(px 0.5 0.3) 350; sleep 1; shot nx_patterns_$k; done
     tb nxpatclose 1
   fi
 done
+adb shell am start -W -n $PKG/.modern.SavedTextsActivity >/dev/null; sleep 3; shot nx_saved_texts
 adb shell input keyevent KEYCODE_BACK; sleep 1
 
 # a plain text field: the contacts editor's name field
@@ -115,13 +119,42 @@ done
 tb "nxlook:daylight,neumorph" 2; shot nx_combo_day_neu
 tb "nxlook:lapis,island" 2; shot nx_combo_lapis_island
 tb "nxlook:midnight,soft" 1
+# 3.23: the new key shapes, the old Klid Board themes and the old layouts / bottom-row modes / panel looks
+for s in klid circle square tiles keycap gloss gradient neon stitch capsule; do
+  tb "nxlook:,$s" 2; shot nx_st_$s
+done
+tb "nxlook:midnight,soft" 1
+for th in old59 old62 old41 old42 old44 old48 old15 old24 old2 old8 old10 old12; do
+  tb "nxlook:$th," 2; shot nx_th_$th
+done
+for th in mech_retro gameboy arcade candy_gloss denim termeh persepolis rainy; do
+  tb "nxlook:$th," 2; shot nx_th_$th
+done
+tb "nxlook:midnight,soft" 1
+for l in samsung google sony huawei htc t9; do
+  tb "nxpref:nx_fa_layout=s:$l" 1; tb nx:page:fa 2; shot nx_lay_$l
+done
+tb "nxpref:nx_fa_layout=s:gboard" 1
+for m in 2 3 4 5; do
+  tb "nxpref:nx_downrow=s:$m" 1; tb nx:page:fa 2; shot nx_down_$m
+done
+tb "nxpref:nx_downrow=s:1" 1; tb nx:page:fa 1
+tb "nxpref:mbgcnum=true" 1; tb "nxpref:mbgcaction=true" 1; tb nx:page:fa 2; shot nx_twotone
+tb "nxpref:mbgcnum=false" 1; tb "nxpref:mbgcaction=false" 1
+for ms in colorful list circle compact; do
+  tb "nxpref:km_tools_style=s:$ms" 1; tb nx:tool:menu 3; shot nx_menu_$ms; tb nx:tool:menu 1
+done
+tb "nxpref:km_tools_style=s:grid" 1
+tb "nxpref:nx_panel_style=s:classic" 1; tb nx:tool:info 3; shot nx_info_classic; tb nx:tool:info 1
+tb "nxpref:nx_panel_style=s:new" 1
+tb nx:page:fa 1
 # number row off + hints off
 tb nxpref:nx_numrow=false 2; shot nx_numrow_off
 tb nxpref:nx_numrow=true 1
 
 # the old sound list keeps its place (3.20 fix): scroll down, pick a sound, the page must not jump
 adb shell input keyevent KEYCODE_HOME; sleep 1
-adb shell am start -W -n $PKG/.modern.PrefPage --es page hw >/dev/null; sleep 3
+adb shell am start -W -n $PKG/.modern.NxActivity --es page sound >/dev/null; sleep 3
 for k in 1 2; do adb shell input swipe $(px 0.5 0.85) $(px 0.5 0.25) 350; sleep 1; done
 shot nx_sound_before
 adb shell input tap $(px 0.5 0.6); sleep 2
@@ -133,7 +166,7 @@ for k in 1 2 3; do adb shell input swipe $(px 0.5 0.85) $(px 0.5 0.2) 350; sleep
 
 # 3.21 theme gallery
 adb shell input keyevent KEYCODE_BACK; sleep 1
-for cat in popular girly cute iranian business gaming; do
+for cat in popular klid girly cute iranian business gaming; do
   tb "nxthemes:$cat" 4; shot nx_gal_$cat
 done
 adb shell input swipe 160 560 160 200 400; sleep 2; shot nx_gal_gaming_2

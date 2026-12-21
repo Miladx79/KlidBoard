@@ -1,6 +1,7 @@
 package com.milad.klidboard.modern;
 
 import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
@@ -70,7 +71,11 @@ public final class NxMenu extends LinearLayout {
         grid.setPadding(dp(8), dp(8), dp(8), dp(8));
         sv.addView(grid);
         addView(sv, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-        int cols = 4;
+        // 3.23: «ظاهر منوی امکانات» – the old menu looks, side by side with the new one
+        String st = NxLook.sp(ims).getString("km_tools_style", "grid");
+        boolean list = st.equals("list"), small = st.equals("small") || st.equals("compact");
+        int cols = list ? 2 : small ? 6 : 4;
+        int[] vivid = {Ios.BLUE, Ios.ORANGE, Ios.TEAL, Ios.RED, Ios.PURPLE, Ios.PINK, Ios.INDIGO, Ios.GREEN, Ios.SKY, Ios.AMBER};
         LinearLayout row = null;
         for (int i = 0; i < ITEMS.length; i++) {
             if (i % cols == 0) {
@@ -79,22 +84,56 @@ public final class NxMenu extends LinearLayout {
             }
             final String[] it = ITEMS[i];
             LinearLayout cell = new LinearLayout(ims);
-            cell.setOrientation(VERTICAL);
-            cell.setGravity(Gravity.CENTER_HORIZONTAL);
-            cell.setPadding(0, dp(8), 0, dp(8));
+            cell.setOrientation(list ? HORIZONTAL : VERTICAL);
+            cell.setGravity(list ? Gravity.CENTER_VERTICAL : Gravity.CENTER_HORIZONTAL);
+            cell.setPadding(list ? dp(8) : 0, dp(small ? 5 : 8), list ? dp(8) : 0, dp(small ? 5 : 8));
             cell.setTag("nx_menu:" + it[0]);
             ImageView iv = new ImageView(ims);
-            iv.setImageDrawable(Ui.tinted(ims, it[1], pal.onPrimaryContainer));
+            int fg = pal.onPrimaryContainer, tile = pal.primaryContainer;
+            int size = small ? 40 : list ? 40 : 54, w = size, radius = 20;
+            android.graphics.drawable.Drawable bg;
+            switch (st) {
+                case "colorful": { // the old vivid tiles
+                    int c = vivid[i % vivid.length];
+                    fg = 0xFFFFFFFF;
+                    bg = Ui.round(c, dp(18));
+                    break;
+                }
+                case "gboard":
+                    w = 66;
+                    size = 42;
+                    bg = Ui.round(tile, dp(21));
+                    break;
+                case "circle":
+                    bg = Ui.round(tile, dp(size / 2f));
+                    break;
+                case "minimal":
+                    fg = pal.onSurface;
+                    bg = null;
+                    break;
+                case "outline": {
+                    GradientDrawable g = new GradientDrawable();
+                    g.setCornerRadius(dp(18));
+                    g.setStroke(dp(1.4f), pal.outline);
+                    fg = pal.primary;
+                    bg = g;
+                    break;
+                }
+                default:
+                    bg = Ui.round(tile, dp(small ? 14 : list ? 12 : radius));
+            }
+            iv.setImageDrawable(Ui.tinted(ims, it[1], fg));
             iv.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-            iv.setPadding(dp(13), dp(13), dp(13), dp(13));
-            iv.setBackground(Ui.round(pal.primaryContainer, dp(20)));
-            cell.addView(iv, new LayoutParams(dp(54), dp(54)));
-            TextView tv = Ui.text(ims, Lang.t(it[2]), 12f, pal.onSurface, false);
-            tv.setGravity(Gravity.CENTER);
+            int pad = st.equals("minimal") ? dp(10) : dp(small ? 9 : list ? 9 : 13);
+            iv.setPadding(pad, pad, pad, pad);
+            if (bg != null) iv.setBackground(bg);
+            cell.addView(iv, new LayoutParams(dp(w), dp(size)));
+            TextView tv = Ui.text(ims, Lang.t(it[2]), small ? 10.5f : 12f, pal.onSurface, false);
+            tv.setGravity(list ? Gravity.START | Gravity.CENTER_VERTICAL : Gravity.CENTER);
             tv.setMaxLines(2);
-            tv.setPadding(dp(2), dp(6), dp(2), 0);
-            cell.addView(tv, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            cell.setBackground(Ui.ripple(null, pal.ripple));
+            tv.setPadding(list ? dp(10) : dp(2), list ? 0 : dp(6), dp(2), 0);
+            cell.addView(tv, new LayoutParams(list ? 0 : ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, list ? 1f : 0f));
+            cell.setBackground(Ui.ripple(list ? Ui.round(pal.surfaceVariant, dp(16)) : null, pal.ripple));
             cell.setOnClickListener(new OnClickListener() {
                 @Override public void onClick(View v) {
                     v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
@@ -103,7 +142,9 @@ public final class NxMenu extends LinearLayout {
                     ims.menuAction(it[0]);
                 }
             });
-            row.addView(cell, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            LayoutParams cl = new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            if (list) cl.setMargins(dp(3), dp(3), dp(3), dp(3));
+            row.addView(cell, cl);
         }
         if (ITEMS.length % cols != 0) for (int k = ITEMS.length % cols; k < cols; k++) row.addView(new View(ims), new LayoutParams(0, 1, 1f));
         // back to the keys

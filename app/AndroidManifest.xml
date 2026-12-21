@@ -63,6 +63,7 @@
         <activity android:label="راهنما" android:name="com.milad.klidboard.modern.HelpActivity"/>
         <activity android:label="ردیف آخر کیبورد" android:name="com.milad.klidboard.modern.BottomRowActivity"/>
         <activity android:label="میان‌برهای متنی" android:name="com.milad.klidboard.modern.ShortcutsActivity"/>
+        <activity android:label="متن‌های آماده" android:name="com.milad.klidboard.modern.SavedTextsActivity"/>
         <activity android:label="شدت لرزش" android:name="com.milad.klidboard.modern.VibrateActivity"/>
         <activity android:label="فونت و متن کلیدها" android:name="com.milad.klidboard.modern.KeysActivity"/>
         <activity android:label="اندازه و فاصله" android:name="com.milad.klidboard.modern.SizeActivity"/>

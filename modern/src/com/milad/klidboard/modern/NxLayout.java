@@ -13,7 +13,7 @@ import java.util.List;
 public final class NxLayout {
     // special codes
     public static final int SHIFT = -1, DEL = -2, ENTER = -3, SPACE = -4, SYM = -5, ABC = -6, LANG = -7, MORE_SYM = -8,
-            ZWNJ = -9, EMOJI = -10, NUM_PAD = -11, LEFT = -12, RIGHT = -13, COMMA = -14;
+            ZWNJ = -9, EMOJI = -10, NUM_PAD = -11, LEFT = -12, RIGHT = -13, COMMA = -14, CLIP = -15;
 
     public static final class Key {
         public String label;
@@ -25,6 +25,10 @@ public final class NxLayout {
         public String[] more;
         /** func keys get the darker key colour. */
         public boolean func;
+        /** 3.23: Nokia-style multi-tap key: repeated taps cycle through these letters. */
+        public String multi;
+        /** 3.23: a key of the digit row above the letters («رنگ دوگانه‌ی کلیدها» can colour it like the side keys). */
+        public boolean digitRow;
         // computed
         public float x, y, kw, kh;
 
@@ -124,6 +128,109 @@ public final class NxLayout {
     }
     static final String EN_DIG = "1 2 3 4 5 6 7 8 9 0";
 
+    /** 3.23: the Persian layouts of the old keyboard («چیدمان حروف»), with its long-press letters. */
+    public static final String[][] FA_LAYOUTS = {
+            {"gboard", "گوگل (جی‌بورد، جدید)", "Gboard (new)"},
+            {"google", "گوگل (کلاسیک کلید بورد)", "Google (classic)"},
+            {"samsung", "سامسونگ", "Samsung"},
+            {"sony", "سونی", "Sony"},
+            {"huawei", "هواوی", "Huawei"},
+            {"htc", "اچ‌تی‌سی", "HTC"},
+            {"t9", "گوشی‌های قدیمی نوکیا (چندضربه‌ای)", "Old Nokia (multi-tap)"}};
+
+    public static String faLayout(Context c) {
+        return NxLook.sp(c).getString("nx_fa_layout", "gboard");
+    }
+
+    /** rows (letters) and per-letter extras "x:abc" for an old layout; "+" = half-space key, "-" = ⌫. */
+    static String[][] oldRows(String id) {
+        switch (id) {
+            case "google":
+                return new String[][]{{"ض ص ث ق ف غ ع ه خ ح ج", "ش س ی ب ل ا ت ن م ک گ", "ظ ط ژ ز ر ذ د پ و چ -"},
+                        {"ض:ڝ", "ص:ڞۻ", "ث:ݑٿٽ", "ق:ڧڨ", "ف:ڢڣڤڥڦ", "غ:ݟݞݝۼ؏", "ه:ةھہۀ", "خ:ڂݗ", "ح:ځ", "ج:ڃڄ", "ش:ݜۺ", "س:ښڛݭ",
+                                "ی:ےئێيۍى", "ب:ݔٮٻݕٹ", "ل:ڵݪڷڸڶ", "ا:إأءٵآ", "ن:ݧݩڹںڽ", "م:ݥݦ", "ک:ݢݣݤڬڭڪك", "گ:ڱڲڳڴ", "ظ:ڟ", "ژ:ڙ", "ز:ڗݫ",
+                                "ر:ڕࢪڔږ", "ذ:ڊڋڌڍڎڐ", "پ:ݐݒڀ", "و:ࢱۆؤۅۊۋۏ", "چ:ڇڅڿݘ"}};
+            case "samsung":
+                return new String[][]{{"ص ث ق ف ع ه خ ح ج چ", "ش س ی ب ل ا ت ن م پ", "+ ط ز ر د و ک گ -"},
+                        {"ص:ضڝڞۻ", "ث:ݑٿٽ", "ق:ڧڨ", "ف:ڢڣڤڥڦ", "ع:غ؏ݟݞݝۼڠ", "ه:ۀةھہ", "خ:ڂݗ", "ح:ځ", "ج:ڃڄ", "چ:ڇڅڿݘ", "ش:ݜۺ", "س:ښڛݭ",
+                                "ی:ئيےێۍى", "ب:ݔٮٻݕٹ", "ل:ڵݪڷڸڶ", "ا:آإأءٵ", "ن:ݧݩڹںڽ", "م:ݥݦ", "پ:ݐݒڀ", "ط:ظڟ", "ز:ژڗڙݫ", "ر:ڕڔږࢪ",
+                                "د:ذڊڋڌڍڎڐ", "و:ؤۆۅۊۋۏࢱ", "ک:كئݢݣݤڬڭڪ", "گ:ءڱڲڳڴ"}};
+            case "sony":
+                return new String[][]{{"ض ص ق ف غ ع ه خ ح ج چ", "ش س ی ب ل ا ت ن م ک گ", "ژ ظ ط ز ر ذ د ث پ و -"},
+                        {"ض:ڝ", "ص:ڞۻ", "ق:ڧڨ", "ف:ڢڣڤڥڦ", "غ:ݟݞݝۼڠ؏", "ه:ۀةھہ", "خ:ڂݗ", "ح:ځ", "ج:ڃڄ", "چ:ڇڅڿݘ", "ش:ݜۺ", "س:ښڛݭ",
+                                "ی:ئيےێۍى", "ب:ݔٮٻݕٹ", "ل:ڵݪڷڸڶ", "ا:آإأءٵ", "ن:ݧݩڹںڽ", "م:ݥݦ", "ک:كݢݣݤڬڭڪ", "گ:ڱڲڳڴ", "ژ:ڙ", "ظ:ڟ", "ز:ڗݫ",
+                                "ر:ڔږࢪڕ", "ذ:ڊڋڌڍڎڐ", "ث:ݑٿٽ", "پ:ݐݒڀ", "و:ؤۆۅۊۋۏࢱ"}};
+            case "huawei":
+                return new String[][]{{"ض ص ق ف غ ع ه خ ح ج", "ش س ی ب ل ا ت ن م ک", "ظ ط د ز ر و چ پ گ -"},
+                        {"ض:ڝ", "ص:ڞۻ", "ق:ڧڨ", "ف:ڢڣڤڥڦ", "غ:ݟݞݝۼڠ؏", "ه:ةھہۀ", "خ:ڂݗ", "ح:ځ", "ج:ڃڄ", "ش:ݜۺ", "س:ښڛݭ", "ی:ئيےێۍى",
+                                "ب:ݔٮٻݕٹ", "ل:ڵݪڷڸڶ", "ا:آإأءٵ", "ن:ݧݩڹںڽ", "م:ݥݦ", "ک:كݢݣݤڬڭڪ", "ظ:ڟ", "د:ذڊڋڌڍڎڐ", "ز:ژڗڙݫ", "ر:ڕࢪڔږ",
+                                "و:ؤࢱۆۅۊۋۏ", "چ:ڇڅڿݘ", "پ:ثݐݒڀݑٿٽ", "گ:ڱڲڳڴ"}};
+            case "htc":
+                return new String[][]{{"ص ق ف غ ع ه خ ح ج چ", "ش س ی ب ل ا ت ن م ک", "ط ز ر ذ د پ و گ -"},
+                        {"ص:ضڝڞۻ", "ق:ڧڨ", "ف:ڢڣڤڥڦ", "غ:ݟݞݝۼ؏", "ه:ةھہۀ", "خ:ڂݗ", "ح:ځ", "ج:ڃڄ", "چ:ڇڅڿݘ", "ش:ݜۺ", "س:ښڛݭ", "ی:ئيےێۍى",
+                                "ب:ݔٮٻݕٹ", "ل:ڵݪڷڸڶ", "ا:آإأءٵ", "ن:ݧݩڹںڽ", "م:ݥݦ", "ک:كئݢݣݤڬڭڪ", "ط:ظڟ", "ز:ژڗڙݫ", "ر:ڕࢪڔږ", "ذ:ڊڋڌڍڎڐ",
+                                "پ:ثݐݒڀ", "و:ؤۅۊۋۏۆࢱ", "گ:ءڱڲڳڴ"}};
+        }
+        return null;
+    }
+
+    private static List<Key> oldRow(String chars, String[] extras) {
+        List<Key> r = new ArrayList<Key>();
+        for (String s : chars.split(" ")) {
+            if (s.isEmpty()) continue;
+            if (s.equals("-")) {
+                r.add(sp("⌫", DEL, 1.5f));
+                continue;
+            }
+            if (s.equals("+")) {
+                Key z = sp("نیم", ZWNJ, 1.5f);
+                z.func = true;
+                z.more = new String[]{"‌", "َ", "ُ", "ِ", "ّ", "ً", "ٌ", "ٍ", "ْ", "ٔ", "ء"};
+                r.add(z);
+                continue;
+            }
+            Key k = ch(s);
+            for (String e : extras) {
+                if (e.startsWith(s + ":")) {
+                    int[] cps = e.substring(s.length() + 1).codePoints().toArray();
+                    String[] m = new String[cps.length];
+                    for (int i = 0; i < cps.length; i++) m[i] = new String(Character.toChars(cps[i]));
+                    k.more = m;
+                }
+            }
+            r.add(k);
+        }
+        return r;
+    }
+
+    /** The Nokia keypad: three letter groups a row, half-space / clipboard / ⌫ on the side. */
+    private static void t9(Page p) {
+        String[][] g = {{".،؟!", "بپتث", "اآأإؤيء"}, {"سشصض", "دذرزژ", "جچحخ"}, {"نوهی", "فقکگلم", "طظعغ"}};
+        String[] dig = {"۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"};
+        for (int r = 0; r < 3; r++) {
+            List<Key> row = new ArrayList<Key>();
+            for (int c = 0; c < 3; c++) {
+                String m = g[r][c];
+                StringBuilder lab = new StringBuilder();
+                int[] cps = m.codePoints().toArray();
+                for (int i = 0; i < cps.length && i < 4; i++) lab.append(i > 0 ? " " : "").append(Character.toChars(cps[i]));
+                Key k = new Key(lab.toString(), new String(Character.toChars(cps[0])), 0);
+                k.multi = m;
+                k.hint = dig[r * 3 + c];
+                k.more = new String[]{dig[r * 3 + c], String.valueOf(r * 3 + c + 1)};
+                k.w = 1.15f;
+                row.add(k);
+            }
+            if (r == 0) {
+                Key z = sp("نیم", ZWNJ, 0.8f);
+                z.more = new String[]{"‌", "َ", "ُ", "ِ", "ّ", "ً", "ٌ", "ٍ", "ْ"};
+                row.add(z);
+            } else if (r == 1) row.add(sp("📋", CLIP, 0.8f));
+            else row.add(sp("⌫", DEL, 0.8f));
+            p.rows.add(row);
+        }
+    }
+
     /** Builds a page. kind: fa, fa_shift, en, en_shift, sym, sym2, fasym, fasym2, num, phone. */
     public static Page build(Context c, String kind, NxIme.Field field) {
         boolean numRow = NxLook.numberRow(c);
@@ -135,10 +242,31 @@ public final class NxLayout {
             if (numRow) {
                 List<Key> n = row(faDig ? FA_DIG : EN_DIG);
                 String[] other = (faDig ? EN_DIG : FA_DIG).split(" ");
-                for (int i = 0; i < n.size(); i++) n.get(i).more = new String[]{other[i]};
+                for (int i = 0; i < n.size(); i++) {
+                    n.get(i).more = new String[]{other[i]};
+                    n.get(i).digitRow = true;
+                }
                 p.rows.add(n);
             }
             List<Key> r1, r2, r3;
+            String lay = faLayout(c);
+            if (kind.equals("fa") && lay.equals("t9")) {
+                t9(p);
+                p.rows.add(bottom(c, "fa", field));
+                return p;
+            }
+            String[][] old = kind.equals("fa") ? oldRows(lay) : null;
+            if (old != null) {
+                // 3.23: one of the old keyboard's layouts – the last row already carries ⌫ (and Samsung's half-space)
+                String[] rr = old[0];
+                List<Key> a = oldRow(rr[0], old[1]), b = oldRow(rr[1], old[1]), d = oldRow(rr[2], old[1]);
+                if (!numRow && hints) hints(a, (faDig ? FA_DIG : EN_DIG) + " _");
+                p.rows.add(a);
+                p.rows.add(b);
+                p.rows.add(d);
+                p.rows.add(bottom(c, "fa", field));
+                return p;
+            }
             if (kind.equals("fa")) {
                 // 3.21: Gboard's Persian rows – 11 / 11 / 10 + ⌫, bigger keys, no shift (harakat: hold the half-space key)
                 r1 = row("ض ص ث ق ف غ ع ه خ ح ج");
@@ -183,7 +311,10 @@ public final class NxLayout {
                 List<Key> n = row(EN_DIG);
                 String[] sup = "¹ ² ³ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹ ⁰".split(" ");
                 String[] fa = FA_DIG.split(" ");
-                for (int i = 0; i < n.size(); i++) n.get(i).more = new String[]{fa[i], sup[i]};
+                for (int i = 0; i < n.size(); i++) {
+                    n.get(i).more = new String[]{fa[i], sup[i]};
+                    n.get(i).digitRow = true;
+                }
                 p.rows.add(n);
             }
             List<Key> r1 = row("q w e r t y u i o p");
@@ -315,7 +446,8 @@ public final class NxLayout {
         boolean sym = kind.contains("sym");
         List<Key> r = new ArrayList<Key>();
         r.add(sym ? sp(fa ? "الفبا" : "ABC", ABC, 1.5f) : sp(fa ? "۱۲۳؟" : "?123", SYM, 1.5f));
-        boolean email = field != null && field.email, url = field != null && field.url;
+        boolean dom = NxLook.sp(c).getBoolean("mdomain", true);
+        boolean email = dom && field != null && field.email, url = dom && field != null && field.url;
         Key comma;
         if (email && !fa) comma = ch("@");
         else if (url && !fa) comma = ch("/");
@@ -327,15 +459,20 @@ public final class NxLayout {
         }
         comma.func = true;
         android.content.SharedPreferences pr = NxLook.sp(c);
-        boolean globe = pr.getBoolean("nx_globe", true), zw = pr.getBoolean("nx_zwnj_key", true);
+        // 3.23: the old «ردیف پایین» modes: 1 🌐 on the left, 2 🌐 by ↵, 3/4 the same with a wide space bar (the comma
+        // moves into the period's long-press), 5 no 🌐 – swipe the space bar to switch language, 0 no 🌐 at all
+        String mode = downRow(c);
+        boolean globe = !mode.equals("5") && !mode.equals("0"), zw = pr.getBoolean("nx_zwnj_key", true);
+        boolean globeRight = mode.equals("2") || mode.equals("4"), wide = mode.equals("3") || mode.equals("4");
+        if (fa && !sym && "samsung".equals(faLayout(c)) && !"t9".equals(faLayout(c))) zw = false; // Samsung has it by the letters
         if (!pr.getBoolean("nx_comma_emoji", true) && comma.more != null && comma.more.length > 0 && EMOJI_MARK.equals(comma.more[0])) {
             comma.more = java.util.Arrays.copyOfRange(comma.more, 1, comma.more.length);
             comma.hint = null;
         }
-        if (globe) r.add(sp("🌐", LANG, 1f));
-        r.add(comma);
+        if (globe && !globeRight) r.add(sp("🌐", LANG, 1f));
+        if (!wide) r.add(comma);
         // the space bar takes the room of any key the user switched off
-        float spaceW = (fa && !sym ? 3.6f : 4.6f) + (globe ? 0 : 1f) + (fa && !sym && !zw ? 1f : 0);
+        float spaceW = (fa && !sym ? 3.6f : 4.6f) + (globe ? 0 : 1f) + (fa && !sym && !zw ? 1f : 0) + (wide ? 1f : 0);
         Key space = sp(fa ? "فارسی" : "English", SPACE, spaceW);
         r.add(space);
         if (fa && !sym && zw) {
@@ -354,8 +491,24 @@ public final class NxLayout {
             dot.more = fa ? new String[]{"؟", "!", "…", ":", "-", "_"} : new String[]{"?", "!", "…", ":", "-", "_", "/"};
         }
         dot.func = true;
+        if (wide && comma.text != null) {
+            String[] m = dot.more == null ? new String[0] : dot.more;
+            String[] n = new String[m.length + 1];
+            n[0] = comma.text;
+            System.arraycopy(m, 0, n, 1, m.length);
+            dot.more = n;
+        }
         r.add(dot);
+        if (globe && globeRight) r.add(sp("🌐", LANG, 1f));
         r.add(sp("↵", ENTER, 1.5f));
         return r;
+    }
+
+    /** «ردیف پایین» mode (see bottom); before 3.23 only the 🌐 switch existed. */
+    public static String downRow(Context c) {
+        android.content.SharedPreferences pr = NxLook.sp(c);
+        String m = pr.getString("nx_downrow", null);
+        if (m == null) m = pr.getBoolean("nx_globe", true) ? "1" : "0";
+        return m;
     }
 }
