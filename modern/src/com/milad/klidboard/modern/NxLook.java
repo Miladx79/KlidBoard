@@ -229,7 +229,7 @@ public final class NxLook {
         t("neon_green", "نئون سبز", "Neon green", "gaming", 0xFF050A07, 0x00000000, 0xFF0C1610, 0xFF09110C, 0xFFE6FFEE, 0xFF39FF88, 0xFF00250F, 0x00000000, "binary", "", "neon");
         t("glossy_black", "مشکی براق", "Glossy black", "modern", 0xFF0B0B0D, 0x00000000, 0xFF2B2D33, 0xFF1F2025, 0xFFFFFFFF, 0xFF4C8DFF, 0, 0x00000000, "", "", "gloss");
         t("glossy_white", "سفید براق", "Glossy white", "light", 0xFFE9ECF1, 0x00000000, 0xFFFFFFFF, 0xFFD5DAE2, 0xFF1A1D23, 0xFF2E4AA8, 0, 0x00000000, "", "", "gloss");
-        t("candy_gloss", "آبنباتی براق", "Candy gloss", "cute", 0xFFFFE3EF, 0x00000000, 0xFFFF9EC7, 0xFFB89CFF, 0xFFFFFFFF, 0xFFFF5C9A, 0xFFFFFFFF, 0x00000000, "hearts", "koodak", "gloss");
+        t("candy_gloss", "آبنباتی براق", "Candy gloss", "cute", 0xFFFFE3EF, 0x00000000, 0xFFFFC2DB, 0xFFD9C8FF, 0xFF5A1036, 0xFFFF5C9A, 0xFFFFFFFF, 0x00000000, "hearts", "koodak", "gloss");
         t("denim", "جین", "Denim", "classic", 0xFF2E3B55, 0xFF24304A, 0xFF4A5A7C, 0xFF3C4A68, 0xFFF1E7D6, 0xFFD7A15A, 0xFF2A1600, 0x00000000, "", "", "stitch");
         t("saddle", "چرم زین", "Saddle leather", "classic", 0xFF4A2C1A, 0xFF3A2213, 0xFFB8834F, 0xFF9C6C3E, 0xFFFFF4E4, 0xFF6B3E1E, 0xFFFFFFFF, 0x00000000, "stitch", "", "stitch");
         t("klid_dark", "کلید بورد مشکی", "Klid Board black", "classic", 0xFF1B1B1D, 0x00000000, 0xFF3A3B40, 0xFF2C2D31, 0xFFFFFFFF, 0xFF3D8BFF, 0, 0x00000000, "", "", "klid");

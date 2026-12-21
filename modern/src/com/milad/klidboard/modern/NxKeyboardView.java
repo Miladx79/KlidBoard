@@ -437,7 +437,7 @@ public final class NxKeyboardView extends View {
                 break;
             }
             case 10: { // the old Klid Board key: soft top-to-bottom face, a thin frame and a shadow line under it
-                int base = NxLook.opaque(col, theme.bg);
+                int base = enter ? col | 0xFF000000 : NxLook.opaque(col, theme.bg);
                 if (!down) {
                     fill.setColor(theme.dark ? 0x66000000 : 0x40000000);
                     r.offset(0, dp(1.3f));
