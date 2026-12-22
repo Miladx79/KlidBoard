@@ -144,8 +144,8 @@ public final class NxLayout {
                 return new String[]{"▲ △ ▼ ▽ ◀ ◁ ▶ ▷ ◆ ◇", "◈ ◉ ◎ ◐ ◑ ◒ ◓ ▣ ▤ ▥", "▦ ▧ ▨ ▩ ▪ ▫ ▬ ▭ ▮ ▯", "░ ▒ ▓ █ ▀ ▄ ▌"};
             case 13: // small letters and digits
                 return new String[]{"ᵃ ᵇ ᶜ ᵈ ᵉ ᶠ ᵍ ʰ ⁱ ʲ", "ᵏ ˡ ᵐ ⁿ ᵒ ᵖ ʳ ˢ ᵗ ᵘ", "₀ ₁ ₂ ₃ ₄ ₅ ₆ ₇ ₈ ₉", "ᵛ ʷ ˣ ʸ ᶻ ₊ ₋"};
-            default: // kaomoji (| separates)
-                return new String[]{"(◕‿◕)|(^_^)|(╥_╥)|(ಠ_ಠ)", "ʕ•ᴥ•ʔ|(づ｡◕‿‿◕｡)づ|¯\\_(ツ)_/¯|( ͡° ͜ʖ ͡°)", "(ノಠ益ಠ)ノ|(っ˘ω˘ς)|♡(ˊᵕˋ)|(•‿•)", "(T_T)|(*^▽^*)|(≧◡≦)"};
+            default: // kaomoji (| separates), three a row so each face fits
+                return new String[]{"(◕‿◕)|(^_^)|(╥_╥)", "(ಠ_ಠ)|ʕ•ᴥ•ʔ|¯\\_(ツ)_/¯", "( ͡° ͜ʖ ͡°)|(≧◡≦)|♡(ˊᵕˋ)", "(T_T)|(•‿•)|(っ˘ω˘ς)"};
         }
     }
     static final String EN_DIG = "1 2 3 4 5 6 7 8 9 0";
