@@ -82,6 +82,9 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
 
     /** Every edit goes through the translate / emoji-search box while one of those is open. */
     @Override public InputConnection getCurrentInputConnection() {
+        // 3.24: while the scratch pad is open the keys type into it
+        InputConnection sc = NxScratch.connection();
+        if (sc != null) return sc;
         return TranslateBar.route(this, super.getCurrentInputConnection());
     }
 
@@ -222,6 +225,11 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
             String ls = sp.getString("langset", "3");
             if ("1".equals(ls)) lang = "fa";
             else if ("2".equals(ls)) lang = "en";
+            else if (sp.getBoolean("nx_perapp", true) && ei != null && ei.packageName != null) {
+                // 3.24: each app opens in the language last used there
+                String l = sp.getString("nx_lang_app_" + ei.packageName, null);
+                if ("fa".equals(l) || "en".equals(l)) lang = l;
+            }
             page = lang;
         }
         setPage(page);
@@ -257,6 +265,8 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
     }
 
     @Override public void onFinishInputView(boolean finishing) {
+        NxScratch.close();
+        flushStats();
         super.onFinishInputView(finishing);
         try {
             Modern.closePanels(null);
@@ -372,6 +382,16 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
         if (sentencePunct(s) || s.equals("\n")) learnLastWord();
         String out = s;
         if (shift && !caps && kind.startsWith("en") && s.length() == 1 && Character.isLetter(s.charAt(0))) out = s.toUpperCase(java.util.Locale.US);
+        // «سبک نوشتن» (bold, script… letters) – the old keyboard's writing style
+        try {
+            out = FancyText.map(this, out);
+        } catch (Throwable ignored) {
+        }
+        // 3.24: typing a bracket or quote with text selected wraps the selection
+        if (wrapSelection(ic, out)) {
+            afterEdit();
+            return;
+        }
         ic.commitText(out, 1);
         if (shift && !caps && kind.equals("en_shift") && !sp.getBoolean("mcapsr", false)) {
             shift = false;
@@ -381,6 +401,82 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
             setPage("fa");
         }
         afterEdit();
+    }
+
+    /** 3.24: ⇧ with Latin text selected: lower → Title → UPPER → lower, the selection stays. */
+    private boolean cycleCase(InputConnection ic) {
+        if (ic == null) return false;
+        CharSequence sel = ic.getSelectedText(0);
+        if (sel == null || sel.length() == 0 || !sel.toString().matches("(?s).*[A-Za-z].*")) return false;
+        String t = sel.toString(), lo = t.toLowerCase(java.util.Locale.US), up = t.toUpperCase(java.util.Locale.US);
+        String next;
+        if (t.equals(lo)) {
+            StringBuilder b = new StringBuilder(lo);
+            for (int i = 0; i < b.length(); i++)
+                if (Character.isLetter(b.charAt(i)) && (i == 0 || !Character.isLetter(b.charAt(i - 1)))) b.setCharAt(i, Character.toUpperCase(b.charAt(i)));
+            next = b.toString();
+            if (next.equals(t)) next = up;
+        } else if (t.equals(up)) next = lo;
+        else next = up;
+        ExtractedText et = ic.getExtractedText(new ExtractedTextRequest(), 0);
+        ic.beginBatchEdit();
+        ic.commitText(next, 1);
+        if (et != null) {
+            int st = et.startOffset + Math.min(et.selectionStart, et.selectionEnd);
+            ic.setSelection(st, st + next.length());
+        }
+        ic.endBatchEdit();
+        return true;
+    }
+
+    /** «نیم‌فاصله‌ی خودکار»: «می روم » → «می‌روم », «کتاب ها » → «کتاب‌ها ». */
+    private void autoHalfSpace(InputConnection ic) {
+        if (!sp.getBoolean("nx_autozwnj", true) || field.password || field.email || field.url) return;
+        try {
+            String[] r = NxSmart.halfSpace(textBefore(48));
+            if (r == null) return;
+            ic.beginBatchEdit();
+            ic.deleteSurroundingText(Integer.parseInt(r[0]), 0);
+            ic.commitText(r[1], 1);
+            ic.endBatchEdit();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** Local typing statistics (Settings › typing): words typed, kept on the phone only. */
+    private int pendingWords;
+
+    private void countWord() {
+        if (field.password) return;
+        String b = textBefore(3);
+        if (b.length() >= 2 && wordChar(b.charAt(b.length() - 2))) {
+            pendingWords++;
+            if (pendingWords >= 5) flushStats();
+        }
+    }
+
+    void flushStats() {
+        if (pendingWords == 0) return;
+        SharedPreferences.Editor e = sp.edit().putInt("nx_stat_words", sp.getInt("nx_stat_words", 0) + pendingWords);
+        if (sp.getLong("nx_stat_since", 0) == 0) e.putLong("nx_stat_since", System.currentTimeMillis());
+        String day = new java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.US).format(new java.util.Date());
+        if (!day.equals(sp.getString("nx_stat_day", ""))) e.putString("nx_stat_day", day).putInt("nx_stat_today", 0);
+        e.putInt("nx_stat_today", (day.equals(sp.getString("nx_stat_day", "")) ? sp.getInt("nx_stat_today", 0) : 0) + pendingWords);
+        e.apply();
+        pendingWords = 0;
+    }
+
+    private static final String[][] WRAP = {{"(", ")"}, {"[", "]"}, {"{", "}"}, {"«", "»"}, {"\"", "\""}, {"'", "'"}, {"<", ">"}, {"*", "*"}, {"_", "_"}, {"`", "`"}};
+
+    private boolean wrapSelection(InputConnection ic, String s) {
+        if (!sp.getBoolean("nx_wrap", true)) return false;
+        String close = null;
+        for (String[] w : WRAP) if (w[0].equals(s)) close = w[1];
+        if (close == null) return false;
+        CharSequence sel = ic.getSelectedText(0);
+        if (sel == null || sel.length() == 0) return false;
+        ic.commitText(s + sel + close, 1);
+        return true;
     }
 
     /** «تکمیل خودکار با فاصله»: space takes the likeliest completion of the word being typed. */
@@ -423,11 +519,59 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
             return;
         }
         String w = currentWord();
-        if (w.isEmpty() || w.matches("\\d+")) {
+        // 3.24: «۱۲×۵=» → the result as a chip
+        if (w.isEmpty() && sp.getBoolean("nx_math", true)) {
+            String r = NxSmart.math(textBefore(40));
+            if (r != null) {
+                List<String> one = new java.util.ArrayList<String>();
+                one.add(r);
+                bar.setSuggestions("=", one, null);
+                return;
+            }
+        }
+        // 3.24: a number → grouped and in Persian words
+        if (NxSmart.allDigits(w)) {
+            List<String> nums = new java.util.ArrayList<String>();
+            if (w.length() >= 4 && sp.getBoolean("nx_numwords", true)) {
+                boolean faw = w.matches(".*[۰-۹٠-٩].*") || kind.startsWith("fa");
+                try {
+                    String lat = NxSmart.latinDigits(w);
+                    if (lat.length() <= 15) {
+                        nums.add(NxSmart.group(w, faw));
+                        nums.add(NxSmart.words(Long.parseLong(lat)));
+                        if (lat.length() >= 5 && lat.endsWith("0")) nums.add(NxSmart.words(Long.parseLong(lat) / 10) + " تومان");
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+            bar.setSuggestions(nums.isEmpty() ? "" : w, nums.isEmpty() ? null : nums, null);
+            return;
+        }
+        if (w.isEmpty()) {
             bar.setSuggestions("", null, null);
             return;
         }
         List<String> s = NxDict.get(this).suggest(langOf(w), w, 3);
+        // 3.24: typed on the wrong layout («hdvhk» → «ایران», «سشمپ» → «sang»)
+        if (w.length() >= 3 && sp.getBoolean("nx_layoutfix", true)) {
+            try {
+                String fix = null;
+                if (langOf(w).equals("en")) {
+                    String f = NxSmart.toPersianLayout(w);
+                    if (f != null && NxDict.get(this).known("fa", f) && !NxDict.get(this).known("en", w.toLowerCase(java.util.Locale.US))) fix = f;
+                } else {
+                    String f = NxSmart.toEnglishLayout(w);
+                    if (f != null && NxDict.get(this).known("en", f) && !NxDict.get(this).known("fa", w)) fix = f;
+                }
+                if (fix != null) {
+                    s = new java.util.ArrayList<String>(s);
+                    s.remove(fix);
+                    s.add(0, fix);
+                    if (s.size() > 3) s = s.subList(0, 3);
+                }
+            } catch (Throwable ignored) {
+            }
+        }
         String emoji = null;
         if (sp.getBoolean("nx_emoji_sugg", true) && w.length() >= 2) {
             try {
@@ -565,6 +709,8 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
                 }
                 autoSpaced = false;
                 ic.commitText(" ", 1);
+                autoHalfSpace(ic);
+                countWord();
                 afterEdit();
                 break;
             case NxLayout.ENTER:
@@ -581,6 +727,7 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
                 afterEdit();
                 break;
             case NxLayout.SHIFT: {
+                if (cycleCase(ic)) break;
                 long now = SystemClock.uptimeMillis();
                 if (caps) {
                     caps = false;
@@ -617,7 +764,10 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
                 break;
             case NxLayout.LANG:
                 lang = lang.equals("fa") ? "en" : "fa";
-                sp.edit().putString("nx_lang", lang).apply();
+                SharedPreferences.Editor le = sp.edit().putString("nx_lang", lang);
+                EditorInfo lei = getCurrentInputEditorInfo();
+                if (lei != null && lei.packageName != null) le.putString("nx_lang_app_" + lei.packageName, lang);
+                le.apply();
                 shift = caps = false;
                 setPage(lang);
                 autoShift();
@@ -643,6 +793,10 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
     }
 
     private long lastSpaceTime;
+
+    InputConnection realConnection() {
+        return super.getCurrentInputConnection();
+    }
 
     // ------------------------------------------------------------------ 3.23: the old keyboard's typing options
 
@@ -685,6 +839,10 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
 
     /** Old «میان‌برهای سوییپ»: 1 nothing, 2 period, 3 enter, 4 space, 5 delete, 6 close, 7 language, 8 question mark, 9 numbers. */
     @Override public boolean onSwipe(int dir) {
+        if (dir < 0) {
+            requestHideSelf(0);
+            return true;
+        }
         String key = dir == 0 ? "swipup" : dir == 1 ? "swipdown" : dir == 2 ? "swipleft" : "swipright";
         String v = sp.getString(key, "1");
         InputConnection ic = getCurrentInputConnection();
@@ -743,7 +901,7 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
             if (w.length() < 2) return false;
             if (!Shortcuts.on(this)) return false;
             Shortcuts.Item it = Shortcuts.match(this, w);
-            String exp = it == null ? null : it.text;
+            String exp = it == null ? null : NxSmart.vars(this, it.text);
             if (exp == null) return false;
             ic.beginBatchEdit();
             ic.deleteSurroundingText(w.length(), 0);
@@ -777,6 +935,19 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
             case NxLayout.SYM:
                 setPage("num");
                 break;
+            case NxLayout.MORE_SYM: {
+                // 3.24: hold n/14 = the page before
+                String base = kind.startsWith("fa") ? "fasym" : "sym";
+                String tail = kind.startsWith(base) ? kind.substring(base.length()) : "";
+                int n = 1;
+                try {
+                    n = tail.isEmpty() ? 1 : Integer.parseInt(tail);
+                } catch (Throwable ignored) {
+                }
+                n = n <= 1 ? NxLayout.SYM_PAGES : n - 1;
+                setPage(n == 1 ? base : base + n);
+                break;
+            }
             case NxLayout.ZWNJ:
                 onTool("emoji");
                 break;
@@ -900,6 +1071,29 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
                 case "hide":
                     requestHideSelf(0);
                     break;
+                // 3.24: the old keyboard's tools, on the new keyboard too
+                case "style":
+                case "fantezi":
+                case "erab":
+                case "sep":
+                case "date":
+                case "qr":
+                case "finglish":
+                case "incognito":
+                case "auth":
+                    NxMenu.closeIfOpen(frame);
+                    ToolsPanel.openPage(id);
+                    break;
+                case "scratch":
+                    NxScratch.toggle(this, col);
+                    break;
+                case "selall":
+                case "copy":
+                case "cut":
+                case "paste":
+                case "undo":
+                    menuAction(id);
+                    break;
             }
         } catch (Throwable t) {
             android.util.Log.e("KlidNx", "tool " + id, t);
@@ -969,6 +1163,11 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
         }
         if (what.startsWith("page:")) setPage(what.substring(5));
         else if (what.equals("reload")) applyLook();
+        else if (what.equals("clear")) {
+            InputConnection ic = getCurrentInputConnection();
+            if (ic != null) ic.deleteSurroundingText(10000, 10000);
+            afterEdit();
+        }
         else if (what.startsWith("type:")) {
             for (char ch : what.substring(5).toCharArray()) onText(String.valueOf(ch));
         } else if (what.startsWith("special:")) onSpecial(Integer.parseInt(what.substring(8)));

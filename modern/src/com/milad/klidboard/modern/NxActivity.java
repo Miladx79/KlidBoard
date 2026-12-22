@@ -199,6 +199,9 @@ public class NxActivity extends Activity {
                 pickFont();
             }
         }).setTag("nx_font");
+        g = Ios.section(col, Lang.t("افکت تایپ"), Lang.t("با هر دکمه چند تا ذره‌ی کوچیک به رنگ تم بالا می‌پرن"));
+        choice(g, "km_s_celebration", Ios.ORANGE, "افکت تایپ", "nx_fx", new String[]{"خاموش", "جرقه", "قلب", "ستاره", "برف", "گل", "کاغذ رنگی", "موج"},
+                new String[]{"none", "sparkle", "hearts", "stars", "snow", "flowers", "confetti", "ripple"}, "none");
         g = Ios.section(col, Lang.t("بیشتر"), null);
         Ios.row(g, "km_s_format_color_fill", Ios.PURPLE, Lang.t("تم دلخواه"), Lang.t("رنگ هر بخش، گرادیان، طرح و عکس پس‌زمینه"), null, new View.OnClickListener() {
             @Override public void onClick(View v) {
@@ -356,6 +359,21 @@ public class NxActivity extends Activity {
         choice(g, "km_s_timer", Ios.GRAY, "سرعت دو ضربه", "time", new String[]{"۰٫۱ ثانیه", "۰٫۲ ثانیه", "۰٫۳ ثانیه", "۰٫۴ ثانیه", "۰٫۶ ثانیه", "۰٫۸ ثانیه", "۱ ثانیه"},
                 new String[]{"100", "200", "300", "400", "600", "800", "1000"}, "300");
 
+        g = Ios.section(col, Lang.t("هوشمند"), Lang.t("همه آفلاین و روی همین گوشی"));
+        sw(g, "km_s_space_bar", Ios.TEAL, "نیم‌فاصله‌ی خودکار", "«می روم» ← «می‌روم»، «کتاب ها» ← «کتاب‌ها»", "nx_autozwnj", true);
+        sw(g, "km_s_auto_fix_high", Ios.PURPLE, "درست کردن زبان اشتباه", "«hdvhk» ← «ایران» توی پیشنهادها", "nx_layoutfix", true);
+        sw(g, "km_s_calculate", Ios.ORANGE, "حساب کردن با =", "«۱۲×۵=» ← ۶۰", "nx_math", true);
+        sw(g, "km_s_pin", Ios.BLUE, "عدد به حروف و سه‌رقمی", "۱۲۵۰۰۰ ← «۱۲۵٬۰۰۰» و «صد و بیست و پنج هزار»", "nx_numwords", true);
+        sw(g, "km_s_data_object", Ios.INDIGO, "پرانتز و گیومه دور متن انتخاب‌شده", "متن رو انتخاب کن و ( یا « بزن", "nx_wrap", true);
+        sw(g, "km_s_language", Ios.GREEN, "زبان جدا برای هر برنامه", "هر برنامه با زبانی که آخرین بار توش نوشتی باز می‌شه", "nx_perapp", true);
+        sw(g, "km_s_arrow_downward", Ios.SKY, "کشیدن کوتاه رو به پایین = نماد گوشه", null, "nx_flick_down", true);
+        sw(g, "km_s_keyboard_hide", Ios.GRAY, "کشیدن فاصله رو به پایین = بستن کیبورد", null, "nx_space_hide", true);
+        int words = sp.getInt("nx_stat_words", 0), today = sp.getInt("nx_stat_today", 0);
+        String day = new java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.US).format(new java.util.Date());
+        if (!day.equals(sp.getString("nx_stat_day", ""))) today = 0;
+        String st = Lang.t("کل") + ": " + num(words) + "  ·  " + Lang.t("امروز") + ": " + num(today);
+        Ios.row(g, "km_s_bar_chart", Ios.PINK, Lang.t("آمار تایپ (کلمه)"), st, null, null).setTag("nx_stats");
+
         g = Ios.section(col, Lang.t("میان‌برهای سوییپ"), Lang.t("کشیدن انگشت روی حروف (بلندتر از دو دکمه)"));
         String[] swN = {"کاری انجام نشه", "نقطه", "خط بعد (اینتر)", "فاصله", "پاک کردن آخرین حرف", "بستن کیبورد", "تعویض زبان", "علامت سؤال", "رفتن به اعداد"};
         String[] swV = {"1", "2", "3", "4", "5", "6", "7", "8", "9"};
@@ -395,6 +413,11 @@ public class NxActivity extends Activity {
             }
         });
         }
+    }
+
+    private static String num(int n) {
+        String s = String.format(java.util.Locale.US, "%,d", n);
+        return Lang.en() ? s : NxSmart.faDigits(s).replace(',', '٬');
     }
 
     /** The app's own look: night mode and language (they lived on the old «ظاهر» page). */
@@ -598,6 +621,8 @@ public class NxActivity extends Activity {
         });
         g.addView(dl);
         g = Ios.section(col, Lang.t("نوار"), null);
+        choice(g, "km_s_palette", Ios.PINK, "سبک آیکون‌های نوار", "nx_bar_style", new String[]{"ساده (رنگ تم)", "رنگی", "داخل حباب", "رنگی داخل حباب"},
+                new String[]{"line", "color", "bubble", "colorbubble"}, "line");
         slider(g, "km_s_toolbar", Ios.AMBER, "ارتفاع نوار بالا", "nx_bar_h", 32, 56, 44, "");
         slider(g, "km_s_format_size", Ios.PURPLE, "اندازه‌ی آیکون‌ها", "nx_bar_icon", 70, 140, 100, "٪");
         slider(g, "km_s_format_size", Ios.PINK, "اندازه‌ی پیشنهاد کلمه‌ها", "nx_sugg_size", 80, 130, 100, "٪");

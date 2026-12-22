@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.24.0
+- **14 symbol pages** (was 6): money and maths, stars/flowers/chess/cards, brackets and box lines, more arrows, signs and objects, shapes and shades, small letters and digits, and a kaomoji page. Hold n/14 to go back a page.
+- **Smart, offline helpers in the strip:** automatic half-space («می روم» → «می‌روم», «کتاب ها» → «کتاب‌ها»); wrong-layout fixer («hdvhk» → «ایران» and back); inline maths («۱۲×۵=» → ۶۰); numbers grouped and in Persian words (۱۲۵۰۰۰ → «۱۲۵٬۰۰۰», «صد و بیست و پنج هزار», toman).
+- **Scratch pad** (یادداشت سریع): a note above the keys – the keys type into it, then insert it anywhere. Kept between uses.
+- The old keyboard's tools are on the new keyboard's menu and top bar again: writing style, beautify text, diacritics, Finglish, number separator, today's date, QR from text, authenticator, incognito – plus select all, copy, paste and undo for the bar.
+- **Typing effects**: sparkles, hearts, stars, snow, flowers, confetti or ripple from each key.
+- **Top bar icon styles**: plain, colourful, in bubbles, colourful bubbles.
+- Language per app, short flick down for the corner symbol, swipe the space bar down to hide the keyboard, ⇧ on selected text cycles its case, typing ( « " with text selected wraps it, {date} {time} {day} {clip} in saved texts and shortcuts, local typing stats.
+- 14 more themes, including two high-contrast ones.
+
 ## 3.23.0
 - **Old and new side by side – you choose.** Every look of the old keyboard is back as an option next to the new ones:
   - **All 70 old Klid Board themes** (original, Material, cute, leather, denim, wood, neon, gold frame…) in a new "Klid Board originals" tab of the gallery, drawn with their own key pictures and backgrounds.

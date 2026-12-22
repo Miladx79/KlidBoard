@@ -22,7 +22,7 @@ public class SavedTextsActivity extends Activity {
 
     private void build() {
         LinearLayout col = Ios.page(this, Lang.t("متن‌های آماده"), true, "km_nx_saved", Ios.PINK);
-        LinearLayout g = Ios.section(col, null, Lang.t("هر متن رو با نگه‌داشتن ↵ یا دکمه‌ی متن‌های آماده توی کیبورد بنویس. روی هر ردیف بزن تا عوضش کنی."));
+        LinearLayout g = Ios.section(col, null, Lang.t("هر متن رو با نگه‌داشتن ↵ یا دکمه‌ی متن‌های آماده توی کیبورد بنویس. روی هر ردیف بزن تا عوضش کنی. {date} تاریخ امروز، {time} ساعت، {day} روز هفته و {clip} آخرین کپی رو می‌نویسه."));
         List<String[]> rows = SavedPanel.load(this);
         for (int i = 0; i < rows.size(); i++) {
             final int item = i + 1;

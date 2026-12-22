@@ -76,6 +76,11 @@ public final class NxLayout {
 
     static List<Key> row(String chars) {
         List<Key> r = new ArrayList<Key>();
+        if (chars.contains("|")) {
+            // 3.24: kaomoji rows – whole faces per key (they contain spaces)
+            for (String s : chars.split("\\|")) if (!s.isEmpty()) r.add(ch(s.replace("\\\\", "\\")));
+            return r;
+        }
         for (String s : chars.split(" ")) if (!s.isEmpty()) r.add(ch(s));
         return r;
     }
@@ -106,7 +111,7 @@ public final class NxLayout {
 
     static final String FA_DIG = "۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹ ۰";
 
-    public static final int SYM_PAGES = 6;
+    public static final int SYM_PAGES = 14;
 
     /** Symbol page n (1..6): four rows, the 4th without its n/6 and ⌫ keys. From the old keyboard's six pages. */
     static String[] symRows(int n, boolean fa, boolean faDig) {
@@ -122,11 +127,34 @@ public final class NxLayout {
                 return new String[]{fa && faDig ? FA_DIG : EN_DIG, "← → ↑ ↓ ↔ ⇐ ⇒ ➜ ➤ ↩", "「 」 『 』 【 】 « » ‹ ›", "❝ ❞ ‖ † ‡ § ∴"};
             case 5:
                 return new String[]{"¹ ² ³ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹ ⁰", "ⁿ ½ ⅓ ¼ ⅛ ⅔ ¾ ⅜ ⅝ ⅞", "‾ ≤ ≥ ≈ ≠ Ω ∆ ∑ ¶ ‴", "α β η ρ π θ µ"};
-            default:
+            case 6:
                 return new String[]{FA_DIG, "ﷺ ﷴ ﷲ ﷻ ﷽ ۩ ۞ ۝ ﴾ ﴿", "ؖ ؗ ؕ ۘ ۙ ۜ ۡ ۢ ۚ ۗ", "؎ ؏ ࢪ ۖ ؋ ؍ ؞"};
+            // 3.24: eight more pages
+            case 7: // money and maths
+                return new String[]{"₿ ¢ ₽ ₹ ₩ ₺ ₴ ₦ ฿ ₱", "∞ ∫ ∂ ∇ ∏ ∈ ∉ ⊂ ⊃ ∩", "∪ ∧ ∨ ¬ ⊕ ⊗ ∝ ∠ ⊥ ≡", "‰ ′ ″ ∓ ∛ ℃ ℉"};
+            case 8: // stars, flowers, chess, cards
+                return new String[]{"✦ ✧ ✩ ✪ ✫ ✬ ✭ ✮ ✯ ✰", "❀ ❁ ❂ ❃ ❄ ❅ ❆ ❇ ❈ ❉", "♔ ♕ ♖ ♗ ♘ ♙ ♚ ♛ ♜ ♝", "♠ ♣ ♦ ♤ ♧ ♢ ♡"};
+            case 9: // brackets and box lines
+                return new String[]{"⟨ ⟩ ⌈ ⌉ ⌊ ⌋ 〔 〕 〖 〗", "〘 〙 〚 〛 ︵ ︶ ︷ ︸ ︹ ︺", "┌ ┐ └ ┘ ├ ┤ ┬ ┴ ┼ ─", "│ ═ ║ ╔ ╗ ╚ ╝"};
+            case 10: // more arrows
+                return new String[]{"⇦ ⇧ ⇨ ⇩ ⇄ ⇅ ⇆ ⇵ ↺ ↻", "➔ ➙ ➛ ➝ ➞ ➟ ➠ ➡ ➢ ➣", "⬅ ⬆ ⬇ ↖ ↗ ↘ ↙ ⤴ ⤵ ↪", "↫ ↬ ⇪ ⏎ ↯ ⇝ ⇜"};
+            case 11: // signs and objects
+                return new String[]{"☺ ☻ ☹ ♀ ♂ ⚤ ☮ ☯ ☪ ✡", "☘ ⚘ ⚜ ☠ ☢ ☣ ⚛ ⚕ ⚖ ⚔", "⌚ ⌛ ☏ ✉ ✍ ✏ ✒ ⌨ ✆ ✄", "♨ ⚓ ⚑ ⚐ ☄ ☃ ☼"};
+            case 12: // shapes and shades
+                return new String[]{"▲ △ ▼ ▽ ◀ ◁ ▶ ▷ ◆ ◇", "◈ ◉ ◎ ◐ ◑ ◒ ◓ ▣ ▤ ▥", "▦ ▧ ▨ ▩ ▪ ▫ ▬ ▭ ▮ ▯", "░ ▒ ▓ █ ▀ ▄ ▌"};
+            case 13: // small letters and digits
+                return new String[]{"ᵃ ᵇ ᶜ ᵈ ᵉ ᶠ ᵍ ʰ ⁱ ʲ", "ᵏ ˡ ᵐ ⁿ ᵒ ᵖ ʳ ˢ ᵗ ᵘ", "₀ ₁ ₂ ₃ ₄ ₅ ₆ ₇ ₈ ₉", "ᵛ ʷ ˣ ʸ ᶻ ₊ ₋"};
+            default: // kaomoji (| separates)
+                return new String[]{"(◕‿◕)|(^_^)|(╥_╥)|(ಠ_ಠ)", "ʕ•ᴥ•ʔ|(づ｡◕‿‿◕｡)づ|¯\\_(ツ)_/¯|( ͡° ͜ʖ ͡°)", "(ノಠ益ಠ)ノ|(っ˘ω˘ς)|♡(ˊᵕˋ)|(•‿•)", "(T_T)|(*^▽^*)|(≧◡≦)"};
         }
     }
     static final String EN_DIG = "1 2 3 4 5 6 7 8 9 0";
+
+    static String toFa(String s) {
+        StringBuilder b = new StringBuilder();
+        for (char ch : s.toCharArray()) b.append(ch >= '0' && ch <= '9' ? (char) ('۰' + (ch - '0')) : ch);
+        return b.toString();
+    }
 
     /** 3.23: the Persian layouts of the old keyboard («چیدمان حروف»), with its long-press letters. */
     public static final String[][] FA_LAYOUTS = {
@@ -386,7 +414,8 @@ public final class NxLayout {
                 alt(r, "★", "⭐", "✨", "🌟");
             }
             List<Key> r4 = new ArrayList<Key>();
-            String pg = (fa && faDig ? "۱۲۳۴۵۶".charAt(n - 1) + "/۶" : n + "/6");
+            String pg = n + "/" + SYM_PAGES;
+            if (fa && faDig) pg = toFa(pg);
             Key more = sp(pg, MORE_SYM, 1.5f);
             more.more = null;
             r4.add(more);

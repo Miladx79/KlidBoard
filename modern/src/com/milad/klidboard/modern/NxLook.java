@@ -220,6 +220,21 @@ public final class NxLook {
         t("stone", "سنگ", "Stone", "minimal", 0xFF3C3C3C, 0x00000000, 0xFF4A4A4A, 0xFF424242, 0xFFF0F0F0, 0xFFBDBDBD, 0xFF1A1A1A, 0x00000000, "", "", "crisp");
         t("air", "هوا", "Air", "minimal", 0xFFFFFFFF, 0x00000000, 0xFFFFFFFF, 0xFFFFFFFF, 0xFF222222, 0xFF222222, 0xFFFFFFFF, 0x1F000000, "", "", "outline");
         t("midnight_line", "خط شب", "Night line", "minimal", 0xFF121212, 0x00000000, 0x00000000, 0x00000000, 0xFFE0E0E0, 0xFF2EA043, 0, 0x00000000, "", "", "underline");
+        // ---- 3.24: high contrast and more
+        t("hc_dark", "کنتراست بالا (تیره)", "High contrast dark", "dark", 0xFF000000, 0x00000000, 0xFF000000, 0xFF000000, 0xFFFFEB3B, 0xFFFFEB3B, 0xFF000000, 0xFFFFEB3B, "", "", "outline");
+        t("hc_light", "کنتراست بالا (روشن)", "High contrast light", "light", 0xFFFFFFFF, 0x00000000, 0xFFFFFFFF, 0xFFFFFFFF, 0xFF000000, 0xFF000000, 0xFFFFFFFF, 0xFF000000, "", "", "outline");
+        t("pomegranate", "انار", "Pomegranate", "iranian", 0xFF5E0B1A, 0xFF8E1630, 0xFF7A1428, 0xFF651023, 0xFFFFE3E8, 0xFFFF4D6D, 0xFFFFFFFF, 0x00000000, "dots", "nazanin", "bubble");
+        t("saffron", "زعفرون", "Saffron", "iranian", 0xFFFFF4DC, 0x00000000, 0xFFFFFFFF, 0xFFFFE2A8, 0xFF5A3A00, 0xFFE08A00, 0xFFFFFFFF, 0x00000000, "girih", "nazanin", "soft");
+        t("pistachio", "پسته‌ای", "Pistachio", "pastel", 0xFFE6F2D8, 0x00000000, 0xFFF7FBF1, 0xFFD3E8BC, 0xFF2F4A1C, 0xFF7CB342, 0xFFFFFFFF, 0x00000000, "", "", "bubble");
+        t("lavender_field", "مزرعه‌ی اسطوخودوس", "Lavender field", "nature", 0xFF6F5BA7, 0xFFB7A6E0, 0x33FFFFFF, 0x22FFFFFF, 0xFFFFFFFF, 0xFFFFD166, 0xFF3A2A00, 0x00000000, "flowers", "", "glass");
+        t("cherry", "گیلاس", "Cherry", "girly", 0xFFFFF0F3, 0x00000000, 0xFFFFFFFF, 0xFFFFD0DA, 0xFF7A0F2A, 0xFFD7263D, 0xFFFFFFFF, 0x00000000, "polka", "shabnam", "pill");
+        t("forest_night", "جنگل شب", "Night forest", "nature", 0xFF0B1F17, 0xFF143528, 0xFF1C3A2D, 0xFF153024, 0xFFDDF5E6, 0xFF7EE2A8, 0xFF00301A, 0x00000000, "leaves", "", "soft");
+        t("ice", "یخی", "Ice", "season", 0xFFE3F4FF, 0xFFC7E6FF, 0x88FFFFFF, 0x66FFFFFF, 0xFF0F3A5C, 0xFF3BA3FF, 0xFFFFFFFF, 0x00000000, "snowflakes", "", "glass");
+        t("lava", "گدازه", "Lava", "gaming", 0xFF1A0500, 0xFF4A0E00, 0xFF2A0B05, 0xFF220803, 0xFFFFE2CC, 0xFFFF5A1F, 0xFFFFFFFF, 0x00000000, "", "", "neon");
+        t("ink", "جوهر و کاغذ", "Ink & paper", "minimal", 0xFFF4EFE6, 0x00000000, 0xFFFBF8F2, 0xFFE8E0D2, 0xFF1C1A17, 0xFF1C1A17, 0xFFFBF8F2, 0x00000000, "letters", "nazanin", "underline");
+        t("bubblegum", "آدامس بادکنکی", "Bubblegum", "cute", 0xFFFFD6EC, 0xFFD6E4FF, 0xFFFFFFFF, 0xFFFFE9F5, 0xFF6A1B4D, 0xFFFF5CAD, 0xFFFFFFFF, 0x00000000, "bubbles", "koodak", "circle");
+        t("carbon_red", "کربن قرمز", "Carbon red", "gaming", 0xFF141414, 0x00000000, 0xFF242424, 0xFF1B1B1B, 0xFFF2F2F2, 0xFFE53935, 0xFFFFFFFF, 0x00000000, "carbon", "", "keycap");
+        t("sea_glass", "شیشه‌ی دریا", "Sea glass", "modern", 0xFF0E4D5C, 0xFF1F8A8A, 0x30FFFFFF, 0x20FFFFFF, 0xFFFFFFFF, 0xFF9BF6E5, 0xFF00332B, 0x00000000, "waves", "", "gloss");
         // ---- 3.23: more themes
         t("mech_retro", "کیبورد مکانیکی", "Mechanical retro", "classic", 0xFF2F3437, 0x00000000, 0xFFE8E4DA, 0xFFB9B2A3, 0xFF2B2B2B, 0xFFE8743B, 0, 0x00000000, "", "", "keycap");
         t("mech_dark", "مکانیکی تیره", "Mechanical dark", "gaming", 0xFF121417, 0x00000000, 0xFF2A2E35, 0xFF20242A, 0xFFE6E9EF, 0xFF7C5CFF, 0, 0x00000000, "", "", "keycap");

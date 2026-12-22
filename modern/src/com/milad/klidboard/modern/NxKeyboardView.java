@@ -612,6 +612,9 @@ public final class NxKeyboardView extends View {
         // never wider than the key: 12 Persian keys on a narrow phone
         size = Math.min(size * pct * fontScale, box.width() * (wordy ? 0.42f : 0.66f) * Math.min(fontScale, 1.2f));
         text.setTextSize(size);
+        // 3.24: long labels (kaomoji) shrink to fit before they are cut
+        float lw = text.measureText(label), room = box.width() - dp(6);
+        if (lw > room && room > 0) text.setTextSize(Math.max(dp(8.5f), size * room / lw));
         text.setColor(color);
         boolean showHint = k.hint != null && NxLook.hints(getContext()) && !preview || (k.hint != null && preview);
         float yy = cy - (text.descent() + text.ascent()) / 2f;
@@ -647,7 +650,7 @@ public final class NxKeyboardView extends View {
         NxLayout.Key key;
         float x0, y0, x, y;
         long t0;
-        boolean longDone, moved, cursorMode, delSlide, popup, langSwipe;
+        boolean longDone, moved, cursorMode, delSlide, popup, langSwipe, hideSwipe;
         float sx = -1; // 3.23: smoothed x («جلوگیری از تایپ حروف نزدیک»)
         int cursorSteps, delWords;
         Runnable longR, repeatR;
@@ -766,6 +769,7 @@ public final class NxKeyboardView extends View {
         p.t0 = SystemClock.uptimeMillis();
         ptrs.add(p);
         feedback(k);
+        if (overlay != null) overlay.burst(this, k, theme);
         if (overlay != null && NxLook.preview(getContext()) && k.code == 0 && k.text != null && k.text.length() <= 3)
             overlay.showPreview(this, k, theme, style);
         if (k.code == NxLayout.DEL) {
@@ -819,6 +823,12 @@ public final class NxKeyboardView extends View {
                     p.langSwipe = true;
                     if (p.longR != null) h.removeCallbacks(p.longR);
                 }
+                return;
+            }
+            // 3.24: a swipe down on the space bar hides the keyboard
+            if (!p.cursorMode && dy > dp(46) && dy > Math.abs(dx) * 1.5f && NxLook.sp(getContext()).getBoolean("nx_space_hide", true)) {
+                p.hideSwipe = true;
+                if (p.longR != null) h.removeCallbacks(p.longR);
                 return;
             }
             if (!NxLook.sp(getContext()).getBoolean("km_space_cursor", true)) return;
@@ -879,6 +889,10 @@ public final class NxKeyboardView extends View {
             listener.onSpecial(NxLayout.LANG);
             return;
         }
+        if (p.hideSwipe) {
+            listener.onSwipe(-1);
+            return;
+        }
         if (p.delSlide) {
             listener.onDeleteWords(p.delWords, true);
             return;
@@ -912,6 +926,11 @@ public final class NxKeyboardView extends View {
             }
             lastTapKey = k;
             lastTapTime = tnow;
+            // 3.24: a short flick down types the corner symbol too (Gboard 2025), unless a swipe-down shortcut is set
+            if (up && k.hint != null && dy > dp(26) && dy < k.kh * 1.1f && Math.abs(dy) > Math.abs(dx) * 1.4f && pr.getBoolean("nx_flick_down", true)) {
+                listener.onText(k.hint);
+                return;
+            }
             if (up && k.hint != null && dy < -dp(28) && Math.abs(dy) > Math.abs(dx) * 1.4f) {
                 listener.onText(k.hint);
                 return;
@@ -973,6 +992,85 @@ public final class NxKeyboardView extends View {
         @Override protected void onMeasure(int w, int hh) {
             setMeasuredDimension(MeasureSpec.getSize(w), MeasureSpec.getMode(hh) == MeasureSpec.EXACTLY ? MeasureSpec.getSize(hh) : 0);
         }
+
+        // ---- 3.24: typing effects («افکت تایپ»): a few particles fly out of the key, drawn here, ~0.5 s
+        private final java.util.ArrayList<float[]> parts = new java.util.ArrayList<float[]>(); // x, y, vx, vy, born, size, rot
+        private String fx = null;
+        private int fxColor;
+        private long fxChecked;
+        private final Runnable tick = new Runnable() {
+            @Override public void run() {
+                invalidate();
+                if (!parts.isEmpty()) postOnAnimation(this);
+            }
+        };
+
+        void burst(NxKeyboardView v, NxLayout.Key k, NxLook.Theme th) {
+            long now = SystemClock.uptimeMillis();
+            if (fx == null || now - fxChecked > 2000) {
+                fx = NxLook.sp(getContext()).getString("nx_fx", "none");
+                fxChecked = now;
+            }
+            if ("none".equals(fx) || k == null) return;
+            int[] a = new int[2], b = new int[2];
+            v.getLocationInWindow(a);
+            getLocationInWindow(b);
+            float cx = a[0] - b[0] + k.x + k.kw / 2f, cy = a[1] - b[1] + k.y + k.kh / 2f;
+            fxColor = th.accent | 0xFF000000;
+            java.util.Random r = new java.util.Random();
+            int n = "ripple".equals(fx) ? 1 : 5;
+            for (int i = 0; i < n; i++) {
+                double ang = -Math.PI / 2 + (r.nextDouble() - 0.5) * Math.PI * 1.3;
+                float sp = dp(70) + r.nextFloat() * dp(90);
+                parts.add(new float[]{cx, cy, (float) (Math.cos(ang) * sp), (float) (Math.sin(ang) * sp), now, dp(7) + r.nextFloat() * dp(6), r.nextFloat() * 360});
+            }
+            if (parts.size() > 60) parts.subList(0, parts.size() - 60).clear();
+            removeCallbacks(tick);
+            postOnAnimation(tick);
+        }
+
+        private void drawParts(Canvas c) {
+            if (parts.isEmpty()) return;
+            long now = SystemClock.uptimeMillis();
+            for (java.util.Iterator<float[]> it = parts.iterator(); it.hasNext(); ) {
+                float[] q = it.next();
+                float tt = (now - q[4]) / 520f;
+                if (tt >= 1f) {
+                    it.remove();
+                    continue;
+                }
+                int alpha = (int) (255 * (1f - tt));
+                if ("ripple".equals(fx)) {
+                    p.setStyle(Paint.Style.STROKE);
+                    p.setStrokeWidth(dp(2));
+                    p.setColor(NxLook.argb(alpha * 3 / 4, fxColor));
+                    c.drawCircle(q[0], q[1], dp(10) + tt * dp(34), p);
+                    p.setStyle(Paint.Style.FILL);
+                    continue;
+                }
+                float x = q[0] + q[2] * tt * 0.55f, y = q[1] + q[3] * tt * 0.55f + dp(40) * tt * tt;
+                String glyph = "hearts".equals(fx) ? "♥" : "stars".equals(fx) ? "★" : "snow".equals(fx) ? "❄" : "flowers".equals(fx) ? "✿" : null;
+                if (glyph != null) {
+                    t.setTextSize(q[5] * 1.9f);
+                    t.setColor(NxLook.argb(alpha, fxColor));
+                    c.save();
+                    c.rotate(q[6] * tt, x, y);
+                    c.drawText(glyph, x, y, t);
+                    c.restore();
+                } else { // sparkle / confetti
+                    int col = "confetti".equals(fx) ? CONF[(int) (q[6]) % CONF.length] : fxColor;
+                    p.setColor(NxLook.argb(alpha, col));
+                    if ("confetti".equals(fx)) {
+                        c.save();
+                        c.rotate(q[6] + tt * 300, x, y);
+                        c.drawRect(x - q[5] / 2, y - q[5] / 4, x + q[5] / 2, y + q[5] / 4, p);
+                        c.restore();
+                    } else c.drawCircle(x, y, q[5] / 2.6f * (1f - tt * 0.5f), p);
+                }
+            }
+        }
+
+        private static final int[] CONF = {0xFFFF5C8A, 0xFFFFC23D, 0xFF4CD964, 0xFF4C9BFF, 0xFFB46BFF, 0xFF2EE6D6};
 
         private void pos(NxKeyboardView v, NxLayout.Key k) {
             int[] a = new int[2], b = new int[2];
@@ -1058,6 +1156,7 @@ public final class NxKeyboardView extends View {
         }
 
         @Override protected void onDraw(Canvas c) {
+            drawParts(c);
             if (th == null) return;
             if (prevKey != null) {
                 float w = Math.max(prevKey.kw * 1.18f, dp(44)), hh = Math.min(prevKey.kh * 1.25f, dp(64));

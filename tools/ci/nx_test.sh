@@ -148,6 +148,25 @@ tb "nxpref:km_tools_style=s:grid" 1
 tb "nxpref:nx_panel_style=s:classic" 1; tb nx:tool:info 3; shot nx_info_classic; tb nx:tool:info 1
 tb "nxpref:nx_panel_style=s:new" 1
 tb nx:page:fa 1
+# 3.24: the new symbol pages, smart chips, scratch pad, bar icon styles, menu with the old tools
+for n in 7 8 9 10 11 12 13 14; do tb nx:page:sym$n 1; shot nx_pg_sym$n; done
+tb nx:page:fasym14 1; shot nx_pg_fasym14
+tb nx:page:fa 1
+tb nx:clear 1; tb "nx:type:۱۲×۵=" 2; st; shot nx_smart_math
+tb nx:clear 1; tb "nx:type:1250000" 2; st; shot nx_smart_num
+tb nx:clear 1; tb nx:page:en 1; tb "nx:type:hdvhk" 2; st; shot nx_smart_layout
+tb nx:clear 1; tb nx:page:fa 1; tb "nx:type:می" 1; tb nx:special:-4 1; tb "nx:type:روم" 1; tb nx:special:-4 1; st
+tb "nx:type:کتاب" 1; tb nx:special:-4 1; tb "nx:type:ها" 1; tb nx:special:-4 1; st; shot nx_smart_zwnj
+tb nx:clear 1
+tb nx:tool:scratch 2; tb "nx:type:یادداشت تست" 1; shot nx_scratch; st; tb nx:tool:scratch 1; st
+for bs in color bubble colorbubble; do tb "nxpref:nx_bar_style=s:$bs" 1; tb nx:reload 2; shot nx_bar_$bs; done
+tb "nxpref:nx_bar_style=s:line" 1; tb nx:reload 1
+tb nx:tool:menu 3; shot nx_menu_new; adb shell input swipe $(px 0.5 0.9) $(px 0.5 0.6) 300; sleep 1; shot nx_menu_new_2; tb nx:tool:menu 1
+tb nx:tool:fantezi 3; shot nx_tool_fantezi; tb nx:tool:fantezi 1
+tb nx:tool:date 3; shot nx_tool_date
+adb shell input keyevent KEYCODE_BACK; sleep 1; open_field; tb voiceclose 1
+for th in hc_dark hc_light pomegranate saffron lava sea_glass; do tb "nxlook:$th," 2; shot nx_th_$th; done
+tb "nxlook:midnight,soft" 1
 # number row off + hints off
 tb nxpref:nx_numrow=false 2; shot nx_numrow_off
 tb nxpref:nx_numrow=true 1

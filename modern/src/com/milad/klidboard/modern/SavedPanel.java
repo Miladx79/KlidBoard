@@ -204,6 +204,7 @@ public final class SavedPanel extends LinearLayout {
     }
 
     private void type(String s) {
+        s = NxSmart.vars(ims, s); // 3.24: {date} {time} {clip} {day}
         try {
             call("c", new Class<?>[]{String.class}, s);
         } catch (Throwable t) {

@@ -38,6 +38,20 @@ public final class NxBar extends FrameLayout {
             {"saved", "km_nx_saved", "متن‌های آماده"},
             {"onehand", "km_nx_onehand", "حالت یک‌دست"},
             {"search", "km_nx_search", "جستجو در گوگل"},
+            {"scratch", "km_s_edit_note", "یادداشت سریع"},
+            {"style", "km_s_text_fields", "سبک نوشتن"},
+            {"fantezi", "km_s_auto_awesome", "زیباساز متن"},
+            {"erab", "km_s_superscript", "اعراب‌گذار"},
+            {"finglish", "km_s_g_translate", "فینگلیش"},
+            {"sep", "km_s_arrow_range", "جداکننده"},
+            {"date", "km_s_calendar_month", "تاریخ امروز"},
+            {"qr", "km_s_qr_code_2", "کد QR از متن"},
+            {"auth", "km_s_shield_person", "احراز هویت"},
+            {"incognito", "km_s_visibility_off", "حالت ناشناس"},
+            {"selall", "km_nx_selall", "انتخاب همه"},
+            {"copy", "km_nx_copy", "کپی"},
+            {"paste", "km_nx_clip", "چسباندن"},
+            {"undo", "km_nx_undo", "واگرد"},
             {"menu", "km_nx_grid", "ابزارها"},
             {"hide", "km_nx_hide", "بستن کیبورد"},
     };
@@ -101,9 +115,16 @@ public final class NxBar extends FrameLayout {
         java.util.List<String[]> list = new java.util.ArrayList<String[]>();
         for (String id : chosen(getContext())) for (String[] t : TOOLS) if (t[0].equals(id)) list.add(t);
         if (list.isEmpty()) for (String[] t : TOOLS) if (DEFAULT_TOOLS.contains(t[0])) list.add(t);
+        // 3.24: «سبک آیکون‌های نوار»: line (theme colour), colourful, in bubbles, colourful bubbles
+        String bs = NxLook.sp(getContext()).getString("nx_bar_style", "line");
+        int[] vivid = {0xFF4C8DFF, 0xFF14B8A6, 0xFF8E5CFF, 0xFFF59E0B, 0xFFEF4F7A, 0xFF22C55E, 0xFF0EA5E9, 0xFFFF7A45, 0xFFA855F7, 0xFFE5484D};
+        int idx = 0;
         for (final String[] t : list) {
             ImageView iv = new ImageView(getContext());
-            iv.setImageDrawable(Ui.tinted(getContext(), t[1], iconColor()));
+            int vc = vivid[idx++ % vivid.length];
+            if (theme != null && !theme.dark) vc = Contrast.mix(vc, 0xFF000000, 0.12f);
+            int ic = bs.equals("color") || bs.equals("colorbubble") ? vc : iconColor();
+            iv.setImageDrawable(Ui.tinted(getContext(), t[1], ic));
             iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
             int pad = Math.max(dp(3), Math.round(dp(9) - dp(24) * (sizePct("nx_bar_icon") - 1f) / 2f));
             iv.setPadding(pad, pad, pad, pad);
@@ -112,7 +133,14 @@ public final class NxBar extends FrameLayout {
             GradientDrawable press = new GradientDrawable();
             press.setShape(GradientDrawable.OVAL);
             press.setColor(NxLook.argb(0x22, theme.text));
-            iv.setBackground(Ui.ripple(null, NxLook.argb(0x33, theme.text)));
+            if (bs.equals("bubble") || bs.equals("colorbubble")) {
+                GradientDrawable bub = new GradientDrawable();
+                bub.setCornerRadius(dp(20));
+                bub.setColor(bs.equals("colorbubble") ? NxLook.argb(0x2E, vc) : NxLook.argb(theme.dark ? 0x22 : 0x14, theme.text));
+                android.graphics.drawable.InsetDrawable ins = new android.graphics.drawable.InsetDrawable(bub, dp(2), dp(4), dp(2), dp(4));
+                iv.setBackground(Ui.ripple(ins, NxLook.argb(0x33, theme.text)));
+                iv.setPadding(pad + dp(2), pad + dp(2), pad + dp(2), pad + dp(2));
+            } else iv.setBackground(Ui.ripple(null, NxLook.argb(0x33, theme.text)));
             iv.setOnClickListener(new OnClickListener() {
                 @Override public void onClick(View v) {
                     v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
