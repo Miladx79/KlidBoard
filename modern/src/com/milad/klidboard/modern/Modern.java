@@ -466,6 +466,7 @@ public final class Modern {
         try { if (!"es".equals(keep)) EmojiSearch.close(); } catch (Throwable ignored) {}
         try { if (!"menu".equals(keep)) NxMenu.closeIfOpen(sKbFrame == null ? null : sKbFrame.get()); } catch (Throwable ignored) {}
         try { if (!"edit".equals(keep)) NxEdit.closeIfOpen(sKbFrame == null ? null : sKbFrame.get()); } catch (Throwable ignored) {}
+        try { if (!"scratch".equals(keep)) NxScratch.close(); } catch (Throwable ignored) {}
         try {
             android.widget.FrameLayout f = sKbFrame == null ? null : sKbFrame.get();
             if (f != null) {

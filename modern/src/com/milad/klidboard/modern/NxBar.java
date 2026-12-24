@@ -163,9 +163,11 @@ public final class NxBar extends FrameLayout {
         if (!show || theme == null) return;
         // order on screen: 2nd · 1st · 3rd (the likeliest in the middle, where the thumb rests)
         String[] slots = new String[3];
-        if (words.size() > 0) slots[1] = words.get(0);
-        if (words.size() > 1) slots[0] = words.get(1);
-        if (words.size() > 2) slots[2] = words.get(2);
+        if (words != null) {
+            if (words.size() > 0) slots[1] = words.get(0);
+            if (words.size() > 1) slots[0] = words.get(1);
+            if (words.size() > 2) slots[2] = words.get(2);
+        }
         ImageView back = new ImageView(getContext());
         back.setImageDrawable(Ui.tinted(getContext(), "km_nx_grid", NxLook.argb(0xB0, theme.text)));
         back.setPadding(dp(10), dp(10), dp(10), dp(10));

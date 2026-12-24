@@ -167,7 +167,7 @@ public final class Tools {
                 String.format(us, "%04d/%02d/%02d", j[0], j[1], j[2]),
                 wd + " " + faDigits(String.valueOf(gd)) + " " + G_MONTHS_FA[gm - 1] + " " + faDigits(String.valueOf(gy)),
                 String.format(us, "%04d/%02d/%02d", gy, gm, gd),
-                new java.text.SimpleDateFormat("EEEE, MMMM d, yyyy", us).format(c.getTime()),
+                new java.text.SimpleDateFormat("EEE, MMM d, yyyy", us).format(c.getTime()),
                 faDigits(String.valueOf(h[2])) + " " + H_MONTHS[Math.max(0, Math.min(11, h[1] - 1))] + " " + faDigits(String.valueOf(h[0])),
                 faDigits(String.format(us, "%04d/%02d/%02d", h[0], h[1], h[2])),
                 faDigits(String.format(us, "%02d:%02d", c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE))),

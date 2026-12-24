@@ -19,6 +19,9 @@
   - Split `currentWord()` at Persian/Latin script boundaries so bilingual words without a space still get proper suggestions for the trailing script.
   - Fixed 5 duplicate theme IDs in `NxLook` (`saffron_girih`, `night_forest`, `lava_neon`, `ink_paper`, `bubblegum_pop`) and disambiguated `pomegranate` so every theme card applies its own colours.
   - Reset the Select button background in `NxEdit` after copy/cut/paste.
+  - Closed the Scratch Pad (`NxScratch`) automatically when opening other panels (especially Translate / Emoji Search) so it cannot hijack their input connection, and closed other panels when opening the Scratch Pad.
+  - Guarded `NxBar.setSuggestions()` against a null word list when an emoji suggestion is shown alone.
+  - Shortened the auto-detect chip label in `TranslateBar` (`خودکار ▾`) and the long English date format (`EEE, MMM d, yyyy`) so neither truncates.
   - Extended offline half-space helper (`NxSmart`) with `هایمان`/`هایتان`/`هایشان` and conservative `تر` (3+ letter base words).
   - Added automated left-to-right Persian key order verification and new layout screenshots to `tools/ci/nx_test.sh`.
 

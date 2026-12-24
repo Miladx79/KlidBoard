@@ -1110,6 +1110,7 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
                     ToolsPanel.openPage(id);
                     break;
                 case "scratch":
+                    if (!NxScratch.active()) Modern.closePanels("scratch");
                     NxScratch.toggle(this, col);
                     break;
                 case "selall":

@@ -522,7 +522,7 @@ public final class TranslateBar extends LinearLayout {
     }
 
     private void showLangs() {
-        fromChip.setText(name(from) + " ▾");
+        fromChip.setText(("auto".equals(from) ? Lang.t("خودکار") : name(from)) + " ▾");
         toChip.setText(name(to) + " ▾");
         sp.edit().putString("km_tr_from", from).putString("km_tr_to", to).apply();
     }
