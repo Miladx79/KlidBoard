@@ -105,14 +105,15 @@ public final class ToolsPanel extends LinearLayout {
         header.setGravity(Gravity.CENTER_VERTICAL);
         right = iconButton();
         left = iconButton();
-        title = Ui.text(ims, "", 16, pal.onSurface, true);
+        title = Ui.text(ims, "", Ui.PANEL_HEADER_TITLE_SP, pal.onSurface, true);
         title.setGravity(Gravity.CENTER);
         title.setSingleLine(true);
         title.setEllipsize(TextUtils.TruncateAt.END);
-        header.addView(right, new LayoutParams(dp(44), dp(44)));
+        int bsz = dp(Ui.PANEL_HEADER_BTN_DP);
+        header.addView(right, new LayoutParams(bsz, bsz));
         header.addView(title, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        header.addView(left, new LayoutParams(dp(44), dp(44)));
-        addView(header, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(46)));
+        header.addView(left, new LayoutParams(bsz, bsz));
+        addView(header, Ui.stylePanelHeader(header, pal, Ui.nxNewPanel(ims)));
 
         body = new LinearLayout(ims);
         body.setOrientation(VERTICAL);
@@ -121,10 +122,7 @@ public final class ToolsPanel extends LinearLayout {
     }
 
     private ImageView iconButton() {
-        ImageView iv = new ImageView(getContext());
-        iv.setScaleType(ImageView.ScaleType.CENTER);
-        iv.setBackground(pal.clear(getContext(), 22));
-        return iv;
+        return Ui.panelIconButton(getContext(), pal, null, pal.onSurface);
     }
 
     private void header(String t, String rightIcon, OnClickListener r, String leftIcon, OnClickListener l) {

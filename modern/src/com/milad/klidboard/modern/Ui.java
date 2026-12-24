@@ -99,6 +99,42 @@ public final class Ui {
         return b instanceof NxIme;
     }
 
+    /** True when inside Klid Board's own keyboard using the unified theme-coloured panel style. */
+    public static boolean nxNewPanel(Context c) {
+        return inNx(c) && !"classic".equals(android.preference.PreferenceManager.getDefaultSharedPreferences(c).getString("nx_panel_style", "new"));
+    }
+
+    public static final int PANEL_HEADER_DP = 38;
+    public static final int PANEL_HEADER_BTN_DP = 34;
+    public static final float PANEL_HEADER_TITLE_SP = 14.5f;
+
+    /** Styles a keyboard panel's top header bar with the compact rounded pill look (38dp tall). */
+    public static LinearLayout.LayoutParams stylePanelHeader(LinearLayout header, Palette pal, boolean bubble) {
+        Context c = header.getContext();
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(c, PANEL_HEADER_DP));
+        if (bubble) {
+            header.setBackground(round(pal.surfaceVariant, dp(c, PANEL_HEADER_DP / 2f)));
+            header.setPadding(dp(c, 3), 0, dp(c, 3), 0);
+            lp.setMargins(0, dp(c, 1), 0, dp(c, 5));
+        } else {
+            header.setBackground(null);
+            header.setPadding(0, 0, 0, 0);
+            lp.setMargins(0, 0, 0, dp(c, 2));
+        }
+        return lp;
+    }
+
+    /** Compact icon button sized to sit inside a PANEL_HEADER_DP header bar. */
+    public static ImageView panelIconButton(Context c, Palette pal, String icon, int fg) {
+        ImageView iv = new ImageView(c);
+        if (icon != null) iv.setImageDrawable(tinted(c, icon, fg));
+        iv.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        int pad = dp(c, 7);
+        iv.setPadding(pad, pad, pad, pad);
+        iv.setBackground(pal.clear(c, PANEL_HEADER_BTN_DP / 2));
+        return iv;
+    }
+
     private static String glyph(Context c, String icon) {
         if (icon.startsWith("km_ic_") && res(c, "km_s_" + icon.substring(6), "drawable") != 0) return "km_s_" + icon.substring(6);
         return icon;

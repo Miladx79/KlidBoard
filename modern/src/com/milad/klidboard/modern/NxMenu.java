@@ -74,11 +74,46 @@ public final class NxMenu extends LinearLayout {
         Palette pal = Palette.ofNx(t);
         setBackgroundColor(pal.surface | 0xFF000000);
         setClickable(true);
+        setPadding(dp(8), dp(4), dp(8), dp(4));
+
+        LinearLayout header = new LinearLayout(ims);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        ImageView close = Ui.panelIconButton(ims, pal, "km_ic_close", pal.onSurface);
+        close.setTag("nx_menu:close");
+        close.setContentDescription(Lang.t("برگشت به کیبورد"));
+        close.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                ViewGroup p = (ViewGroup) getParent();
+                if (p != null) p.removeView(NxMenu.this);
+            }
+        });
+        TextView title = Ui.text(ims, Lang.t("امکانات بیشتر"), Ui.PANEL_HEADER_TITLE_SP, pal.onSurface, true);
+        title.setGravity(Gravity.CENTER);
+        title.setSingleLine(true);
+        title.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        ImageView gear = Ui.panelIconButton(ims, pal, "km_ic_settings", pal.onSurface);
+        gear.setTag("nx_menu:settings");
+        gear.setContentDescription(Lang.t("تنظیمات"));
+        gear.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                ViewGroup p = (ViewGroup) getParent();
+                if (p != null) p.removeView(NxMenu.this);
+                ims.menuAction("settings");
+            }
+        });
+        int bsz = dp(Ui.PANEL_HEADER_BTN_DP);
+        header.addView(close, new LayoutParams(bsz, bsz));
+        header.addView(title, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        header.addView(gear, new LayoutParams(bsz, bsz));
+        addView(header, Ui.stylePanelHeader(header, pal, Ui.nxNewPanel(ims)));
+
         ScrollView sv = new ScrollView(ims);
         sv.setVerticalScrollBarEnabled(false);
         LinearLayout grid = new LinearLayout(ims);
         grid.setOrientation(VERTICAL);
-        grid.setPadding(dp(8), dp(8), dp(8), dp(8));
+        grid.setPadding(0, dp(2), 0, dp(6));
         sv.addView(grid);
         addView(sv, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         // 3.23: «ظاهر منوی امکانات» – the old menu looks, side by side with the new one
@@ -157,19 +192,6 @@ public final class NxMenu extends LinearLayout {
             row.addView(cell, cl);
         }
         if (ITEMS.length % cols != 0) for (int k = ITEMS.length % cols; k < cols; k++) row.addView(new View(ims), new LayoutParams(0, 1, 1f));
-        // back to the keys
-        TextView back = Ui.text(ims, Lang.t("برگشت به کیبورد"), 14f, pal.primaryText, true);
-        back.setGravity(Gravity.CENTER);
-        back.setTag("nx_menu:back");
-        back.setPadding(0, dp(10), 0, dp(10));
-        back.setBackground(Ui.ripple(null, pal.ripple));
-        back.setOnClickListener(new OnClickListener() {
-            @Override public void onClick(View v) {
-                ViewGroup p = (ViewGroup) getParent();
-                if (p != null) p.removeView(NxMenu.this);
-            }
-        });
-        addView(back, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
     int dp(float v) {

@@ -106,6 +106,21 @@ public final class NxLayout {
         }
     }
 
+    static void setHint(List<Key> row, String label, String hint) {
+        for (Key k : row) {
+            if (!label.equals(k.label)) continue;
+            k.hint = hint;
+            if (k.more == null) k.more = new String[]{hint};
+            else if (k.more.length == 0 || !hint.equals(k.more[0])) {
+                String[] n = new String[k.more.length + 1];
+                n[0] = hint;
+                System.arraycopy(k.more, 0, n, 1, k.more.length);
+                k.more = n;
+            }
+            return;
+        }
+    }
+
     /** The emoji face on the comma key: picking it opens the emoji panel instead of typing it. */
     public static final String EMOJI_MARK = "😊";
 
@@ -161,7 +176,7 @@ public final class NxLayout {
             {"gboard", "گوگل (جی‌بورد، ۱۱/۱۱/۱۰)", "Gboard (11/11/10)"},
             {"isiri", "استاندارد ملی (ISIRI 9147 / کامپیوتر)", "Standard PC (ISIRI 9147)"},
             {"google", "گوگل (کلاسیک کلید بورد)", "Google (classic)"},
-            {"samsung", "سامسونگ (۱۰/۱۰/۷)", "Samsung (10/10/7)"},
+            {"samsung", "سامسونگ / قدیمی کلیدبورد (۱۰/۱۰/۷)", "Samsung / Old KlidBoard (10/10/7)"},
             {"sony", "سونی (۱۱/۱۱/۱۰)", "Sony (11/11/10)"},
             {"huawei", "هواوی (۱۰/۱۰/۹)", "Huawei (10/10/9)"},
             {"htc", "اچ‌تی‌سی (۱۰/۱۰/۸)", "HTC (10/10/8)"},
@@ -204,9 +219,9 @@ public final class NxLayout {
                                 "ر:ڕࢪڔږ", "ذ:ڊڋڌڍڎڐ", "پ:ݐݒڀ", "و:ࢱۆؤۅۊۋۏ", "چ:ڇڅڿݘ"}};
             case "samsung":
                 return new String[][]{{"ص ث ق ف ع ه خ ح ج چ", "ش س ی ب ل ا ت ن م پ", "+ ط ز ر د و ک گ -"},
-                        {"ص:ضڝڞۻ", "ث:ݑٿٽ", "ق:ڧڨ", "ف:ڢڣڤڥڦ", "ع:غ؏ݟݞݝۼڠ", "ه:ۀةھہ", "خ:ڂݗ", "ح:ځ", "ج:ڃڄ", "چ:ڇڅڿݘ", "ش:ݜۺ", "س:ښڛݭ",
-                                "ی:ئيےێۍى", "ب:ݔٮٻݕٹ", "ل:ڵݪڷڸڶ", "ا:آإأءٵ", "ن:ݧݩڹںڽ", "م:ݥݦ", "پ:ݐݒڀ", "ط:ظڟ", "ز:ژڗڙݫ", "ر:ڕڔږࢪ",
-                                "د:ذڊڋڌڍڎڐ", "و:ؤۆۅۊۋۏࢱ", "ک:كئݢݣݤڬڭڪ", "گ:ءڱڲڳڴ"}};
+                        {"ص:ضڝڞۻ", "ث:ݑٿٽ", "ق:ڧڨ", "ف:ڢڣڤڥڦ", "ع:غ؏ݟݞݝۼڠ", "ه:ةۀھہ", "خ:ڂݗ", "ح:ځ", "ج:ڃڄ", "چ:ڇڅڿݘ", "ش:ݜۺ", "س:ښڛݭ",
+                                "ی:ےئێيۍى", "ب:ݔٮٻݕٹ", "ل:ڵݪڷڸڶ", "ا:آإأءٵ", "ت:ـٺټݓ", "ن:ݧݩڹںڽ", "م:ݥݦ", "پ:ݐݒڀ", "ط:ظڟ", "ز:ژڗڙݫ", "ر:ڕڔږࢪ",
+                                "د:ذڊڋڌڍڎڐ", "و:ؤۆۅۊۋۏࢱ", "ک:ئكݢݣݤڬڭڪ", "گ:ءڱڲڳڴ"}};
             case "sony":
                 return new String[][]{{"ض ص ق ف غ ع ه خ ح ج چ", "ش س ی ب ل ا ت ن م ک گ", "ژ ظ ط ز ر ذ د ث پ و -"},
                         {"ض:ڝ", "ص:ڞۻ", "ق:ڧڨ", "ف:ڢڣڤڥڦ", "غ:ݟݞݝۼڠ؏", "ه:ۀةھہ", "خ:ڂݗ", "ح:ځ", "ج:ڃڄ", "چ:ڇڅڿݘ", "ش:ݜۺ", "س:ښڛݭ",
@@ -343,6 +358,22 @@ public final class NxLayout {
                     if (a.size() >= 12) dh += " _ _";
                     else if (a.size() >= 11) dh += " _";
                     hints(a, dh);
+                }
+                if ("samsung".equals(lay) && hints) {
+                    if (numRow) {
+                        setHint(a, "ص", "ض");
+                        setHint(a, "ع", "غ");
+                        setHint(a, "ه", "ة");
+                    }
+                    setHint(b, "ی", "ے");
+                    setHint(b, "ا", "آ");
+                    setHint(b, "ت", "ـ");
+                    setHint(d, "ط", "ظ");
+                    setHint(d, "ز", "ژ");
+                    setHint(d, "د", "ذ");
+                    setHint(d, "و", "ؤ");
+                    setHint(d, "ک", "ئ");
+                    setHint(d, "گ", "ء");
                 }
                 p.rows.add(a);
                 p.rows.add(b);

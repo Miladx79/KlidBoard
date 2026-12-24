@@ -92,7 +92,7 @@ public final class ClipPanel extends LinearLayout {
 
         head = new LinearLayout(ims);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        addView(head, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(42)));
+        addView(head, Ui.stylePanelHeader(head, pal, Ui.nxNewPanel(ims)));
         buildHead();
 
         // 3.15: the four filters share the whole row (no empty space beside them)
@@ -114,7 +114,7 @@ public final class ClipPanel extends LinearLayout {
     }
 
     private void addHead(View v, LayoutParams lp) {
-        if (Lang.en()) head.addView(v, lp);
+        if (Lang.en() || Ui.nxNewPanel(getContext())) head.addView(v, lp);
         else head.addView(v, 0, lp);
     }
 
@@ -122,6 +122,8 @@ public final class ClipPanel extends LinearLayout {
     private void buildHead() {
         head.removeAllViews();
         Context c = getContext();
+        boolean bubble = Ui.nxNewPanel(c);
+        int bsz = dp(bubble ? Ui.PANEL_HEADER_BTN_DP : 36);
         if (!selecting) {
             ImageView x = icon("km_ic_close", "clip:close");
             x.setOnClickListener(new OnClickListener() {
@@ -130,8 +132,10 @@ public final class ClipPanel extends LinearLayout {
                     closeIfOpen();
                 }
             });
-            TextView title = Ui.text(c, Lang.t("کلیپ‌بورد"), 16, pal.onSurface, true);
+            TextView title = Ui.text(c, Lang.t("کلیپ‌بورد"), bubble ? Ui.PANEL_HEADER_TITLE_SP : 16, pal.onSurface, true);
             title.setGravity(Gravity.CENTER);
+            title.setSingleLine(true);
+            title.setEllipsize(TextUtils.TruncateAt.END);
             final boolean list = listLayout(c);
             ImageView lay = icon(list ? "km_s_grid_view" : "km_s_view_agenda", "clip:layout");
             lay.setContentDescription(Lang.t(list ? "کارتی (دو ستون)" : "سطری (یکی زیر دیگری)"));
@@ -143,11 +147,11 @@ public final class ClipPanel extends LinearLayout {
                     fill();
                 }
             });
-            TextView pick = Ui.text(c, Lang.t("انتخاب و حذف"), 13, pal.primaryText, true);
+            TextView pick = Ui.text(c, Lang.t("انتخاب و حذف"), bubble ? 12.5f : 13, pal.primaryText, true);
             pick.setTag("clip:clear");
             pick.setGravity(Gravity.CENTER);
-            pick.setPadding(dp(12), 0, dp(12), 0);
-            pick.setBackground(pal.clear(c, 16));
+            pick.setPadding(dp(bubble ? 10 : 12), 0, dp(bubble ? 10 : 12), 0);
+            pick.setBackground(pal.clear(c, 15));
             pick.setOnClickListener(new OnClickListener() {
                 @Override public void onClick(View v) {
                     tap(v);
@@ -157,11 +161,10 @@ public final class ClipPanel extends LinearLayout {
                     fill();
                 }
             });
-            pick.setBackground(pal.clear(c, 15));
-            x.setBackground(Ui.ripple(Ui.round(pal.surfaceVariant, dp(18)), pal.ripple));
-            addHead(x, new LayoutParams(dp(36), dp(36)));
+            if (!bubble) x.setBackground(Ui.ripple(Ui.round(pal.surfaceVariant, dp(18)), pal.ripple));
+            addHead(x, new LayoutParams(bsz, bsz));
             addHead(title, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            addHead(pill(lay, pick), new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(36)));
+            addHead(pill(lay, pick, bubble), new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, bsz));
             return;
         }
         ImageView x = icon("km_ic_close", "clip:selcancel");
@@ -174,7 +177,7 @@ public final class ClipPanel extends LinearLayout {
                 fill();
             }
         });
-        TextView title = Ui.text(c, sel.isEmpty() ? Lang.t("موردها رو انتخاب کن") : Lang.f("%s مورد انتخاب شد", Lang.digits(String.valueOf(sel.size()))), 14.5f, pal.onSurface, true);
+        TextView title = Ui.text(c, sel.isEmpty() ? Lang.t("موردها رو انتخاب کن") : Lang.f("%s مورد انتخاب شد", Lang.digits(String.valueOf(sel.size()))), bubble ? 13.5f : 14.5f, pal.onSurface, true);
         title.setGravity(Gravity.CENTER);
         title.setSingleLine(true);
         title.setEllipsize(TextUtils.TruncateAt.END);
@@ -195,11 +198,12 @@ public final class ClipPanel extends LinearLayout {
             }
         });
         int danger = Contrast.ensureText(0xFFE5484D, pal.surface);
-        TextView del = Ui.text(c, Lang.t("حذف"), 13.5f, sel.isEmpty() ? pal.onSurfaceVariant : 0xFFFFFFFF, true);
+        TextView del = Ui.text(c, Lang.t("حذف"), bubble ? 12.5f : 13.5f, sel.isEmpty() ? pal.onSurfaceVariant : 0xFFFFFFFF, true);
         del.setTag("clip:seldel");
         del.setGravity(Gravity.CENTER);
-        del.setPadding(dp(16), 0, dp(16), 0);
-        del.setBackground(Ui.ripple(Ui.round(sel.isEmpty() ? pal.surfaceVariant : Contrast.ensureContainer(0xFFE5484D, 0xFFFFFFFF, Contrast.TEXT), dp(16)), pal.ripple));
+        del.setPadding(dp(bubble ? 12 : 16), 0, dp(bubble ? 12 : 16), 0);
+        int delBg = sel.isEmpty() ? (bubble ? pal.surface : pal.surfaceVariant) : Contrast.ensureContainer(0xFFE5484D, 0xFFFFFFFF, Contrast.TEXT);
+        del.setBackground(Ui.ripple(Ui.round(delBg, dp(15)), pal.ripple));
         del.setCompoundDrawablesRelativeWithIntrinsicBounds(Ui.tinted(c, "km_s_delete", sel.isEmpty() ? pal.onSurfaceVariant : 0xFFFFFFFF), null, null, null);
         del.setCompoundDrawablePadding(dp(4));
         del.setOnClickListener(new OnClickListener() {
@@ -221,21 +225,21 @@ public final class ClipPanel extends LinearLayout {
                 android.widget.Toast.makeText(getContext(), Lang.f("%s مورد حذف شد", Lang.digits(String.valueOf(n))), android.widget.Toast.LENGTH_SHORT).show();
             }
         });
-        x.setBackground(Ui.ripple(Ui.round(pal.surfaceVariant, dp(18)), pal.ripple));
-        addHead(x, new LayoutParams(dp(36), dp(36)));
+        if (!bubble) x.setBackground(Ui.ripple(Ui.round(pal.surfaceVariant, dp(18)), pal.ripple));
+        addHead(x, new LayoutParams(bsz, bsz));
         addHead(title, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        addHead(pill(all, del), new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(36)));
+        addHead(pill(all, del, bubble), new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, bsz));
     }
 
-    /** 3.22.1: the header buttons sit together in one bubble (same height as before, nothing bigger). */
-    private LinearLayout pill(View icon, View action) {
+    /** 3.22.1 / 3.24.2: the header action buttons sit together (no nested bubble inside the full-width pill header). */
+    private LinearLayout pill(View icon, View action, boolean flat) {
         LinearLayout p = new LinearLayout(getContext());
         p.setGravity(Gravity.CENTER_VERTICAL);
-        p.setPadding(dp(3), dp(2), dp(3), dp(2));
-        p.setBackground(Ui.round(pal.surfaceVariant, dp(18)));
+        p.setPadding(flat ? 0 : dp(3), dp(2), flat ? 0 : dp(3), dp(2));
+        if (!flat) p.setBackground(Ui.round(pal.surfaceVariant, dp(18)));
         p.setTag("clip:pill");
-        LayoutParams il = new LayoutParams(dp(32), dp(32));
-        LayoutParams al = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(30));
+        LayoutParams il = new LayoutParams(dp(flat ? 30 : 32), dp(flat ? 30 : 32));
+        LayoutParams al = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(flat ? 28 : 30));
         if (Lang.en()) {
             p.addView(icon, il);
             p.addView(action, al);
@@ -248,8 +252,10 @@ public final class ClipPanel extends LinearLayout {
 
     private ImageView icon(String name, String tag) {
         ImageView iv = new ImageView(getContext());
-        iv.setScaleType(ImageView.ScaleType.CENTER);
-        iv.setBackground(pal.clear(getContext(), 21));
+        iv.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        int pad = dp(6);
+        iv.setPadding(pad, pad, pad, pad);
+        iv.setBackground(pal.clear(getContext(), 17));
         iv.setImageDrawable(Ui.tinted(getContext(), name, pal.onSurface));
         iv.setTag(tag);
         return iv;

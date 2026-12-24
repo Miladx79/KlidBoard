@@ -129,6 +129,8 @@ public final class VoicePanel extends LinearLayout {
         setPadding(dp(8), dp(4), dp(8), dp(6));
 
         // header: close · title · settings toggles
+        boolean bubble = Ui.nxNewPanel(ims);
+        int bsz = dp(bubble ? Ui.PANEL_HEADER_BTN_DP : 42);
         LinearLayout head = new LinearLayout(ims);
         head.setGravity(Gravity.CENTER_VERTICAL);
         ImageView x = icon("km_ic_close", "voice:close");
@@ -138,23 +140,25 @@ public final class VoicePanel extends LinearLayout {
                 close();
             }
         });
-        TextView title = Ui.text(ims, Lang.t(kelk ? "تایپ صوتی آفلاین" : "تایپ صوتی"), 16, pal.onSurface, true);
+        TextView title = Ui.text(ims, Lang.t(kelk ? "تایپ صوتی آفلاین" : "تایپ صوتی"), bubble ? Ui.PANEL_HEADER_TITLE_SP : 16, pal.onSurface, true);
         title.setGravity(Gravity.CENTER);
+        title.setSingleLine(true);
+        title.setEllipsize(TextUtils.TruncateAt.END);
         final TextView cont = kelk ? engineChip() : toggle("پیوسته", "km_voice_continuous", false, "voice:cont");
         final TextView off = kelk ? settingsChip() : toggle("آفلاین", "km_voice_offline", false, "voice:offline");
         if (Lang.en()) {
             head.addView(cont);
             head.addView(off);
             head.addView(title, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            head.addView(x, new LayoutParams(dp(42), dp(42)));
+            head.addView(x, new LayoutParams(bsz, bsz));
         } else {
-            head.addView(x, new LayoutParams(dp(42), dp(42)));
+            head.addView(x, new LayoutParams(bsz, bsz));
             head.addView(title, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             head.addView(off);
             head.addView(cont);
         }
         if (!kelk && !offlinePossible()) off.setVisibility(GONE);
-        addView(head, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(44)));
+        addView(head, Ui.stylePanelHeader(head, pal, bubble));
 
         // languages
         HorizontalScrollView hs = new HorizontalScrollView(ims);
@@ -284,8 +288,10 @@ public final class VoicePanel extends LinearLayout {
 
     private ImageView icon(String name, String tag) {
         ImageView iv = new ImageView(getContext());
-        iv.setScaleType(ImageView.ScaleType.CENTER);
-        iv.setBackground(pal.clear(getContext(), 21));
+        iv.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        int pad = dp(6);
+        iv.setPadding(pad, pad, pad, pad);
+        iv.setBackground(pal.clear(getContext(), 17));
         iv.setImageDrawable(Ui.tinted(getContext(), name, pal.onSurface));
         iv.setTag(tag);
         return iv;
@@ -323,14 +329,16 @@ public final class VoicePanel extends LinearLayout {
     }
 
     private TextView toggle(final String label, final String pref, final boolean def, String tag) {
-        final TextView t = Ui.text(getContext(), Lang.t(label), 12.5f, pal.onSurface, true);
+        final boolean bubble = Ui.nxNewPanel(getContext());
+        final TextView t = Ui.text(getContext(), Lang.t(label), bubble ? 12f : 12.5f, pal.onSurface, true);
         t.setTag(tag);
         t.setGravity(Gravity.CENTER);
-        t.setPadding(dp(11), 0, dp(11), 0);
+        t.setPadding(dp(bubble ? 9 : 11), 0, dp(bubble ? 9 : 11), 0);
         final Runnable paint = new Runnable() {
             @Override public void run() {
                 boolean on = sp.getBoolean(pref, def);
-                t.setBackground(Ui.ripple(Ui.round(on ? pal.primaryContainer : pal.surfaceVariant, dp(15)), pal.ripple));
+                t.setBackground(on ? Ui.ripple(Ui.round(pal.primaryContainer, dp(14)), pal.ripple)
+                        : (bubble ? pal.clear(getContext(), 14) : Ui.ripple(Ui.round(pal.surfaceVariant, dp(15)), pal.ripple)));
                 t.setTextColor(on ? pal.onPrimaryContainer : pal.onSurfaceVariant);
                 t.setCompoundDrawablesRelativeWithIntrinsicBounds(on ? Ui.tinted(getContext(), "km_s_check", pal.onPrimaryContainer) : null, null, null, null);
             }
@@ -348,8 +356,8 @@ public final class VoicePanel extends LinearLayout {
                 }
             }
         });
-        LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(30));
-        lp.setMargins(dp(3), 0, dp(3), 0);
+        LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(bubble ? 28 : 30));
+        lp.setMargins(dp(2), 0, dp(2), 0);
         t.setLayoutParams(lp);
         return t;
     }
@@ -371,11 +379,12 @@ public final class VoicePanel extends LinearLayout {
     }
 
     private TextView engineChip() {
-        TextView t = Ui.text(getContext(), Lang.t("گوگل"), 12.5f, pal.onSurfaceVariant, true);
+        boolean bubble = Ui.nxNewPanel(getContext());
+        TextView t = Ui.text(getContext(), Lang.t("گوگل"), bubble ? 12f : 12.5f, pal.onSurfaceVariant, true);
         t.setTag("voice:engine");
         t.setGravity(Gravity.CENTER);
-        t.setPadding(dp(11), 0, dp(11), 0);
-        t.setBackground(Ui.ripple(Ui.round(pal.surfaceVariant, dp(15)), pal.ripple));
+        t.setPadding(dp(bubble ? 9 : 11), 0, dp(bubble ? 9 : 11), 0);
+        t.setBackground(bubble ? pal.clear(getContext(), 14) : Ui.ripple(Ui.round(pal.surfaceVariant, dp(15)), pal.ripple));
         t.setOnClickListener(new OnClickListener() {
             @Override public void onClick(View v) {
                 tap(v);
@@ -384,19 +393,20 @@ public final class VoicePanel extends LinearLayout {
                 open(ims);
             }
         });
-        LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(30));
-        lp.setMargins(dp(3), 0, dp(3), 0);
+        LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(bubble ? 28 : 30));
+        lp.setMargins(dp(2), 0, dp(2), 0);
         t.setLayoutParams(lp);
         return t;
     }
 
     private TextView settingsChip() {
+        boolean bubble = Ui.nxNewPanel(getContext());
         TextView t = Ui.text(getContext(), "", 12.5f, pal.onSurface, true);
         t.setTag("voice:settings");
         t.setGravity(Gravity.CENTER);
         t.setCompoundDrawablesRelativeWithIntrinsicBounds(Ui.tinted(getContext(), Ui.res(getContext(), "km_s_settings", "drawable") != 0 ? "km_s_settings" : "km_s_tune", pal.onSurface), null, null, null);
-        t.setPadding(dp(9), 0, dp(9), 0);
-        t.setBackground(Ui.ripple(Ui.round(pal.surfaceVariant, dp(15)), pal.ripple));
+        t.setPadding(dp(bubble ? 7 : 9), 0, dp(bubble ? 7 : 9), 0);
+        t.setBackground(bubble ? pal.clear(getContext(), 15) : Ui.ripple(Ui.round(pal.surfaceVariant, dp(15)), pal.ripple));
         t.setContentDescription(Lang.t("تنظیمات گفتار به متن"));
         t.setOnClickListener(new OnClickListener() {
             @Override public void onClick(View v) {
@@ -404,8 +414,8 @@ public final class VoicePanel extends LinearLayout {
                 openSettings();
             }
         });
-        LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(30));
-        lp.setMargins(dp(3), 0, dp(3), 0);
+        LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(bubble ? 30 : 30));
+        lp.setMargins(dp(2), 0, dp(2), 0);
         t.setLayoutParams(lp);
         return t;
     }

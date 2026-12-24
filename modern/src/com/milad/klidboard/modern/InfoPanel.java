@@ -111,18 +111,15 @@ final class InfoPanel extends LinearLayout {
         header.setGravity(Gravity.CENTER_VERTICAL);
         right = iconButton("km_ic_close");
         left = iconButton("km_ic_settings");
-        title = Ui.text(ims, "", 16, fg, true);
+        title = Ui.text(ims, "", Ui.PANEL_HEADER_TITLE_SP, fg, true);
         title.setGravity(Gravity.CENTER);
-        header.addView(right, new LayoutParams(dp(44), dp(44)));
+        title.setSingleLine(true);
+        title.setEllipsize(TextUtils.TruncateAt.END);
+        int bsz = dp(Ui.PANEL_HEADER_BTN_DP);
+        header.addView(right, new LayoutParams(bsz, bsz));
         header.addView(title, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        header.addView(left, new LayoutParams(dp(44), dp(44)));
-        LayoutParams hlp = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(46));
-        if (Ui.inNx(ims) && !"classic".equals(android.preference.PreferenceManager.getDefaultSharedPreferences(ims).getString("nx_panel_style", "new"))) {
-            // 3.23 new look: the header sits in one bubble, like the clipboard's
-            header.setBackground(Ui.round(pal.surfaceVariant, dp(23)));
-            hlp.setMargins(0, dp(2), 0, dp(6));
-        }
-        addView(header, hlp);
+        header.addView(left, new LayoutParams(bsz, bsz));
+        addView(header, Ui.stylePanelHeader(header, pal, Ui.nxNewPanel(ims)));
 
         body = new LinearLayout(ims);
         body.setOrientation(VERTICAL);
@@ -131,11 +128,7 @@ final class InfoPanel extends LinearLayout {
     }
 
     private ImageView iconButton(String icon) {
-        ImageView iv = new ImageView(getContext());
-        iv.setImageDrawable(Ui.tinted(getContext(), icon, fg));
-        iv.setScaleType(ImageView.ScaleType.CENTER);
-        iv.setBackground(pal.clear(getContext(), 22));
-        return iv;
+        return Ui.panelIconButton(getContext(), pal, icon, fg);
     }
 
     private void close() {

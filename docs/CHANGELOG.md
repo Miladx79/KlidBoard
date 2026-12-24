@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.24.2
+- **Unified, compact panel header bar across keyboard panels:**
+  - Slightly reduced the rounded pill header bar height (`46dp` → `38dp`, `16sp` → `14.5sp` title, `44dp` → `34dp` icon buttons) via a shared helper in `Ui.java` (`PANEL_HEADER_DP`, `stylePanelHeader`, `panelIconButton`).
+  - Added the same compact top pill header bar (`×` · title · `⚙`) to the Tools menu (`NxMenu`), replacing the bottom «برگشت به کیبورد» bar for a cleaner, more consistent look and extra grid space.
+  - Unified Clipboard (`ClipPanel`), Quick Info (`InfoPanel`), More Tools (`ToolsPanel`), Voice (`VoicePanel`), and Scratch Pad (`NxScratch`) to use the same single full-width pill header in the new panel style, with consistent close-button placement and no redundant nested bubbles.
+- **Classic 10/10/7 Persian layout enhancements (`samsung`):**
+  - Clarified the layout label to «سامسونگ / قدیمی کلیدبورد (۱۰/۱۰/۷)» (*Samsung / Old KlidBoard (10/10/7)*).
+  - Added all 12 classic corner hints matching the original KlidBoard layout screenshot (`ص→ض`, `ع→غ`, `ه→ة`, `ی→ے`, `ا→آ`, `ت→ـ`, `ط→ظ`, `ز→ژ`, `د→ذ`, `و→ؤ`, `ک→ئ`, `گ→ء`) with matching first long-press order and swipe-up/down support.
+  - Added `ت` tatweel (`ـ`) and variants from `popup_te.xml`, and placed `ة`, `ے`, and `ئ` first on `ه`, `ی`, and `ک`.
+
 ## 3.24.1
 - **Fixed reversed Persian keyboard layouts (root cause):** removed the row-reversal pass in `NxKeyboardView.layoutKeys()` so every Persian layout (`gboard`, `isiri`, `google`, `samsung`, `sony`, `huawei`, `htc`, `phonetic`, `t9`, and `fa_shift`) renders left-to-right matching Gboard, iOS, Samsung, Windows, and the original Klid Board XML layouts. Updated `NxThemes.miniPage()` to match.
 - **Expanded keyboard layout options:**

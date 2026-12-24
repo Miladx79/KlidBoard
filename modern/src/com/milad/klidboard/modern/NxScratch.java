@@ -70,8 +70,8 @@ public final class NxScratch extends LinearLayout {
 
         LinearLayout head = new LinearLayout(ims);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        head.setBackground(Ui.round(pal.surfaceVariant, dp(18)));
-        head.setPadding(dp(4), 0, dp(4), 0);
+        LayoutParams hlp = Ui.stylePanelHeader(head, pal, true);
+        hlp.setMargins(0, 0, 0, 0);
         head.addView(btn(pal, "km_ic_close", "close", new Runnable() {
             @Override public void run() {
                 close();
@@ -112,7 +112,7 @@ public final class NxScratch extends LinearLayout {
         LayoutParams il = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(30));
         il.setMargins(dp(4), 0, dp(2), 0);
         head.addView(ins, il);
-        addView(head, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(38)));
+        addView(head, hlp);
 
         sv = new ScrollView(ims);
         view = Ui.text(ims, "", 15f, pal.onSurface, false);
