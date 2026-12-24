@@ -393,7 +393,7 @@ public final class ToolsPanel extends LinearLayout {
                 InfoPanel.test(ims, AuthStore.CAT);
             } else if ("settings".equals(key)) {
                 close();
-                Intent i = new Intent().setClassName(ims, "com.milad.klidboard.customize.Perf").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                Intent i = new Intent(ims, NxActivity.class).putExtra("page", "features").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 ims.startActivity(i);
                 ims.requestHideSelf(0);
             }

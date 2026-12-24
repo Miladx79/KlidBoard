@@ -1771,3 +1771,14 @@ salam chetori رو بنویس، «سلام چطوری» تحویل بگیر. ا�
 QWERTY (استاندارد)	QWERTY (standard)
 AZERTY (فرانسوی / اروپا)	AZERTY
 QWERTZ (آلمانی)	QWERTZ
+تعداد آیکون در سطر (امکانات)	Icons per row (Tools)
+تعداد آیکون در سطر (اطلاعات سریع)	Icons per row (Quick info)
+چیدمان منوی امکانات	Tools menu order
+ترتیب و مخفی‌کردن ابزارهای منو	Reorder or hide tools in the menu
+ترتیب و مخفی‌کردن دسته‌های اطلاعات سریع	Reorder or hide Quick info categories
+۳ تا	3
+۴ تا	4
+۵ تا	5
+۶ تا	6
+بازگشت به ترتیب پیش‌فرض	Reset to default order
+دکمه‌ی ≡ رو نگه دار و بکش تا ترتیب ابزارها عوض بشه. موارد خاموش توی منوی امکانات نشون داده نمی‌شن.	Hold and drag ≡ to reorder the tools. Switched-off items are hidden from the menu.

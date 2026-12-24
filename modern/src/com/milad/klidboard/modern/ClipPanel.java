@@ -95,10 +95,8 @@ public final class ClipPanel extends LinearLayout {
         addView(head, Ui.stylePanelHeader(head, pal, Ui.nxNewPanel(ims)));
         buildHead();
 
-        // 3.15: the four filters share the whole row (no empty space beside them)
+        // 3.24.3: filter chips row removed for a cleaner clipboard
         filters = new LinearLayout(ims);
-        filters.setPadding(0, dp(2), 0, dp(2));
-        addView(filters, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(40)));
 
         ScrollView sv = new ScrollView(ims);
         sv.setVerticalScrollBarEnabled(false);
@@ -147,11 +145,22 @@ public final class ClipPanel extends LinearLayout {
                     fill();
                 }
             });
-            TextView pick = Ui.text(c, Lang.t("انتخاب و حذف"), bubble ? 12.5f : 13, pal.primaryText, true);
+            TextView pick = Ui.text(c, Lang.t("انتخاب و حذف"), bubble ? 11.5f : 12.5f, pal.primaryText, true);
             pick.setTag("clip:clear");
             pick.setGravity(Gravity.CENTER);
-            pick.setPadding(dp(bubble ? 10 : 12), 0, dp(bubble ? 10 : 12), 0);
-            pick.setBackground(pal.clear(c, 15));
+            pick.setSingleLine(true);
+            pick.setPadding(dp(bubble ? 9 : 11), 0, dp(bubble ? 9 : 11), 0);
+            android.graphics.drawable.GradientDrawable pickBg = new android.graphics.drawable.GradientDrawable();
+            pickBg.setColor(Ui.alpha(pal.primary, pal.dark ? 0x26 : 0x16));
+            pickBg.setCornerRadius(dp(13));
+            pickBg.setStroke(dp(1), Ui.alpha(pal.primary, 0x55));
+            pick.setBackground(Ui.ripple(pickBg, pal.ripple));
+            android.graphics.drawable.Drawable pickIc = Ui.tinted(c, "km_s_checklist", pal.primaryText);
+            if (pickIc != null) {
+                pickIc.setBounds(0, 0, dp(14), dp(14));
+                pick.setCompoundDrawablesRelative(null, null, pickIc, null);
+                pick.setCompoundDrawablePadding(dp(4));
+            }
             pick.setOnClickListener(new OnClickListener() {
                 @Override public void onClick(View v) {
                     tap(v);
@@ -197,15 +206,19 @@ public final class ClipPanel extends LinearLayout {
                 fill();
             }
         });
-        int danger = Contrast.ensureText(0xFFE5484D, pal.surface);
-        TextView del = Ui.text(c, Lang.t("حذف"), bubble ? 12.5f : 13.5f, sel.isEmpty() ? pal.onSurfaceVariant : 0xFFFFFFFF, true);
+        TextView del = Ui.text(c, Lang.t("حذف"), bubble ? 12f : 13f, sel.isEmpty() ? pal.onSurfaceVariant : 0xFFFFFFFF, true);
         del.setTag("clip:seldel");
         del.setGravity(Gravity.CENTER);
-        del.setPadding(dp(bubble ? 12 : 16), 0, dp(bubble ? 12 : 16), 0);
+        del.setSingleLine(true);
+        del.setPadding(dp(bubble ? 11 : 14), 0, dp(bubble ? 11 : 14), 0);
         int delBg = sel.isEmpty() ? (bubble ? pal.surface : pal.surfaceVariant) : Contrast.ensureContainer(0xFFE5484D, 0xFFFFFFFF, Contrast.TEXT);
-        del.setBackground(Ui.ripple(Ui.round(delBg, dp(15)), pal.ripple));
-        del.setCompoundDrawablesRelativeWithIntrinsicBounds(Ui.tinted(c, "km_s_delete", sel.isEmpty() ? pal.onSurfaceVariant : 0xFFFFFFFF), null, null, null);
-        del.setCompoundDrawablePadding(dp(4));
+        del.setBackground(Ui.ripple(Ui.round(delBg, dp(13)), pal.ripple));
+        android.graphics.drawable.Drawable delIc = Ui.tinted(c, "km_s_delete", sel.isEmpty() ? pal.onSurfaceVariant : 0xFFFFFFFF);
+        if (delIc != null) {
+            delIc.setBounds(0, 0, dp(14), dp(14));
+            del.setCompoundDrawablesRelative(delIc, null, null, null);
+            del.setCompoundDrawablePadding(dp(4));
+        }
         del.setOnClickListener(new OnClickListener() {
             @Override public void onClick(View v) {
                 if (sel.isEmpty()) return;
@@ -231,19 +244,21 @@ public final class ClipPanel extends LinearLayout {
         addHead(pill(all, del, bubble), new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, bsz));
     }
 
-    /** 3.22.1 / 3.24.2: the header action buttons sit together (no nested bubble inside the full-width pill header). */
+    /** 3.22.1 / 3.24.3: the header action buttons sit together with clean breathing room. */
     private LinearLayout pill(View icon, View action, boolean flat) {
         LinearLayout p = new LinearLayout(getContext());
         p.setGravity(Gravity.CENTER_VERTICAL);
-        p.setPadding(flat ? 0 : dp(3), dp(2), flat ? 0 : dp(3), dp(2));
+        p.setPadding(flat ? dp(2) : dp(3), dp(2), flat ? dp(2) : dp(3), dp(2));
         if (!flat) p.setBackground(Ui.round(pal.surfaceVariant, dp(18)));
         p.setTag("clip:pill");
         LayoutParams il = new LayoutParams(dp(flat ? 30 : 32), dp(flat ? 30 : 32));
-        LayoutParams al = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(flat ? 28 : 30));
+        LayoutParams al = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(flat ? 26 : 28));
         if (Lang.en()) {
+            al.setMargins(dp(4), 0, dp(2), 0);
             p.addView(icon, il);
             p.addView(action, al);
         } else {
+            al.setMargins(dp(2), 0, dp(4), 0);
             p.addView(action, al);
             p.addView(icon, il);
         }
@@ -396,45 +411,11 @@ public final class ClipPanel extends LinearLayout {
         List<String> pins = pins(getContext());
         List<String> all = new ArrayList<String>(pins);
         for (String s : history(getContext())) if (!all.contains(s)) all.add(s);
-        int nPins = pins.size(), nLinks = 0, nCodes = 0;
-        for (String s : all) {
-            if (isLink(s)) nLinks++;
-            if (isCode(s)) nCodes++;
-        }
         filters.removeAllViews();
-        String[][] fs = {{"all", "همه", String.valueOf(all.size())}, {"pin", "سنجاق‌شده", String.valueOf(nPins)},
-                {"link", "لینک‌ها", String.valueOf(nLinks)}, {"code", "عدد و کد", String.valueOf(nCodes)}};
-        for (final String[] f : fs) {
-            boolean on = f[0].equals(filter);
-            boolean some = !"0".equals(f[2]);
-            TextView t = Ui.text(getContext(), Lang.t(f[1]) + (some ? "  " + Lang.digits(f[2]) : ""), 12.5f, on ? pal.onPrimaryContainer : pal.onSurface, on);
-            t.setGravity(Gravity.CENTER);
-            t.setSingleLine(true);
-            t.setEllipsize(TextUtils.TruncateAt.END);
-            t.setPadding(dp(4), 0, dp(4), 0);
-            t.setTag("clip:f:" + f[0]);
-            t.setBackground(Ui.ripple(Ui.round(on ? pal.primaryContainer : pal.surfaceVariant, dp(15)), pal.ripple));
-            t.setOnClickListener(new OnClickListener() {
-                @Override public void onClick(View v) {
-                    tap(v);
-                    filter = f[0];
-                    fill();
-                }
-            });
-            LayoutParams lp = new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, "pin".equals(f[0]) ? 1.25f : 1f);
-            lp.setMargins(dp(3), dp(2), dp(3), dp(2));
-            if (Lang.en()) filters.addView(t, lp);
-            else filters.addView(t, 0, lp);
-        }
+        filter = "all";
 
         list.removeAllViews();
-        List<String> shown = new ArrayList<String>();
-        for (String s : all) {
-            if ("pin".equals(filter) && !pins.contains(s)) continue;
-            if ("link".equals(filter) && !isLink(s)) continue;
-            if ("code".equals(filter) && !isCode(s)) continue;
-            shown.add(s);
-        }
+        List<String> shown = all;
         if (shown.isEmpty()) {
             TextView e = Ui.text(getContext(), Lang.t("all".equals(filter)
                     ? "هنوز چیزی کپی نکردی. هر متنی کپی کنی اینجا میاد؛ با نگه‌داشتن سنجاقش کن تا همیشه بمونه."

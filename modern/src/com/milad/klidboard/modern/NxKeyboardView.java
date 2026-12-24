@@ -182,19 +182,39 @@ public final class NxKeyboardView extends View {
         return Ui.dp(getContext(), v);
     }
 
+    private int targetRowsHeight() {
+        boolean numRow = NxLook.numberRow(getContext());
+        return numRow ? (Math.round(rowH * 0.86f) + rowH * 4) : (rowH * 4);
+    }
+
     private int rowHeight(int i) {
-        if (page == null) return rowH;
-        // the digit row is a little shorter, like Gboard's
-        List<NxLayout.Key> row = page.rows.get(i);
-        boolean digits = row.size() == 10 && page.rows.size() >= 5 && i == 0 && !page.id.contains("sym");
-        return digits ? Math.round(rowH * 0.86f) : rowH;
+        if (page == null || page.rows.isEmpty()) return rowH;
+        int n = page.rows.size();
+        // Keep mini previews compact; for the real keyboard lock every page to the letters height
+        if (preview) {
+            List<NxLayout.Key> row = page.rows.get(i);
+            boolean digits = row.size() == 10 && n >= 5 && i == 0 && !page.id.equals("num") && !page.id.equals("phone");
+            return digits ? Math.round(rowH * 0.86f) : rowH;
+        }
+        int target = targetRowsHeight();
+        boolean numRow = NxLook.numberRow(getContext());
+        // When the number row is shown, 5-row letter and symbol pages share the exact same top row height (0.86x)
+        if (numRow && n == 5 && page.rows.get(0).size() == 10 && !page.id.equals("num") && !page.id.equals("phone")) {
+            return i == 0 ? Math.round(rowH * 0.86f) : rowH;
+        }
+        int base = target / n;
+        return i == n - 1 ? target - base * (n - 1) : base;
     }
 
     @Override protected void onMeasure(int wSpec, int hSpec) {
         int w = MeasureSpec.getSize(wSpec);
         int hh = padTop + padBottom;
-        if (page != null) for (int i = 0; i < page.rows.size(); i++) hh += rowHeight(i);
-        else hh += rowH * 4;
+        if (preview) {
+            if (page != null) for (int i = 0; i < page.rows.size(); i++) hh += rowHeight(i);
+            else hh += rowH * 4;
+        } else {
+            hh += targetRowsHeight();
+        }
         setMeasuredDimension(w, hh);
     }
 

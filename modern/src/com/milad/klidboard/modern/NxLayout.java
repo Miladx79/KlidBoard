@@ -126,9 +126,9 @@ public final class NxLayout {
 
     static final String FA_DIG = "۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹ ۰";
 
-    public static final int SYM_PAGES = 14;
+    public static final int SYM_PAGES = 6;
 
-    /** Symbol page n (1..6): four rows, the 4th without its n/6 and ⌫ keys. From the old keyboard's six pages. */
+    /** Symbol page n (1..6): four rows, the 4th without its n/6 and ⌫ keys. From v3.19.0's six pages. */
     static String[] symRows(int n, boolean fa, boolean faDig) {
         switch (n) {
             case 1:
@@ -142,25 +142,8 @@ public final class NxLayout {
                 return new String[]{fa && faDig ? FA_DIG : EN_DIG, "← → ↑ ↓ ↔ ⇐ ⇒ ➜ ➤ ↩", "「 」 『 』 【 】 « » ‹ ›", "❝ ❞ ‖ † ‡ § ∴"};
             case 5:
                 return new String[]{"¹ ² ³ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹ ⁰", "ⁿ ½ ⅓ ¼ ⅛ ⅔ ¾ ⅜ ⅝ ⅞", "‾ ≤ ≥ ≈ ≠ Ω ∆ ∑ ¶ ‴", "α β η ρ π θ µ"};
-            case 6:
+            default:
                 return new String[]{FA_DIG, "ﷺ ﷴ ﷲ ﷻ ﷽ ۩ ۞ ۝ ﴾ ﴿", "ؖ ؗ ؕ ۘ ۙ ۜ ۡ ۢ ۚ ۗ", "؎ ؏ ࢪ ۖ ؋ ؍ ؞"};
-            // 3.24: eight more pages
-            case 7: // money and maths
-                return new String[]{"₿ ¢ ₽ ₹ ₩ ₺ ₴ ₦ ฿ ₱", "∞ ∫ ∂ ∇ ∏ ∈ ∉ ⊂ ⊃ ∩", "∪ ∧ ∨ ¬ ⊕ ⊗ ∝ ∠ ⊥ ≡", "‰ ′ ″ ∓ ∛ ℃ ℉"};
-            case 8: // stars, flowers, chess, cards
-                return new String[]{"✦ ✧ ✩ ✪ ✫ ✬ ✭ ✮ ✯ ✰", "❀ ❁ ❂ ❃ ❄ ❅ ❆ ❇ ❈ ❉", "♔ ♕ ♖ ♗ ♘ ♙ ♚ ♛ ♜ ♝", "♠ ♣ ♦ ♤ ♧ ♢ ♡"};
-            case 9: // brackets and box lines
-                return new String[]{"⟨ ⟩ ⌈ ⌉ ⌊ ⌋ 〔 〕 〖 〗", "〘 〙 〚 〛 ︵ ︶ ︷ ︸ ︹ ︺", "┌ ┐ └ ┘ ├ ┤ ┬ ┴ ┼ ─", "│ ═ ║ ╔ ╗ ╚ ╝"};
-            case 10: // more arrows
-                return new String[]{"⇦ ⇧ ⇨ ⇩ ⇄ ⇅ ⇆ ⇵ ↺ ↻", "➔ ➙ ➛ ➝ ➞ ➟ ➠ ➡ ➢ ➣", "⬅ ⬆ ⬇ ↖ ↗ ↘ ↙ ⤴ ⤵ ↪", "↫ ↬ ⇪ ⏎ ↯ ⇝ ⇜"};
-            case 11: // signs and objects
-                return new String[]{"☺ ☻ ☹ ♀ ♂ ⚤ ☮ ☯ ☪ ✡", "☘ ⚘ ⚜ ☠ ☢ ☣ ⚛ ⚕ ⚖ ⚔", "⌚ ⌛ ☏ ✉ ✍ ✏ ✒ ⌨ ✆ ✄", "♨ ⚓ ⚑ ⚐ ☄ ☃ ☼"};
-            case 12: // shapes and shades
-                return new String[]{"▲ △ ▼ ▽ ◀ ◁ ▶ ▷ ◆ ◇", "◈ ◉ ◎ ◐ ◑ ◒ ◓ ▣ ▤ ▥", "▦ ▧ ▨ ▩ ▪ ▫ ▬ ▭ ▮ ▯", "░ ▒ ▓ █ ▀ ▄ ▌"};
-            case 13: // small letters and digits
-                return new String[]{"ᵃ ᵇ ᶜ ᵈ ᵉ ᶠ ᵍ ʰ ⁱ ʲ", "ᵏ ˡ ᵐ ⁿ ᵒ ᵖ ʳ ˢ ᵗ ᵘ", "₀ ₁ ₂ ₃ ₄ ₅ ₆ ₇ ₈ ₉", "ᵛ ʷ ˣ ʸ ᶻ ₊ ₋"};
-            default: // kaomoji (| separates), three a row so each face fits
-                return new String[]{"(◕‿◕)|(^_^)|(╥_╥)", "(ಠ_ಠ)|ʕ•ᴥ•ʔ|¯\\_(ツ)_/¯", "( ͡° ͜ʖ ͡°)|(≧◡≦)|♡(ˊᵕˋ)", "(T_T)|(•‿•)|(っ˘ω˘ς)"};
         }
     }
     static final String EN_DIG = "1 2 3 4 5 6 7 8 9 0";
@@ -322,7 +305,7 @@ public final class NxLayout {
         }
     }
 
-    /** Builds a page. kind: fa, fa_shift, en, en_shift, sym..sym14, fasym..fasym14, num, phone. */
+    /** Builds a page. kind: fa, fa_shift, en, en_shift, sym..sym6, fasym..fasym6, num, phone. */
     public static Page build(Context c, String kind, NxIme.Field field) {
         boolean numRow = NxLook.numberRow(c);
         boolean hints = NxLook.hints(c);

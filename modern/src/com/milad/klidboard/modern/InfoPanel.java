@@ -195,7 +195,22 @@ final class InfoPanel extends LinearLayout {
             tiles.add(tile);
         }
         String ms0 = Ui.menuStyle(getContext());
-        body.addView(Ui.fixedGrid(getContext(), tiles, Ui.menuCols(ms0), Ui.menuRowDp(ms0)), new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        int cols = Ui.menuCols(ms0);
+        int rowDp = Ui.menuRowDp(ms0);
+        if (!"list".equals(ms0)) {
+            String cp = android.preference.PreferenceManager.getDefaultSharedPreferences(getContext()).getString("nx_info_cols", "auto");
+            try {
+                if (!"auto".equals(cp)) {
+                    int n = Integer.parseInt(cp);
+                    if (n >= 3 && n <= 6) {
+                        cols = n;
+                        rowDp = n <= 4 ? 86 : n == 5 ? 80 : 68;
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        body.addView(Ui.fixedGrid(getContext(), tiles, cols, rowDp), new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
     }
 
     private static TextView findLabel(View v) {

@@ -1162,6 +1162,10 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
         }
     }
 
+    void openSettingsPage(String page) {
+        open(NxActivity.class, page);
+    }
+
     private void open(Class<?> c, String page) {
         try {
             Intent i = new Intent(this, c);

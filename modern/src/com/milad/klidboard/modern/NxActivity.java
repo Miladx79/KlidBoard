@@ -499,6 +499,22 @@ public class NxActivity extends Activity {
         LinearLayout g = Ios.section(col, Lang.t("طرح پنل‌ها"), Lang.t("پنل‌های روی کیبورد (اطلاعات سریع، منوها و…) با طرح جدید و رنگ تم، یا طرح قدیمی رنگارنگ."));
         choice(g, "km_s_palette", Ios.PURPLE, "طرح پنل‌ها", "nx_panel_style", new String[]{"جدید (رنگ تم)", "قدیمی (رنگارنگ)"}, new String[]{"new", "classic"}, "new");
         arr(g, "km_s_dashboard_customize", Ios.TEAL, "ظاهر منوی ابزارها", "km_tools_style", "km_toolsstyle", "km_toolsstyleval", "grid", "colorful", "کاشی‌های رنگی قدیمی");
+        choice(g, "km_s_grid_view", Ios.BLUE, "تعداد آیکون در سطر (امکانات)", NxMenu.PREF_COLS,
+                new String[]{"خودکار", "۳ تا", "۴ تا", "۵ تا", "۶ تا"},
+                new String[]{"auto", "3", "4", "5", "6"}, "auto");
+        choice(g, "km_s_grid_view", Ios.SKY, "تعداد آیکون در سطر (اطلاعات سریع)", "nx_info_cols",
+                new String[]{"خودکار", "۳ تا", "۴ تا", "۵ تا", "۶ تا"},
+                new String[]{"auto", "3", "4", "5", "6"}, "auto");
+        Ios.row(g, "km_s_drag_handle", Ios.INDIGO, Lang.t("چیدمان منوی امکانات"), Lang.t("ترتیب و مخفی‌کردن ابزارهای منو"), null, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                startActivity(new Intent(NxActivity.this, MenuOrderActivity.class));
+            }
+        });
+        Ios.row(g, "km_s_drag_handle", Ios.GREEN, Lang.t("چیدمان منوی اطلاعات سریع"), Lang.t("ترتیب و مخفی‌کردن دسته‌های اطلاعات سریع"), null, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                startActivity(new Intent(NxActivity.this, QfOrderActivity.class));
+            }
+        });
         arr(g, "km_s_badge", Ios.SKY, "شکل نماد دسته‌ها (طرح قدیمی)", "km_qi_icon_style", null, null, "squircle", null, null);
         g = Ios.section(col, Lang.t("کلیپ‌بورد"), null);
         arr(g, "km_s_content_paste", Ios.GREEN, "ظاهر کلیپ‌بورد", "km_clip_style", "km_voicestyle", "km_voicestyleval", "modern", null, null);

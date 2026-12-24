@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.24.3
+- **Reverted symbol pages to v3.19.0's 6 pages:** removed the 8 extra symbol pages (7–14) so symbols cycle cleanly through the original 6 pages (`1/6`–`6/6` / `۱/۶`–`۶/۶`).
+- **Fixed keyboard height jumping between letters and symbols:** locked the real keyboard height in `NxKeyboardView` to the letters keyboard height across all pages (`fa`, `en`, `sym`/`fasym`, `t9`, `num`, `phone`), giving 5-row symbol pages the exact same shorter top row (`0.86x`) when the number row is shown and evenly fitting 4/5-row pages without resizing.
+- **Cleaner Clipboard panel (`ClipPanel`):**
+  - Removed the filter chips row (`همه`, `سنجاق‌شده`, `لینک‌ها`, `عدد و کد`) for a simpler, roomier clipboard view.
+  - Redesigned the «انتخاب و حذف» control in the header bar as a compact tinted pill chip with a thin outline and crisp checklist icon (`km_s_checklist`), matching the refined «حذف» action pill in selection mode.
+- **Customizable Tools & Quick Info grids:**
+  - Added **`MenuOrderActivity`** to drag-reorder, show/hide, and reset items in «امکانات بیشتر» (`NxMenu`), surfaced right beside «چیدمان منوی اطلاعات سریع» (`QfOrderActivity`) under Settings → Panels.
+  - Added icons-per-row selectors (`خودکار` / `۳` / `۴` / `۵` / `۶`) for **both** «امکانات بیشتر» (`nx_menu_cols`) and «اطلاعات سریع» (`nx_info_cols`) so both menus can match uniformly.
+- **Contextual settings gear buttons:** tapping the header gear icon in «امکانات بیشتر» (`NxMenu` and `ToolsPanel`) now opens **Settings → Panels (`features`)** directly instead of the generic home screen, matching Quick Info (`QuickFillActivity`), Voice (`AsrActivity`), and Saved Texts (`SavedTextsActivity`).
+
 ## 3.24.2
 - **Unified, compact panel header bar across keyboard panels:**
   - Slightly reduced the rounded pill header bar height (`46dp` → `38dp`, `16sp` → `14.5sp` title, `44dp` → `34dp` icon buttons) via a shared helper in `Ui.java` (`PANEL_HEADER_DP`, `stylePanelHeader`, `panelIconButton`).

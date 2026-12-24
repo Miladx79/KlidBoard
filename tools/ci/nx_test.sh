@@ -166,9 +166,9 @@ tb "nxpref:km_tools_style=s:grid" 1
 tb "nxpref:nx_panel_style=s:classic" 1; tb nx:tool:info 3; shot nx_info_classic; tb nx:tool:info 1
 tb "nxpref:nx_panel_style=s:new" 1
 tb nx:page:fa 1
-# 3.24: the new symbol pages, smart chips, scratch pad, bar icon styles, menu with the old tools
-for n in 7 8 9 10 11 12 13 14; do tb nx:page:sym$n 1; shot nx_pg_sym$n; done
-tb nx:page:fasym14 1; shot nx_pg_fasym14
+# 3.24.3: 6 symbol pages (matching v3.19.0) + fixed keyboard height check
+for n in 2 3 4 5 6; do tb nx:page:sym$n 1; shot nx_pg_sym$n; done
+tb nx:page:fasym6 1; shot nx_pg_fasym6
 tb nx:page:fa 1
 tb nx:clear 1; tb "nx:type:۱۲×۵=" 2; st; shot nx_smart_math
 tb nx:clear 1; tb "nx:type:1250000" 2; st; shot nx_smart_num

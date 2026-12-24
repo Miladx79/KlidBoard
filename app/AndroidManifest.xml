@@ -53,6 +53,7 @@
         <activity android:label="چیدمان نوار هوشمند" android:name="com.milad.klidboard.modern.BarOrderActivity"/>
         <activity android:label="پس‌زمینه" android:name="com.milad.klidboard.modern.BgStudio"/>
         <activity android:label="چیدمان منو" android:name="com.milad.klidboard.modern.QfOrderActivity"/>
+        <activity android:label="چیدمان منوی امکانات" android:name="com.milad.klidboard.modern.MenuOrderActivity"/>
         <activity android:label="درباره" android:name="com.milad.klidboard.modern.AboutActivity"/>
         <receiver android:exported="false" android:name="com.milad.klidboard.modern.Updater$Done"/>
         <activity android:label="اطلاعات من" android:name="com.milad.klidboard.modern.QuickFillActivity"/>
