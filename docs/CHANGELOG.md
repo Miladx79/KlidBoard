@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.24.4
+- **Unified «امکانات بیشتر» (`NxMenu`) and «اطلاعات سریع» (`InfoPanel`) menu styles:**
+  - `NxMenu` now renders using the exact same `Ui.menuTile()`, `Ui.shapedIcon()`, `Ui.fixedGrid()`, and 2-column Gboard capsule pill layouts as `InfoPanel` (bubble cards in `grid`, `gboard` pills, `circle`, `minimal`, `outline`, `list`, `compact`, and vivid `colorful` icons).
+  - Changing «ظاهر منوی ابزارها» now styles both menus identically, and the `colorful` style renders vivid squircle icons in both panels even under the new theme-coloured panel look.
+
 ## 3.24.3
 - **Reverted symbol pages to v3.19.0's 6 pages:** removed the 8 extra symbol pages (7–14) so symbols cycle cleanly through the original 6 pages (`1/6`–`6/6` / `۱/۶`–`۶/۶`).
 - **Fixed keyboard height jumping between letters and symbols:** locked the real keyboard height in `NxKeyboardView` to the letters keyboard height across all pages (`fa`, `en`, `sym`/`fasym`, `t9`, `num`, `phone`), giving 5-row symbol pages the exact same shorter top row (`0.86x`) when the number row is shown and evenly fitting 4/5-row pages without resizing.

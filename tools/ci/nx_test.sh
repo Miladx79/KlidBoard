@@ -159,7 +159,7 @@ done
 tb "nxpref:nx_downrow=s:1" 1; tb nx:page:fa 1
 tb "nxpref:mbgcnum=true" 1; tb "nxpref:mbgcaction=true" 1; tb nx:page:fa 2; shot nx_twotone
 tb "nxpref:mbgcnum=false" 1; tb "nxpref:mbgcaction=false" 1
-for ms in colorful list circle compact; do
+for ms in gboard colorful list circle compact; do
   tb "nxpref:km_tools_style=s:$ms" 1; tb nx:tool:menu 3; shot nx_menu_$ms; tb nx:tool:menu 1
 done
 tb "nxpref:km_tools_style=s:grid" 1

@@ -105,7 +105,7 @@ public final class NxMenu extends LinearLayout {
         Palette pal = Palette.ofNx(t);
         setBackgroundColor(pal.surface | 0xFF000000);
         setClickable(true);
-        setPadding(dp(8), dp(4), dp(8), dp(4));
+        setPadding(dp(8), dp(4), dp(8), dp(8));
 
         LinearLayout header = new LinearLayout(ims);
         header.setGravity(Gravity.CENTER_VERTICAL);
@@ -140,90 +140,68 @@ public final class NxMenu extends LinearLayout {
         header.addView(gear, new LayoutParams(bsz, bsz));
         addView(header, Ui.stylePanelHeader(header, pal, Ui.nxNewPanel(ims)));
 
-        ScrollView sv = new ScrollView(ims);
-        sv.setVerticalScrollBarEnabled(false);
-        LinearLayout grid = new LinearLayout(ims);
-        grid.setOrientation(VERTICAL);
-        grid.setPadding(0, dp(2), 0, dp(6));
-        sv.addView(grid);
-        addView(sv, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-        // 3.23 / 3.24.3: «ظاهر منوی امکانات» + custom item order & columns per row
-        String st = NxLook.sp(ims).getString("km_tools_style", "grid");
-        boolean list = st.equals("list"), small = st.equals("small") || st.equals("compact");
-        int cols = list ? 2 : small ? 6 : 4;
-        if (!list) {
-            String cp = NxLook.sp(ims).getString(PREF_COLS, "auto");
-            try {
-                if (!"auto".equals(cp)) {
-                    int n = Integer.parseInt(cp);
-                    if (n >= 3 && n <= 6) cols = n;
-                }
-            } catch (Throwable ignored) {
-            }
-        }
-        boolean dense = !list && cols >= 6;
-        boolean med = !list && cols == 5;
+        // 3.24.4: share the exact same tile & pill styles as Quick Info (InfoPanel)
+        String st = Ui.menuStyle(ims);
         java.util.List<String[]> items = ordered(ims, false);
+        if ("gboard".equals(st)) {
+            ScrollView sv = new ScrollView(ims);
+            sv.setVerticalScrollBarEnabled(false);
+            LinearLayout list = new LinearLayout(ims);
+            list.setOrientation(VERTICAL);
+            sv.addView(list);
+            LinearLayout row = null;
+            for (int i = 0; i < items.size(); i++) {
+                if (i % 2 == 0) {
+                    row = new LinearLayout(ims);
+                    list.addView(row, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(56)));
+                }
+                final String[] it = items.get(i);
+                LinearLayout pill = new LinearLayout(ims);
+                pill.setGravity(Gravity.CENTER_VERTICAL);
+                pill.setPadding(dp(14), 0, dp(12), 0);
+                pill.setBackground(Ui.ripple(Ui.round(pal.surfaceVariant, dp(26)), pal.ripple));
+                ImageView ic = new ImageView(ims);
+                ic.setImageDrawable(Ui.tinted(ims, it[1], pal.onSurface));
+                ic.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                pill.addView(ic, new LayoutParams(dp(22), dp(22)));
+                TextView l = Ui.text(ims, Lang.t(it[2]), 14, pal.onSurface, true);
+                l.setSingleLine(true);
+                l.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                l.setPadding(dp(10), 0, dp(4), 0);
+                pill.addView(l, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                pill.setTag("nx_menu:" + it[0]);
+                pill.setOnClickListener(new OnClickListener() {
+                    @Override public void onClick(View v) {
+                        v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                        ViewGroup p = (ViewGroup) getParent();
+                        if (p != null) p.removeView(NxMenu.this);
+                        ims.menuAction(it[0]);
+                    }
+                });
+                LayoutParams lp = new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+                lp.setMargins(dp(4), dp(4), dp(4), dp(4));
+                row.addView(pill, lp);
+            }
+            if (items.size() % 2 != 0 && row != null) {
+                LayoutParams lp = new LayoutParams(0, 1, 1f);
+                lp.setMargins(dp(4), 0, dp(4), 0);
+                row.addView(new View(ims), lp);
+            }
+            addView(sv, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+            return;
+        }
         int[] vivid = {Ios.BLUE, Ios.ORANGE, Ios.TEAL, Ios.RED, Ios.PURPLE, Ios.PINK, Ios.INDIGO, Ios.GREEN, Ios.SKY, Ios.AMBER};
-        LinearLayout row = null;
+        boolean colorful = "colorful".equals(st);
+        java.util.List<View> tiles = new java.util.ArrayList<View>();
         for (int i = 0; i < items.size(); i++) {
-            if (i % cols == 0) {
-                row = new LinearLayout(ims);
-                grid.addView(row, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            }
             final String[] it = items.get(i);
-            LinearLayout cell = new LinearLayout(ims);
-            cell.setOrientation(list ? HORIZONTAL : VERTICAL);
-            cell.setGravity(list ? Gravity.CENTER_VERTICAL : Gravity.CENTER_HORIZONTAL);
-            cell.setPadding(list ? dp(8) : 0, dp(dense ? 5 : med ? 6 : 8), list ? dp(8) : 0, dp(dense ? 5 : med ? 6 : 8));
-            cell.setTag("nx_menu:" + it[0]);
-            ImageView iv = new ImageView(ims);
-            int fg = pal.onPrimaryContainer, tile = pal.primaryContainer;
-            int size = list ? 40 : dense ? 40 : med ? 46 : 54, w = size, radius = 20;
-            android.graphics.drawable.Drawable bg;
-            switch (st) {
-                case "colorful": { // the old vivid tiles
-                    int c = vivid[i % vivid.length];
-                    fg = 0xFFFFFFFF;
-                    bg = Ui.round(c, dp(dense ? 14 : 18));
-                    break;
-                }
-                case "gboard":
-                    w = dense ? 48 : med ? 56 : 66;
-                    size = dense ? 36 : med ? 40 : 42;
-                    bg = Ui.round(tile, dp(size / 2f));
-                    break;
-                case "circle":
-                    bg = Ui.round(tile, dp(size / 2f));
-                    break;
-                case "minimal":
-                    fg = pal.onSurface;
-                    bg = null;
-                    break;
-                case "outline": {
-                    GradientDrawable g = new GradientDrawable();
-                    g.setCornerRadius(dp(dense ? 14 : 18));
-                    g.setStroke(dp(1.4f), pal.outline);
-                    fg = pal.primary;
-                    bg = g;
-                    break;
-                }
-                default:
-                    bg = Ui.round(tile, dp(dense ? 14 : med ? 16 : list ? 12 : radius));
-            }
-            iv.setImageDrawable(Ui.tinted(ims, it[1], fg));
-            iv.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-            int pad = st.equals("minimal") ? dp(dense ? 8 : 10) : dp(dense ? 9 : med ? 11 : list ? 9 : 13);
-            iv.setPadding(pad, pad, pad, pad);
-            if (bg != null) iv.setBackground(bg);
-            cell.addView(iv, new LayoutParams(dp(w), dp(size)));
-            TextView tv = Ui.text(ims, Lang.t(it[2]), dense ? 10.5f : med ? 11f : 12f, pal.onSurface, false);
-            tv.setGravity(list ? Gravity.START | Gravity.CENTER_VERTICAL : Gravity.CENTER);
-            tv.setMaxLines(2);
-            tv.setPadding(list ? dp(10) : dp(2), list ? 0 : dp(5), dp(2), 0);
-            cell.addView(tv, new LayoutParams(list ? 0 : ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, list ? 1f : 0f));
-            cell.setBackground(Ui.ripple(list ? Ui.round(pal.surfaceVariant, dp(16)) : null, pal.ripple));
-            cell.setOnClickListener(new OnClickListener() {
+            int color = vivid[i % vivid.length];
+            View icv = colorful
+                    ? Ui.styledIcon(ims, "squircle", "squircle", it[1], color, 44, pal.dark)
+                    : Ui.shapedIcon(ims, "squircle", it[1], color, 44, pal.dark);
+            View tile = Ui.menuTile(ims, pal, st, icv, it[1], color, Lang.t(it[2]), false, true);
+            tile.setTag("nx_menu:" + it[0]);
+            tile.setOnClickListener(new OnClickListener() {
                 @Override public void onClick(View v) {
                     v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                     ViewGroup p = (ViewGroup) getParent();
@@ -231,11 +209,24 @@ public final class NxMenu extends LinearLayout {
                     ims.menuAction(it[0]);
                 }
             });
-            LayoutParams cl = new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            if (list) cl.setMargins(dp(3), dp(3), dp(3), dp(3));
-            row.addView(cell, cl);
+            tiles.add(tile);
         }
-        if (items.size() % cols != 0) for (int k = items.size() % cols; k < cols; k++) row.addView(new View(ims), new LayoutParams(0, 1, 1f));
+        int cols = Ui.menuCols(st);
+        int rowDp = Ui.menuRowDp(st);
+        if (!"list".equals(st)) {
+            String cp = NxLook.sp(ims).getString(PREF_COLS, "auto");
+            try {
+                if (!"auto".equals(cp)) {
+                    int n = Integer.parseInt(cp);
+                    if (n >= 3 && n <= 6) {
+                        cols = n;
+                        rowDp = n <= 4 ? 86 : n == 5 ? 80 : 68;
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        addView(Ui.fixedGrid(ims, tiles, cols, rowDp), new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
     }
 
     int dp(float v) {

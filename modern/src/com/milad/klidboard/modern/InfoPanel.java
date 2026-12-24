@@ -177,7 +177,9 @@ final class InfoPanel extends LinearLayout {
             final QuickFill.Cat c = cats.get(i);
             int n = QuickFill.items(getContext(), c.id).size();
             String ms = Ui.menuStyle(getContext());
-            View icv = Ui.shapedIcon(getContext(), c.shape, c.icon, c.color, 44, pal.dark);
+            View icv = "colorful".equals(ms)
+                    ? Ui.styledIcon(getContext(), "squircle", c.shape, c.icon, c.color, 44, pal.dark)
+                    : Ui.shapedIcon(getContext(), c.shape, c.icon, c.color, 44, pal.dark);
             View tile = Ui.menuTile(getContext(), pal, ms, icv, c.icon.startsWith("km_") ? c.icon : null, c.color, Lang.t(c.label), false, n > 0);
             if (AppLock.qiNeedsUnlock(getContext(), c.id)) {
                 TextView l = findLabel(tile);
