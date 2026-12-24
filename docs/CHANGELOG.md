@@ -1,5 +1,27 @@
 # Changelog
 
+## 3.24.1
+- **Fixed reversed Persian keyboard layouts (root cause):** removed the row-reversal pass in `NxKeyboardView.layoutKeys()` so every Persian layout (`gboard`, `isiri`, `google`, `samsung`, `sony`, `huawei`, `htc`, `phonetic`, `t9`, and `fa_shift`) renders left-to-right matching Gboard, iOS, Samsung, Windows, and the original Klid Board XML layouts. Updated `NxThemes.miniPage()` to match.
+- **Expanded keyboard layout options:**
+  - Persian: added **Standard PC (ISIRI 9147)** (`isiri`) and **Phonetic (QWERTY)** (`phonetic`), cleaned up Gboard long-press variants, fixed bracket pairing in `fa_shift`, and fixed T9 (removed duplicate digit row, moved `۰`/`0` to Space long-press, replaced Arabic `ي` with `ئ`, displayed full key labels).
+  - English: added selectable **English layouts** (`nx_en_layout`) under Keys: **QWERTY**, **AZERTY**, **QWERTZ**, **Dvorak**, **Colemak**, and **Old Nokia (multi-tap T9)**.
+  - Live preview in Settings → Keys switches automatically when choosing a Persian or English layout.
+- **Key & popup rendering fixes:**
+  - Replaced emoji icons on T9 clipboard (`📋`) and comma emoji hint (`😊`) with monochrome themed vector icons (`km_nx_clip`, `km_nx_emoji`).
+  - Long-press strips with many alternatives (such as `ا`, `ک`, `ی`, `و`, and ZWNJ harakat) now wrap cleanly into two rows and track both horizontally and vertically instead of overflowing off-screen.
+  - Added subtle dotted-circle guides behind combining diacritics (harakat & Arabic marks) on keys, previews, and popups so they are clearly readable without altering inserted text.
+  - Fixed blank space-bar labels on symbol pages and number/phone pads (`␣`).
+  - Fixed `numRow=false` symbol page 1 dropping the `+ × ÷ = ' % £ € ¥ ^` row; added Persian digit long-presses on `num`/`phone` pads and `)` / `: - %` alternatives.
+  - Kept Return/Next icons unmirrored on Persian pages for consistency with Gboard.
+  - Standardized the Persian symbols key label to `؟۱۲۳`.
+- **Typing & app bug fixes:**
+  - Reset Nokia T9 multi-tap state on Space, Backspace, Enter, page changes, and suggestions so tapping the same key after Space no longer deletes the Space.
+  - Split `currentWord()` at Persian/Latin script boundaries so bilingual words without a space still get proper suggestions for the trailing script.
+  - Fixed 5 duplicate theme IDs in `NxLook` (`saffron_girih`, `night_forest`, `lava_neon`, `ink_paper`, `bubblegum_pop`) and disambiguated `pomegranate` so every theme card applies its own colours.
+  - Reset the Select button background in `NxEdit` after copy/cut/paste.
+  - Extended offline half-space helper (`NxSmart`) with `هایمان`/`هایتان`/`هایشان` and conservative `تر` (3+ letter base words).
+  - Added automated left-to-right Persian key order verification and new layout screenshots to `tools/ci/nx_test.sh`.
+
 ## 3.24.0
 - **14 symbol pages** (was 6): money and maths, stars/flowers/chess/cards, brackets and box lines, more arrows, signs and objects, shapes and shades, small letters and digits, and a kaomoji page. Hold n/14 to go back a page.
 - **Smart, offline helpers in the strip:** automatic half-space («می روم» → «می‌روم», «کتاب ها» → «کتاب‌ها»); wrong-layout fixer («hdvhk» → «ایران» and back); inline maths («۱۲×۵=» → ۶۰); numbers grouped and in Persian words (۱۲۵۰۰۰ → «۱۲۵٬۰۰۰», «صد و بیست و پنج هزار», toman).

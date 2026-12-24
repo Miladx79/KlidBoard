@@ -105,7 +105,7 @@ public class NxActivity extends Activity {
         hero = new NxKeyboardView(this);
         hero.setPreviewOnly(true, 44);
         hero.setPage(NxLayout.build(this, heroKind, null));
-        hero.setSpaceLabel(heroKind.equals("fa") ? "فارسی" : "English");
+        hero.setSpaceLabel(heroKind.startsWith("fa") ? "فارسی" : "English");
         heroBox.addView(hero, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         GradientDrawable clip = new GradientDrawable();
         clip.setCornerRadius(dp(20));
@@ -118,7 +118,7 @@ public class NxActivity extends Activity {
         LinearLayout chips = new LinearLayout(this);
         chips.setGravity(Gravity.CENTER);
         chips.setPadding(0, dp(4), 0, dp(8));
-        for (final String[] k : new String[][]{{"fa", "فارسی"}, {"en", "English"}, {"fasym", "۱۲۳؟"}, {"sym", "?123"}}) {
+        for (final String[] k : new String[][]{{"fa", "فارسی"}, {"en", "English"}, {"fasym", "؟۱۲۳"}, {"sym", "?123"}}) {
             TextView c = chip(k[1], k[0].equals(heroKind));
             c.setTag("nx_heropage:" + k[0]);
             c.setOnClickListener(new View.OnClickListener() {
@@ -318,13 +318,19 @@ public class NxActivity extends Activity {
         sw(g, "km_s_language", Ios.GREEN, "اعداد فارسی", "۱۲۳ روی صفحه‌ی فارسی و عددها", "nx_fadigits", true);
         slider(g, "km_s_history", Ios.PINK, "مکث برای نگه‌داشتن", "nx_long", 200, 650, 320, " ms");
         sw(g, "km_s_alternate_email", Ios.INDIGO, "کلید @ و .com در ایمیل و آدرس وب", null, "mdomain", true);
-        g = Ios.section(col, Lang.t("چیدمان حروف فارسی"), Lang.t("چیدمان‌های کیبورد قدیمی هم اینجان؛ پیش‌نمایش بالا عوض می‌شه."));
+        g = Ios.section(col, Lang.t("چیدمان کیبورد"), Lang.t("چندین چیدمان استاندارد برای فارسی و انگلیسی؛ پیش‌نمایش بالا عوض می‌شه."));
         String[] lNames = new String[NxLayout.FA_LAYOUTS.length], lVals = new String[NxLayout.FA_LAYOUTS.length];
         for (int i = 0; i < lVals.length; i++) {
             lVals[i] = NxLayout.FA_LAYOUTS[i][0];
             lNames[i] = Lang.en() ? NxLayout.FA_LAYOUTS[i][2] : NxLayout.FA_LAYOUTS[i][1];
         }
-        choice(g, "km_s_grid_view", Ios.INDIGO, "چیدمان حروف", "nx_fa_layout", lNames, lVals, "gboard");
+        choice(g, "km_s_grid_view", Ios.INDIGO, "چیدمان حروف فارسی", "nx_fa_layout", lNames, lVals, "gboard");
+        String[] eNames = new String[NxLayout.EN_LAYOUTS.length], eVals = new String[NxLayout.EN_LAYOUTS.length];
+        for (int i = 0; i < eVals.length; i++) {
+            eVals[i] = NxLayout.EN_LAYOUTS[i][0];
+            eNames[i] = Lang.en() ? NxLayout.EN_LAYOUTS[i][2] : NxLayout.EN_LAYOUTS[i][1];
+        }
+        choice(g, "km_s_keyboard", Ios.SKY, "چیدمان حروف انگلیسی", "nx_en_layout", eNames, eVals, "qwerty");
         g = Ios.section(col, Lang.t("ردیف پایین"), Lang.t("کدوم دکمه‌ها کنار فاصله باشن"));
         choice(g, "km_s_language", Ios.BLUE, "دکمه‌ی 🌐 و تعویض زبان", "nx_downrow",
                 new String[]{"🌐 سمت چپ", "🌐 کنار اینتر", "🌐 سمت چپ، فاصله‌ی بزرگ‌تر", "🌐 کنار اینتر، فاصله‌ی بزرگ‌تر", "بدون 🌐؛ تعویض زبان با کشیدن فاصله", "بدون 🌐"},
@@ -546,6 +552,8 @@ public class NxActivity extends Activity {
                     @Override public void onClick(android.content.DialogInterface d, int w) {
                         d.dismiss();
                         sp.edit().putString(key, vals[w]).putBoolean("nx_dirty", true).apply();
+                        if ("nx_fa_layout".equals(key)) heroKind = "fa";
+                        else if ("nx_en_layout".equals(key)) heroKind = "en";
                         refreshPreviews();
                         live();
                         build();
@@ -1028,6 +1036,7 @@ public class NxActivity extends Activity {
             hero.reload();
             hero.setPreviewOnly(true, 44);
             hero.setPage(NxLayout.build(this, heroKind, null));
+            hero.setSpaceLabel(heroKind.startsWith("fa") ? "فارسی" : "English");
         }
     }
 

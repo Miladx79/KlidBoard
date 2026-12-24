@@ -188,6 +188,8 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
 
     private void setPage(String k) {
         kind = k;
+        multiKey = null;
+        multiTime = 0;
         if (!k.endsWith("_shift")) {
             shift = false;
             caps = false;
@@ -195,7 +197,7 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
         if (kb == null) return;
         kb.setPage(NxLayout.build(this, k, field));
         kb.setShift(shift, caps);
-        kb.setSpaceLabel(k.startsWith("fa") ? "فارسی" : k.startsWith("en") ? "English" : "");
+        kb.setSpaceLabel(k.startsWith("fa") ? "فارسی" : (k.startsWith("en") || k.startsWith("sym")) ? "English" : "");
     }
 
     // ------------------------------------------------------------------ field
@@ -216,6 +218,8 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
         shift = false;
         caps = false;
         autoSpaced = false;
+        multiKey = null;
+        multiTime = 0;
         String page;
         if (field.phone) page = "phone";
         else if (field.number) page = "num";
@@ -333,14 +337,26 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
         return Character.isLetterOrDigit(c) || c == '\u200C' || c == '\'' || (c >= 0x064B && c <= 0x0652) || c == 0x0670;
     }
 
-    /** The word right before the cursor (letters, half-spaces, harakat). */
+    static int scriptOf(char c) {
+        if (c >= 0x0600 && c <= 0x06FF && !(c >= 0x06F0 && c <= 0x06F9) && !(c >= 0x0660 && c <= 0x0669)) return 1; // fa/ar
+        if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) return 2; // latin
+        return 0;
+    }
+
+    /** The word right before the cursor (letters, half-spaces, harakat), stopping at a script change. */
     private String currentWord() {
         String b = textBefore(48);
         int i = b.length();
-        while (i > 0 && wordChar(b.charAt(i - 1))) i--;
-        String w = b.substring(i);
-        // a trailing half-space belongs to the next word, not this one
-        return w;
+        int script = 0;
+        while (i > 0 && wordChar(b.charAt(i - 1))) {
+            int s = scriptOf(b.charAt(i - 1));
+            if (s != 0) {
+                if (script == 0) script = s;
+                else if (script != s) break;
+            }
+            i--;
+        }
+        return b.substring(i);
     }
 
     private void learnLastWord() {
@@ -350,10 +366,12 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
     }
 
     private static String langOf(String w) {
-        for (int i = 0; i < w.length(); i++) {
-            char c = w.charAt(i);
-            if (c >= 0x0600 && c <= 0x06FF) return "fa";
-            if (Character.isLetter(c)) return "en";
+        if (w != null) {
+            for (int i = w.length() - 1; i >= 0; i--) {
+                int s = scriptOf(w.charAt(i));
+                if (s == 1) return "fa";
+                if (s == 2) return "en";
+            }
         }
         return "en";
     }
@@ -363,6 +381,8 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
     }
 
     @Override public void onText(String s) {
+        multiKey = null;
+        multiTime = 0;
         if (NxLayout.EMOJI_MARK.equals(s)) {
             onSpecial(NxLayout.EMOJI);
             return;
@@ -594,6 +614,8 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
     }
 
     @Override public void onSuggestion(String word, boolean emoji) {
+        multiKey = null;
+        multiTime = 0;
         InputConnection ic = getCurrentInputConnection();
         if (ic == null) return;
         if (emoji) {
@@ -661,6 +683,8 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
     }
 
     @Override public void onSpecial(int code) {
+        multiKey = null;
+        multiTime = 0;
         InputConnection ic = getCurrentInputConnection();
         switch (code) {
             case NxLayout.DEL:
@@ -769,6 +793,7 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
                 if (lei != null && lei.packageName != null) le.putString("nx_lang_app_" + lei.packageName, lang);
                 le.apply();
                 shift = caps = false;
+                autoSpaced = false;
                 setPage(lang);
                 autoShift();
                 updateSuggestions();

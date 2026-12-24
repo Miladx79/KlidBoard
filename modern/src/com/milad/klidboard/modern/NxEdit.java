@@ -180,7 +180,11 @@ public final class NxEdit extends LinearLayout {
                 if (ic != null) ic.performContextMenuAction(id);
                 if (id != android.R.id.selectAll) {
                     selecting = false;
-                    if (selBtn != null) selBtn.setTextColor(pal.onSurface);
+                    if (selBtn != null) {
+                        selBtn.setTextColor(pal.onSurface);
+                        View parent = (View) selBtn.getParent();
+                        if (parent != null) parent.setBackground(Ui.ripple(Ui.round(pal.surfaceVariant, dp(16)), pal.ripple));
+                    }
                 }
             }
         });

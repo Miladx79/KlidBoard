@@ -97,7 +97,6 @@ public final class NxKeyboardView extends View {
         gap = dp(style.gap) * NxLook.gapPct(c) / 100f;
         radiusF = Math.min(0.5f, style.round * NxLook.roundPct(c) / 100f);
         text.setFakeBoldText(false);
-        text.setTypeface(NxLook.boldLabels(c) ? android.graphics.Typeface.create(NxLook.font(c), android.graphics.Typeface.BOLD) : NxLook.font(c));
         icons.clear();
         previewPhoto = null;
         back = null;
@@ -203,12 +202,6 @@ public final class NxKeyboardView extends View {
         layoutKeys(w);
     }
 
-    private static boolean persianLetter(NxLayout.Key k) {
-        if (k.func || k.text == null || k.text.isEmpty()) return false;
-        char ch = k.text.charAt(0);
-        return ch >= 0x0600 && ch <= 0x06FF && !(ch >= 0x06F0 && ch <= 0x06F9);
-    }
-
     private void layoutKeys(int w) {
         if (page == null || w <= 0) return;
         float maxUnits = 0;
@@ -227,26 +220,8 @@ public final class NxKeyboardView extends View {
             float unit = page.centered.contains(i) && maxUnits > 0 ? avail / maxUnits : avail / total;
             float x0 = padSide + (avail - unit * total) / 2f;
             int rh = rowHeight(i);
-            // Persian letters read right to left: the first letter of a row sits at its right end, while the
-            // special keys (shift, backspace) and the digit / bottom rows keep their usual places.
-            List<NxLayout.Key> order = row;
-            if (page.rtl) {
-                boolean letters = false;
-                for (NxLayout.Key k : row) letters |= persianLetter(k);
-                if (letters) {
-                    order = new ArrayList<NxLayout.Key>(row);
-                    int a = 0, b = order.size() - 1;
-                    while (a < order.size() && order.get(a).func) a++;
-                    while (b >= 0 && order.get(b).func) b--;
-                    for (; a < b; a++, b--) {
-                        NxLayout.Key t = order.get(a);
-                        order.set(a, order.get(b));
-                        order.set(b, t);
-                    }
-                }
-            }
             float x = x0;
-            for (NxLayout.Key k : order) {
+            for (NxLayout.Key k : row) {
                 k.x = x;
                 k.y = y;
                 k.kw = k.w * unit;
@@ -254,11 +229,6 @@ public final class NxKeyboardView extends View {
                 x += k.kw;
             }
             y += rh;
-        }
-        // hit areas: stretch first/last keys of centred rows to the edges so a tap there is never lost
-        for (int i = 0; i < page.rows.size(); i++) {
-            List<NxLayout.Key> row = page.rows.get(i);
-            if (row.isEmpty()) continue;
         }
     }
 
@@ -570,11 +540,29 @@ public final class NxKeyboardView extends View {
                 return "km_nx_left";
             case NxLayout.RIGHT:
                 return "km_nx_right";
+            case NxLayout.CLIP:
+                return "km_nx_clip";
             case NxLayout.ENTER:
                 return enterIcon == 1 ? "km_nx_search" : enterIcon == 2 ? "km_nx_send" : enterIcon == 3 || enterIcon == 5 ? "km_nx_next" : enterIcon == 4 ? "km_nx_done" : "km_nx_ret";
             default:
                 return null;
         }
+    }
+
+    static boolean isCombiningMark(String s) {
+        if (s == null || s.length() != 1) return false;
+        int t = Character.getType(s.charAt(0));
+        return t == Character.NON_SPACING_MARK || t == Character.COMBINING_SPACING_MARK || t == Character.ENCLOSING_MARK;
+    }
+
+    private void drawDottedCircle(Canvas c, float cx, float cy, float radius, int color) {
+        fill.setStyle(Paint.Style.STROKE);
+        fill.setStrokeWidth(dp(1.2f));
+        fill.setColor(NxLook.argb(0x66, color));
+        fill.setPathEffect(new android.graphics.DashPathEffect(new float[]{dp(2f), dp(2.2f)}, 0));
+        c.drawCircle(cx, cy, radius, fill);
+        fill.setPathEffect(null);
+        fill.setStyle(Paint.Style.FILL);
     }
 
     private void drawLabel(Canvas c, NxLayout.Key k, RectF box, int color, boolean down) {
@@ -585,23 +573,17 @@ public final class NxKeyboardView extends View {
             Drawable d = icon(ic, color);
             if (d != null) {
                 int s = Math.round(Math.min(box.height() * 0.46f, dp(24)) * Math.min(pct, 1.15f));
-                boolean mirror = page != null && page.rtl && k.code == NxLayout.ENTER;
                 d.setBounds(Math.round(cx - s / 2f), Math.round(cy - s / 2f), Math.round(cx + s / 2f), Math.round(cy + s / 2f));
-                if (mirror) {
-                    c.save();
-                    c.scale(-1, 1, cx, cy);
-                    d.draw(c);
-                    c.restore();
-                } else d.draw(c);
+                d.draw(c);
             }
             return;
         }
         String label = k.label;
         if (k.code == NxLayout.SPACE) {
-            label = spaceLabel;
+            String sl = spaceLabel.isEmpty() ? label : spaceLabel;
             text.setColor(NxLook.argb(0x99, color));
             text.setTextSize(Math.min(box.height() * 0.30f, dp(13)) * pct);
-            c.drawText(ellipsize(label, box.width() - dp(16)), cx, cy - (text.descent() + text.ascent()) / 2f, text);
+            c.drawText(ellipsize(sl, box.width() - dp(16)), cx, cy - (text.descent() + text.ascent()) / 2f, text);
             return;
         }
         boolean wordy = label.length() > 2 || k.func || label.equals("\uFDFC");
@@ -619,17 +601,28 @@ public final class NxKeyboardView extends View {
         boolean showHint = k.hint != null && NxLook.hints(getContext()) && !preview || (k.hint != null && preview);
         float yy = cy - (text.descent() + text.ascent()) / 2f;
         if (k.code == NxLayout.ZWNJ) {
-            // a small half-space glyph: two brackets with a gap
             text.setColor(NxLook.argb(0xCC, color));
+        }
+        if (isCombiningMark(label)) {
+            drawDottedCircle(c, cx, cy, Math.min(box.width(), box.height()) * 0.22f, color);
         }
         c.drawText(ellipsize(label, box.width() - dp(4)), cx, yy, text);
         if (showHint) {
-            hintP.setTextSize(Math.min(Math.min(box.height() * 0.21f, box.width() * 0.30f), dp(11)) * pct);
-            hintP.setColor(NxLook.argb(0x9A, color));
-            boolean right = page == null || !page.rtl;
-            float hw = hintP.measureText(k.hint) / 2f + dp(3);
-            float hx = right ? box.right - hw : box.left + hw;
-            c.drawText(k.hint, hx, box.top + dp(2.5f) - hintP.ascent(), hintP);
+            if (NxLayout.EMOJI_MARK.equals(k.hint)) {
+                Drawable ed = icon("km_nx_emoji", NxLook.argb(0xB0, color));
+                if (ed != null) {
+                    int es = Math.round(Math.min(Math.min(box.height() * 0.26f, box.width() * 0.34f), dp(13)) * Math.min(pct, 1.15f));
+                    int ex = Math.round(box.right - es - dp(3)), ey = Math.round(box.top + dp(3));
+                    ed.setBounds(ex, ey, ex + es, ey + es);
+                    ed.draw(c);
+                }
+            } else {
+                hintP.setTextSize(Math.min(Math.min(box.height() * 0.21f, box.width() * 0.30f), dp(11)) * pct);
+                hintP.setColor(NxLook.argb(0x9A, color));
+                float hw = hintP.measureText(k.hint) / 2f + dp(3);
+                float hx = box.right - hw;
+                c.drawText(k.hint, hx, box.top + dp(2.5f) - hintP.ascent(), hintP);
+            }
         }
     }
 
@@ -793,7 +786,7 @@ public final class NxKeyboardView extends View {
                 p.longDone = true;
                 if (k.more != null && k.more.length > 0 && overlay != null) {
                     p.popup = true;
-                    overlay.showMore(NxKeyboardView.this, k, theme, style, p.x);
+                    overlay.showMore(NxKeyboardView.this, k, theme, style, p.x, p.y);
                     performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
                 } else if (k.code != 0 && listener != null) {
                     performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
@@ -812,7 +805,7 @@ public final class NxKeyboardView extends View {
         float dx = x - p.x0, dy = y - p.y0;
         if (Math.abs(dx) > dp(8) || Math.abs(dy) > dp(8)) p.moved = true;
         if (p.popup && overlay != null) {
-            overlay.trackMore(x);
+            overlay.trackMore(x, y);
             return;
         }
         NxLayout.Key k = p.key;
@@ -972,8 +965,8 @@ public final class NxKeyboardView extends View {
         private NxLook.Theme th;
         private float kx, ky; // key position in overlay coordinates
         private final List<String> more = new ArrayList<String>();
-        private int sel = -1, sel0;
-        private float mLeft, mTop, mCell, mH, openX;
+        private int sel = -1, sel0, mCols = 1, mRows = 1;
+        private float mLeft, mTop, mCell, mH, openX, openY;
 
         public Overlay(Context c) {
             super(c);
@@ -1094,7 +1087,7 @@ public final class NxKeyboardView extends View {
             }
         }
 
-        void showMore(NxKeyboardView v, NxLayout.Key k, NxLook.Theme theme, NxLook.Style s, float fingerX) {
+        void showMore(NxKeyboardView v, NxLayout.Key k, NxLook.Theme theme, NxLook.Style s, float fingerX, float fingerY) {
             th = theme;
             prevKey = null;
             moreKey = k;
@@ -1107,24 +1100,42 @@ public final class NxKeyboardView extends View {
                 for (String m : k.more) more.add(m);
             }
             mCell = Math.max(k.kw - dp(2), dp(36));
-            mH = Math.min(k.kh * 1.05f, dp(56));
-            float w = mCell * more.size();
+            mH = Math.min(k.kh * 1.05f, dp(52));
+            float maxW = Math.max(dp(120), getWidth() - dp(12));
+            int maxPerRow = Math.max(4, (int) (maxW / mCell));
+            if (more.size() <= maxPerRow) {
+                mCols = more.size();
+                mRows = 1;
+            } else {
+                mRows = 2;
+                mCols = (more.size() + 1) / 2;
+                if (mCols * mCell > maxW) mCell = maxW / mCols;
+            }
+            float w = mCell * mCols;
+            float totalH = mH * mRows;
             mLeft = kx + k.kw / 2f - mCell / 2f;
             if (mLeft + w > getWidth() - dp(4)) mLeft = getWidth() - dp(4) - w;
             if (mLeft < dp(4)) mLeft = dp(4);
-            mTop = ky - mH - dp(6);
+            mTop = ky - totalH - dp(6);
             if (mTop < 0) mTop = 0;
             sel = more.size() > 1 && k.code == 0 ? 1 : 0;
             sel0 = sel;
             openX = fingerX;
+            openY = fingerY;
             invalidate();
         }
 
-        void trackMore(float fingerX) {
-            if (moreKey == null) return;
-            // fingerX is in keyboard coordinates; the strip is in ours (same x origin for a full-width keyboard)
-            int i = sel0 + Math.round((fingerX - openX) / mCell);
-            if (i < 0) i = 0;
+        void trackMore(float fingerX, float fingerY) {
+            if (moreKey == null || mCols <= 0) return;
+            int col0 = sel0 % mCols;
+            int row0 = sel0 / mCols;
+            int col = col0 + Math.round((fingerX - openX) / mCell);
+            int row = mRows > 1 ? row0 + Math.round((fingerY - openY) / mH) : 0;
+            if (col < 0) col = 0;
+            if (col >= mCols) col = mCols - 1;
+            if (row < 0) row = 0;
+            if (row >= mRows) row = mRows - 1;
+            int i = row * mCols + col;
             if (i >= more.size()) i = more.size() - 1;
             if (i != sel) {
                 sel = i;
@@ -1155,6 +1166,16 @@ public final class NxKeyboardView extends View {
                     : 0xFFFFFFFF;
         }
 
+        private void drawGuide(Canvas c, float cx, float cy, float rad, int col) {
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(dp(1.2f));
+            p.setColor(NxLook.argb(0x66, col));
+            p.setPathEffect(new android.graphics.DashPathEffect(new float[]{dp(2f), dp(2.2f)}, 0));
+            c.drawCircle(cx, cy, rad, p);
+            p.setPathEffect(null);
+            p.setStyle(Paint.Style.FILL);
+        }
+
         @Override protected void onDraw(Canvas c) {
             drawParts(c);
             if (th == null) return;
@@ -1168,29 +1189,47 @@ public final class NxKeyboardView extends View {
                 c.drawRoundRect(rr.left, rr.top + dp(2), rr.right, rr.bottom + dp(2), dp(14), dp(14), p);
                 p.setColor(bubble());
                 c.drawRoundRect(rr, dp(14), dp(14), p);
-                t.setColor(th.dark ? 0xFFFFFFFF : 0xFF111111);
+                int fg = th.dark ? 0xFFFFFFFF : 0xFF111111;
+                if (isCombiningMark(prevKey.label)) drawGuide(c, rr.centerX(), rr.centerY(), Math.min(w, hh) * 0.22f, fg);
+                t.setColor(fg);
                 t.setTextSize(hh * 0.52f);
                 c.drawText(prevKey.label, rr.centerX(), rr.centerY() - (t.descent() + t.ascent()) / 2f, t);
             }
             if (moreKey != null && !more.isEmpty()) {
-                float w = mCell * more.size();
-                rr.set(mLeft - dp(4), mTop - dp(4), mLeft + w + dp(4), mTop + mH + dp(4));
+                float w = mCell * mCols;
+                float totalH = mH * mRows;
+                rr.set(mLeft - dp(4), mTop - dp(4), mLeft + w + dp(4), mTop + totalH + dp(4));
                 p.setColor(0x55000000);
                 c.drawRoundRect(rr.left, rr.top + dp(3), rr.right, rr.bottom + dp(3), dp(16), dp(16), p);
                 p.setColor(bubble());
                 c.drawRoundRect(rr, dp(16), dp(16), p);
-                t.setTextSize(Math.min(mH * 0.46f, dp(22)));
                 for (int i = 0; i < more.size(); i++) {
-                    float l = mLeft + i * mCell;
+                    int col = i % mCols;
+                    int row = i / mCols;
+                    float l = mLeft + col * mCell;
+                    float tp = mTop + row * mH;
+                    int fg;
                     if (i == sel) {
                         p.setColor(th.accent | 0xFF000000);
-                        c.drawRoundRect(l + dp(2), mTop + dp(2), l + mCell - dp(2), mTop + mH - dp(2), dp(12), dp(12), p);
-                        t.setColor(th.accentText | 0xFF000000);
-                    } else t.setColor(th.dark ? 0xFFFFFFFF : 0xFF111111);
+                        c.drawRoundRect(l + dp(2), tp + dp(2), l + mCell - dp(2), tp + mH - dp(2), dp(12), dp(12), p);
+                        fg = th.accentText | 0xFF000000;
+                    } else fg = th.dark ? 0xFFFFFFFF : 0xFF111111;
                     String s = more.get(i);
+                    float cx = l + mCell / 2f, cy = tp + mH / 2f;
+                    if (NxLayout.EMOJI_MARK.equals(s)) {
+                        Drawable ed = Ui.tinted(getContext(), "km_nx_emoji", fg);
+                        if (ed != null) {
+                            int es = Math.round(Math.min(mCell, mH) * 0.52f);
+                            ed.setBounds(Math.round(cx - es / 2f), Math.round(cy - es / 2f), Math.round(cx + es / 2f), Math.round(cy + es / 2f));
+                            ed.draw(c);
+                            continue;
+                        }
+                    }
+                    if (isCombiningMark(s)) drawGuide(c, cx, cy, Math.min(mCell, mH) * 0.22f, fg);
+                    t.setColor(fg);
                     float sz = s.length() > 3 ? Math.min(mH * 0.30f, dp(14)) : Math.min(mH * 0.46f, dp(22));
                     t.setTextSize(sz);
-                    c.drawText(s, l + mCell / 2f, mTop + mH / 2f - (t.descent() + t.ascent()) / 2f, t);
+                    c.drawText(s, cx, cy - (t.descent() + t.ascent()) / 2f, t);
                 }
             }
         }

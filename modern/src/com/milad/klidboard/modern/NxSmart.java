@@ -217,7 +217,8 @@ public final class NxSmart {
     // ------------------------------------------------------------------ automatic half-space
 
     private static final Pattern MI = Pattern.compile("(^|[\\s«(\"])(ن?می) ([\\u0621-\\u06CC]{2,}) $");
-    private static final Pattern SUFFIX = Pattern.compile("([\\u0621-\\u06CC]{2,}) (ها|های|هایی|هایم|هایت|هایش|ترین|تری) $");
+    private static final Pattern SUFFIX = Pattern.compile("([\\u0621-\\u06CC]{2,}) (ها|های|هایی|هایم|هایت|هایش|هایمان|هایتان|هایشان|ترین|تری) $");
+    private static final Pattern SUFFIX_TAR = Pattern.compile("([\\u0621-\\u06CC]{3,}) (تر) $");
 
     /** For text right after a space: {chars to remove, replacement} or null. «می روم » → «می‌روم ». */
     static String[] halfSpace(String before) {
@@ -227,6 +228,11 @@ public final class NxSmart {
             return new String[]{String.valueOf(tail.length()), m.group(2) + "\u200C" + m.group(3) + " "};
         }
         m = SUFFIX.matcher(before);
+        if (m.find()) {
+            String tail = m.group(1) + " " + m.group(2) + " ";
+            return new String[]{String.valueOf(tail.length()), m.group(1) + "\u200C" + m.group(2) + " "};
+        }
+        m = SUFFIX_TAR.matcher(before);
         if (m.find()) {
             String tail = m.group(1) + " " + m.group(2) + " ";
             return new String[]{String.valueOf(tail.length()), m.group(1) + "\u200C" + m.group(2) + " "};

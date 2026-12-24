@@ -199,8 +199,8 @@ public class NxThemes extends Activity {
         NxLayout.Page p = new NxLayout.Page("mini");
         boolean en = Lang.en();
         p.rtl = !en;
-        p.rows.add(NxLayout.row(en ? "q w e r t y u" : "ج ح خ ه ع غ ف"));
-        List<NxLayout.Key> r2 = NxLayout.row(en ? "a s d f g h" : "ل ب ی س ش");
+        p.rows.add(NxLayout.row(en ? "q w e r t y u" : "ض ص ث ق ف غ ع"));
+        List<NxLayout.Key> r2 = NxLayout.row(en ? "a s d f g h" : "ش س ی ب ل");
         p.rows.add(r2);
         p.centered.add(1);
         List<NxLayout.Key> r3 = new ArrayList<NxLayout.Key>();

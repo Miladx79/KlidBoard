@@ -70,7 +70,7 @@ public final class NxLayout {
     static Key sp(String label, int code, float w) {
         Key k = new Key(label, null, code);
         k.w = w;
-        k.func = code != SPACE && code != COMMA && code != ZWNJ;
+        k.func = code != SPACE && code != COMMA;
         return k;
     }
 
@@ -156,23 +156,47 @@ public final class NxLayout {
         return b.toString();
     }
 
-    /** 3.23: the Persian layouts of the old keyboard («چیدمان حروف»), with its long-press letters. */
+    /** 3.23 / 3.24.1: Persian layouts («چیدمان حروف فارسی»), with long-press letters. */
     public static final String[][] FA_LAYOUTS = {
-            {"gboard", "گوگل (جی‌بورد، جدید)", "Gboard (new)"},
+            {"gboard", "گوگل (جی‌بورد، ۱۱/۱۱/۱۰)", "Gboard (11/11/10)"},
+            {"isiri", "استاندارد ملی (ISIRI 9147 / کامپیوتر)", "Standard PC (ISIRI 9147)"},
             {"google", "گوگل (کلاسیک کلید بورد)", "Google (classic)"},
-            {"samsung", "سامسونگ", "Samsung"},
-            {"sony", "سونی", "Sony"},
-            {"huawei", "هواوی", "Huawei"},
-            {"htc", "اچ‌تی‌سی", "HTC"},
+            {"samsung", "سامسونگ (۱۰/۱۰/۷)", "Samsung (10/10/7)"},
+            {"sony", "سونی (۱۱/۱۱/۱۰)", "Sony (11/11/10)"},
+            {"huawei", "هواوی (۱۰/۱۰/۹)", "Huawei (10/10/9)"},
+            {"htc", "اچ‌تی‌سی (۱۰/۱۰/۸)", "HTC (10/10/8)"},
+            {"phonetic", "آوایی (بر اساس QWERTY)", "Phonetic (QWERTY)"},
+            {"t9", "گوشی‌های قدیمی نوکیا (چندضربه‌ای)", "Old Nokia (multi-tap)"}};
+
+    /** 3.24.1: English layouts («چیدمان حروف انگلیسی»). */
+    public static final String[][] EN_LAYOUTS = {
+            {"qwerty", "QWERTY (استاندارد)", "QWERTY (standard)"},
+            {"azerty", "AZERTY (فرانسوی / اروپا)", "AZERTY"},
+            {"qwertz", "QWERTZ (آلمانی)", "QWERTZ"},
+            {"dvorak", "Dvorak", "Dvorak"},
+            {"colemak", "Colemak", "Colemak"},
             {"t9", "گوشی‌های قدیمی نوکیا (چندضربه‌ای)", "Old Nokia (multi-tap)"}};
 
     public static String faLayout(Context c) {
         return NxLook.sp(c).getString("nx_fa_layout", "gboard");
     }
 
-    /** rows (letters) and per-letter extras "x:abc" for an old layout; "+" = half-space key, "-" = ⌫. */
+    public static String enLayout(Context c) {
+        return NxLook.sp(c).getString("nx_en_layout", "qwerty");
+    }
+
+    /** rows (letters) and per-letter extras "x:abc" for a layout; "+" = half-space key, "-" = ⌫. */
     static String[][] oldRows(String id) {
         switch (id) {
+            case "isiri":
+                return new String[][]{{"ض ص ث ق ف غ ع ه خ ح ج چ", "ش س ی ب ل ا ت ن م ک گ", "ظ ط ژ ز ر ذ د پ و -"},
+                        {"ض:ڝ", "ص:ڞۻ", "ث:ݑٿٽ", "ق:ڧڨ", "ف:ڢڣڤڥڦ", "غ:ݟݞݝۼڠ", "ه:ةھہۀ", "خ:ڂݗ", "ح:ځ", "ج:ڃڄ", "چ:ڇڅڿݘ", "ش:ݜۺ", "س:ښڛݭ",
+                                "ی:ےئێيۍى", "ب:ݔٮٻݕٹ", "ل:ڵݪڷڸڶ", "ا:إأءٵآ", "ن:ݧݩڹںڽ", "م:ݥݦ", "ک:ݢݣݤڬڭڪك", "گ:ڱڲڳڴ", "ظ:ڟ", "ژ:ڙ", "ز:ڗݫ",
+                                "ر:ڕࢪڔږ", "ذ:ڊڋڌڍڎڐ", "پ:ݐݒڀ", "و:ࢱۆؤۅۊۋۏ"}};
+            case "phonetic":
+                return new String[][]{{"ق و ع ر ت ی ژ ش ط پ", "ا س د ف گ ه ج ک ل", "ز خ چ غ ب ن م -"},
+                        {"س:شص", "ش:صض", "ز:ذژظض", "ت:طث", "ط:ظث", "د:ذض", "ه:حةۀ", "ح:خ", "ق:غڧڨ", "ع:غ", "ک:كݢ",
+                                "ا:آأإء", "و:ؤۆ", "ی:ئييى", "ب:پ", "پ:ث", "ج:چ", "چ:ح", "غ:ض"}};
             case "google":
                 return new String[][]{{"ض ص ث ق ف غ ع ه خ ح ج", "ش س ی ب ل ا ت ن م ک گ", "ظ ط ژ ز ر ذ د پ و چ -"},
                         {"ض:ڝ", "ص:ڞۻ", "ث:ݑٿٽ", "ق:ڧڨ", "ف:ڢڣڤڥڦ", "غ:ݟݞݝۼ؏", "ه:ةھہۀ", "خ:ڂݗ", "ح:ځ", "ج:ڃڄ", "ش:ݜۺ", "س:ښڛݭ",
@@ -231,18 +255,17 @@ public final class NxLayout {
         return r;
     }
 
-    /** The Nokia keypad: three letter groups a row, half-space / clipboard / ⌫ on the side. */
+    /** The Nokia Persian keypad: three letter groups a row, half-space / clipboard / ⌫ on the side. */
     private static void t9(Page p) {
-        String[][] g = {{".،؟!", "بپتث", "اآأإؤيء"}, {"سشصض", "دذرزژ", "جچحخ"}, {"نوهی", "فقکگلم", "طظعغ"}};
+        String[][] g = {{".،؟!", "بپتث", "اآأإؤئء"}, {"سشصض", "دذرزژ", "جچحخ"}, {"نوهی", "فقکگلم", "طظعغ"}};
+        String[] labels = {".،؟!", "ب پ ت ث", "ا آ أ ئ", "س ش ص ض", "د ذ ر ز ژ", "ج چ ح خ", "ن و ه ی", "ف ق ک گ ل م", "ط ظ ع غ"};
         String[] dig = {"۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"};
         for (int r = 0; r < 3; r++) {
             List<Key> row = new ArrayList<Key>();
             for (int c = 0; c < 3; c++) {
                 String m = g[r][c];
-                StringBuilder lab = new StringBuilder();
                 int[] cps = m.codePoints().toArray();
-                for (int i = 0; i < cps.length && i < 4; i++) lab.append(i > 0 ? " " : "").append(Character.toChars(cps[i]));
-                Key k = new Key(lab.toString(), new String(Character.toChars(cps[0])), 0);
+                Key k = new Key(labels[r * 3 + c], new String(Character.toChars(cps[0])), 0);
                 k.multi = m;
                 k.hint = dig[r * 3 + c];
                 k.more = new String[]{dig[r * 3 + c], String.valueOf(r * 3 + c + 1)};
@@ -251,7 +274,8 @@ public final class NxLayout {
             }
             if (r == 0) {
                 Key z = sp("نیم", ZWNJ, 0.8f);
-                z.more = new String[]{"‌", "َ", "ُ", "ِ", "ّ", "ً", "ٌ", "ٍ", "ْ"};
+                z.func = true;
+                z.more = new String[]{"‌", "َ", "ُ", "ِ", "ّ", "ً", "ٌ", "ٍ", "ْ", "ٔ", "ء"};
                 row.add(z);
             } else if (r == 1) row.add(sp("📋", CLIP, 0.8f));
             else row.add(sp("⌫", DEL, 0.8f));
@@ -259,7 +283,31 @@ public final class NxLayout {
         }
     }
 
-    /** Builds a page. kind: fa, fa_shift, en, en_shift, sym, sym2, fasym, fasym2, num, phone. */
+    /** The Nokia English keypad (matching original t9_en.xml). */
+    private static void t9En(Page p, boolean up) {
+        String[][] g = {{".,?!", "abc", "def"}, {"ghi", "jkl", "mno"}, {"pqrs", "tuv", "wxyz"}};
+        String[] dig = {"1", "2", "3", "4", "5", "6", "7", "8", "9"};
+        for (int r = 0; r < 3; r++) {
+            List<Key> row = new ArrayList<Key>();
+            for (int c = 0; c < 3; c++) {
+                String m = up ? g[r][c].toUpperCase(java.util.Locale.US) : g[r][c];
+                String lab = m.equals(".,?!") ? ".,?!" : m.toUpperCase(java.util.Locale.US);
+                if (!up && !m.equals(".,?!")) lab = m;
+                Key k = new Key(lab, m.substring(0, 1), 0);
+                k.multi = m;
+                k.hint = dig[r * 3 + c];
+                k.more = new String[]{dig[r * 3 + c]};
+                k.w = 1.15f;
+                row.add(k);
+            }
+            if (r == 0) row.add(sp("⇧", SHIFT, 0.8f));
+            else if (r == 1) row.add(sp("📋", CLIP, 0.8f));
+            else row.add(sp("⌫", DEL, 0.8f));
+            p.rows.add(row);
+        }
+    }
+
+    /** Builds a page. kind: fa, fa_shift, en, en_shift, sym..sym14, fasym..fasym14, num, phone. */
     public static Page build(Context c, String kind, NxIme.Field field) {
         boolean numRow = NxLook.numberRow(c);
         boolean hints = NxLook.hints(c);
@@ -267,7 +315,9 @@ public final class NxLayout {
         Page p = new Page(kind);
         if (kind.equals("fa") || kind.equals("fa_shift")) {
             p.rtl = true;
-            if (numRow) {
+            String lay = faLayout(c);
+            boolean isT9 = kind.equals("fa") && lay.equals("t9");
+            if (numRow && !isT9) {
                 List<Key> n = row(faDig ? FA_DIG : EN_DIG);
                 String[] other = (faDig ? EN_DIG : FA_DIG).split(" ");
                 for (int i = 0; i < n.size(); i++) {
@@ -276,45 +326,62 @@ public final class NxLayout {
                 }
                 p.rows.add(n);
             }
-            List<Key> r1, r2, r3;
-            String lay = faLayout(c);
-            if (kind.equals("fa") && lay.equals("t9")) {
+            if (isT9) {
                 t9(p);
-                p.rows.add(bottom(c, "fa", field));
+                List<Key> b = bottom(c, "fa", field);
+                for (Key k : b) if (k.code == SPACE) k.more = faDig ? new String[]{"۰", "0"} : new String[]{"0", "۰"};
+                p.rows.add(b);
                 return p;
             }
             String[][] old = kind.equals("fa") ? oldRows(lay) : null;
             if (old != null) {
-                // 3.23: one of the old keyboard's layouts – the last row already carries ⌫ (and Samsung's half-space)
+                // one of the selectable Persian layouts – the last row already carries ⌫ (and Samsung's half-space)
                 String[] rr = old[0];
                 List<Key> a = oldRow(rr[0], old[1]), b = oldRow(rr[1], old[1]), d = oldRow(rr[2], old[1]);
-                if (!numRow && hints) hints(a, (faDig ? FA_DIG : EN_DIG) + " _");
+                if (!numRow && hints) {
+                    String dh = faDig ? FA_DIG : EN_DIG;
+                    if (a.size() >= 12) dh += " _ _";
+                    else if (a.size() >= 11) dh += " _";
+                    hints(a, dh);
+                }
                 p.rows.add(a);
                 p.rows.add(b);
+                if ("phonetic".equals(lay)) p.centered.add(p.rows.size() - 1);
                 p.rows.add(d);
                 p.rows.add(bottom(c, "fa", field));
                 return p;
             }
+            List<Key> r1, r2, r3;
             if (kind.equals("fa")) {
-                // 3.21: Gboard's Persian rows – 11 / 11 / 10 + ⌫, bigger keys, no shift (harakat: hold the half-space key)
+                // Gboard's Persian rows – 11 / 11 / 10 + ⌫, no shift (harakat: hold the half-space key)
                 r1 = row("ض ص ث ق ف غ ع ه خ ح ج");
                 r2 = row("ش س ی ب ل ا ت ن م ک گ");
                 r3 = row("ظ ط ژ ز ر ذ د پ و چ");
                 if (!numRow && hints) hints(r1, (faDig ? FA_DIG : EN_DIG) + " _");
-                alt(r1, "ه", "ۀ", "ة", "هٔ");
-                alt(r1, "ح", "ح");
-                alt(r2, "ی", "ئ", "ي", "ى");
-                alt(r2, "ا", "آ", "أ", "إ", "ء");
-                alt(r2, "ک", "ك");
-                alt(r2, "س", "ص", "ث");
-                alt(r3, "و", "ؤ");
+                alt(r1, "ض", "ڝ");
+                alt(r1, "ص", "ڞ", "ۻ");
+                alt(r1, "ث", "ٽ");
+                alt(r1, "ق", "ڧ", "ڨ");
+                alt(r1, "غ", "ڠ", "ۼ");
+                alt(r1, "ه", "ۀ", "ة", "هٔ", "ھ");
+                alt(r1, "ح", "ځ");
+                alt(r1, "خ", "ڂ");
+                alt(r1, "ج", "ڃ", "ڄ");
+                alt(r2, "ی", "ئ", "ي", "ى", "ے");
+                alt(r2, "ا", "آ", "أ", "إ", "ء", "ٱ");
+                alt(r2, "ک", "ك", "ڭ", "ڬ");
+                alt(r2, "گ", "ڳ", "ڱ");
+                alt(r2, "س", "ص", "ث", "ښ");
+                alt(r2, "ل", "ڵ");
+                alt(r2, "ب", "ٻ");
+                alt(r3, "و", "ؤ", "ۆ", "ۊ");
                 alt(r3, "ز", "ژ", "ذ", "ظ");
                 alt(r3, "ر", "ڕ");
-                alt(r1, "ق", "ﻕ");
-                alt(r1, "غ", "ﻍ");
+                alt(r3, "پ", "ڀ");
+                alt(r3, "چ", "ڇ", "څ");
             } else {
-                r1 = row("ْ ٌ ٍ ً ُ ِ َ ّ ] [ } {");
-                r2 = row("ؤ ئ ي إ أ آ ة » « : ؛");
+                r1 = row("ْ ٌ ٍ ً ُ ِ َ ّ { } [ ]");
+                r2 = row("ؤ ئ ي إ أ آ ة « » : ؛");
                 r3 = row("ك ٓ ٰ ٔ ء < > ٬ ٫");
             }
             p.rows.add(r1);
@@ -335,7 +402,9 @@ public final class NxLayout {
         }
         if (kind.equals("en") || kind.equals("en_shift")) {
             boolean up = kind.equals("en_shift");
-            if (numRow) {
+            String lay = enLayout(c);
+            boolean isT9 = lay.equals("t9");
+            if (numRow && !isT9) {
                 List<Key> n = row(EN_DIG);
                 String[] sup = "¹ ² ³ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹ ⁰".split(" ");
                 String[] fa = FA_DIG.split(" ");
@@ -345,37 +414,77 @@ public final class NxLayout {
                 }
                 p.rows.add(n);
             }
-            List<Key> r1 = row("q w e r t y u i o p");
-            List<Key> r2 = row("a s d f g h j k l");
-            List<Key> r3 = row("z x c v b n m");
-            alt(r1, "e", "é", "è", "ê", "ë", "ē", "€");
-            alt(r1, "u", "ú", "ù", "û", "ü", "ū");
-            alt(r1, "i", "í", "ì", "î", "ï", "ī");
-            alt(r1, "o", "ó", "ò", "ô", "ö", "õ", "ø", "œ");
-            alt(r1, "y", "ý", "ÿ");
-            alt(r1, "t", "þ");
-            alt(r1, "r", "®");
-            alt(r2, "a", "á", "à", "â", "ä", "ã", "å", "æ");
-            alt(r2, "s", "ß", "ś", "š", "$");
-            alt(r2, "d", "ð");
-            alt(r2, "g", "ğ");
-            alt(r2, "l", "ł");
-            alt(r3, "c", "ç", "ć", "č", "©");
-            alt(r3, "n", "ñ", "ń");
-            alt(r3, "z", "ž", "ź", "ż");
+            if (isT9) {
+                t9En(p, up);
+                List<Key> b = bottom(c, "en", field);
+                for (Key k : b) if (k.code == SPACE) k.more = new String[]{"0", "۰"};
+                p.rows.add(b);
+                return p;
+            }
+            List<Key> r1, r2, r3;
+            boolean centerR2 = true;
+            if ("azerty".equals(lay)) {
+                r1 = row("a z e r t y u i o p");
+                r2 = row("q s d f g h j k l m");
+                r3 = row("w x c v b n");
+                centerR2 = false;
+            } else if ("qwertz".equals(lay)) {
+                r1 = row("q w e r t z u i o p");
+                r2 = row("a s d f g h j k l");
+                r3 = row("y x c v b n m");
+            } else if ("dvorak".equals(lay)) {
+                r1 = row("' , . p y f g c r l");
+                r2 = row("a o e u i d h t n s");
+                r3 = row("q j k x b m w v z");
+                centerR2 = false;
+            } else if ("colemak".equals(lay)) {
+                r1 = row("q w f p g j l u y ;");
+                r2 = row("a r s t d h n e i o");
+                r3 = row("z x c v b k m");
+                centerR2 = false;
+            } else {
+                r1 = row("q w e r t y u i o p");
+                r2 = row("a s d f g h j k l");
+                r3 = row("z x c v b n m");
+            }
+            for (List<Key> r : new List[]{r1, r2, r3}) {
+                alt(r, "e", "é", "è", "ê", "ë", "ē", "€");
+                alt(r, "u", "ú", "ù", "û", "ü", "ū");
+                alt(r, "i", "í", "ì", "î", "ï", "ī");
+                alt(r, "o", "ó", "ò", "ô", "ö", "õ", "ø", "œ");
+                alt(r, "y", "ý", "ÿ");
+                alt(r, "t", "þ");
+                alt(r, "r", "®");
+                alt(r, "a", "á", "à", "â", "ä", "ã", "å", "æ");
+                alt(r, "s", "ß", "ś", "š", "$");
+                alt(r, "d", "ð");
+                alt(r, "g", "ğ");
+                alt(r, "l", "ł");
+                alt(r, "c", "ç", "ć", "č", "©");
+                alt(r, "n", "ñ", "ń");
+                alt(r, "z", "ž", "ź", "ż");
+                alt(r, "'", "\"", "`");
+                alt(r, ";", ":", "!");
+                alt(r, ",", ";", "?");
+                alt(r, ".", ":", "!");
+            }
             if (hints) {
                 if (!numRow) hints(r1, EN_DIG);
-                hints(r2, "@ # $ % & - + ( )");
-                hints(r3, "* \" ' : ; ! ?");
+                if (!"dvorak".equals(lay) && !"colemak".equals(lay)) {
+                    hints(r2, "@ # $ % & - + ( ) _");
+                    hints(r3, "* \" ' : ; ! ?");
+                }
             }
             if (up) for (List<Key> r : new List[]{r1, r2, r3}) for (Key k : r) {
-                k.label = k.label.toUpperCase(java.util.Locale.US);
-                k.text = k.text.toUpperCase(java.util.Locale.US);
+                if (k.label.length() == 1 && Character.isLetter(k.label.charAt(0))) {
+                    k.label = k.label.toUpperCase(java.util.Locale.US);
+                    k.text = k.text.toUpperCase(java.util.Locale.US);
+                }
                 if (k.more != null) for (int i = 0; i < k.more.length; i++) k.more[i] = k.more[i].toUpperCase(java.util.Locale.US);
             }
             p.rows.add(r1);
             p.rows.add(r2);
-            p.centered.add(p.rows.size() - 1);
+            if (centerR2) p.centered.add(p.rows.size() - 1);
             List<Key> r3f = new ArrayList<Key>();
             r3f.add(sp("⇧", SHIFT, 1.5f));
             r3f.addAll(r3);
@@ -426,10 +535,9 @@ public final class NxLayout {
             alt(r4, "-", "–", "—", "·");
             r4.add(sp("⌫", DEL, 1.5f));
             boolean digitsFirst = n <= 4 || n == 6;
-            // without the number row the letters have one row less – so do the symbols (the digits row stays on page 1)
-            if (numRow || !digitsFirst) p.rows.add(r1);
-            else if (n == 1) p.rows.add(r1);
-            if (numRow || !digitsFirst || n != 1) p.rows.add(r2);
+            // without the number row, keep digits + operators on page 1 so + × ÷ = % are never lost
+            if (numRow || !digitsFirst || n == 1) p.rows.add(r1);
+            p.rows.add(r2);
             p.rows.add(r3);
             p.rows.add(r4);
             p.rows.add(bottom(c, kind, field));
@@ -438,13 +546,22 @@ public final class NxLayout {
         // number pad (number / phone / date fields)
         boolean phone = kind.equals("phone");
         String[] dig = (faDig && field != null && field.persian ? FA_DIG : EN_DIG).split(" ");
-        p.rows.add(numRow(dig[0], dig[1], dig[2], phone ? "+" : "-"));
-        p.rows.add(numRow(dig[3], dig[4], dig[5], phone ? "*" : "."));
-        p.rows.add(numRow(dig[6], dig[7], dig[8], phone ? "#" : ","));
+        String[] other = (dig[0].equals("1") ? FA_DIG : EN_DIG).split(" ");
+        List<Key> nr1 = numRow(dig[0], dig[1], dig[2], phone ? "+" : "-");
+        List<Key> nr2 = numRow(dig[3], dig[4], dig[5], phone ? "*" : ".");
+        List<Key> nr3 = numRow(dig[6], dig[7], dig[8], phone ? "#" : ",");
+        for (int i = 0; i < 3; i++) {
+            nr1.get(i).more = new String[]{other[i]};
+            nr2.get(i).more = new String[]{other[i + 3]};
+            nr3.get(i).more = new String[]{other[i + 6]};
+        }
+        p.rows.add(nr1);
+        p.rows.add(nr2);
+        p.rows.add(nr3);
         List<Key> last = new ArrayList<Key>();
         last.add(sp("ABC", ABC, 1f));
         Key z = ch(dig[9]);
-        z.more = new String[]{dig[9].equals("0") ? "۰" : "0"};
+        z.more = new String[]{other[9]};
         last.add(z);
         last.add(sp("␣", SPACE, 1f));
         last.add(sp("⌫", DEL, 1f));
@@ -452,7 +569,9 @@ public final class NxLayout {
         List<Key> b = new ArrayList<Key>();
         b.add(sp("◀", LEFT, 1f));
         b.add(sp("▶", RIGHT, 1f));
-        b.add(ch(phone ? "(" : "/"));
+        Key extra = ch(phone ? "(" : "/");
+        extra.more = phone ? new String[]{")", ",", ";", "N", "W"} : new String[]{":", "-", "%", "(", ")"};
+        b.add(extra);
         b.add(sp("↵", ENTER, 1f));
         p.rows.add(b);
         return p;
@@ -474,7 +593,7 @@ public final class NxLayout {
         boolean fa = kind.startsWith("fa");
         boolean sym = kind.contains("sym");
         List<Key> r = new ArrayList<Key>();
-        r.add(sym ? sp(fa ? "الفبا" : "ABC", ABC, 1.5f) : sp(fa ? "۱۲۳؟" : "?123", SYM, 1.5f));
+        r.add(sym ? sp(fa ? "الفبا" : "ABC", ABC, 1.5f) : sp(fa ? "؟۱۲۳" : "?123", SYM, 1.5f));
         boolean dom = NxLook.sp(c).getBoolean("mdomain", true);
         boolean email = dom && field != null && field.email, url = dom && field != null && field.url;
         Key comma;

@@ -131,10 +131,28 @@ for th in mech_retro gameboy arcade candy_gloss denim termeh persepolis rainy; d
   tb "nxlook:$th," 2; shot nx_th_$th
 done
 tb "nxlook:midnight,soft" 1
-for l in samsung google sony huawei htc t9; do
+# 3.24.1: verify Persian keys are ordered left-to-right (ض < ص < ث ... < ج)
+tb nx:page:fa 1
+FA_ORDER=$(keys)
+echo "FA ORDER: $FA_ORDER"
+python3 -c '
+import sys, re
+s = sys.argv[1]
+pts = {m.group(1): int(m.group(2)) for m in re.finditer(r"([^\s@]+)@(\d+),\d+", s)}
+row1 = "ض ص ث ق ف غ ع ه خ ح ج".split()
+xs = [pts[k] for k in row1 if k in pts]
+print("FA row1 X:", list(zip(row1, xs)))
+assert len(xs) == len(row1), f"Missing keys: {row1} vs {list(pts.keys())}"
+assert xs == sorted(xs), f"ERROR: Persian row1 is NOT left-to-right: {xs}"
+' "$FA_ORDER" || exit 1
+for l in isiri phonetic samsung google sony huawei htc t9; do
   tb "nxpref:nx_fa_layout=s:$l" 1; tb nx:page:fa 2; shot nx_lay_$l
 done
 tb "nxpref:nx_fa_layout=s:gboard" 1
+for el in azerty qwertz dvorak colemak t9; do
+  tb "nxpref:nx_en_layout=s:$el" 1; tb nx:page:en 2; shot nx_enlay_$el
+done
+tb "nxpref:nx_en_layout=s:qwerty" 1
 for m in 2 3 4 5; do
   tb "nxpref:nx_downrow=s:$m" 1; tb nx:page:fa 2; shot nx_down_$m
 done
