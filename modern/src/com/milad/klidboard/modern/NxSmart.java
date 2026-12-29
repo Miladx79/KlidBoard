@@ -335,6 +335,8 @@ public final class NxSmart {
             }
             s = s.replace("{clip}", clip);
         }
+        if (s.contains("{uuid}")) s = s.replace("{uuid}", java.util.UUID.randomUUID().toString());
+        if (s.contains("{rand4}")) s = s.replace("{rand4}", String.format(java.util.Locale.US, "%04d", new java.util.Random().nextInt(10000)));
         return s;
     }
 }

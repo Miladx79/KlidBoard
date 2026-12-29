@@ -158,6 +158,10 @@ public final class Modern {
         if (cs == null) return;
         String text = cs.toString();
         if (text.trim().length() == 0) return;
+        // 3.26: per-app clipboard disable profile
+        if (AppProfiles.clipDisabledForCurrent()) return;
+        // 3.26: private clipboard mode keeps secrets in RAM for 5m and clears system primary clip
+        if (PrivateClip.capture(app, cm, text)) return;
         SharedPreferences sp = app.getSharedPreferences("ClipBoard", 0);
         if (text.equals(sp.getString("cp_1", ""))) return;
         String[] old = new String[100];
@@ -467,6 +471,9 @@ public final class Modern {
         try { if (!"menu".equals(keep)) NxMenu.closeIfOpen(sKbFrame == null ? null : sKbFrame.get()); } catch (Throwable ignored) {}
         try { if (!"edit".equals(keep)) NxEdit.closeIfOpen(sKbFrame == null ? null : sKbFrame.get()); } catch (Throwable ignored) {}
         try { if (!"scratch".equals(keep)) NxScratch.close(); } catch (Throwable ignored) {}
+        try { if (!"sticker".equals(keep)) StickerPanel.closeIfOpen(); } catch (Throwable ignored) {}
+        try { if (!"gif".equals(keep)) GifPanel.closeIfOpen(); } catch (Throwable ignored) {}
+        try { if (!"e2ee".equals(keep)) E2eePanel.closeIfOpen(); } catch (Throwable ignored) {}
         try {
             android.widget.FrameLayout f = sKbFrame == null ? null : sKbFrame.get();
             if (f != null) {

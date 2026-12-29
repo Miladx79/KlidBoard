@@ -59,9 +59,10 @@ public final class NxEdit extends LinearLayout {
         setClickable(true);
         setPadding(dp(8), dp(8), dp(8), dp(8));
 
-        // cursor pad (every cell used: word jump, arrows, select, undo/redo)
+        // cursor pad (every cell used: TrackPoint 2D joystick + word jump, arrows, select, undo/redo)
         LinearLayout pad = new LinearLayout(ims);
         pad.setOrientation(VERTICAL);
+        pad.addView(trackPointBar(), new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(30)));
         pad.addView(rowOf(wordBtn("« کلمه", "wleft", -1), key("km_nx_up", null, "up", KeyEvent.KEYCODE_DPAD_UP, true), wordBtn("کلمه »", "wright", 1)), lp(1f));
         pad.addView(rowOf(key("km_nx_left", null, "left", KeyEvent.KEYCODE_DPAD_LEFT, true), selectKey(), key("km_nx_right", null, "right", KeyEvent.KEYCODE_DPAD_RIGHT, true)), lp(1f));
         pad.addView(rowOf(customAction("km_nx_undo", "واگرد", "undo", new Runnable() {
@@ -272,6 +273,47 @@ public final class NxEdit extends LinearLayout {
         int meta = selecting && code != KeyEvent.KEYCODE_DEL ? KeyEvent.META_SHIFT_ON | KeyEvent.META_SHIFT_LEFT_ON : 0;
         ic.sendKeyEvent(new KeyEvent(t, t, KeyEvent.ACTION_DOWN, code, 0, meta));
         ic.sendKeyEvent(new KeyEvent(t, t, KeyEvent.ACTION_UP, code, 0, meta));
+    }
+
+    /** 3.26: IBM/CleverKeys-inspired 2D TrackPoint joystick bar for smooth 4-way cursor navigation. */
+    private View trackPointBar() {
+        final TextView tp = Ui.text(getContext(), "● " + Lang.t("جوی‌استیک مکان‌نما (بکش)"), 11.5f, pal.onSurfaceVariant, true);
+        tp.setGravity(Gravity.CENTER);
+        tp.setBackground(Ui.round(pal.surfaceVariant, dp(10)));
+        tp.setOnTouchListener(new OnTouchListener() {
+            float sx, sy;
+            int stepX, stepY;
+            @Override public boolean onTouch(View v, MotionEvent e) {
+                switch (e.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        sx = e.getX();
+                        sy = e.getY();
+                        stepX = 0;
+                        stepY = 0;
+                        tp.setBackground(Ui.round(Ui.alpha(pal.primary, 0x33), dp(10)));
+                        v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                        return true;
+                    case MotionEvent.ACTION_MOVE: {
+                        int nx = (int) ((e.getX() - sx) / dp(14));
+                        int ny = (int) ((e.getY() - sy) / dp(22));
+                        while (stepX < nx) { send(KeyEvent.KEYCODE_DPAD_RIGHT); stepX++; }
+                        while (stepX > nx) { send(KeyEvent.KEYCODE_DPAD_LEFT); stepX--; }
+                        while (stepY < ny) { send(KeyEvent.KEYCODE_DPAD_DOWN); stepY++; }
+                        while (stepY > ny) { send(KeyEvent.KEYCODE_DPAD_UP); stepY--; }
+                        return true;
+                    }
+                    case MotionEvent.ACTION_UP:
+                    case MotionEvent.ACTION_CANCEL:
+                        tp.setBackground(Ui.round(pal.surfaceVariant, dp(10)));
+                        return true;
+                }
+                return false;
+            }
+        });
+        LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(30));
+        lp.setMargins(dp(3), dp(2), dp(3), dp(4));
+        tp.setLayoutParams(lp);
+        return tp;
     }
 
     @Override protected void onDetachedFromWindow() {

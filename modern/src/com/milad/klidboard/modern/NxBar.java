@@ -59,6 +59,24 @@ public final class NxBar extends FrameLayout {
             {"clear_clip", "km_s_delete_sweep", "پاک کردن کلیپ‌بورد"},
             {"digit_conv", "km_s_pin", "تبدیل ارقام"},
             {"case_cycle", "km_s_match_case", "تغییر حروف بزرگ"},
+            {"sticker", "km_s_auto_awesome", "استیکرساز"},
+            {"gif", "km_s_gif_box", "گیف آفلاین"},
+            {"e2ee", "km_s_lock", "پیام رمزنگاری (E2EE)"},
+            {"ocr", "km_s_document_scanner", "اسکن متن (OCR)"},
+            {"split", "km_s_vertical_split", "حالت دو‌تکه"},
+            {"float", "km_s_picture_in_picture_alt", "حالت شناور"},
+            {"resize", "km_s_aspect_ratio", "تغییر اندازه زنده"},
+            {"min_bar", "km_s_minimize", "کوچک‌سازی به نوار"},
+            {"min_fab", "km_s_bubble_chart", "کوچک‌سازی به دکمه"},
+            {"voice_polish", "km_s_auto_fix_high", "اصلاح متن و نیم‌فاصله"},
+            {"voice_formal", "km_s_text_fields", "تبدیل به لحن رسمی"},
+            {"voice_bullet", "km_s_format_list_bulleted", "تبدیل به فهرست"},
+            {"dict", "km_s_menu_book", "واژه‌نامه"},
+            {"profiles", "km_s_apps", "پروفایل برنامه‌ها"},
+            {"typing_test", "km_s_speed", "تست سرعت تایپ"},
+            {"theme_share", "km_s_palette", "اشتراک تم"},
+            {"backup", "km_s_lock", "پشتیبان رمزگذاری‌شده"},
+            {"search_settings", "km_nx_search", "جستجوی تنظیمات"},
             {"menu", "km_nx_grid", "ابزارها"},
             {"hide", "km_nx_hide", "بستن کیبورد"},
     };
@@ -212,6 +230,16 @@ public final class NxBar extends FrameLayout {
                         if (listener != null) listener.onSuggestion(s, false);
                     }
                 });
+                t.setOnLongClickListener(new OnLongClickListener() {
+                    @Override public boolean onLongClick(View v) {
+                        v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+                        if (s.startsWith("✓ ") || s.startsWith("OTP ") || s.startsWith("🔑 ")) return false;
+                        String lg = NxIme.langOf(s);
+                        String why = NxDict.get(getContext()).explain(lg, word, s);
+                        android.widget.Toast.makeText(getContext(), s + " — " + why, android.widget.Toast.LENGTH_SHORT).show();
+                        return true;
+                    }
+                });
             }
             sugg.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
         }
@@ -281,6 +309,22 @@ public final class NxBar extends FrameLayout {
             }
         });
         sugg.addView(close, new LinearLayout.LayoutParams(dp(44), ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+
+    /** 3.26: Displays Android 11+ password manager inline suggestions inside the bar. */
+    public boolean showAutofill(android.view.inputmethod.InlineSuggestionsResponse resp) {
+        if (resp == null || android.os.Build.VERSION.SDK_INT < 30) return false;
+        boolean ok = NxAutofill.showResponse(getContext(), resp, sugg, new Runnable() {
+            @Override public void run() {
+                setSuggestions("", null, null);
+            }
+        });
+        if (ok) {
+            tools.setVisibility(GONE);
+            sugg.setVisibility(VISIBLE);
+            showingSugg = true;
+        }
+        return ok;
     }
 
     public boolean showingSuggestions() {
