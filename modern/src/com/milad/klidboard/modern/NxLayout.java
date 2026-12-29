@@ -575,42 +575,82 @@ public final class NxLayout {
             p.rows.add(bottom(c, kind, field));
             return p;
         }
-        // number pad (number / phone / date fields): 4 spacious rows matching v3.19.0 proportions (keeping + * #)
+        // number pad (number / phone / date fields): 4 spacious rows with exact v3.19.0 right column (ABC/اب, Sym, ⌫, ↵)
         boolean phone = kind.equals("phone");
         String[] dig = (faDig && field != null && field.persian ? FA_DIG : EN_DIG).split(" ");
         String[] other = (dig[0].equals("1") ? FA_DIG : EN_DIG).split(" ");
-        List<Key> nr1 = numRow(dig[0], dig[1], dig[2], phone ? "+" : "-");
-        List<Key> nr2 = numRow(dig[3], dig[4], dig[5], phone ? "*" : ".");
-        List<Key> nr3 = numRow(dig[6], dig[7], dig[8], phone ? "#" : ",");
+        String abcLabel = "ABC/اب";
+        if (phone) {
+            String[] leftOps = {"+", "*", "#"};
+            String[][] digs = {{dig[0], dig[1], dig[2]}, {dig[3], dig[4], dig[5]}, {dig[6], dig[7], dig[8]}};
+            String[][] oths = {{other[0], other[1], other[2]}, {other[3], other[4], other[5]}, {other[6], other[7], other[8]}};
+            int[] rightCodes = {ABC, SYM, DEL};
+            String[] rightLabels = {abcLabel, "Sym", "⌫"};
+            for (int rIdx = 0; rIdx < 3; rIdx++) {
+                List<Key> rw = new ArrayList<Key>();
+                Key op = ch(leftOps[rIdx]);
+                op.func = true;
+                op.w = 0.78f;
+                rw.add(op);
+                for (int cIdx = 0; cIdx < 3; cIdx++) {
+                    Key dk = ch(digs[rIdx][cIdx]);
+                    dk.w = 1.12f;
+                    dk.more = new String[]{oths[rIdx][cIdx]};
+                    rw.add(dk);
+                }
+                rw.add(sp(rightLabels[rIdx], rightCodes[rIdx], 0.86f));
+                p.rows.add(rw);
+            }
+            List<Key> last = new ArrayList<Key>();
+            Key spk = sp("␣", SPACE, 0.78f);
+            spk.func = true;
+            last.add(spk);
+            Key dash = ch("-");
+            dash.func = true;
+            dash.w = 1.12f;
+            dash.more = new String[]{"(", ")", ",", ";", "N", "W"};
+            last.add(dash);
+            Key z = ch(dig[9]);
+            z.w = 1.12f;
+            z.more = new String[]{other[9], "+", " "};
+            last.add(z);
+            Key dot = ch(".");
+            dot.func = true;
+            dot.w = 1.12f;
+            dot.more = new String[]{",", "/"};
+            last.add(dot);
+            last.add(sp("↵", ENTER, 0.86f));
+            p.rows.add(last);
+            return p;
+        }
+        // exact v3.19.0 4x4 number pad (qwerty_x_number.xml)
+        List<Key> nr1 = new ArrayList<Key>(), nr2 = new ArrayList<Key>(), nr3 = new ArrayList<Key>();
         for (int i = 0; i < 3; i++) {
-            nr1.get(i).w = 1.15f;
-            nr2.get(i).w = 1.15f;
-            nr3.get(i).w = 1.15f;
-            nr1.get(i).more = new String[]{other[i]};
-            nr2.get(i).more = new String[]{other[i + 3]};
-            nr3.get(i).more = new String[]{other[i + 6]};
+            Key k1 = ch(dig[i]); k1.w = 1.15f; k1.more = new String[]{other[i]}; nr1.add(k1);
+            Key k2 = ch(dig[i + 3]); k2.w = 1.15f; k2.more = new String[]{other[i + 3]}; nr2.add(k2);
+            Key k3 = ch(dig[i + 6]); k3.w = 1.15f; k3.more = new String[]{other[i + 6]}; nr3.add(k3);
         }
-        nr1.get(3).w = 0.85f;
-        nr2.get(3).w = 0.85f;
-        nr3.get(3).w = 0.85f;
-        if (!phone) {
-            nr1.get(3).more = new String[]{"+"};
-            nr2.get(3).more = new String[]{",", "/", ":"};
-            nr3.get(3).more = new String[]{"%", "(", ")"};
-        }
+        nr1.add(sp(abcLabel, ABC, 0.85f));
+        nr2.add(sp("Sym", SYM, 0.85f));
+        nr3.add(sp("⌫", DEL, 0.85f));
         p.rows.add(nr1);
         p.rows.add(nr2);
         p.rows.add(nr3);
         List<Key> last = new ArrayList<Key>();
-        Key abc = sp(field != null && field.persian ? "اب" : "ABC", ABC, 1.15f);
-        abc.longCode = SYM;
-        last.add(abc);
+        Key dot = ch(".");
+        dot.func = true;
+        dot.w = 1.15f;
+        dot.more = new String[]{",", "/", ":"};
+        last.add(dot);
         Key z = ch(dig[9]);
         z.w = 1.15f;
-        z.more = phone ? new String[]{other[9], "+", " ", "(", ")", ",", ";", "N", "W"}
-                : new String[]{other[9], "+", " ", "-", "/"};
+        z.more = new String[]{other[9], "+", " "};
         last.add(z);
-        last.add(sp("⌫", DEL, 1.15f));
+        Key dash = ch("-");
+        dash.func = true;
+        dash.w = 1.15f;
+        dash.more = new String[]{"+", "%", "(", ")"};
+        last.add(dash);
         last.add(sp("↵", ENTER, 0.85f));
         p.rows.add(last);
         return p;
