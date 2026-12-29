@@ -59,22 +59,85 @@ public final class NxEdit extends LinearLayout {
         setClickable(true);
         setPadding(dp(8), dp(8), dp(8), dp(8));
 
-        // cursor pad
+        // cursor pad (every cell used: word jump, arrows, select, undo/redo)
         LinearLayout pad = new LinearLayout(ims);
         pad.setOrientation(VERTICAL);
-        pad.addView(rowOf(blank(), key("km_nx_up", null, "up", KeyEvent.KEYCODE_DPAD_UP, true), blank()), lp(1f));
+        pad.addView(rowOf(wordBtn("« کلمه", "wleft", -1), key("km_nx_up", null, "up", KeyEvent.KEYCODE_DPAD_UP, true), wordBtn("کلمه »", "wright", 1)), lp(1f));
         pad.addView(rowOf(key("km_nx_left", null, "left", KeyEvent.KEYCODE_DPAD_LEFT, true), selectKey(), key("km_nx_right", null, "right", KeyEvent.KEYCODE_DPAD_RIGHT, true)), lp(1f));
-        pad.addView(rowOf(blank(), key("km_s_arrow_downward", null, "down", KeyEvent.KEYCODE_DPAD_DOWN, true), blank()), lp(1f));
-        addView(pad, new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1.6f));
+        pad.addView(rowOf(customAction("km_nx_undo", "واگرد", "undo", new Runnable() {
+            @Override public void run() { NxEdit.this.ims.menuAction("undo"); }
+        }), key("km_s_arrow_downward", null, "down", KeyEvent.KEYCODE_DPAD_DOWN, true), customAction("km_s_redo", "از نو", "redo", new Runnable() {
+            @Override public void run() { NxEdit.this.ims.menuAction("redo"); }
+        })), lp(1f));
+        addView(pad, new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1.5f));
 
-        // actions
+        // actions (with long-press power shortcuts: doc start/end, paste plain, forward delete)
         LinearLayout acts = new LinearLayout(ims);
         acts.setOrientation(VERTICAL);
-        acts.addView(rowOf(key(null, "ابتدای خط", "home", KeyEvent.KEYCODE_MOVE_HOME, false), key(null, "انتهای خط", "end", KeyEvent.KEYCODE_MOVE_END, false)), lp(1f));
+        View home = key(null, "ابتدای خط", "home", KeyEvent.KEYCODE_MOVE_HOME, false);
+        home.setOnLongClickListener(new OnLongClickListener() {
+            @Override public boolean onLongClick(View v) {
+                v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+                sendCtrl(KeyEvent.KEYCODE_MOVE_HOME);
+                return true;
+            }
+        });
+        View end = key(null, "انتهای خط", "end", KeyEvent.KEYCODE_MOVE_END, false);
+        end.setOnLongClickListener(new OnLongClickListener() {
+            @Override public boolean onLongClick(View v) {
+                v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+                sendCtrl(KeyEvent.KEYCODE_MOVE_END);
+                return true;
+            }
+        });
+        View paste = action("km_nx_clip", "چسباندن", "paste", android.R.id.paste);
+        paste.setOnLongClickListener(new OnLongClickListener() {
+            @Override public boolean onLongClick(View v) {
+                v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+                NxEdit.this.ims.menuAction("paste_plain");
+                return true;
+            }
+        });
+        View del = key("km_nx_back", "حذف", "del", KeyEvent.KEYCODE_DEL, true);
+        acts.addView(rowOf(home, end), lp(1f));
         acts.addView(rowOf(action("km_nx_selall", "انتخاب همه", "selall", android.R.id.selectAll), action("km_nx_copy", "کپی", "copy", android.R.id.copy)), lp(1f));
-        acts.addView(rowOf(action("km_nx_cut", "برش", "cut", android.R.id.cut), action("km_nx_clip", "چسباندن", "paste", android.R.id.paste)), lp(1f));
-        acts.addView(rowOf(key("km_nx_back", "حذف", "del", KeyEvent.KEYCODE_DEL, true), back()), lp(1f));
-        addView(acts, new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1.4f));
+        acts.addView(rowOf(action("km_nx_cut", "برش", "cut", android.R.id.cut), paste), lp(1f));
+        acts.addView(rowOf(del, customAction("km_s_share", "اشتراک", "share", new Runnable() {
+            @Override public void run() { NxEdit.this.ims.menuAction("share"); }
+        }), back()), lp(1f));
+        addView(acts, new LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1.5f));
+    }
+
+    private View wordBtn(String label, String tag, final int dir) {
+        View t = tile(null, label, tag, false);
+        t.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                sendCtrl(dir < 0 ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT);
+            }
+        });
+        return t;
+    }
+
+    private View customAction(String icon, String label, String tag, final Runnable r) {
+        View t = tile(icon, label, tag, false);
+        t.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                r.run();
+            }
+        });
+        return t;
+    }
+
+    private void sendCtrl(int code) {
+        InputConnection ic = ims.getCurrentInputConnection();
+        if (ic == null) return;
+        long t = SystemClock.uptimeMillis();
+        int meta = KeyEvent.META_CTRL_ON | KeyEvent.META_CTRL_LEFT_ON
+                | (selecting ? KeyEvent.META_SHIFT_ON | KeyEvent.META_SHIFT_LEFT_ON : 0);
+        ic.sendKeyEvent(new KeyEvent(t, t, KeyEvent.ACTION_DOWN, code, 0, meta));
+        ic.sendKeyEvent(new KeyEvent(t, t, KeyEvent.ACTION_UP, code, 0, meta));
     }
 
     private LayoutParams lp(float w) {

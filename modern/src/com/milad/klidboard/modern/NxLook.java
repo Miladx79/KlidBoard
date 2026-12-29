@@ -100,7 +100,7 @@ public final class NxLook {
             {"gaming", "گیمینگ و نئون", "Gaming & neon"}, {"dark", "تیره", "Dark"}, {"light", "روشن", "Light"}, {"minimal", "مینیمال", "Minimal"},
             {"mine", "دلخواه من", "My own"}};
 
-    static final String[] POPULAR = {"midnight", "oneui", "pixel_dark", "lapis", "khatam", "sakura", "unicorn", "galaxy", "navy", "wood",
+    static final String[] POPULAR = {"midnight", "liquid_dark", "liquid_light", "tokyo_night", "oneui", "pixel_dark", "lapis", "khatam", "shiraz", "sakura", "unicorn", "galaxy", "navy", "wood",
             "cyberpunk", "aurora", "bear", "rosegold", "kashi", "amoled", "ocean", "lavender", "piano", "winter"};
 
     public static final java.util.List<Theme> THEMES_L = new java.util.ArrayList<Theme>();
@@ -268,6 +268,19 @@ public final class NxLook {
         t("mint_gradient", "نعنایی گرادیانی", "Mint gradient", "gradient", 0xFFD6F5EA, 0xFFB4EBDB, 0xFFFFFFFF, 0xFFC4EEE0, 0xFF0F3D2E, 0xFF1EA97C, 0, 0x00000000, "", "", "gradient");
         t("hacker", "هکری", "Hacker", "gaming", 0xFF000000, 0x00000000, 0xFF001200, 0xFF000C00, 0xFF33FF66, 0xFF33FF66, 0xFF000000, 0x00000000, "binary", "", "outline");
         t("tictac", "دوز", "Tic-tac-toe", "cute", 0xFFFFF8E7, 0x00000000, 0xFFFFFFFF, 0xFFFFE7B0, 0xFF4A3A20, 0xFFFF6B6B, 0, 0x00000000, "xo", "koodak", "bubble");
+        // ---- 3.25: 2026 curated themes (Liquid Glass, dev classics, Persian heritage, luxury)
+        t("liquid_dark", "شیشه مایع تیره", "Liquid Glass dark", "modern", 0xFF0A0F1E, 0xFF1A2540, 0x2EFFFFFF, 0x1AFFFFFF, 0xFFF4F8FF, 0xFF60A5FA, 0xFF08142B, 0x44BAE6FD, "", "", "glass");
+        t("liquid_light", "شیشه مایع روشن", "Liquid Glass light", "modern", 0xFFDCE8F8, 0xFFF2F6FC, 0xB8FFFFFF, 0x85FFFFFF, 0xFF132238, 0xFF2563EB, 0xFFFFFFFF, 0x88FFFFFF, "", "", "glass");
+        t("tokyo_night", "توکیو نایت", "Tokyo Night", "gaming", 0xFF1A1B26, 0xFF16161E, 0xFF24283B, 0xFF1F2335, 0xFFC0CAF5, 0xFF7AA2F7, 0xFF15161E, 0x00000000, "", "", "soft");
+        t("catppuccin", "کاتپوچین موکا", "Catppuccin Mocha", "dark", 0xFF1E1E2E, 0x00000000, 0xFF313244, 0xFF262738, 0xFFCDD6F4, 0xFFCBA6F7, 0xFF11111B, 0x00000000, "", "", "soft");
+        t("nord_light", "نورد روشن", "Nord Light", "light", 0xFFECEFF4, 0x00000000, 0xFFFFFFFF, 0xFFD8DEE9, 0xFF2E3440, 0xFF5E81AC, 0xFFFFFFFF, 0x00000000, "", "", "soft");
+        t("gruvbox", "گروباکس", "Gruvbox", "classic", 0xFF282828, 0x00000000, 0xFF3C3836, 0xFF32302F, 0xFFEBDBB2, 0xFFD79921, 0xFF1D2021, 0x00000000, "", "", "keycap");
+        t("shiraz", "شیراز و بهارنارنج", "Shiraz Blossom", "iranian", 0xFFFFF5EB, 0xFFFDE4D0, 0xFFFFFFFF, 0xFFF9D8BE, 0xFF4A2511, 0xFFC85A32, 0xFFFFFFFF, 0x00000000, "blossoms", "nazanin", "bubble");
+        t("chabahar", "ساحل چابهار", "Chabahar Coast", "iranian", 0xFF0B3C49, 0xFF1B6B7A, 0x2BFFFFFF, 0x1DFFFFFF, 0xFFFFFFFF, 0xFFFF8C69, 0xFF2A1008, 0x00000000, "waves", "", "glass");
+        t("espresso_gold", "اسپرسو و طلا", "Espresso Gold", "business", 0xFF1B1410, 0x00000000, 0xFF2D221B, 0xFF241B15, 0xFFF5EAD8, 0xFFD4AF37, 0xFF1B1410, 0x00000000, "", "yekan", "island");
+        t("aurora_pink", "شفق صورتی", "Aurora Rose", "gradient", 0xFF2B1055, 0xFFD14578, 0x2EFFFFFF, 0x1EFFFFFF, 0xFFFFE0EC, 0xFFFF7EB6, 0xFF2B0A20, 0x33FFFFFF, "sparkles", "", "glass");
+        t("jade_oled", "یشم AMOLED", "Jade OLED", "dark", 0xFF000000, 0x00000000, 0xFF061510, 0xFF030D0A, 0xFFD1FAE5, 0xFF10B981, 0xFF001C12, 0x8810B981, "", "", "outline");
+        t("cotton_matcha", "ماچا و شیر", "Matcha Latte", "pastel", 0xFFEFF6EE, 0x00000000, 0xFFFFFFFF, 0xFFD9E7D7, 0xFF28362B, 0xFF6B9080, 0xFFFFFFFF, 0x00000000, "", "", "pill");
         Theme you = new Theme("you", "رنگ گوشی (Material You)", "Material You", 0, 0, 0, 0, 0, 0, 0, 0, 0);
         you.cat = "modern";
         THEMES_L.add(10, you);

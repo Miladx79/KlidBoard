@@ -1,5 +1,21 @@
 # Changelog
 
+## 3.25.0
+- **Pro text editing panel (`NxEdit`):** filled every cell of the 3×3 cursor pad with word-by-word jump (`« کلمه` / `کلمه »`), `واگرد` (Undo), and `از نو` (Redo); added long-press shortcuts for document start/end (`ابتدای خط`/`انتهای خط`), plain-text paste (`چسباندن`), and a one-tap **Share (`اشتراک`)** button.
+- **New toolbar & menu actions (`NxBar` / `NxMenu`) + Material icons:**
+  - `از نو` (Redo — `km_s_redo`)
+  - `چسباندن ساده` (Paste without formatting — `km_s_format_clear`)
+  - `اشتراک متن` (Share selected text via Android share sheet — `km_s_share`)
+  - `کیپد اعداد` (Open the 4-row number pad directly — `km_s_dialpad`)
+  - `پاک کردن کلیپ‌بورد` (Wipe system clipboard for privacy — `km_s_delete_sweep`)
+  - `تبدیل ارقام` (Toggle selected/current digits between `۰–۹` and `0–9` — `km_s_pin`)
+  - `تغییر حروف بزرگ` (Cycle Latin text case — `km_s_match_case`)
+- **Smarter offline Persian & Iranian helpers (`NxSmart`):**
+  - Expanded unambiguous Persian compound half-spaces (`این‌ها`, `آن‌ها`, `همین‌ها`, `همان‌ها`, `هیچ‌کس`, `هیچ‌کدام`, `هیچ‌چیز`, `به‌طور`, `به‌نظر`, `به‌جای`, `به‌سمت`, `به‌سرعت`, `به‌راحتی`, `به‌دلیل`, `به‌عنوان`, `به‌خصوص`, `ترها`, `ترهایی`).
+  - Automatic suggestion-strip chips for **16-digit Iranian bank cards** (formatted `XXXX-XXXX-XXXX-XXXX` + bank badge name), **11-digit mobile numbers** (`09XX XXX XXXX`), **26-char Sheba/IBAN** (`IRXX XXXX …`), and **10-digit National ID validity check** (`✓ کد ملی معتبر`).
+- **12 new curated 2026 themes (`NxLook`):**
+  - **Liquid Glass dark / light**, **Tokyo Night**, **Catppuccin Mocha**, **Nord Light**, **Gruvbox**, **Shiraz Blossom (`شیراز و بهارنارنج`)**, **Chabahar Coast (`ساحل چابهار`)**, **Espresso Gold (`اسپرسو و طلا`)**, **Aurora Rose (`شفق صورتی`)**, **Jade OLED (`یشم AMOLED`)**, and **Matcha Latte (`ماچا و شیر`)** — with the standouts featured in Popular.
+
 ## 3.24.6
 - **Redesigned number & phone pads to match v3.19.0's right action column:**
   - Moved `⌫` back to its classic spot on **row 3, right side (directly above `↵`)** with `ABC/اب` and `Sym` above it on rows 1 and 2.
