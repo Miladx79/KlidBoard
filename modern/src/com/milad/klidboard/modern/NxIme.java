@@ -187,6 +187,7 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
     }
 
     private void setPage(String k) {
+        NxPopup.closeIfOpen(frame);
         kind = k;
         multiKey = null;
         multiTime = 0;
@@ -210,6 +211,7 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
         } catch (Throwable ignored) {
         }
         NxMenu.closeIfOpen(frame);
+        NxPopup.closeIfOpen(frame);
         field = parse(ei);
         if (kb != null && sp.getBoolean("nx_dirty", false)) {
             sp.edit().putBoolean("nx_dirty", false).apply();
@@ -275,6 +277,7 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
         try {
             Modern.closePanels(null);
             NxMenu.closeIfOpen(frame);
+            NxPopup.closeIfOpen(frame);
         } catch (Throwable ignored) {
         }
     }
@@ -814,6 +817,9 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
             case NxLayout.CLIP:
                 onTool("clip");
                 break;
+            case NxLayout.NUM_PAD:
+                setPage(field != null && field.phone ? "phone" : "num");
+                break;
         }
     }
 
@@ -958,7 +964,15 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
                 setPage((kind.startsWith("fa") ? "fa" : "en") + "_shift");
                 break;
             case NxLayout.SYM:
-                setPage("num");
+                if (kind.equals("num") || kind.equals("phone")) {
+                    shift = caps = false;
+                    setPage(lang.equals("fa") ? "fasym" : "sym");
+                } else {
+                    setPage("num");
+                }
+                break;
+            case NxLayout.NUM_PAD:
+                setPage(field != null && field.phone ? "phone" : "num");
                 break;
             case NxLayout.MORE_SYM: {
                 // 3.24: hold n/14 = the page before
@@ -977,6 +991,12 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
                 onTool("emoji");
                 break;
         }
+    }
+
+    @Override public boolean onPersistPopup(NxLayout.Key k) {
+        if (frame == null || k == null || k.popupType == 0) return false;
+        NxPopup.show(this, frame, k.popupType, kind.startsWith("fa"), theme());
+        return true;
     }
 
     @Override public void onCursor(int dx) {
@@ -1043,6 +1063,7 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
 
     @Override public void onTool(String id) {
         if (frame == null) return;
+        NxPopup.closeIfOpen(frame);
         Modern.bindNx(this, frame);
         try {
             switch (id) {

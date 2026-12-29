@@ -29,6 +29,10 @@ public final class NxLayout {
         public String multi;
         /** 3.23: a key of the digit row above the letters («رنگ دوگانه‌ی کلیدها» can colour it like the side keys). */
         public boolean digitRow;
+        /** Persistent popup panel opened on long-press (see {@link NxPopup}): 0 none, 1 multi (comma), 2 erab (period). */
+        public int popupType;
+        /** Special action triggered on long-press (e.g. {@link #NUM_PAD} on digit 3/۳). */
+        public int longCode;
         // computed
         public float x, y, kw, kh;
 
@@ -76,13 +80,20 @@ public final class NxLayout {
 
     static List<Key> row(String chars) {
         List<Key> r = new ArrayList<Key>();
-        if (chars.contains("|")) {
-            // 3.24: kaomoji rows – whole faces per key (they contain spaces)
-            for (String s : chars.split("\\|")) if (!s.isEmpty()) r.add(ch(s.replace("\\\\", "\\")));
-            return r;
-        }
         for (String s : chars.split(" ")) if (!s.isEmpty()) r.add(ch(s));
         return r;
+    }
+
+    /** v3.19.0 parity: digit 3 / ۳ shows hint "12" and long-pressing it opens the number pad. */
+    static void attachNumPadOn3(List<Key> numRow) {
+        if (numRow == null) return;
+        for (Key k : numRow) {
+            if ("3".equals(k.label) || "۳".equals(k.label)) {
+                k.hint = "12";
+                k.longCode = NUM_PAD;
+                break;
+            }
+        }
     }
 
     static void alt(List<Key> row, String label, String... more) {
@@ -322,6 +333,7 @@ public final class NxLayout {
                     n.get(i).more = new String[]{other[i]};
                     n.get(i).digitRow = true;
                 }
+                attachNumPadOn3(n);
                 p.rows.add(n);
             }
             if (isT9) {
@@ -426,6 +438,7 @@ public final class NxLayout {
                     n.get(i).more = new String[]{fa[i], sup[i]};
                     n.get(i).digitRow = true;
                 }
+                attachNumPadOn3(n);
                 p.rows.add(n);
             }
             if (isT9) {
@@ -519,6 +532,7 @@ public final class NxLayout {
                 String[] other = ((n == 6 || (fa && faDig)) ? EN_DIG : FA_DIG).split(" ");
                 for (int i = 0; i < r1.size() && i < other.length; i++) r1.get(i).more = new String[]{other[i]};
             }
+            if (n <= 4 || n == 6) attachNumPadOn3(r1);
             List<List<Key>> all = new ArrayList<List<Key>>();
             all.add(r1);
             all.add(r2);
@@ -528,8 +542,12 @@ public final class NxLayout {
                 alt(r, "﷼", "$", "€", "£", "¥", "₿");
                 alt(r, "×", "÷", "±");
                 alt(r, "!", "¡");
-                alt(r, "(", "[", "{", "<");
-                alt(r, ")", "]", "}", ">");
+                alt(r, "(", "()", "[", "{", "<");
+                alt(r, ")", "()", "]", "}", ">");
+                alt(r, "[", "[]", "{", "(");
+                alt(r, "{", "{}", "[", "(");
+                alt(r, "<", "<>", "«", "《");
+                alt(r, "«", "«»", "‹", "《");
                 alt(r, "%", "‰", "٪");
                 alt(r, "٪", "%", "‰");
                 alt(r, "&", "§");
@@ -557,7 +575,7 @@ public final class NxLayout {
             p.rows.add(bottom(c, kind, field));
             return p;
         }
-        // number pad (number / phone / date fields)
+        // number pad (number / phone / date fields): 4 spacious rows matching v3.19.0 proportions (keeping + * #)
         boolean phone = kind.equals("phone");
         String[] dig = (faDig && field != null && field.persian ? FA_DIG : EN_DIG).split(" ");
         String[] other = (dig[0].equals("1") ? FA_DIG : EN_DIG).split(" ");
@@ -565,29 +583,36 @@ public final class NxLayout {
         List<Key> nr2 = numRow(dig[3], dig[4], dig[5], phone ? "*" : ".");
         List<Key> nr3 = numRow(dig[6], dig[7], dig[8], phone ? "#" : ",");
         for (int i = 0; i < 3; i++) {
+            nr1.get(i).w = 1.15f;
+            nr2.get(i).w = 1.15f;
+            nr3.get(i).w = 1.15f;
             nr1.get(i).more = new String[]{other[i]};
             nr2.get(i).more = new String[]{other[i + 3]};
             nr3.get(i).more = new String[]{other[i + 6]};
+        }
+        nr1.get(3).w = 0.85f;
+        nr2.get(3).w = 0.85f;
+        nr3.get(3).w = 0.85f;
+        if (!phone) {
+            nr1.get(3).more = new String[]{"+"};
+            nr2.get(3).more = new String[]{",", "/", ":"};
+            nr3.get(3).more = new String[]{"%", "(", ")"};
         }
         p.rows.add(nr1);
         p.rows.add(nr2);
         p.rows.add(nr3);
         List<Key> last = new ArrayList<Key>();
-        last.add(sp("ABC", ABC, 1f));
+        Key abc = sp(field != null && field.persian ? "اب" : "ABC", ABC, 1.15f);
+        abc.longCode = SYM;
+        last.add(abc);
         Key z = ch(dig[9]);
-        z.more = new String[]{other[9]};
+        z.w = 1.15f;
+        z.more = phone ? new String[]{other[9], "+", " ", "(", ")", ",", ";", "N", "W"}
+                : new String[]{other[9], "+", " ", "-", "/"};
         last.add(z);
-        last.add(sp("␣", SPACE, 1f));
-        last.add(sp("⌫", DEL, 1f));
+        last.add(sp("⌫", DEL, 1.15f));
+        last.add(sp("↵", ENTER, 0.85f));
         p.rows.add(last);
-        List<Key> b = new ArrayList<Key>();
-        b.add(sp("◀", LEFT, 1f));
-        b.add(sp("▶", RIGHT, 1f));
-        Key extra = ch(phone ? "(" : "/");
-        extra.more = phone ? new String[]{")", ",", ";", "N", "W"} : new String[]{":", "-", "%", "(", ")"};
-        b.add(extra);
-        b.add(sp("↵", ENTER, 1f));
-        p.rows.add(b);
         return p;
     }
 
@@ -615,9 +640,10 @@ public final class NxLayout {
         else if (url && !fa) comma = ch("/");
         else {
             comma = ch(fa ? "،" : ",");
-            // like Gboard: hold (or slide up on) the comma for emoji
+            // like Gboard: hold (or slide up on) the comma for emoji; long-press opens persistent popup (v3.19.0)
             comma.more = fa ? new String[]{EMOJI_MARK, ",", "؛", ";"} : new String[]{EMOJI_MARK, "،", ";"};
             comma.hint = EMOJI_MARK;
+            comma.popupType = NxPopup.TYPE_MULTI;
         }
         comma.func = true;
         android.content.SharedPreferences pr = NxLook.sp(c);
@@ -651,6 +677,7 @@ public final class NxLayout {
         } else {
             dot = ch(".");
             dot.more = fa ? new String[]{"؟", "!", "…", ":", "-", "_"} : new String[]{"?", "!", "…", ":", "-", "_", "/"};
+            dot.popupType = NxPopup.TYPE_ERAB;
         }
         dot.func = true;
         if (wide && comma.text != null) {

@@ -46,7 +46,7 @@ public final class NxBar extends FrameLayout {
             {"sep", "km_s_arrow_range", "جداکننده"},
             {"date", "km_s_calendar_month", "تاریخ امروز"},
             {"qr", "km_s_qr_code_2", "کد QR از متن"},
-            {"auth", "km_s_shield_person", "احراز هویت"},
+            {"auth", "km_s_authenticator", "تایید هویت"},
             {"incognito", "km_s_visibility_off", "حالت ناشناس"},
             {"selall", "km_nx_selall", "انتخاب همه"},
             {"copy", "km_nx_copy", "کپی"},

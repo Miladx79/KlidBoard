@@ -166,7 +166,7 @@ public final class ToolsPanel extends LinearLayout {
             new Tool("emoji", "جستجوی ایموجی", "km_ic_search", 0xFFF4B400),
             new Tool("incognito", "حالت ناشناس", "km_s_visibility_off", 0xFF455A64),
             new Tool("qr", "کد QR از متن", "km_s_qr_code_2", 0xFF00897B),
-            new Tool("auth", "احراز هویت", "km_s_shield_person", 0xFF14A39A),
+            new Tool("auth", "تایید هویت", "km_s_authenticator", 0xFF1A73E8),
             new Tool("voice", "تایپ صوتی", "km_s_mic", 0xFFE5484D),
             new Tool("finglish", "فینگلیش", "km_s_g_translate", 0xFF0EA5E9),
     };

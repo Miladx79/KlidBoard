@@ -515,7 +515,7 @@ public class NxActivity extends Activity {
                 startActivity(new Intent(NxActivity.this, QfOrderActivity.class));
             }
         });
-        arr(g, "km_s_badge", Ios.SKY, "شکل نماد دسته‌ها (طرح قدیمی)", "km_qi_icon_style", null, null, "squircle", null, null);
+        arr(g, "km_s_badge", Ios.SKY, "شکل نماد دسته‌های اطلاعات سریع", "km_qi_icon_style", null, null, "circle", null, null);
         g = Ios.section(col, Lang.t("کلیپ‌بورد"), null);
         arr(g, "km_s_content_paste", Ios.GREEN, "ظاهر کلیپ‌بورد", "km_clip_style", "km_voicestyle", "km_voicestyleval", "modern", null, null);
         arr(g, "km_s_view_list", Ios.BLUE, "چیدمان کلیپ‌بورد", "km_clip_layout", "km_cliplayout", "km_cliplayoutval", "list", null, null);

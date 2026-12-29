@@ -95,6 +95,11 @@ final class InfoPanel extends LinearLayout {
         return Ui.dp(getContext(), v);
     }
 
+    /** Quick Info icons stay colorful by default (matching v3.19.0 circles) unless the user picks another style. */
+    static String qiIconStyle(Context c) {
+        return android.preference.PreferenceManager.getDefaultSharedPreferences(c).getString("km_qi_icon_style", "circle");
+    }
+
     private InfoPanel(InputMethodService ims, FrameLayout frame, Palette pal) {
         super(ims);
         this.ims = ims;
@@ -173,13 +178,14 @@ final class InfoPanel extends LinearLayout {
         }
         java.util.List<QuickFill.Cat> cats = QuickFill.ordered(getContext(), false);
         java.util.List<View> tiles = new java.util.ArrayList<View>();
+        String qiStyle = qiIconStyle(getContext());
         for (int i = 0; i < cats.size(); i++) {
             final QuickFill.Cat c = cats.get(i);
             int n = QuickFill.items(getContext(), c.id).size();
             String ms = Ui.menuStyle(getContext());
             View icv = "colorful".equals(ms)
                     ? Ui.styledIcon(getContext(), "squircle", c.shape, c.icon, c.color, 44, pal.dark)
-                    : Ui.shapedIcon(getContext(), c.shape, c.icon, c.color, 44, pal.dark);
+                    : Ui.styledIcon(getContext(), qiStyle, c.shape, c.icon, c.color, 44, pal.dark);
             View tile = Ui.menuTile(getContext(), pal, ms, icv, c.icon.startsWith("km_") ? c.icon : null, c.color, Lang.t(c.label), false, n > 0);
             if (AppLock.qiNeedsUnlock(getContext(), c.id)) {
                 TextView l = findLabel(tile);
@@ -284,7 +290,7 @@ final class InfoPanel extends LinearLayout {
             chip.setPadding(dp(5), 0, dp(12), 0);
             chip.setBackground(Ui.ripple(Ui.round(pal.surfaceVariant, dp(18)), pal.ripple));
             View iv = Brands.itemIcon(getContext(), c.id, it, 26);
-            chip.addView(iv != null ? iv : Ui.shapedIcon(getContext(), c.shape, c.icon, c.color, 26, pal.dark), new LayoutParams(dp(26), dp(26)));
+            chip.addView(iv != null ? iv : Ui.styledIcon(getContext(), qiIconStyle(getContext()), c.shape, c.icon, c.color, 26, pal.dark), new LayoutParams(dp(26), dp(26)));
             String label = it.label == null || it.label.length() == 0 ? QuickFill.preview(c, it) : it.label;
             TextView t = Ui.text(getContext(), label, 13, fg, true);
             t.setSingleLine(true);
@@ -330,8 +336,9 @@ final class InfoPanel extends LinearLayout {
             pill.setPadding(dp(14), 0, dp(12), 0);
             pill.setBackground(Ui.ripple(Ui.round(pal.surfaceVariant, dp(26)), pal.ripple));
             int col = n > 0 ? fg : fg2;
+            int icCol = Contrast.ensure(pal.dark ? Ui.mix(c.color, 0xFFFFFFFF, 30) : c.color, pal.surfaceVariant, Contrast.ICON);
             android.widget.ImageView ic = new android.widget.ImageView(getContext());
-            ic.setImageDrawable(Ui.tinted(getContext(), c.icon.startsWith("img:") ? c.defIcon : c.icon, col));
+            ic.setImageDrawable(Ui.tinted(getContext(), c.icon.startsWith("img:") ? c.defIcon : c.icon, icCol));
             pill.addView(ic, new LayoutParams(dp(22), dp(22)));
             TextView l = Ui.text(getContext(), Lang.t(c.label), 14, col, n > 0);
             l.setSingleLine(true);
@@ -399,7 +406,7 @@ final class InfoPanel extends LinearLayout {
             LinearLayout empty = new LinearLayout(getContext());
             empty.setOrientation(VERTICAL);
             empty.setGravity(Gravity.CENTER);
-            empty.addView(Ui.shapedIcon(getContext(), c.shape, c.icon, c.color, 64, pal.dark));
+            empty.addView(Ui.styledIcon(getContext(), qiIconStyle(getContext()), c.shape, c.icon, c.color, 64, pal.dark));
             TextView t = Ui.text(getContext(), Lang.f("هنوز چیزی برای «%s» ذخیره نکردی", c.label), 14, fg2, false);
             t.setGravity(Gravity.CENTER);
             t.setPadding(0, dp(10), 0, dp(10));
@@ -430,7 +437,7 @@ final class InfoPanel extends LinearLayout {
             row.setBackground(gb ? Ui.ripple(Ui.round(pal.surfaceVariant, dp(29)), pal.ripple) : pal.card(getContext(), 18));
             if (gb) row.setPadding(dp(14), dp(6), dp(18), dp(6));
             View iv = Brands.itemIcon(getContext(), c.id, it, 40);
-            row.addView(iv != null ? iv : Ui.shapedIcon(getContext(), c.shape, c.icon, c.color, 40, pal.dark));
+            row.addView(iv != null ? iv : Ui.styledIcon(getContext(), qiIconStyle(getContext()), c.shape, c.icon, c.color, 40, pal.dark));
             LinearLayout texts = new LinearLayout(getContext());
             texts.setOrientation(VERTICAL);
             texts.setPadding(dp(12), 0, dp(4), 0);
@@ -512,7 +519,7 @@ final class InfoPanel extends LinearLayout {
             LinearLayout empty = new LinearLayout(getContext());
             empty.setOrientation(VERTICAL);
             empty.setGravity(Gravity.CENTER);
-            empty.addView(Ui.shapedIcon(getContext(), c.shape, c.icon, c.color, 60, pal.dark));
+            empty.addView(Ui.styledIcon(getContext(), qiIconStyle(getContext()), c.shape, c.icon, c.color, 60, pal.dark));
             TextView t = Ui.text(getContext(), Lang.t("هنوز حسابی برای کد دومرحله‌ای اضافه نکردی"), 14, fg2, false);
             t.setGravity(Gravity.CENTER);
             t.setPadding(dp(12), dp(10), dp(12), dp(10));
