@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.24.5
+- **Restored v3.19.0 persistent popups (`NxPopup`):**
+  - Long-pressing the comma key (`,` / `،`) opens a persistent popup panel with `< > / \ ( ) 123`, punctuation, clipboard, voice, emoji, settings, tatweel (`بـ`), and a circular `×` close button — stays open after lifting your finger until dismissed.
+  - Long-pressing the period key (`.`) opens a persistent popup panel containing all 12 Persian diacritics from v3.19.0 (`popup_erab.xml`, rendered over dotted circle guides) plus the punctuation row, staying open until closed with `×` or tapping outside.
+- **Comfortable key spacing matching v3.19.0:** increased default key gaps across key styles in `NxLook.STYLES` (keeping `tiles` joined), added slightly taller vertical row spacing (`gap * 0.65f`), and bumped outer padding (`padSide = 4dp`, `padTop = 5dp`).
+- **Fixed symbol page `2/6` pipe-splitting bug:** removed the stray `chars.contains("|")` split in `NxLayout.row()` that merged `` ` ~ \ `` and `< > { } [ ]` into two giant keys, restoring 10 clean individual keys matching v3.19.0. Added single-pair bracket long-press shortcuts (`()`, `[]`, `{}`, `<>`, `«»`).
+- **Quick Info colored icons & Authenticator branding:**
+  - Quick Info (`InfoPanel`) now displays colorful category icons by default (`circle` style matching v3.19.0, customizable via `km_qi_icon_style`) and colored icons in Gboard pill mode.
+  - Renamed `احراز هویت` to `تایید هویت` in Persian (keeping `Authenticator` in English and retaining `احراز هویت` in search keywords) and added the recognizable Google Authenticator asterisk vector icon (`km_s_authenticator`).
+- **Restored digit `3` / `۳` long-press number pad shortcut:** displays the classic `"12"` hint and opens the number pad directly on long-press across Persian, English, and symbol digit rows.
+- **Cleaner 4-row number & phone pad:** removed the cramped bottom row (`◀`, `▶`, `(` / `/`) so all keys are larger and closer to v3.19.0 proportions (`1.15 / 1.15 / 1.15 / 0.85`), while keeping `+`, `*`, `#` on the phone pad (`-`, `.`, `,` on number pad) and putting `ABC`/`اب` (hold for Symbols), `0` (hold for other-script zero, `+`, space, brackets), `⌫`, and `↵` on the bottom row.
+
 ## 3.24.4
 - **Unified «امکانات بیشتر» (`NxMenu`) and «اطلاعات سریع» (`InfoPanel`) menu styles:**
   - `NxMenu` now renders using the exact same `Ui.menuTile()`, `Ui.shapedIcon()`, `Ui.fixedGrid()`, and 2-column Gboard capsule pill layouts as `InfoPanel` (bubble cards in `grid`, `gboard` pills, `circle`, `minimal`, `outline`, `list`, `compact`, and vivid `colorful` icons).

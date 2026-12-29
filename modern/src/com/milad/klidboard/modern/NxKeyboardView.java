@@ -48,6 +48,9 @@ public final class NxKeyboardView extends View {
 
         /** 3.23: a swipe over the letters (0 up, 1 down, 2 left, 3 right); true when it did something. */
         boolean onSwipe(int dir);
+
+        /** Long-press opened a persistent popup panel (comma / period). */
+        boolean onPersistPopup(NxLayout.Key k);
     }
 
     private final Handler h = new Handler(Looper.getMainLooper());
@@ -91,9 +94,9 @@ public final class NxKeyboardView extends View {
         theme = NxLook.theme(c);
         style = NxLook.style(c);
         rowH = dp(NxLook.rowDp(c));
-        padTop = dp(4);
+        padTop = dp(5);
         padBottom = dp(NxLook.bottomPadDp(c));
-        padSide = dp(3);
+        padSide = dp(4);
         gap = dp(style.gap) * NxLook.gapPct(c) / 100f;
         radiusF = Math.min(0.5f, style.round * NxLook.roundPct(c) / 100f);
         text.setFakeBoldText(false);
@@ -324,8 +327,9 @@ public final class NxKeyboardView extends View {
     }
 
     private void drawKey(Canvas c, NxLayout.Key k, boolean down) {
-        float g = gap / 2f;
-        r.set(k.x + g, k.y + g, k.x + k.kw - g, k.y + k.kh - g);
+        float hg = gap / 2f;
+        float vg = gap * 0.65f;
+        r.set(k.x + hg, k.y + vg, k.x + k.kw - hg, k.y + k.kh - vg);
         if (theme.oldNo != 0 && drawOldKey(c, k, down)) {
             drawLabel(c, k, r, labelColor(k), down);
             return;
@@ -804,6 +808,17 @@ public final class NxKeyboardView extends View {
             @Override public void run() {
                 if (!ptrs.contains(p) || p.cursorMode || p.moved && k.code != 0) return;
                 p.longDone = true;
+                if (k.popupType != 0 && listener != null && listener.onPersistPopup(k)) {
+                    performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+                    if (overlay != null) overlay.clearPreview();
+                    return;
+                }
+                if (k.longCode != 0 && listener != null) {
+                    performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+                    listener.onLongSpecial(k.longCode);
+                    if (overlay != null) overlay.clearPreview();
+                    return;
+                }
                 if (k.more != null && k.more.length > 0 && overlay != null) {
                     p.popup = true;
                     overlay.showMore(NxKeyboardView.this, k, theme, style, p.x, p.y);

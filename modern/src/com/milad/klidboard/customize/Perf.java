@@ -80,7 +80,7 @@ public class Perf extends Activity {
             {"nx:sound", "km_s_volume_up", "ORANGE", "صدا و لرزش", "مدل و بلندی صدای کلید، شدت لرزش"},
             {"nx:features", "km_s_auto_awesome", "TEAL", "امکانات و پنل‌ها", "طرح پنل‌ها (جدید/قدیمی)، منوی ابزار، کلیپ‌بورد، تایپ صوتی"},
             {"quick", "km_s_badge", "SKY", "اطلاعات سریع", "ایمیل، رمز، کارت، کد ملی و کریپتو"},
-            {"auth", "km_s_shield_person", "TEAL2", "احراز هویت", "کدهای دومرحله‌ای مثل گوگل اتنتیکیتور، با اسکن QR"},
+            {"auth", "km_s_authenticator", "TEAL2", "تایید هویت", "کدهای دومرحله‌ای مثل گوگل اتنتیکیتور، با اسکن QR"},
             {"privacy", "km_s_shield", "BLUE", "قفل و حریم خصوصی", "قفل برنامه، حالت ناشناس، کلیپ‌بورد"},
             {"backup", "km_s_backup", "INDIGO", "پشتیبان‌گیری", "ذخیره و برگردوندن همه‌ی تنظیمات"},
             {"help", "km_s_help", "TEAL2", "راهنما", "ترفندها و امکانات کیبورد"},
@@ -289,7 +289,7 @@ public class Perf extends Activity {
         l.add(new Object[]{"km_s_space_bar", Ios.PURPLE, "ردیف پایین کیبورد", "فاصله تعویض زبان کاما نیم‌فاصله", nx("keys")});
         l.add(new Object[]{"km_s_dark_mode", Ios.INDIGO, "حالت شب برنامه", "تیره روشن سیستم", nx("look")});
         l.add(new Object[]{"km_s_badge", Ios.SKY, "اطلاعات سریع", "ایمیل رمز کارت شبا کد ملی کریپتو", cls(M + "QuickFillActivity")});
-        l.add(new Object[]{"km_s_shield_person", 0xFF00897B, "احراز هویت", "کد دومرحله‌ای گوگل اتنتیکیتور توکن 2FA QR", cls(M + "AuthActivity")});
+        l.add(new Object[]{"km_s_authenticator", 0xFF1A73E8, "تایید هویت", "کد دومرحله‌ای احراز هویت گوگل اتنتیکیتور توکن Authenticator 2FA QR", cls(M + "AuthActivity")});
         l.add(new Object[]{"km_s_lock", Ios.BLUE, "قفل برنامه", "پین رمز الگو اثر انگشت", cls(M + "LockSettings")});
         l.add(new Object[]{"km_s_toolbar", Ios.AMBER, "نوار بالا", "دکمه‌ها ترتیب آیکون پیشنهاد کلمه", nx("bar")});
         l.add(new Object[]{"km_s_dashboard_customize", Ios.AMBER, "منوی ابزارها و پنل‌ها", "طرح جدید قدیمی کاشی رنگی کلیپ‌بورد", nx("features")});
