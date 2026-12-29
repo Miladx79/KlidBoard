@@ -52,6 +52,13 @@ public final class NxBar extends FrameLayout {
             {"copy", "km_nx_copy", "کپی"},
             {"paste", "km_nx_clip", "چسباندن"},
             {"undo", "km_nx_undo", "واگرد"},
+            {"redo", "km_s_redo", "از نو"},
+            {"paste_plain", "km_s_format_clear", "چسباندن ساده"},
+            {"share", "km_s_share", "اشتراک متن"},
+            {"numpad", "km_s_dialpad", "کیپد اعداد"},
+            {"clear_clip", "km_s_delete_sweep", "پاک کردن کلیپ‌بورد"},
+            {"digit_conv", "km_s_pin", "تبدیل ارقام"},
+            {"case_cycle", "km_s_match_case", "تغییر حروف بزرگ"},
             {"menu", "km_nx_grid", "ابزارها"},
             {"hide", "km_nx_hide", "بستن کیبورد"},
     };

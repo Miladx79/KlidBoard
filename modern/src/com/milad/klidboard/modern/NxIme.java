@@ -552,17 +552,49 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
                 return;
             }
         }
-        // 3.24: a number → grouped and in Persian words
+        // 3.24 / 3.25: a number → grouped, Iranian card / phone / National ID / Sheba helpers, and words
+        if (w.length() == 26 && (w.startsWith("IR") || w.startsWith("ir"))) {
+            String sh = NxSmart.formatSheba(w);
+            if (sh != null) {
+                List<String> out = new java.util.ArrayList<String>();
+                out.add(sh);
+                try {
+                    Brands.Brand sb = Brands.sheba(this, w);
+                    String sn = sb == null ? null : (Lang.en() ? sb.en : sb.fa);
+                    if (sn != null && !sn.isEmpty()) out.add("✓ " + sn);
+                } catch (Throwable ignored) {
+                }
+                bar.setSuggestions(w, out, null);
+                return;
+            }
+        }
         if (NxSmart.allDigits(w)) {
             List<String> nums = new java.util.ArrayList<String>();
             if (w.length() >= 4 && sp.getBoolean("nx_numwords", true)) {
                 boolean faw = w.matches(".*[۰-۹٠-٩].*") || kind.startsWith("fa");
                 try {
                     String lat = NxSmart.latinDigits(w);
-                    if (lat.length() <= 15) {
+                    String card = NxSmart.formatCard(w);
+                    String phone = NxSmart.formatPhone(w);
+                    if (card != null) {
+                        nums.add(card);
+                        try {
+                            Brands.Brand b = Brands.card(this, lat);
+                            String bn = b == null ? null : (Lang.en() ? b.en : b.fa);
+                            if (bn != null && !bn.isEmpty()) nums.add("✓ " + bn);
+                        } catch (Throwable ignored) {
+                        }
+                    } else if (phone != null) {
+                        nums.add(phone);
                         nums.add(NxSmart.group(w, faw));
-                        nums.add(NxSmart.words(Long.parseLong(lat)));
-                        if (lat.length() >= 5 && lat.endsWith("0")) nums.add(NxSmart.words(Long.parseLong(lat) / 10) + " تومان");
+                    } else if (lat.length() <= 15) {
+                        nums.add(NxSmart.group(w, faw));
+                        if (lat.length() == 10 && NationalId.valid(lat)) {
+                            nums.add("✓ " + Lang.t("کد ملی معتبر"));
+                        } else {
+                            nums.add(NxSmart.words(Long.parseLong(lat)));
+                            if (lat.length() >= 5 && lat.endsWith("0")) nums.add(NxSmart.words(Long.parseLong(lat) / 10) + " تومان");
+                        }
                     }
                 } catch (Throwable ignored) {
                 }
@@ -626,6 +658,7 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
             afterEdit();
             return;
         }
+        if (word != null && word.startsWith("✓ ")) return;
         String w = currentWord();
         ic.beginBatchEdit();
         if (!w.isEmpty()) ic.deleteSurroundingText(w.length(), 0);
@@ -1139,6 +1172,13 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
                 case "cut":
                 case "paste":
                 case "undo":
+                case "redo":
+                case "paste_plain":
+                case "share":
+                case "numpad":
+                case "clear_clip":
+                case "digit_conv":
+                case "case_cycle":
                     menuAction(id);
                     break;
             }
@@ -1162,11 +1202,104 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
             case "paste":
                 if (ic != null) ic.performContextMenuAction(android.R.id.paste);
                 return;
+            case "paste_plain": {
+                if (ic == null) return;
+                try {
+                    android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                    if (cm != null && cm.hasPrimaryClip() && cm.getPrimaryClip().getItemCount() > 0) {
+                        CharSequence txt = cm.getPrimaryClip().getItemAt(0).coerceToText(this);
+                        if (txt != null && txt.length() > 0) {
+                            ic.commitText(txt.toString(), 1);
+                            afterEdit();
+                        }
+                    }
+                } catch (Throwable ignored) {
+                }
+                return;
+            }
+            case "clear_clip": {
+                try {
+                    android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                    if (cm != null) {
+                        if (android.os.Build.VERSION.SDK_INT >= 28) cm.clearPrimaryClip();
+                        else cm.setPrimaryClip(android.content.ClipData.newPlainText("", ""));
+                        Lang.toast(this, "کلیپ‌بورد پاک شد", android.widget.Toast.LENGTH_SHORT).show();
+                    }
+                } catch (Throwable ignored) {
+                }
+                return;
+            }
+            case "share": {
+                if (ic == null) return;
+                try {
+                    CharSequence sel = ic.getSelectedText(0);
+                    String txt = sel != null && sel.length() > 0 ? sel.toString() : null;
+                    if (txt == null) {
+                        ExtractedText et = ic.getExtractedText(new ExtractedTextRequest(), 0);
+                        if (et != null && et.text != null && et.text.length() > 0) txt = et.text.toString();
+                    }
+                    if (txt != null && !txt.isEmpty()) {
+                        Intent sh = new Intent(Intent.ACTION_SEND);
+                        sh.setType("text/plain");
+                        sh.putExtra(Intent.EXTRA_TEXT, txt);
+                        Intent ch = Intent.createChooser(sh, Lang.t("اشتراک متن"));
+                        ch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(ch);
+                        requestHideSelf(0);
+                    }
+                } catch (Throwable ignored) {
+                }
+                return;
+            }
+            case "numpad":
+                setPage(field != null && field.phone ? "phone" : "num");
+                return;
+            case "digit_conv": {
+                if (ic == null) return;
+                CharSequence sel = ic.getSelectedText(0);
+                if (sel != null && sel.length() > 0) {
+                    String orig = sel.toString();
+                    String conv = NxSmart.toggleDigits(orig);
+                    if (!conv.equals(orig)) {
+                        ExtractedText et = ic.getExtractedText(new ExtractedTextRequest(), 0);
+                        ic.beginBatchEdit();
+                        ic.commitText(conv, 1);
+                        if (et != null) {
+                            int st = et.startOffset + Math.min(et.selectionStart, et.selectionEnd);
+                            ic.setSelection(st, st + conv.length());
+                        }
+                        ic.endBatchEdit();
+                        afterEdit();
+                    }
+                } else {
+                    String w = currentWord();
+                    String conv = NxSmart.toggleDigits(w);
+                    if (!w.isEmpty() && !conv.equals(w)) {
+                        ic.beginBatchEdit();
+                        ic.deleteSurroundingText(w.length(), 0);
+                        ic.commitText(conv, 1);
+                        ic.endBatchEdit();
+                        afterEdit();
+                    }
+                }
+                return;
+            }
+            case "case_cycle":
+                if (cycleCase(ic)) afterEdit();
+                return;
             case "undo":
                 if (ic != null) {
                     long t = SystemClock.uptimeMillis();
                     ic.sendKeyEvent(new KeyEvent(t, t, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_Z, 0, KeyEvent.META_CTRL_ON | KeyEvent.META_CTRL_LEFT_ON));
                     ic.sendKeyEvent(new KeyEvent(t, t, KeyEvent.ACTION_UP, KeyEvent.KEYCODE_Z, 0, KeyEvent.META_CTRL_ON | KeyEvent.META_CTRL_LEFT_ON));
+                }
+                return;
+            case "redo":
+                if (ic != null) {
+                    long t = SystemClock.uptimeMillis();
+                    int meta = KeyEvent.META_CTRL_ON | KeyEvent.META_CTRL_LEFT_ON | KeyEvent.META_SHIFT_ON | KeyEvent.META_SHIFT_LEFT_ON;
+                    ic.sendKeyEvent(new KeyEvent(t, t, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_Z, 0, meta));
+                    ic.sendKeyEvent(new KeyEvent(t, t, KeyEvent.ACTION_UP, KeyEvent.KEYCODE_Z, 0, meta));
                 }
                 return;
             case "search":

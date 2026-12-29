@@ -217,8 +217,10 @@ public final class NxSmart {
     // ------------------------------------------------------------------ automatic half-space
 
     private static final Pattern MI = Pattern.compile("(^|[\\s«(\"])(ن?می) ([\\u0621-\\u06CC]{2,}) $");
-    private static final Pattern SUFFIX = Pattern.compile("([\\u0621-\\u06CC]{2,}) (ها|های|هایی|هایم|هایت|هایش|هایمان|هایتان|هایشان|ترین|تری) $");
+    private static final Pattern SUFFIX = Pattern.compile("([\\u0621-\\u06CC]{2,}) (ها|های|هایی|هایم|هایت|هایش|هایمان|هایتان|هایشان|ترین|تری|ترها|ترهایی) $");
     private static final Pattern SUFFIX_TAR = Pattern.compile("([\\u0621-\\u06CC]{3,}) (تر) $");
+    private static final Pattern COMPOUND = Pattern.compile(
+            "(^|[\\s«(\"])(این|آن|همین|همان) (ها|های|هایی) $|(^|[\\s«(\"])(هیچ) (کس|کدام|چیز|گاه|وقت|یک) $|(^|[\\s«(\"])(به) (طور|نظر|جای|سمت|سرعت|راحتی|دلیل|عنوان|خصوص|ویژه|تازگی|درستی|شدت|خوبی|سختی) $");
 
     /** For text right after a space: {chars to remove, replacement} or null. «می روم » → «می‌روم ». */
     static String[] halfSpace(String before) {
@@ -237,7 +239,73 @@ public final class NxSmart {
             String tail = m.group(1) + " " + m.group(2) + " ";
             return new String[]{String.valueOf(tail.length()), m.group(1) + "\u200C" + m.group(2) + " "};
         }
+        m = COMPOUND.matcher(before);
+        if (m.find()) {
+            String a = m.group(2) != null ? m.group(2) : m.group(5) != null ? m.group(5) : m.group(8);
+            String b = m.group(3) != null ? m.group(3) : m.group(6) != null ? m.group(6) : m.group(9);
+            if (a != null && b != null) {
+                String tail = a + " " + b + " ";
+                return new String[]{String.valueOf(tail.length()), a + "\u200C" + b + " "};
+            }
+        }
         return null;
+    }
+
+    // ------------------------------------------------------------------ 3.25: smart Iranian card / phone / Sheba / digits
+
+    /** 6037991234567890 → 6037-9912-3456-7890 (keeps Persian digits if typed in Persian). */
+    static String formatCard(String w) {
+        String d = latinDigits(w);
+        if (d.length() != 16 || !allDigits(d)) return null;
+        boolean fa = w.matches(".*[۰-۹٠-٩].*");
+        String out = d.substring(0, 4) + "-" + d.substring(4, 8) + "-" + d.substring(8, 12) + "-" + d.substring(12, 16);
+        return fa ? faDigits(out) : out;
+    }
+
+    /** 09123456789 → 0912 345 6789 (Iranian 11-digit mobile). */
+    static String formatPhone(String w) {
+        String d = latinDigits(w);
+        if (d.length() != 11 || !d.startsWith("09") || !allDigits(d)) return null;
+        boolean fa = w.matches(".*[۰-۹٠-٩].*");
+        String out = d.substring(0, 4) + " " + d.substring(4, 7) + " " + d.substring(7, 11);
+        return fa ? faDigits(out) : out;
+    }
+
+    /** IR120170000000123456789012 → IR12 0170 0000 0012 3456 7890 12. */
+    static String formatSheba(String w) {
+        if (w == null) return null;
+        String s = latinDigits(w).toUpperCase(java.util.Locale.US);
+        if (s.length() != 26 || !s.startsWith("IR")) return null;
+        if (!allDigits(s.substring(2))) return null;
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < s.length(); i += 4) {
+            if (i > 0) b.append(' ');
+            b.append(s.substring(i, Math.min(i + 4, s.length())));
+        }
+        return b.toString();
+    }
+
+    /** Swaps digits inside text between Persian (۰–۹) and English (0–9). */
+    static String toggleDigits(String s) {
+        if (s == null || s.isEmpty()) return s;
+        boolean hasEn = false, hasFa = false;
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c >= '0' && c <= '9') hasEn = true;
+            else if ((c >= '۰' && c <= '۹') || (c >= '٠' && c <= '٩')) hasFa = true;
+        }
+        if (hasEn) return faDigits(s);
+        if (hasFa) {
+            StringBuilder b = new StringBuilder(s.length());
+            for (int i = 0; i < s.length(); i++) {
+                char c = s.charAt(i);
+                if (c >= '۰' && c <= '۹') b.append((char) ('0' + (c - '۰')));
+                else if (c >= '٠' && c <= '٩') b.append((char) ('0' + (c - '٠')));
+                else b.append(c);
+            }
+            return b.toString();
+        }
+        return s;
     }
 
     // ------------------------------------------------------------------ placeholders in saved texts and shortcuts
