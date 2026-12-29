@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.24.6
+- **Redesigned number & phone pads to match v3.19.0's right action column:**
+  - Moved `⌫` back to its classic spot on **row 3, right side (directly above `↵`)** with `ABC/اب` and `Sym` above it on rows 1 and 2.
+  - **Number pad (`num`):** clean 4×4 grid matching v3.19.0 (`1 2 3 | ABC/اب`, `4 5 6 | Sym`, `7 8 9 | ⌫`, `. 0 - | ↵`) with long-press alternatives on `.`, `0`, and `-`.
+  - **Phone pad (`phone`):** clean 4-row grid keeping `+`, `*`, `#`, `␣` in a balanced left column, big digits `1–9` and centered `0` between `-` and `.`, and the classic `ABC/اب` · `Sym` · `⌫` · `↵` column on the right.
+- **Balanced single-character symbol/operator sizing:** increased label size slightly on single-character function keys (`+`, `*`, `#`, `-`, `.`, `,`, `،`) so they no longer look tiny next to the digits.
+
 ## 3.24.5
 - **Restored v3.19.0 persistent popups (`NxPopup`):**
   - Long-pressing the comma key (`,` / `،`) opens a persistent popup panel with `< > / \ ( ) 123`, punctuation, clipboard, voice, emoji, settings, tatweel (`بـ`), and a circular `×` close button — stays open after lifting your finger until dismissed.

@@ -605,15 +605,16 @@ public final class NxKeyboardView extends View {
         String label = k.label;
         if (k.code == NxLayout.SPACE) {
             String sl = spaceLabel.isEmpty() ? label : spaceLabel;
-            text.setColor(NxLook.argb(0x99, color));
-            text.setTextSize(Math.min(box.height() * 0.30f, dp(13)) * pct);
-            c.drawText(ellipsize(sl, box.width() - dp(16)), cx, cy - (text.descent() + text.ascent()) / 2f, text);
+            text.setColor(NxLook.argb("␣".equals(sl) ? 0xDD : 0x99, color));
+            text.setTextSize(Math.min(box.height() * 0.34f, dp("␣".equals(sl) ? 18 : 13)) * pct);
+            c.drawText(ellipsize(sl, box.width() - dp(12)), cx, cy - (text.descent() + text.ascent()) / 2f, text);
             return;
         }
-        boolean wordy = label.length() > 2 || k.func || label.equals("\uFDFC");
+        boolean wordy = label.length() > 2 || (k.func && label.length() > 1) || label.equals("\uFDFC");
         float size;
         if (k.code == NxLayout.ZWNJ) size = Math.min(box.height() * 0.24f, dp(11));
         else if (wordy) size = Math.min(box.height() * 0.30f, dp(15));
+        else if (k.func) size = Math.min(box.height() * 0.38f, dp(20));
         else size = Math.min(box.height() * 0.46f, dp(23));
         // never wider than the key: 12 Persian keys on a narrow phone
         size = Math.min(size * pct * fontScale, box.width() * (wordy ? 0.42f : 0.66f) * Math.min(fontScale, 1.2f));
