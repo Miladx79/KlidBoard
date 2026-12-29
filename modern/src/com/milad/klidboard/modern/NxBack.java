@@ -93,6 +93,12 @@ public final class NxBack extends Drawable {
                     for (float x = ((int) (y / s) % 2 == 0 ? s / 2 : s); x < w; x += s) cv.drawCircle(x, y, 2.2f * d, p);
                 break;
             }
+            case "dotmatrix": {
+                float s = 9 * d;
+                for (float y = s / 2; y < h; y += s)
+                    for (float x = s / 2; x < w; x += s) cv.drawCircle(x, y, 1.05f * d, p);
+                break;
+            }
             case "bubbles":
                 for (int i = 0; i < w * h / (900 * d * d); i++) {
                     float r = (4 + rnd.nextFloat() * 14) * d;

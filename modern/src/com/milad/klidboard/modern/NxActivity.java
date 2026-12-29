@@ -552,6 +552,41 @@ public class NxActivity extends Activity {
                 startActivity(new Intent(NxActivity.this, CrashLogActivity.class));
             }
         });
+        g = Ios.section(col, Lang.t("هوش تایپ و پیش‌بینی (3.26)"), null);
+        sw(g, "km_s_swipe", Ios.BLUE, "سوایپ / گلاید تایپ آفلاین", "کشیدن انگشت روی حروف فارسی و انگلیسی بدون اینترنت", "nx_glide", true);
+        sw(g, "km_s_auto_awesome", Ios.TEAL, "Autopilot (هدف‌گیری هوشمند کلیدها)", "بزرگ‌کردن نامرئی ناحیه لمس حرف بعدی محتمل", "nx_autopilot", true);
+        sw(g, "km_s_menu_book", Ios.INDIGO, "پیش‌بینی کلمه بعدی (Bigram)", "پیشنهاد کلمه بعدی بعد از فاصله با یادگیری محلی", "nx_bigram", true);
+        sw(g, "km_s_spellcheck", Ios.ORANGE, "تصحیح خودکار + برگشت با Backspace", "با زدن Backspace بلافاصله کلمه اصلی برمی‌گردد", "nx_autocorrect", false);
+        sw(g, "km_s_unfold_more", Ios.SKY, "تاچ‌پد دو‌محوره فاصله", "کشیدن چپ/راست و بالا/پایین روی فاصله برای مکان‌نما", "nx_space_2d", true);
+        sw(g, "km_s_lock", Ios.GREEN, "تکمیل خودکار رمزها (Android 11+)", "نمایش رمزهای منیجر پسورد بالای کیبورد", "nx_autofill", true);
+        sw(g, "km_s_content_paste", Ios.AMBER, "نمایش اسکرین‌شات‌های اخیر در کلیپ‌بورد", "ارسال سریع آخرین اسکرین‌شات‌ها", "nx_clip_shots", true);
+        Ios.row(g, "km_s_menu_book", Ios.INDIGO, Lang.t("واژه‌نامه و فیلتر کلمات"), Lang.t("مدیریت کلمات یادگرفته‌شده، Bigram و فیلتر کلمات رکیک"), null, new View.OnClickListener() {
+            @Override public void onClick(View v) { startActivity(new Intent(NxActivity.this, DictActivity.class)); }
+        });
+        Ios.row(g, "km_s_speed", Ios.GREEN, Lang.t("تست سرعت و گزارش تایپ"), Lang.t("محاسبه WPM، دقت و کلیدهای پراشتباه"), null, new View.OnClickListener() {
+            @Override public void onClick(View v) { startActivity(new Intent(NxActivity.this, TypingTestActivity.class)); }
+        });
+        g = Ios.section(col, Lang.t("حالت‌های چیدمان و ابزارهای حرفه‌ای"), null);
+        sw(g, "km_s_vertical_split", Ios.PURPLE, "کیبورد دو‌تکه (Split)", "مناسب تبلت، تاشو و گوشی‌های عریض", "nx_split", false);
+        sw(g, "km_s_picture_in_picture_alt", Ios.BLUE, "کیبورد شناور (Floating)", "قابل جابه‌جایی روی صفحه", "nx_float", false);
+        Ios.row(g, "km_s_apps", Ios.PURPLE, Lang.t("پروفایل هر برنامه"), Lang.t("زبان، حالت و ناشناس اختصاصی به‌ازای هر اپ"), null, new View.OnClickListener() {
+            @Override public void onClick(View v) { startActivity(new Intent(NxActivity.this, AppProfilesActivity.class)); }
+        });
+        Ios.row(g, "km_s_notifications", Ios.ORANGE, Lang.t("تشخیص خودکار کد تایید (OTP)"), Lang.t("پیشنهاد یک‌تپی رمز پویا از نوتیفیکیشن پیامک (فقط در RAM)"), null, new View.OnClickListener() {
+            @Override public void onClick(View v) { OtpStore.openAccessSettings(NxActivity.this); }
+        });
+        Ios.row(g, "km_s_document_scanner", Ios.RED, Lang.t("اسکن متن از تصویر (OCR)"), Lang.t("آماده‌سازی عکس و تشخیص متن فارسی/انگلیسی"), null, new View.OnClickListener() {
+            @Override public void onClick(View v) { startActivity(new Intent(NxActivity.this, OcrActivity.class)); }
+        });
+        Ios.row(g, "km_s_palette", Ios.PINK, Lang.t("اشتراک و ورود تم (.klidtheme)"), Lang.t("خروجی یا ورود فایل تم با کل تنظیمات ظاهر"), null, new View.OnClickListener() {
+            @Override public void onClick(View v) { startActivity(new Intent(NxActivity.this, ThemeShareActivity.class)); }
+        });
+        Ios.row(g, "km_s_lock", Ios.TEAL, Lang.t("پشتیبان رمزگذاری‌شده (AES-256)"), Lang.t("ذخیره و بازیابی رمزگذاری‌شده تنظیمات"), null, new View.OnClickListener() {
+            @Override public void onClick(View v) { startActivity(new Intent(NxActivity.this, CryptoBackupActivity.class)); }
+        });
+        Ios.row(g, "km_nx_search", Ios.BLUE, Lang.t("جستجو در تنظیمات"), Lang.t("یافتن سریع هر بخش با کلمات فارسی و انگلیسی"), null, new View.OnClickListener() {
+            @Override public void onClick(View v) { startActivity(new Intent(NxActivity.this, SettingsSearchActivity.class)); }
+        });
     }
 
     /** A row that picks one value (dialog), showing the current one. */

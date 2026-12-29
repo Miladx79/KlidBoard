@@ -224,7 +224,7 @@ public final class Shortcuts {
         } catch (Throwable ignored) {
         }
         ic.deleteSurroundingText(it.key.length(), 0);
-        ic.commitText(it.text, 1);
+        MacroTokens.commit(ims, ic, it.text);
         ic.endBatchEdit();
         return true;
     }

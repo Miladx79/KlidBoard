@@ -100,7 +100,7 @@ public final class NxLook {
             {"gaming", "گیمینگ و نئون", "Gaming & neon"}, {"dark", "تیره", "Dark"}, {"light", "روشن", "Light"}, {"minimal", "مینیمال", "Minimal"},
             {"mine", "دلخواه من", "My own"}};
 
-    static final String[] POPULAR = {"midnight", "liquid_dark", "liquid_light", "tokyo_night", "oneui", "pixel_dark", "lapis", "khatam", "shiraz", "sakura", "unicorn", "galaxy", "navy", "wood",
+    static final String[] POPULAR = {"midnight", "nothing_dark", "liquid_dark", "liquid_light", "tokyo_night", "oneui", "pixel_dark", "lapis", "khatam", "shiraz", "sakura", "unicorn", "galaxy", "navy", "wood",
             "cyberpunk", "aurora", "bear", "rosegold", "kashi", "amoled", "ocean", "lavender", "piano", "winter"};
 
     public static final java.util.List<Theme> THEMES_L = new java.util.ArrayList<Theme>();
@@ -281,6 +281,9 @@ public final class NxLook {
         t("aurora_pink", "شفق صورتی", "Aurora Rose", "gradient", 0xFF2B1055, 0xFFD14578, 0x2EFFFFFF, 0x1EFFFFFF, 0xFFFFE0EC, 0xFFFF7EB6, 0xFF2B0A20, 0x33FFFFFF, "sparkles", "", "glass");
         t("jade_oled", "یشم AMOLED", "Jade OLED", "dark", 0xFF000000, 0x00000000, 0xFF061510, 0xFF030D0A, 0xFFD1FAE5, 0xFF10B981, 0xFF001C12, 0x8810B981, "", "", "outline");
         t("cotton_matcha", "ماچا و شیر", "Matcha Latte", "pastel", 0xFFEFF6EE, 0x00000000, 0xFFFFFFFF, 0xFFD9E7D7, 0xFF28362B, 0xFF6B9080, 0xFFFFFFFF, 0x00000000, "", "", "pill");
+        // 3.26: Nothing OS inspired dot-matrix minimalist themes (inspired by nth-kbd)
+        t("nothing_dark", "ناتینگ تیره (Dot-Matrix)", "Nothing Dark", "modern", 0xFF000000, 0x00000000, 0xFF141414, 0xFF1F1F1F, 0xFFF5F5F5, 0xFFD71921, 0xFFFFFFFF, 0x33FFFFFF, "dotmatrix", "", "flat");
+        t("nothing_light", "ناتینگ روشن (Dot-Matrix)", "Nothing Light", "modern", 0xFFF2F2F2, 0x00000000, 0xFFFFFFFF, 0xFFE2E2E2, 0xFF111111, 0xFFD71921, 0xFFFFFFFF, 0x22000000, "dotmatrix", "", "flat");
         Theme you = new Theme("you", "رنگ گوشی (Material You)", "Material You", 0, 0, 0, 0, 0, 0, 0, 0, 0);
         you.cat = "modern";
         THEMES_L.add(10, you);

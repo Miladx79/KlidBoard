@@ -6,6 +6,8 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
     <application android:theme="@style/KlidTheme" android:allowBackup="false" android:hardwareAccelerated="true" android:icon="@drawable/icon" android:label="@string/app_name" android:largeHeap="true" android:manageSpaceActivity="com.milad.klidboard.MSActivity" android:name="com.milad.klidboard.ApplicationLoader">
@@ -101,6 +103,18 @@
         <activity android:label="میکروفون" android:name="com.milad.klidboard.modern.VoicePermActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true" android:taskAffinity=""/>
         <activity android:label="آیکون از عکس" android:name="com.milad.klidboard.modern.IconCropActivity" android:theme="@style/KlidTheme.NoActionBar"/>
         <activity android:label="Klid Board" android:name="com.milad.klidboard.modern.LockActivity" android:theme="@style/KlidTheme.NoActionBar" android:taskAffinity="" android:launchMode="singleTop" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|uiMode" android:windowSoftInputMode="adjustResize"/>
+        <service android:name="com.milad.klidboard.modern.OtpListener" android:label="تشخیص کد تایید (OTP)" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService"/>
+            </intent-filter>
+        </service>
+        <activity android:label="واژه‌نامه و کلمات یادگرفته‌شده" android:name="com.milad.klidboard.modern.DictActivity" android:windowSoftInputMode="adjustResize"/>
+        <activity android:label="پروفایل هر برنامه" android:name="com.milad.klidboard.modern.AppProfilesActivity" android:windowSoftInputMode="adjustResize"/>
+        <activity android:label="تست سرعت و گزارش تایپ" android:name="com.milad.klidboard.modern.TypingTestActivity" android:windowSoftInputMode="adjustResize"/>
+        <activity android:label="جستجو در تنظیمات" android:name="com.milad.klidboard.modern.SettingsSearchActivity" android:windowSoftInputMode="adjustResize"/>
+        <activity android:label="اسکن متن از تصویر" android:name="com.milad.klidboard.modern.OcrActivity" android:windowSoftInputMode="adjustResize"/>
+        <activity android:label="اشتراک و ورود تم" android:name="com.milad.klidboard.modern.ThemeShareActivity" android:windowSoftInputMode="adjustResize"/>
+        <activity android:label="پشتیبان رمزگذاری‌شده" android:name="com.milad.klidboard.modern.CryptoBackupActivity" android:windowSoftInputMode="adjustResize"/>
         <provider android:name="com.milad.klidboard.modern.ShareProvider" android:authorities="com.milad.klidboard.share" android:exported="false" android:grantUriPermissions="true"/>
     </application>
 </manifest>

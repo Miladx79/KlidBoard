@@ -38,6 +38,16 @@ public final class ClipPanel extends LinearLayout {
     private final LinearLayout filters;
     private String filter = "all";
     private final LinearLayout head;
+    private final LinearLayout searchRow;
+    private final android.widget.EditText searchBox;
+    private final android.widget.TextView regexBtn;
+    private final android.widget.TextView privBtn;
+    private final android.widget.HorizontalScrollView shotScroll;
+    private final LinearLayout shotRow;
+    private String query = "";
+    private boolean useRegex;
+    private boolean showPrivate;
+    private String editingText;
     /** 3.17: choose items to delete (the old clipboard could delete a few, not only everything) */
     private boolean selecting;
     private final java.util.LinkedHashSet<String> sel = new java.util.LinkedHashSet<String>();
@@ -89,13 +99,82 @@ public final class ClipPanel extends LinearLayout {
         setClickable(true);
         setPadding(dp(8), dp(4), dp(8), dp(6));
         expire(ims);
+        showPrivate = PrivateClip.enabled(ims);
 
         head = new LinearLayout(ims);
         head.setGravity(Gravity.CENTER_VERTICAL);
         addView(head, Ui.stylePanelHeader(head, pal, Ui.nxNewPanel(ims)));
         buildHead();
 
-        // 3.24.3: filter chips row removed for a cleaner clipboard
+        // 3.26: compact search + regex + private clipboard toggle strip
+        searchRow = new LinearLayout(ims);
+        searchRow.setGravity(Gravity.CENTER_VERTICAL);
+        searchRow.setPadding(dp(4), dp(2), dp(4), dp(4));
+        searchBox = new android.widget.EditText(ims);
+        searchBox.setHint(Lang.t("جستجو در کلیپ‌بورد…"));
+        searchBox.setTextSize(12.5f);
+        searchBox.setTextColor(pal.onSurface);
+        searchBox.setHintTextColor(pal.onSurfaceVariant);
+        searchBox.setSingleLine(true);
+        searchBox.setPadding(dp(10), dp(4), dp(10), dp(4));
+        searchBox.setBackground(Ui.round(pal.surfaceVariant, dp(12)));
+        searchBox.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
+            @Override public void afterTextChanged(android.text.Editable s) {
+                query = s == null ? "" : s.toString();
+                fill();
+            }
+        });
+        regexBtn = Ui.text(ims, ".*", 12, pal.onSurfaceVariant, true);
+        regexBtn.setGravity(Gravity.CENTER);
+        regexBtn.setPadding(dp(8), dp(4), dp(8), dp(4));
+        regexBtn.setTag("clip:regex");
+        regexBtn.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                tap(v);
+                useRegex = !useRegex;
+                styleToggles();
+                fill();
+            }
+        });
+        privBtn = Ui.text(ims, Lang.t(showPrivate ? "خصوصی ✓" : "خصوصی"), 11.5f, pal.onSurfaceVariant, true);
+        privBtn.setGravity(Gravity.CENTER);
+        privBtn.setPadding(dp(8), dp(4), dp(8), dp(4));
+        privBtn.setTag("clip:private");
+        privBtn.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                tap(v);
+                boolean next = !PrivateClip.enabled(getContext());
+                PrivateClip.setEnabled(getContext(), next);
+                showPrivate = next;
+                styleToggles();
+                android.widget.Toast.makeText(getContext(), Lang.t(next
+                        ? "کلیپ‌بورد خصوصی روشن شد (حذف خودکار ۵ دقیقه‌ای)"
+                        : "کلیپ‌بورد خصوصی خاموش شد"), android.widget.Toast.LENGTH_SHORT).show();
+                fill();
+            }
+        });
+        styleToggles();
+        LayoutParams sbLp = new LayoutParams(0, dp(32), 1f);
+        sbLp.setMargins(dp(2), 0, dp(2), 0);
+        LayoutParams tgLp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(32));
+        tgLp.setMargins(dp(2), 0, dp(2), 0);
+        searchRow.addView(searchBox, sbLp);
+        searchRow.addView(regexBtn, tgLp);
+        searchRow.addView(privBtn, tgLp);
+        addView(searchRow, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        // 3.26: recent screenshots strip (hidden automatically if empty/no permission)
+        shotScroll = new android.widget.HorizontalScrollView(ims);
+        shotScroll.setHorizontalScrollBarEnabled(false);
+        shotRow = new LinearLayout(ims);
+        shotRow.setGravity(Gravity.CENTER_VERTICAL);
+        shotScroll.addView(shotRow, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        shotScroll.setVisibility(GONE);
+        addView(shotScroll, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        loadScreenshots();
+
         filters = new LinearLayout(ims);
 
         ScrollView sv = new ScrollView(ims);
@@ -105,6 +184,58 @@ public final class ClipPanel extends LinearLayout {
         sv.addView(list, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         addView(sv, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         fill();
+    }
+
+    private void styleToggles() {
+        regexBtn.setTextColor(useRegex ? pal.onPrimary : pal.onSurfaceVariant);
+        regexBtn.setBackground(Ui.ripple(Ui.round(useRegex ? pal.primary : pal.surfaceVariant, dp(10)), pal.ripple));
+        boolean p = PrivateClip.enabled(getContext());
+        privBtn.setText(Lang.t(p ? "خصوصی ✓" : "خصوصی"));
+        privBtn.setTextColor(p ? 0xFFFFFFFF : pal.onSurfaceVariant);
+        privBtn.setBackground(Ui.ripple(Ui.round(p ? 0xFFD93025 : pal.surfaceVariant, dp(10)), pal.ripple));
+    }
+
+    private void loadScreenshots() {
+        if (!NxLook.sp(getContext()).getBoolean("nx_clip_shots", true)) return;
+        new Thread(new Runnable() {
+            @Override public void run() {
+                final List<ClipMedia.Shot> shots = ClipMedia.recentScreenshots(getContext(), 6);
+                if (shots.isEmpty()) return;
+                final List<android.graphics.Bitmap> bms = new ArrayList<android.graphics.Bitmap>();
+                for (ClipMedia.Shot s : shots) bms.add(ClipMedia.thumb(getContext(), s.uri, dp(48)));
+                post(new Runnable() {
+                    @Override public void run() {
+                        shotRow.removeAllViews();
+                        int any = 0;
+                        for (int i = 0; i < shots.size(); i++) {
+                            final ClipMedia.Shot sh = shots.get(i);
+                            android.graphics.Bitmap bm = bms.get(i);
+                            if (bm == null) continue;
+                            any++;
+                            ImageView iv = new ImageView(getContext());
+                            iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                            iv.setImageBitmap(bm);
+                            iv.setBackground(Ui.round(pal.surfaceVariant, dp(8)));
+                            iv.setClipToOutline(true);
+                            iv.setContentDescription(sh.name);
+                            iv.setOnClickListener(new OnClickListener() {
+                                @Override public void onClick(View v) {
+                                    tap(v);
+                                    java.io.File staged = ClipMedia.stageUri(getContext(), sh.uri, "shot_" + sh.dateSec + ".png");
+                                    boolean ok = staged != null && ClipMedia.commitFile(getContext(), ims.getCurrentInputConnection(), ims.getCurrentInputEditorInfo(), staged, "image/png", sh.name);
+                                    if (ok) closeIfOpen();
+                                    else android.widget.Toast.makeText(getContext(), Lang.t("این برنامه از ارسال تصویر پشتیبانی نمی‌کند"), android.widget.Toast.LENGTH_SHORT).show();
+                                }
+                            });
+                            LayoutParams lp = new LayoutParams(dp(46), dp(46));
+                            lp.setMargins(dp(3), dp(2), dp(3), dp(4));
+                            shotRow.addView(iv, lp);
+                        }
+                        shotScroll.setVisibility(any > 0 ? VISIBLE : GONE);
+                    }
+                });
+            }
+        }).start();
     }
 
     static boolean listLayout(Context c) {
@@ -238,9 +369,30 @@ public final class ClipPanel extends LinearLayout {
                 android.widget.Toast.makeText(getContext(), Lang.f("%s مورد حذف شد", Lang.digits(String.valueOf(n))), android.widget.Toast.LENGTH_SHORT).show();
             }
         });
+        ImageView merge = icon("km_s_call_merge", "clip:merge");
+        merge.setContentDescription(Lang.t("ادغام انتخاب‌شده‌ها"));
+        merge.setAlpha(sel.size() >= 2 ? 1f : 0.4f);
+        merge.setOnClickListener(new OnClickListener() {
+            @Override public void onClick(View v) {
+                if (sel.size() < 2) return;
+                tap(v);
+                StringBuilder sb = new StringBuilder();
+                for (String s : sel) {
+                    if (sb.length() > 0) sb.append('\n');
+                    sb.append(s.trim());
+                }
+                addClipTop(getContext(), sb.toString());
+                sel.clear();
+                selecting = false;
+                buildHead();
+                fill();
+                android.widget.Toast.makeText(getContext(), Lang.t("ادغام و در بالای کلیپ‌بورد ذخیره شد"), android.widget.Toast.LENGTH_SHORT).show();
+            }
+        });
         if (!bubble) x.setBackground(Ui.ripple(Ui.round(pal.surfaceVariant, dp(18)), pal.ripple));
         addHead(x, new LayoutParams(bsz, bsz));
         addHead(title, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        addHead(merge, new LayoutParams(dp(34), bsz));
         addHead(pill(all, del, bubble), new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, bsz));
     }
 
@@ -406,6 +558,46 @@ public final class ClipPanel extends LinearLayout {
         return t.length() >= 3 && t.length() <= 34 && t.matches("[0-9۰-۹٠-٩+]+");
     }
 
+    static void addClipTop(Context c, String text) {
+        if (text == null || text.trim().isEmpty()) return;
+        SharedPreferences sp = c.getSharedPreferences(P, 0);
+        String[] old = new String[100];
+        for (int i = 1; i <= 100; i++) old[i - 1] = sp.getString("cp_" + i, "");
+        SharedPreferences.Editor ed = sp.edit();
+        ed.putString("cp_1", text);
+        int w = 2;
+        for (int i = 0; i < 100 && w <= 100; i++) {
+            if (text.equals(old[i])) continue;
+            ed.putString("cp_" + w, old[i]);
+            w++;
+        }
+        while (w <= 100) { ed.putString("cp_" + w, ""); w++; }
+        ed.apply();
+        stamp(c, text);
+    }
+
+    /** Cleans copied PDF/terminal text: strips ANSI escapes, joins broken single line-wraps, collapses spaces. */
+    static String cleanPdfText(String s) {
+        if (s == null) return "";
+        String t = s.replaceAll("\u001B\\[[;\\d]*m", "").replace("\r\n", "\n").replace('\r', '\n');
+        t = t.replaceAll("(?<!\n)\n(?!\n)", " ");
+        t = t.replaceAll("[ \\t]{2,}", " ").trim();
+        return t;
+    }
+
+    private boolean matchesQuery(String text) {
+        if (query == null || query.trim().isEmpty()) return true;
+        String q = query.trim();
+        if (useRegex) {
+            try {
+                return java.util.regex.Pattern.compile(q, java.util.regex.Pattern.CASE_INSENSITIVE | java.util.regex.Pattern.UNICODE_CASE | java.util.regex.Pattern.DOTALL).matcher(text).find();
+            } catch (Throwable badRegex) {
+                return false;
+            }
+        }
+        return text.toLowerCase(java.util.Locale.ROOT).contains(q.toLowerCase(java.util.Locale.ROOT));
+    }
+
     // ------------------------------------------------------------------ UI
     void fill() {
         List<String> pins = pins(getContext());
@@ -415,11 +607,115 @@ public final class ClipPanel extends LinearLayout {
         filter = "all";
 
         list.removeAllViews();
-        List<String> shown = all;
-        if (shown.isEmpty()) {
-            TextView e = Ui.text(getContext(), Lang.t("all".equals(filter)
+        // 3.26: inline edit view inside the panel
+        if (editingText != null) {
+            LinearLayout box = new LinearLayout(getContext());
+            box.setOrientation(VERTICAL);
+            box.setPadding(dp(10), dp(10), dp(10), dp(10));
+            box.setBackground(Ui.round(pal.surfaceVariant, dp(14)));
+            final android.widget.EditText ed = new android.widget.EditText(getContext());
+            ed.setText(editingText);
+            ed.setTextSize(13.5f);
+            ed.setTextColor(pal.onSurface);
+            ed.setBackground(Ui.round(pal.surface, dp(10)));
+            ed.setPadding(dp(10), dp(8), dp(10), dp(8));
+            ed.setMinLines(3);
+            ed.setMaxLines(6);
+            box.addView(ed, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            LinearLayout brow = new LinearLayout(getContext());
+            brow.setGravity(Gravity.CENTER_VERTICAL);
+            brow.setPadding(0, dp(8), 0, 0);
+            TextView cleanBtn = Ui.text(getContext(), Lang.t("تمیزکاری PDF"), 12, pal.onSurface, true);
+            cleanBtn.setPadding(dp(10), dp(6), dp(10), dp(6));
+            cleanBtn.setBackground(Ui.ripple(Ui.round(pal.surface, dp(10)), pal.ripple));
+            cleanBtn.setOnClickListener(new OnClickListener() {
+                @Override public void onClick(View v) {
+                    tap(v);
+                    ed.setText(cleanPdfText(ed.getText().toString()));
+                }
+            });
+            TextView cancelBtn = Ui.text(getContext(), Lang.t("انصراف"), 12, pal.onSurfaceVariant, true);
+            cancelBtn.setPadding(dp(10), dp(6), dp(10), dp(6));
+            cancelBtn.setOnClickListener(new OnClickListener() {
+                @Override public void onClick(View v) {
+                    tap(v);
+                    editingText = null;
+                    fill();
+                }
+            });
+            final String orig = editingText;
+            TextView saveBtn = Ui.text(getContext(), Lang.t("ذخیره"), 12.5f, pal.onPrimary, true);
+            saveBtn.setPadding(dp(14), dp(6), dp(14), dp(6));
+            saveBtn.setBackground(Ui.ripple(Ui.round(pal.primary, dp(10)), pal.ripple));
+            saveBtn.setOnClickListener(new OnClickListener() {
+                @Override public void onClick(View v) {
+                    tap(v);
+                    String updated = ed.getText().toString();
+                    if (!updated.trim().isEmpty()) {
+                        List<String> ps = pins(getContext());
+                        int pi = ps.indexOf(orig);
+                        if (pi >= 0) {
+                            ps.set(pi, updated);
+                            savePins(getContext(), ps);
+                        }
+                        remove(getContext(), orig);
+                        addClipTop(getContext(), updated);
+                    }
+                    editingText = null;
+                    fill();
+                }
+            });
+            brow.addView(cleanBtn);
+            brow.addView(new View(getContext()), new LayoutParams(0, 1, 1f));
+            brow.addView(cancelBtn);
+            LayoutParams slp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            slp.leftMargin = dp(6);
+            brow.addView(saveBtn, slp);
+            box.addView(brow, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            list.addView(box, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            return;
+        }
+        // 3.26: private RAM clipboard entries shown at the very top when present
+        List<PrivateClip.Entry> privs = PrivateClip.list();
+        if (!privs.isEmpty()) {
+            TextView hdr = Ui.text(getContext(), Lang.t("کلیپ‌بورد خصوصی (فقط در حافظه موقت)"), 11.5f, 0xFFD93025, true);
+            hdr.setPadding(dp(6), dp(4), dp(6), dp(2));
+            list.addView(hdr);
+            for (final PrivateClip.Entry pe : privs) {
+                if (!matchesQuery(pe.text)) continue;
+                LinearLayout pc = new LinearLayout(getContext());
+                pc.setOrientation(VERTICAL);
+                pc.setPadding(dp(10), dp(7), dp(10), dp(7));
+                pc.setBackground(Ui.ripple(Ui.round(Ui.alpha(0xFFD93025, pal.dark ? 0x33 : 0x18), dp(12)), pal.ripple));
+                TextView pt = Ui.text(getContext(), pe.text.trim().replace('\n', ' '), 13, pal.onSurface, false);
+                pt.setMaxLines(2);
+                pt.setEllipsize(TextUtils.TruncateAt.END);
+                TextView pm = Ui.text(getContext(), "🔒 " + PrivateClip.remainingText(pe), 11, 0xFFD93025, true);
+                pc.addView(pt);
+                pc.addView(pm);
+                pc.setOnClickListener(new OnClickListener() {
+                    @Override public void onClick(View v) {
+                        tap(v);
+                        InputConnection ic = ims.getCurrentInputConnection();
+                        if (ic != null) {
+                            ic.finishComposingText();
+                            ic.commitText(pe.text, 1);
+                        }
+                        closeIfOpen();
+                    }
+                });
+                LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                lp.setMargins(dp(3), dp(2), dp(3), dp(2));
+                list.addView(pc, lp);
+            }
+        }
+
+        List<String> shown = new ArrayList<String>();
+        for (String s : all) if (matchesQuery(s)) shown.add(s);
+        if (shown.isEmpty() && privs.isEmpty()) {
+            TextView e = Ui.text(getContext(), Lang.t(query.trim().isEmpty()
                     ? "هنوز چیزی کپی نکردی. هر متنی کپی کنی اینجا میاد؛ با نگه‌داشتن سنجاقش کن تا همیشه بمونه."
-                    : "چیزی اینجا نیست"), 13.5f, pal.onSurfaceVariant, false);
+                    : "موردی مطابق جستجو پیدا نشد"), 13.5f, pal.onSurfaceVariant, false);
             e.setGravity(Gravity.CENTER);
             e.setPadding(dp(20), dp(30), dp(20), dp(20));
             list.addView(e, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -553,15 +849,8 @@ public final class ClipPanel extends LinearLayout {
         acts.addView(miniAction("km_s_edit", "ویرایش", "clip:edit", new OnClickListener() {
             @Override public void onClick(View v) {
                 tap(v);
-                try {
-                    android.content.Intent i = new android.content.Intent();
-                    i.setClassName(getContext(), "com.milad.klidboard.cb.EditDialog");
-                    i.putExtra("text", text);
-                    i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
-                    getContext().startActivity(i);
-                } catch (Throwable ignored) {
-                }
-                closeIfOpen();
+                editingText = text;
+                fill();
             }
         }), actLp());
         acts.addView(miniAction("km_s_delete_forever", "حذف", "clip:del", new OnClickListener() {

@@ -49,7 +49,14 @@ public class ShareProvider extends ContentProvider {
 
     @Override public String getType(Uri uri) {
         String n = uri.getLastPathSegment();
-        return n != null && n.endsWith(".png") ? "image/png" : "application/octet-stream";
+        if (n == null) return "application/octet-stream";
+        String lo = n.toLowerCase(java.util.Locale.US);
+        if (lo.endsWith(".png")) return "image/png";
+        if (lo.endsWith(".webp")) return "image/webp";
+        if (lo.endsWith(".gif")) return "image/gif";
+        if (lo.endsWith(".jpg") || lo.endsWith(".jpeg")) return "image/jpeg";
+        if (lo.endsWith(".json") || lo.endsWith(".klidtheme")) return "application/json";
+        return "application/octet-stream";
     }
 
     @Override public Cursor query(Uri uri, String[] projection, String selection, String[] args, String sort) {

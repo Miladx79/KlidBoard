@@ -55,6 +55,25 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
     private String selBefore = "";
     private int delStart = -1, delEnd = -1;
     private String delBefore;
+    // 3.26: autocorrect undo state & OTP chip tracking
+    private String lastAutoOrig, lastAutoRepl;
+    private final java.util.Set<String> autoSkip = new java.util.HashSet<String>();
+    private String lastOtpShown = "";
+    private String lastFloatTheme = "";
+
+    @Override public android.view.inputmethod.InlineSuggestionsRequest onCreateInlineSuggestionsRequest(android.os.Bundle uiExtras) {
+        if (android.os.Build.VERSION.SDK_INT >= 30 && sp != null && sp.getBoolean("nx_autofill", true)) {
+            return NxAutofill.createRequest(this, theme());
+        }
+        return null;
+    }
+
+    @Override public boolean onInlineSuggestionsResponse(android.view.inputmethod.InlineSuggestionsResponse response) {
+        if (android.os.Build.VERSION.SDK_INT >= 30 && bar != null && sp != null && sp.getBoolean("nx_autofill", true)) {
+            return bar.showAutofill(response);
+        }
+        return false;
+    }
 
     @Override public void onCreate() {
         super.onCreate();
@@ -135,8 +154,45 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
         } catch (Throwable ignored) {
         }
         oneHanded();
+        applyLayoutModes();
         col.setBackground(new NxBack(this, t));
         setPage(kind);
+    }
+
+    /** 3.26: Applies Split keyboard & Floating keyboard modes (respecting per-app profile overrides). */
+    private void applyLayoutModes() {
+        if (col == null || kb == null) return;
+        AppProfiles.Profile prof = AppProfiles.current();
+        String pm = prof != null && !prof.mode.isEmpty() ? prof.mode : "";
+        boolean split = "split".equals(pm) || (pm.isEmpty() && sp.getBoolean("nx_split", false));
+        boolean floating = "float".equals(pm) || (pm.isEmpty() && sp.getBoolean("nx_float", false));
+        kb.setSplit(split);
+        View oldFb = col.findViewWithTag(NxOverlays.TAG_FLOAT_BAR);
+        if (floating) {
+            if (oldFb == null) {
+                col.addView(NxOverlays.floatBar(this, col, new Runnable() {
+                    @Override public void run() {
+                        sp.edit().putBoolean("nx_float", false).apply();
+                        applyLayoutModes();
+                    }
+                }), 0);
+            }
+            FrameLayout.LayoutParams clp = (FrameLayout.LayoutParams) col.getLayoutParams();
+            int w = getResources().getDisplayMetrics().widthPixels;
+            clp.width = Math.round(w * 0.86f);
+            clp.gravity = android.view.Gravity.BOTTOM | android.view.Gravity.CENTER_HORIZONTAL;
+            col.setLayoutParams(clp);
+            col.setTranslationX(sp.getInt("nx_float_x", 0));
+            col.setTranslationY(sp.getInt("nx_float_y", -Ui.dp(this, 24)));
+        } else {
+            if (oldFb != null) col.removeView(oldFb);
+            FrameLayout.LayoutParams clp = (FrameLayout.LayoutParams) col.getLayoutParams();
+            clp.width = ViewGroup.LayoutParams.MATCH_PARENT;
+            clp.gravity = android.view.Gravity.BOTTOM;
+            col.setLayoutParams(clp);
+            col.setTranslationX(0);
+            col.setTranslationY(0);
+        }
     }
 
     /** One-handed mode: the keys shrink to the thumb's side; a strip on the other side flips or restores them. */
@@ -212,21 +268,30 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
         }
         NxMenu.closeIfOpen(frame);
         NxPopup.closeIfOpen(frame);
+        NxOverlays.removeMinimized(root);
+        if (col != null) col.setVisibility(View.VISIBLE);
+        AppProfiles.Profile prof = AppProfiles.activate(this, ei == null ? null : ei.packageName);
         field = parse(ei);
+        if (prof != null && prof.incognito) field.noLearn = true;
         if (kb != null && sp.getBoolean("nx_dirty", false)) {
             sp.edit().putBoolean("nx_dirty", false).apply();
             applyLook();
         }
+        applyLayoutModes();
         shift = false;
         caps = false;
         autoSpaced = false;
+        lastAutoOrig = lastAutoRepl = null;
         multiKey = null;
         multiTime = 0;
         String page;
         if (field.phone) page = "phone";
         else if (field.number) page = "num";
         else if (field.email || field.url || field.password) page = "en";
-        else {
+        else if (prof != null && !prof.lang.isEmpty()) {
+            lang = prof.lang;
+            page = lang;
+        } else {
             // «زبان پیش‌فرض»: 1 Persian, 2 English, 3 the last one used
             String ls = sp.getString("langset", "3");
             if ("1".equals(ls)) lang = "fa";
@@ -365,10 +430,26 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
     private void learnLastWord() {
         if (!learning()) return;
         String w = currentWord();
-        if (w.length() >= 2 && !w.matches(".*\\d.*")) NxDict.get(this).learn(langOf(w), w);
+        if (w.length() >= 2 && !w.matches(".*\\d.*")) {
+            String lg = langOf(w);
+            NxDict.get(this).learn(lg, w);
+            String prev = prevWord();
+            if (!prev.isEmpty()) NxDict.get(this).learnBigram(lg, prev, w);
+        }
     }
 
-    private static String langOf(String w) {
+    /** The word immediately before the current word (or before trailing whitespace). */
+    private String prevWord() {
+        String b = textBefore(64);
+        int i = b.length();
+        while (i > 0 && wordChar(b.charAt(i - 1))) i--;
+        while (i > 0 && !wordChar(b.charAt(i - 1))) i--;
+        int end = i;
+        while (i > 0 && wordChar(b.charAt(i - 1))) i--;
+        return end > i ? b.substring(i, end) : "";
+    }
+
+    static String langOf(String w) {
         if (w != null) {
             for (int i = w.length() - 1; i >= 0; i--) {
                 int s = scriptOf(w.charAt(i));
@@ -603,10 +684,43 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
             return;
         }
         if (w.isEmpty()) {
+            if (kb != null) kb.setAutopilot(null);
+            // 3.26: one-tap OTP chip from notification listener
+            String otp = OtpStore.currentCode();
+            if (otp != null && !otp.equals(lastOtpShown)) {
+                List<String> oc = new java.util.ArrayList<String>();
+                oc.add("OTP " + otp);
+                bar.setSuggestions("", oc, null);
+                return;
+            }
+            // 3.26: Bigram next-word prediction after space
+            String prev = prevWord();
+            if (!prev.isEmpty() && sp.getBoolean("nx_bigram", true)) {
+                List<String> nxt = NxDict.get(this).nextWords(langOf(prev), prev, 3);
+                if (!nxt.isEmpty()) {
+                    bar.setSuggestions("", nxt, null);
+                    return;
+                }
+            }
             bar.setSuggestions("", null, null);
             return;
         }
+        // 3.26: push Autopilot dynamic hit-box priors to the active keyboard view
+        if (kb != null) {
+            if (sp.getBoolean("nx_autopilot", true)) {
+                kb.setAutopilot(NxDict.get(this).nextChars(langOf(w), w));
+            } else {
+                kb.setAutopilot(null);
+            }
+        }
+        // 3.26: contextual Quick Info chip (typing «شمارم» / «ایمیلم» / «شبام» / «آدرسم» / «my number» ...)
+        String qfChip = contextualQuickInfo(w);
         List<String> s = NxDict.get(this).suggest(langOf(w), w, 3);
+        if (qfChip != null) {
+            s = new java.util.ArrayList<String>(s);
+            s.add(0, qfChip);
+            if (s.size() > 3) s = s.subList(0, 3);
+        }
         // 3.24: typed on the wrong layout («hdvhk» → «ایران», «سشمپ» → «sang»)
         if (w.length() >= 3 && sp.getBoolean("nx_layoutfix", true)) {
             try {
@@ -659,6 +773,24 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
             return;
         }
         if (word != null && word.startsWith("✓ ")) return;
+        if (word != null && word.startsWith("OTP ")) {
+            String code = word.substring(4).trim();
+            lastOtpShown = code;
+            OtpStore.clear();
+            ic.commitText(code, 1);
+            afterEdit();
+            return;
+        }
+        if (word != null && word.startsWith("🔑 ")) {
+            String val = word.substring(3).trim();
+            String w = currentWord();
+            ic.beginBatchEdit();
+            if (!w.isEmpty()) ic.deleteSurroundingText(w.length(), 0);
+            ic.commitText(val + " ", 1);
+            ic.endBatchEdit();
+            afterEdit();
+            return;
+        }
         String w = currentWord();
         ic.beginBatchEdit();
         if (!w.isEmpty()) ic.deleteSurroundingText(w.length(), 0);
@@ -666,11 +798,35 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
         ic.endBatchEdit();
         if (learning()) NxDict.get(this).learn(langOf(word), word);
         autoSpaced = true;
+        lastAutoOrig = lastAutoRepl = null;
         if (shift && !caps) {
             shift = false;
             if (kind.equals("en_shift")) setPage("en");
         }
         afterEdit();
+    }
+
+    /** 3.26: Offers matching non-secret QuickFill item when user types trigger words like «شمارم», «شبام», «ایمیلم», «my number». */
+    private String contextualQuickInfo(String w) {
+        if (w == null || w.length() < 3 || field.password) return null;
+        String lo = w.toLowerCase(java.util.Locale.ROOT);
+        String cat = null;
+        if (lo.equals("شمارم") || lo.equals("موبایلم") || lo.equals("موبایل") || lo.equals("تلفنم") || lo.equals("number")) cat = "phone";
+        else if (lo.equals("ایمیلم") || lo.equals("ایمیل") || lo.equals("email")) cat = "email";
+        else if (lo.equals("آدرسم") || lo.equals("ادرس") || lo.equals("آدرس") || lo.equals("address")) cat = "address";
+        else if (lo.equals("شبام") || lo.equals("شبا") || lo.equals("sheba")) cat = "sheba";
+        else if (lo.equals("کارتم") || lo.equals("کارت") || lo.equals("card")) cat = "card";
+        else if (lo.equals("پستی") || lo.equals("کدپستی") || lo.equals("postal")) cat = "postal";
+        else if (lo.equals("اسمم") || lo.equals("نامم")) cat = "name";
+        if (cat == null) return null;
+        try {
+            if (AppLock.qiNeedsUnlock(this, cat)) return null;
+            List<QuickFill.Item> list = QuickFill.items(this, cat);
+            if (list != null && !list.isEmpty() && list.get(0).value != null && !list.get(0).value.isEmpty()) {
+                return "🔑 " + list.get(0).value;
+            }
+        } catch (Throwable ignored) {}
+        return null;
     }
 
     private void autoShift() {
@@ -725,6 +881,21 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
         switch (code) {
             case NxLayout.DEL:
                 if (ic == null) return;
+                // 3.26: pressing Backspace right after autocorrect restores the original word verbatim
+                if (lastAutoOrig != null && lastAutoRepl != null) {
+                    String before = textBefore(lastAutoRepl.length() + 4);
+                    if (before.endsWith(lastAutoRepl + " ")) {
+                        ic.beginBatchEdit();
+                        ic.deleteSurroundingText(lastAutoRepl.length() + 1, 0);
+                        ic.commitText(lastAutoOrig + " ", 1);
+                        ic.endBatchEdit();
+                        autoSkip.add(lastAutoOrig.toLowerCase(java.util.Locale.ROOT));
+                        lastAutoOrig = lastAutoRepl = null;
+                        afterEdit();
+                        return;
+                    }
+                    lastAutoOrig = lastAutoRepl = null;
+                }
                 autoSpaced = false;
                 deleteOne(ic);
                 afterEdit();
@@ -751,6 +922,24 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
                     return;
                 }
                 learnLastWord();
+                // 3.26: optional single-edit autocorrect (with instant Backspace Undo)
+                if (sp.getBoolean("nx_autocorrect", false) && !field.password && !field.email && !field.url) {
+                    String cur = currentWord();
+                    if (cur.length() >= 3 && !autoSkip.contains(cur.toLowerCase(java.util.Locale.ROOT))) {
+                        String corr = NxDict.get(this).correct(langOf(cur), cur);
+                        if (corr != null && !corr.equals(cur)) {
+                            ic.beginBatchEdit();
+                            ic.deleteSurroundingText(cur.length(), 0);
+                            ic.commitText(corr + " ", 1);
+                            ic.endBatchEdit();
+                            lastAutoOrig = cur;
+                            lastAutoRepl = corr;
+                            autoSpaced = true;
+                            afterEdit();
+                            return;
+                        }
+                    }
+                }
                 if (expandShortcut(ic)) {
                     afterEdit();
                     return;
@@ -1039,6 +1228,32 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
         for (int i = 0; i < n; i++) sendDownUpKeyEvents(key);
     }
 
+    @Override public void onCursorVertical(int dy) {
+        int n = Math.abs(dy);
+        int key = dy > 0 ? KeyEvent.KEYCODE_DPAD_DOWN : KeyEvent.KEYCODE_DPAD_UP;
+        for (int i = 0; i < n; i++) sendDownUpKeyEvents(key);
+    }
+
+    @Override public void onGlide(java.util.List<android.graphics.PointF> path) {
+        if (kb == null || kb.page() == null || path == null || path.size() < 4) return;
+        String lg = kind.startsWith("fa") ? "fa" : "en";
+        java.util.List<String> cands = NxGlide.decode(this, lg, kb.page(), path, 3);
+        if (cands.isEmpty()) return;
+        String best = cands.get(0);
+        InputConnection ic = getCurrentInputConnection();
+        if (ic == null) return;
+        ic.beginBatchEdit();
+        String b = textBefore(2);
+        if (!b.isEmpty() && !Character.isWhitespace(b.charAt(b.length() - 1)) && autoSpaced) {
+            ic.commitText(" ", 1);
+        }
+        ic.commitText(best + " ", 1);
+        ic.endBatchEdit();
+        if (learning()) NxDict.get(this).learn(lg, best);
+        autoSpaced = true;
+        if (bar != null) bar.setSuggestions(best, cands, null);
+    }
+
     @Override public void onDeleteWords(int words, boolean done) {
         InputConnection ic = getCurrentInputConnection();
         if (ic == null) return;
@@ -1179,6 +1394,24 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
                 case "clear_clip":
                 case "digit_conv":
                 case "case_cycle":
+                case "sticker":
+                case "gif":
+                case "e2ee":
+                case "ocr":
+                case "split":
+                case "float":
+                case "resize":
+                case "min_bar":
+                case "min_fab":
+                case "voice_polish":
+                case "voice_formal":
+                case "voice_bullet":
+                case "dict":
+                case "profiles":
+                case "typing_test":
+                case "theme_share":
+                case "backup":
+                case "search_settings":
                     menuAction(id);
                     break;
             }
@@ -1302,6 +1535,74 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
                     ic.sendKeyEvent(new KeyEvent(t, t, KeyEvent.ACTION_UP, KeyEvent.KEYCODE_Z, 0, meta));
                 }
                 return;
+            case "sticker":
+                StickerPanel.toggle(this, frame, theme());
+                return;
+            case "gif":
+                GifPanel.toggle(this, frame, theme());
+                return;
+            case "e2ee":
+                E2eePanel.toggle(this, frame, theme());
+                return;
+            case "ocr":
+                open(OcrActivity.class, null);
+                return;
+            case "split": {
+                boolean next = !sp.getBoolean("nx_split", false);
+                sp.edit().putBoolean("nx_split", next).apply();
+                applyLayoutModes();
+                Lang.toast(this, next ? "حالت دو‌تکه روشن شد" : "حالت دو‌تکه خاموش شد", android.widget.Toast.LENGTH_SHORT).show();
+                return;
+            }
+            case "float": {
+                boolean next = !sp.getBoolean("nx_float", false);
+                sp.edit().putBoolean("nx_float", next).apply();
+                applyLayoutModes();
+                Lang.toast(this, next ? "حالت شناور روشن شد" : "حالت شناور خاموش شد", android.widget.Toast.LENGTH_SHORT).show();
+                return;
+            }
+            case "resize":
+                NxOverlays.toggleResize(this, root, new Runnable() {
+                    @Override public void run() { applyLook(); }
+                });
+                return;
+            case "min_bar":
+                NxOverlays.showMinimized(this, root, col, false, new Runnable() {
+                    @Override public void run() { applyLook(); }
+                });
+                return;
+            case "min_fab":
+                NxOverlays.showMinimized(this, root, col, true, new Runnable() {
+                    @Override public void run() { applyLook(); }
+                });
+                return;
+            case "voice_polish":
+                transformSelectedOrAll(ic, 0);
+                return;
+            case "voice_formal":
+                transformSelectedOrAll(ic, 1);
+                return;
+            case "voice_bullet":
+                transformSelectedOrAll(ic, 2);
+                return;
+            case "dict":
+                open(DictActivity.class, null);
+                return;
+            case "profiles":
+                open(AppProfilesActivity.class, null);
+                return;
+            case "typing_test":
+                open(TypingTestActivity.class, null);
+                return;
+            case "theme_share":
+                open(ThemeShareActivity.class, null);
+                return;
+            case "backup":
+                open(CryptoBackupActivity.class, null);
+                return;
+            case "search_settings":
+                open(SettingsSearchActivity.class, null);
+                return;
             case "search":
                 Modern.googleSearch(this);
                 return;
@@ -1314,6 +1615,30 @@ public class NxIme extends InputMethodService implements NxKeyboardView.Listener
             default:
                 onTool(id);
         }
+    }
+
+    private void transformSelectedOrAll(InputConnection ic, int mode) {
+        if (ic == null) return;
+        try {
+            CharSequence sel = ic.getSelectedText(0);
+            boolean hadSel = sel != null && sel.length() > 0;
+            String src = hadSel ? sel.toString() : null;
+            if (src == null) {
+                ExtractedText et = ic.getExtractedText(new ExtractedTextRequest(), 0);
+                if (et != null && et.text != null && et.text.length() > 0) src = et.text.toString();
+            }
+            if (src == null || src.trim().isEmpty()) return;
+            String out = mode == 0 ? VoicePrompts.polishPersian(src)
+                    : mode == 1 ? VoicePrompts.formalTone(src)
+                    : VoicePrompts.bulletize(src);
+            if (!out.equals(src)) {
+                ic.beginBatchEdit();
+                if (!hadSel) ic.performContextMenuAction(android.R.id.selectAll);
+                ic.commitText(out, 1);
+                ic.endBatchEdit();
+                afterEdit();
+            }
+        } catch (Throwable ignored) {}
     }
 
     void openSettingsPage(String page) {

@@ -51,6 +51,31 @@ public final class NxKeyboardView extends View {
 
         /** Long-press opened a persistent popup panel (comma / period). */
         boolean onPersistPopup(NxLayout.Key k);
+
+        /** 3.26: vertical cursor drag on space bar (2D touchpad mode). */
+        void onCursorVertical(int dy);
+
+        /** 3.26: offline glide/swipe typing gesture across letter keys. */
+        void onGlide(List<android.graphics.PointF> path);
+    }
+
+    // 3.26: Autopilot dynamic hit-box priors, split mode, and glide trail
+    private java.util.Map<Character, Float> autopilotWeights;
+    private boolean splitMode;
+    private final List<android.graphics.PointF> glideTrail = new ArrayList<android.graphics.PointF>();
+    private final Paint glidePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+    public void setAutopilot(java.util.Map<Character, Float> weights) {
+        autopilotWeights = weights;
+        if (NxLook.sp(getContext()).getBoolean("nx_autopilot_show", false)) invalidate();
+    }
+
+    public void setSplit(boolean split) {
+        if (splitMode != split) {
+            splitMode = split;
+            layoutKeys(getWidth());
+            invalidate();
+        }
     }
 
     private final Handler h = new Handler(Looper.getMainLooper());
@@ -234,17 +259,23 @@ public final class NxKeyboardView extends View {
             for (NxLayout.Key k : page.rows.get(i)) t += k.w;
             if (i < page.rows.size() - 1) maxUnits = Math.max(maxUnits, t);
         }
+        float splitGap = splitMode && page.rows.size() >= 4 ? dp(NxLook.sp(getContext()).getInt("nx_split_gap", 54)) : 0f;
         float y = padTop;
         float avail = w - padSide * 2;
         for (int i = 0; i < page.rows.size(); i++) {
             List<NxLayout.Key> row = page.rows.get(i);
             float total = 0;
             for (NxLayout.Key k : row) total += k.w;
-            float unit = page.centered.contains(i) && maxUnits > 0 ? avail / maxUnits : avail / total;
-            float x0 = padSide + (avail - unit * total) / 2f;
+            boolean doSplit = splitGap > 0f && row.size() >= 5;
+            float rowAvail = doSplit ? Math.max(avail * 0.4f, avail - splitGap) : avail;
+            float unit = page.centered.contains(i) && maxUnits > 0 ? rowAvail / maxUnits : rowAvail / total;
+            float x0 = padSide + (avail - (unit * total + (doSplit ? splitGap : 0f))) / 2f;
             int rh = rowHeight(i);
             float x = x0;
-            for (NxLayout.Key k : row) {
+            int mid = row.size() / 2;
+            for (int j = 0; j < row.size(); j++) {
+                NxLayout.Key k = row.get(j);
+                if (doSplit && j == mid) x += splitGap;
                 k.x = x;
                 k.y = y;
                 k.kw = k.w * unit;
@@ -262,6 +293,22 @@ public final class NxKeyboardView extends View {
         if (drawBg) drawBackground(c, getWidth(), getHeight());
         if (page == null) return;
         for (List<NxLayout.Key> row : page.rows) for (NxLayout.Key k : row) drawKey(c, k, isDown(k));
+        // 3.26: optional glide typing trail ribbon
+        if (glideTrail.size() >= 2) {
+            glidePaint.setStyle(Paint.Style.STROKE);
+            glidePaint.setStrokeCap(Paint.Cap.ROUND);
+            glidePaint.setStrokeJoin(Paint.Join.ROUND);
+            int n = glideTrail.size();
+            for (int i = 1; i < n; i++) {
+                float frac = (float) i / n;
+                glidePaint.setColor(NxLook.argb((int) (45 + frac * 195), theme.accent));
+                glidePaint.setStrokeWidth(dp(2f + frac * 5.5f));
+                android.graphics.PointF a = glideTrail.get(i - 1);
+                android.graphics.PointF b = glideTrail.get(i);
+                c.drawLine(a.x, a.y, b.x, b.y, glidePaint);
+            }
+            glidePaint.setStyle(Paint.Style.FILL);
+        }
     }
 
     private void drawBackground(Canvas c, int w, int hh) {
@@ -668,32 +715,56 @@ public final class NxKeyboardView extends View {
         NxLayout.Key key;
         float x0, y0, x, y;
         long t0;
-        boolean longDone, moved, cursorMode, delSlide, popup, langSwipe, hideSwipe;
+        boolean longDone, moved, cursorMode, delSlide, popup, langSwipe, hideSwipe, gliding;
         float sx = -1; // 3.23: smoothed x («جلوگیری از تایپ حروف نزدیک»)
-        int cursorSteps, delWords;
+        float cy0; // 3.26: vertical cursor reference for 2D spacebar touchpad
+        int cursorSteps, cursorStepsY, delWords;
         Runnable longR, repeatR;
     }
 
     private final List<Ptr> ptrs = new ArrayList<Ptr>();
 
     private boolean isDown(NxLayout.Key k) {
-        for (Ptr p : ptrs) if (p.key == k && !p.cursorMode) return true;
+        for (Ptr p : ptrs) if (p.key == k && !p.cursorMode && !p.gliding) return true;
         return false;
     }
 
     private NxLayout.Key keyAt(float x, float y) {
         if (page == null) return null;
+        boolean auto = NxLook.sp(getContext()).getBoolean("nx_autopilot", true)
+                && autopilotWeights != null && !autopilotWeights.isEmpty();
         NxLayout.Key best = null;
         float bd = Float.MAX_VALUE;
+        NxLayout.Key exact = null;
         for (List<NxLayout.Key> row : page.rows) for (NxLayout.Key k : row) {
-            if (k.contains(x, y)) return k;
+            if (k.contains(x, y)) exact = k;
             float dx = Math.max(Math.max(k.x - x, 0), x - (k.x + k.kw));
             float dy = Math.max(Math.max(k.y - y, 0), y - (k.y + k.kh));
             float d = dx * dx + dy * dy;
+            if (auto && k.code == 0 && k.text != null && k.text.length() == 1) {
+                char ch = Character.toLowerCase(k.text.charAt(0));
+                Float w = autopilotWeights.get(ch);
+                if (w != null && w > 0.1f) {
+                    // Capped invisible gravity pull toward likely next letter when near its edge
+                    float pull = Math.min(k.kw * 0.22f, dp(10) * w);
+                    d = Math.max(0f, (float) Math.sqrt(d) - pull);
+                    d = d * d;
+                }
+            }
             if (d < bd) {
                 bd = d;
                 best = k;
             }
+        }
+        if (exact != null) {
+            // Only let Autopilot override an exact hit when touch is near the border of a letter key
+            if (auto && exact.code == 0 && best != null && best != exact && best.code == 0) {
+                float cx = exact.x + exact.kw * 0.5f, cy = exact.y + exact.kh * 0.5f;
+                if (Math.abs(x - cx) > exact.kw * 0.34f || Math.abs(y - cy) > exact.kh * 0.36f) {
+                    return best;
+                }
+            }
+            return exact;
         }
         return bd < dp(30) * dp(30) ? best : null;
     }
@@ -865,6 +936,7 @@ public final class NxKeyboardView extends View {
                 p.cursorMode = true;
                 if (p.longR != null) h.removeCallbacks(p.longR);
                 p.x0 = x;
+                p.cy0 = y;
                 if (overlay != null) overlay.clearPreview();
             }
             if (p.cursorMode) {
@@ -872,6 +944,13 @@ public final class NxKeyboardView extends View {
                 if (steps != p.cursorSteps && listener != null) {
                     listener.onCursor(steps - p.cursorSteps);
                     p.cursorSteps = steps;
+                }
+                if (NxLook.sp(getContext()).getBoolean("nx_space_2d", true)) {
+                    int stepsY = (int) ((y - p.cy0) / dp(26));
+                    if (stepsY != p.cursorStepsY && listener != null) {
+                        listener.onCursorVertical(stepsY - p.cursorStepsY);
+                        p.cursorStepsY = stepsY;
+                    }
                 }
             }
             return;
@@ -893,6 +972,31 @@ public final class NxKeyboardView extends View {
             }
             return;
         }
+        // 3.26: offline glide/swipe typing across letter keys (only on single-finger letter pages)
+        if (k.code == 0 && !p.longDone && ptrs.size() == 1
+                && k.text != null && k.text.length() == 1 && Character.isLetter(k.text.charAt(0))
+                && page != null && ("fa".equals(page.id) || "en".equals(page.id) || "en_shift".equals(page.id))
+                && NxLook.sp(getContext()).getBoolean("nx_glide", true)) {
+            if (!p.gliding && Math.hypot(dx, dy) > k.kw * 1.15f && !(dy < -dp(26) && Math.abs(dy) > Math.abs(dx) * 1.5f)) {
+                NxLayout.Key cur = keyAt(x, y);
+                if (cur != null && cur != k && cur.code == 0 && cur.text != null && cur.text.length() == 1 && Character.isLetter(cur.text.charAt(0))) {
+                    p.gliding = true;
+                    if (p.longR != null) h.removeCallbacks(p.longR);
+                    if (overlay != null) overlay.clearPreview();
+                    glideTrail.clear();
+                    glideTrail.add(new android.graphics.PointF(p.x0, p.y0));
+                }
+            }
+            if (p.gliding) {
+                if (glideTrail.size() < 120) {
+                    android.graphics.PointF last = glideTrail.isEmpty() ? null : glideTrail.get(glideTrail.size() - 1);
+                    if (last == null || Math.hypot(x - last.x, y - last.y) > dp(4)) {
+                        glideTrail.add(new android.graphics.PointF(x, y));
+                    }
+                }
+                return;
+            }
+        }
         // a letter key: sliding up types its corner hint (Gboard / HeliBoard style), sliding off cancels the long-press
         if (k.code == 0 && !p.longDone && dy < -dp(28) && Math.abs(dy) > Math.abs(dx) * 1.4f) {
             if (p.longR != null) h.removeCallbacks(p.longR);
@@ -907,6 +1011,12 @@ public final class NxKeyboardView extends View {
         NxLayout.Key k = p.key;
         if (overlay != null) overlay.clearPreview();
         if (listener == null) return;
+        if (p.gliding) {
+            List<android.graphics.PointF> copy = new ArrayList<android.graphics.PointF>(glideTrail);
+            glideTrail.clear();
+            if (up && copy.size() >= 4) listener.onGlide(copy);
+            return;
+        }
         if (p.popup) {
             String s = overlay != null ? overlay.pickedMore() : null;
             if (overlay != null) overlay.clearMore();

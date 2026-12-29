@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.26.0
+- **Clipboard Pro (`ClipPanel`, `PrivateClip`, `ClipMedia`):** Live search with Regex (`.*`) toggle, **Private Clipboard** RAM-only mode (scrubs system primary clip + 5-minute auto-expiry), inline clip editor with **PDF/terminal text cleanup**, multi-select **Merge**, and **recent screenshots** horizontal strip (`commitContent` API 25+).
+- **Offline Glide / Swipe Typing (`NxGlide`):** 100% offline geometric swipe decoder supporting both Persian & English layouts with glowing accent trail ribbon.
+- **Bigram Next-Word Prediction & Dictionary Manager (`NxDict`, `DictActivity`, `ProfanityFilter`):** Built-in + learned conversational bigrams for instant next-word predictions, **suggestion transparency** tooltip on long-press, searchable learned-word manager, and toggleable offensive-word filter + custom blocklist.
+- **Autopilot & Autocorrect Undo:** Invisible dynamic hit-box widening toward likely next letters (`nx_autopilot`), optional single-edit typo autocorrect with instant **Backspace Undo**, and **contextual Quick Info chips** (typing «شمارم»، «شبام»، «ایمیلم»، «آدرسم»، etc.).
+- **Android 11+ Inline Autofill (`NxAutofill`):** Native `InlineSuggestionsRequest` / `InlineSuggestionsResponse` bridge for password managers (Bitwarden, KeePassDX, Google Password Manager) directly inside the top strip.
+- **OTP Notification Listener (`OtpStore`, `OtpListener`):** Strictly opt-in RAM-only dynamic password / verification code detector offering one-tap OTP chips on the suggestion bar (3-minute TTL).
+- **Layout Modes & Controls (`NxOverlays`, `NxEdit`, `NxKeyboardView`):** **Split keyboard**, **Floating keyboard** (draggable + dock button), **Live drag resize handles**, **Minimize to bar / floating FAB**, **TrackPoint 2D joystick** in the editing pad, and **2D spacebar touchpad** cursor control.
+- **Themes, Backup & Sharing (`ThemeShareActivity`, `CryptoBackupActivity`, `NxLook`, `NxBack`):** **Nothing OS Dot-Matrix** themes (`nothing_dark`, `nothing_light`) + procedural `dotmatrix` pattern, shareable **`.klidtheme`** JSON export/import, and **AES-256-GCM (PBKDF2)** encrypted backup/restore.
+- **Creative & Privacy Panels (`StickerPanel`, `GifPanel`, `E2eePanel`, `E2eeStore`, `OcrActivity`):** Offline **Text → Sticker**, **BigMoji**, and **Dual-Emoji Mashup** generator (`commitContent`), **offline Local GIF/Sticker vault** with search, server-free **E2EE messaging overlay** (EC P-256 ECDH + AES-256-GCM with **Fairytale zero-width decoy mode**), and **OCR document scanner** bridge with local `tessdata` detection.
+- **Productivity & Discovery (`AppProfiles`, `TypingTestActivity`, `SettingsSearchActivity`, `MacroTokens`, `VoicePrompts`):** **Per-app profiles**, **Typing Speed Test & per-key error report**, **Global Settings Search**, dynamic macro tokens (`{uuid}`, `{rand4}`, `{sel}`, `{cursor}`), and offline **Voice/Text post-process actions** (clean fillers, Persian polish, formal tone, bulletize).
+
 ## 3.25.0
 - **Pro text editing panel (`NxEdit`):** filled every cell of the 3×3 cursor pad with word-by-word jump (`« کلمه` / `کلمه »`), `واگرد` (Undo), and `از نو` (Redo); added long-press shortcuts for document start/end (`ابتدای خط`/`انتهای خط`), plain-text paste (`چسباندن`), and a one-tap **Share (`اشتراک`)** button.
 - **New toolbar & menu actions (`NxBar` / `NxMenu`) + Material icons:**
